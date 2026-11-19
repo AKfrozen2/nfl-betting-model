@@ -96,3 +96,11 @@ jobs:
           gh label create "$label" --color "$color" --force >/dev/null 2>&1 || true
           for n in $(gh issue list --label "$label" --state open --json number -q '.[].number'); do gh issue close "$n" --reason completed; done
           gh issue create --title "$(head -1 "$f" | sed 's/^# //')" --body-file /tmp/body.md --label "$label" --assignee "${{ github.repository_owner }}"
+
+      - name: Send to Discord
+        if: steps.mode.outputs.mode == 'early' || steps.mode.outputs.mode == 'props'
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: |
+          if [ "${{ steps.mode.outputs.mode }}" = "props" ]; then f=reports/props_this_week.md; else f=reports/this_week.md; fi
+          python3 discord_post.py "$f" || echo "::warning::Discord post failed"

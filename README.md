@@ -17,6 +17,8 @@ About 35–45 credits a week (~170 a month); the free tier gives 500.
 ## On your phone
 Tuesday picks and Saturday props are posted as **GitHub issues assigned to you** (labels `picks` / `props`). Install the **GitHub mobile app**, sign in, and allow notifications: each report arrives as a push notification and reads cleanly on a phone. Last week's issue closes automatically.
 
+**Discord (optional):** add a channel webhook URL as the repo secret `DISCORD_WEBHOOK_URL` and the same reports post there, one card per game.
+
 ## Outputs
 - `reports/this_week.md`: this week's picks (best regulated-book price), shadow picks, model vs. consensus for every game
 - `reports/clv_report.md`: CLV and results by market: live picks, shadow picks, and an all-sides baseline
@@ -46,6 +48,7 @@ python report.py
 - `gate.py`: free "is a game about to start?" check (standard library only)
 - `snapshot.py`: early (lines + model + picks) and close (lines only)
 - `report.py`: CLV + grading
+- `discord_post.py`: posts reports to Discord (if `DISCORD_WEBHOOK_URL` is set)
 - `props_report.py`: Saturday props report (phone-friendly) + `data/props/` CSV
 - `props.py`: player prop projections (v2); the props notebook writes and uses the same code
 - `notebooks/NFL_Betting_Model_v1_1.ipynb`: game-line model, backtest and tuning log (open in Colab)
