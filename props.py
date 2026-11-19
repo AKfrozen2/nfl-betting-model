@@ -12,7 +12,7 @@ from sklearn.linear_model import LinearRegression
 
 TEAM_FIX = {"OAK": "LV", "SD": "LAC", "STL": "LA"}
 POS = ["QB", "RB", "WR", "TE"]
-CFG = dict(FIRST_SEASON=2019, HL_PLAYER=4, HL_TEAM=6, N_SIMS=10_000, SEED=11,
+CFG = dict(FIRST_SEASON=2019, HL_PLAYER=4, HL_TEAM=6, N_SIMS=20_000, SEED=11,
            OPP_DAMP=0.5,                     # how much of the opponent's over/under-performance we believe
            PRIOR=dict(catch=30, ypt=40, ypc=60, rec_td=80, rush_td=80, ypa=150, int=300))
 

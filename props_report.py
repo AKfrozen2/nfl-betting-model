@@ -1,7 +1,7 @@
 """Weekly player projections -> reports/props_this_week.md (phone-friendly) + data/props/<season>_wk<week>.csv
 Run late in the week (after Friday's final injury reports). No API credits used."""
-import os
-import pandas as pd
+import os, json, gzip
+import numpy as np, pandas as pd
 from props import Props
 from nflmodel import current_season
 
@@ -24,6 +24,22 @@ def line(r):
     parts.append(f"TD {r.anytime_td:.0%}")
     return f"{r.pos} {name} · " + " · ".join(parts)
 
+def save_distributions(m, players, season):
+    """Simulated outcomes per player/stat as value->count tables, so the line bot can price any line instantly."""
+    out = {"season": season, "week": int(m.week), "n_sims": int(m.c["N_SIMS"]), "players": {}}
+    for r in players.itertuples():
+        stats = {}
+        for k, arr in m.sims.get(r.player_id, {}).items():
+            if k == "anytime_td": continue
+            v, c = np.unique(arr, return_counts=True)
+            stats[k] = [v.tolist(), c.tolist()]
+        out["players"][r.player_id] = dict(name=r.player, team=r.team, pos=r.pos, game=r.game, stats=stats)
+    path = f"data/props/{season}_wk{m.week:02d}_dist.json.gz"
+    with gzip.open(path, "wt") as f: json.dump(out, f, separators=(",", ":"))
+    json.dump({"season": season, "week": int(m.week), "dist": path}, open("data/props/current.json", "w"))
+    print("saved", path, round(os.path.getsize(path) / 1e6, 2), "MB")
+
+
 def main():
     season = current_season()
     m = Props(season).load()
@@ -33,6 +49,7 @@ def main():
     p["kick"] = p.apply(kick, axis=1)
     p["order"] = pd.to_datetime(p.kickoff.astype(str) + " " + p.gametime)
     show = p[(p.pos == "QB") | (p.targets >= 3) | (p.carries >= 6)]
+    save_distributions(m, p[(p.pos == "QB") | (p.targets >= 1) | (p.carries >= 2)], season)
     now = pd.Timestamp.now(tz="America/Denver")
     md = [f"# NFL Week {m.week} player projections",
           f"_Updated {now:%a %-I:%M%p} MT · median (80% range) · TD = chance of any rush/rec TD · (Q) = questionable_", ""]
@@ -50,7 +67,8 @@ def main():
             tg = tg.assign(_q=(tg.pos != "QB")).sort_values(["_q", "rush_rec_yds"], ascending=[True, False])
             md += [line(r) + "  " for _, r in tg.iterrows()]
         md.append("")
-    md.append("_Check any line in Colab: notebooks/NFL_Props_v2.ipynb → `m.check(\"player\", \"rec_yds\", 64.5)`_")
+    md.append("**Check & log your lines:** reply to this post, one per line, e.g. `Chase rec yds 84.5` or `Burrow pass yds 264.5 over`. "
+              "The bot answers with Over/Under % in about a minute and grades them Tuesday.")
     open("reports/props_this_week.md", "w").write("\n".join(md))
     print("\n".join(md[:30]))
 

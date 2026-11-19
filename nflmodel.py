@@ -15,7 +15,7 @@ from sklearn.linear_model import Ridge, LinearRegression
 CFG = dict(
     FIRST_SEASON=2019, TRAIN_START=2020,
     HALFLIFE_GAMES=6, QB_DECAY=0.97, QB_PRIOR_EPA=-0.10, QB_PRIOR_N=150,
-    RIDGE_ALPHA=100, N_SIMS=10_000, SEED=7,
+    RIDGE_ALPHA=100, N_SIMS=20_000, SEED=7,
 )
 TEAM_FIX = {"OAK": "LV", "SD": "LAC", "STL": "LA"}
 MARGIN_X = ["home","d_exp_off","d_sr","d_net_pts","d_qb","d_inj_off","d_inj_def","d_rest","div_game"]

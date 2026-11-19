@@ -80,7 +80,58 @@ def summarize(d):
                       "roi": g.units.sum() / len(g) if len(g) else np.nan})
 
 
+PROP_ACTUAL = dict(pass_yds="passing_yards", completions="completions", pass_att="attempts", pass_tds="passing_tds",
+                   ints="passing_interceptions", targets="targets", receptions="receptions", rec_yds="receiving_yards",
+                   carries="carries", rush_yds="rushing_yards")
+
+
+def grade_prop_lines():
+    """Grade the prop lines logged by replying to the Saturday issue -> reports/prop_lines_report.md"""
+    files = sorted(glob.glob("data/prop_lines/*.csv"))
+    if not files: return
+    L = pd.concat([pd.read_csv(f) for f in files], ignore_index=True)
+    L = L.sort_values("logged_at").drop_duplicates(["season", "week", "player_id", "stat"], keep="last")
+    ps = nfl.load_player_stats(sorted(L.season.unique().tolist())).to_pandas()
+    ps["rush_rec_yds"] = ps.rushing_yards + ps.receiving_yards
+    ps["tds"] = ps.rushing_tds + ps.receiving_tds
+    ps = ps.rename(columns={v: k for k, v in PROP_ACTUAL.items()})
+    cols = list(PROP_ACTUAL) + ["rush_rec_yds", "tds"]
+    act = ps.melt(id_vars=["player_id", "season", "week"], value_vars=cols, var_name="stat", value_name="actual")
+    d = L.merge(act, on=["player_id", "season", "week", "stat"], how="left")
+    d = d[d.actual.notna()].copy()
+    if d.empty:
+        open("reports/prop_lines_report.md", "w").write("## Your logged prop lines\n_Nothing graded yet._\n"); return
+    d["result"] = np.where(d.actual > d.line, "over", np.where(d.actual < d.line, "under", "push"))
+    d["model_side"] = np.where(d.p_over >= d.p_under, "over", "under")
+    d["model_conf"] = d[["p_over", "p_under"]].max(axis=1)
+    g = d[d.result != "push"]
+    g["model_hit"] = g.model_side == g.result
+    g["bucket"] = pd.cut(g.model_conf, [0, .55, .60, 1.01], labels=["<55%", "55–60%", "60%+"], right=False)
+    t = g.groupby("bucket").agg(lines=("model_hit", "size"), model_hit_rate=("model_hit", "mean"), avg_model_conf=("model_conf", "mean"))
+    t["model_hit_rate"] = (t.model_hit_rate * 100).round(0).astype("Int64").astype(str) + "%"
+    t["avg_model_conf"] = (t.avg_model_conf * 100).round(0).astype("Int64").astype(str) + "%"
+    md = ["## Your logged prop lines", f"_{len(d)} graded lines ({(d.result == 'push').sum()} pushes) · weeks {sorted(d.week.unique().tolist())}_", "",
+          "**Model's side hit rate by confidence** (Underdog break-even is roughly 55–58% per pick, depending on entry type):", "",
+          t.to_markdown()]
+    mine = g[g.pick.fillna("").isin(["over", "under"])]
+    if len(mine):
+        md += ["", f"**Your picks:** {(mine.pick == mine.result).mean():.0%} hit ({len(mine)} picks) · "
+                   f"when you agreed with the model: {((mine.pick == mine.result) & (mine.pick == mine.model_side)).sum()}/{(mine.pick == mine.model_side).sum()}"]
+    last = d[d.week == d.week.max()].sort_values("model_conf", ascending=False)
+    md += ["", f"**Week {int(d.week.max())} results**"]
+    md += [f"{'✅' if r.result == r.model_side else ('➖' if r.result == 'push' else '❌')} {r.player} {r.stat.replace('_', ' ')} {r.line:g}: "
+           f"model {r.model_side} {r.model_conf:.0%} → actual {r.actual:g}" for r in last.itertuples()]
+    open("reports/prop_lines_report.md", "w").write("\n".join(md) + "\n")
+    d.to_csv("data/prop_lines_graded.csv", index=False)
+    print("\n".join(md))
+
+
 def main():
+    os.makedirs("reports", exist_ok=True)
+    try:
+        grade_prop_lines()
+    except Exception as e:
+        print("prop line grading failed:", e)
     if not glob.glob("data/picks/*.csv"):
         print("No picks logged yet; nothing to report."); return
     picks, snaps = load()

@@ -1,0 +1,49 @@
+name: Prop line checker
+
+# Reply to the Saturday "props" issue with lines like `Chase rec yds 84.5`.
+# The bot answers with the model's Over/Under % and logs the line for Tuesday grading.
+on:
+  issue_comment:
+    types: [created]
+
+concurrency:
+  group: nfl-tracker
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  check:
+    if: >-
+      contains(github.event.issue.labels.*.name, 'props') &&
+      github.event.comment.user.login == github.repository_owner
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Price the lines
+        env:
+          COMMENT_BODY: ${{ github.event.comment.body }}
+          COMMENT_ID: ${{ github.event.comment.id }}
+        run: python3 line_bot.py
+
+      - name: Reply
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh issue comment ${{ github.event.issue.number }} --body-file /tmp/reply.md
+
+      - name: Save logged lines
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/prop_lines
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "log prop lines $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3; do
+            git pull --rebase -X theirs && git push && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep 5
+          done
+          exit 1

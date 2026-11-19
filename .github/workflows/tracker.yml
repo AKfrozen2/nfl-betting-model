@@ -90,6 +90,9 @@ jobs:
           if [ "${{ steps.mode.outputs.mode }}" = "props" ]; then f=reports/props_this_week.md; label=props; color=8250df
           else f=reports/this_week.md; label=picks; color=1f6feb; fi
           cp "$f" /tmp/body.md
+          if [ "$label" = "picks" ] && [ -f reports/prop_lines_report.md ]; then
+            printf '\n\n---\n%s\n' "$(cat reports/prop_lines_report.md)" >> /tmp/body.md
+          fi
           if [ "$label" = "picks" ] && [ -f reports/clv_report.md ] && ! grep -q "No graded picks" reports/clv_report.md; then
             printf '\n\n---\n<details><summary>Previous weeks: CLV & results</summary>\n\n%s\n</details>\n' "$(tail -n +2 reports/clv_report.md)" >> /tmp/body.md
           fi
