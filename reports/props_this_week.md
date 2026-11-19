@@ -1,5 +1,5 @@
 # NFL Week 11 player projections
-_Updated Thu 12:05PM MT · median (80% range) · TD = chance of any rush/rec TD · (Q) = questionable_
+_Updated Thu 12:10PM MT · median (80% range) · TD = chance of any rush/rec TD · (Q) = questionable_
 
 ## Top plays at a glance
 **Receiving yds:** Ja'Marr Chase 97 · Trey McBride 91 · CeeDee Lamb 87 · George Pickens 72 · Amon-Ra St. Brown 68
