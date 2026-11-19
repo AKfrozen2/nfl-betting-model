@@ -117,14 +117,19 @@ def write_week_md(picks, proj, season, week):
           f"## Bets ({n_live})", *bet_lines(picks[picks.live]), "",
           "_Edge = expected profit per $1 if the model is right. Backtest says treat as small stakes / paper until CLV proves an edge._", "",
           "## Watching (tracked, not bet)", *bet_lines(picks[picks.shadow & ~picks.live], limit=6), "",
-          "## Every game vs. the market", "_Spread · total · where the model differs by 1+ pt_", ""]
+          "## Every game: projected winner",
+          "_Winner & win % · projected score · market spread & total · where the model differs by 1+ pt_", ""]
     for r in proj.sort_values("kickoff").itertuples():
         away, home = r.game.split(" @ ")
+        margin = -r.model_spread_home                      # home expected margin
+        hs, as_ = (r.model_total + margin) / 2, (r.model_total - margin) / 2
+        win, pw = (home, r.p_home_win) if r.p_home_win >= 0.5 else (away, 1 - r.p_home_win)
         sl = lean(-r.model_spread_home, -r.cons_spread_home, f"likes {home}", f"likes {away}", "")
         tl = lean(r.model_total, r.cons_total, "Over", "Under", "")
         notes = [x for x in (sl, tl) if x != "agrees"]
-        md.append(f"**{r.game}** {mt(r.kickoff)} · {home} {half(r.cons_spread_home):+g} · O/U {half(r.cons_total):g}"
-                  + (f" · _{', '.join(notes)}_" if notes else "") + "  ")
+        md.append(f"**{r.game}** {mt(r.kickoff)}  \n"
+                  f"**{win} {pw:.0%}** · {away} {as_:.0f}–{hs:.0f} {home} · {home} {half(r.cons_spread_home):+g} · O/U {half(r.cons_total):g}"
+                  + (f" · _{', '.join(notes)}_" if notes else "") + "\n")
     open("reports/this_week.md", "w").write("\n".join(md)); print("wrote reports/this_week.md")
 
 
