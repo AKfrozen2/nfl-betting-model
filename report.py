@@ -126,8 +126,41 @@ def grade_prop_lines():
     print("\n".join(md))
 
 
+def grade_winners():
+    """Straight-up record of the model's projected winners -> reports/winners_report.md"""
+    files = sorted(glob.glob("data/picks/*.csv"))
+    if not files: return
+    P = pd.concat([pd.read_csv(f) for f in files], ignore_index=True)
+    P["snap_ts"] = pd.to_datetime(P.snap_ts, utc=True)
+    P = P[P.snap_ts == P.groupby(["season", "week"]).snap_ts.transform("max")]
+    h = P[(P.mkt == "h2h") & (P.side == "home")][["season", "week", "game_id", "home_team", "away_team", "p_win"]]
+    s = nfl.load_schedules(sorted(h.season.unique().tolist())).to_pandas()[["game_id", "result"]]
+    d = h.merge(s, on="game_id").dropna(subset=["result"])
+    d = d[d.result != 0]
+    if d.empty:
+        open("reports/winners_report.md", "w").write("## Projected winners\n_No finished games yet._\n"); return
+    d["pick"] = np.where(d.p_win >= .5, d.home_team, d.away_team)
+    d["conf"] = np.where(d.p_win >= .5, d.p_win, 1 - d.p_win)
+    d["hit"] = (d.p_win >= .5) == (d.result > 0)
+    d["bucket"] = pd.cut(d.conf, [.5, .6, .7, .8, 1.01], labels=["50–60%", "60–70%", "70–80%", "80%+"], right=False)
+    t = d.groupby("bucket").agg(games=("hit", "size"), predicted=("conf", "mean"), won=("hit", "mean"))
+    t = t[t.games > 0]; t.index.name = "Model win %"
+    for c in ("predicted", "won"): t[c] = (t[c] * 100).round(0).astype(int).astype(str) + "%"
+    wk = d[d.week == d.week.max()]
+    md = ["## Projected winners (straight up)",
+          f"**Season: {d.hit.sum()}–{(~d.hit).sum()} ({d.hit.mean():.0%})** · Week {int(wk.week.iloc[0])}: {wk.hit.sum()}–{(~wk.hit).sum()}",
+          "_History 2015–26: 66% straight up (same as picking the favorite). Win % should match \"won\" in each row._", "",
+          t.to_markdown(), "", f"**Week {int(wk.week.iloc[0])}:** " +
+          " · ".join(f"{'✅' if r.hit else '❌'} {r.pick} {r.conf:.0%}" for r in wk.sort_values("conf", ascending=False).itertuples())]
+    open("reports/winners_report.md", "w").write("\n".join(md) + "\n"); print("\n".join(md))
+
+
 def main():
     os.makedirs("reports", exist_ok=True)
+    try:
+        grade_winners()
+    except Exception as e:
+        print("winner grading failed:", e)
     try:
         grade_prop_lines()
     except Exception as e:
