@@ -66,8 +66,8 @@ class Props:
         s = self.sched[self.sched.game_type.isin(["REG", "WC", "DIV", "CON", "SB"])]
         sides = []
         for side, opp, sgn in [("home", "away", 1), ("away", "home", -1)]:
-            d = s[["game_id", "season", "week", "gameday", f"{side}_team", f"{opp}_team", "spread_line", "total_line", f"{side}_qb_id"]].copy()
-            d.columns = ["game_id", "season", "week", "gameday", "team", "opp", "spread_line", "total_line", "qb_id"]
+            d = s[["game_id", "season", "week", "gameday", "gametime", f"{side}_team", f"{opp}_team", "spread_line", "total_line", f"{side}_qb_id"]].copy()
+            d.columns = ["game_id", "season", "week", "gameday", "gametime", "team", "opp", "spread_line", "total_line", "qb_id"]
             d["imp_margin"] = sgn * d.spread_line
             d["imp_total"] = d.total_line / 2 + d.imp_margin / 2
             d["is_home"] = int(side == "home")
@@ -243,7 +243,7 @@ def _project_week(self, week=None, n=None):
     tg = self.tg
     if week is None:
         week = int(tg[(tg.season == season) & (tg.played == 0)].week.min())
-    games = tg[(tg.season == season) & (tg.week == week)]
+    games = tg[(tg.season == season) & (tg.week == week) & (tg.played == 0)]     # games not yet played
     ros = _fix(nfl.load_rosters_weekly([season]).to_pandas(), ["team"])
     rw = ros[ros.week == week] if (ros.week == week).any() else ros[ros.week == ros.week.max()]
     active = rw[rw.status == "ACT"][["gsis_id", "team"]].rename(columns={"gsis_id": "player_id"})
@@ -259,6 +259,13 @@ def _project_week(self, week=None, n=None):
         cand = active[active.team == t.team].merge(recent, on="player_id")
         cand = cand[~cand.player_id.isin(out_ids)]
         qb = t.qb_id if pd.notna(t.qb_id) else last_qb.get(t.team)
+        if qb not in set(cand.player_id):
+            # listed starter isn't active (e.g. on IR): use the active QB with the most attempts in the team's latest game
+            tq = self.pg_raw[(self.pg_raw.season == season) & (self.pg_raw.team == t.team) & (self.pg_raw.position == "QB")
+                             & self.pg_raw.player_id.isin(cand.player_id)]
+            if len(tq):
+                qb = tq.sort_values(["week", "attempts"]).iloc[-1].player_id
+                print(f"{t.team}: listed QB not active; using {tq[tq.player_id == qb].name.iloc[-1]}")
         cand = cand[(cand.position != "QB") | (cand.player_id == qb)]
         q.append(cand.assign(season=season, week=week, query=True))
     q = pd.concat(q, ignore_index=True)
@@ -276,6 +283,7 @@ def _project_week(self, week=None, n=None):
             s = res.get(r.player_id, {})
             sims[r.player_id] = {k: v.astype(np.int16) for k, v in s.items()}
             row = dict(player_id=r.player_id, player=r.name, pos=r.position, team=t.team, opp=t.opp,
+                       game_id=t.game_id, gametime=t.gametime,
                        game=f"{t.opp} @ {t.team}" if t.is_home else f"{t.team} @ {t.opp}",
                        kickoff=t.gameday, questionable=r.player_id in q_ids)
             for k, v in s.items():

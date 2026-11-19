@@ -1,0 +1,58 @@
+"""Weekly player projections -> reports/props_this_week.md (phone-friendly) + data/props/<season>_wk<week>.csv
+Run late in the week (after Friday's final injury reports). No API credits used."""
+import os
+import pandas as pd
+from props import Props
+from nflmodel import current_season
+
+def kick(r):
+    t = pd.Timestamp(f"{pd.Timestamp(r.kickoff):%Y-%m-%d} {r.gametime}", tz="America/New_York").tz_convert("America/Denver")
+    return t.strftime("%a %-I:%M%p").replace(":00", "")
+
+def rng(r, k, unit=""):
+    return f"{r[k]:.0f}{unit} ({r[k+'_lo']:.0f}–{r[k+'_hi']:.0f})"
+
+def line(r):
+    name = f"**{r.player}**" + (" (Q)" if r.questionable else "")
+    parts = []
+    if r.pos == "QB":
+        parts = [f"{rng(r, 'pass_yds')} pass yds", f"{r.pass_tds:.0f} TD, {r.ints:.0f} INT"]
+        if r.rush_yds >= 10: parts.append(f"{r.rush_yds:.0f} rush yds")
+    else:
+        if r.carries >= 6: parts.append(f"{rng(r, 'rush_yds')} rush yds")
+        if r.targets >= 2: parts.append(f"{r.receptions:.0f} rec, {rng(r, 'rec_yds')} yds")
+    parts.append(f"TD {r.anytime_td:.0%}")
+    return f"{r.pos} {name} · " + " · ".join(parts)
+
+def main():
+    season = current_season()
+    m = Props(season).load()
+    p = m.project_week()
+    os.makedirs("data/props", exist_ok=True); os.makedirs("reports", exist_ok=True)
+    p.drop(columns=["player_id"]).round(3).to_csv(f"data/props/{season}_wk{m.week:02d}.csv", index=False)
+    p["kick"] = p.apply(kick, axis=1)
+    p["order"] = pd.to_datetime(p.kickoff.astype(str) + " " + p.gametime)
+    show = p[(p.pos == "QB") | (p.targets >= 3) | (p.carries >= 6)]
+    now = pd.Timestamp.now(tz="America/Denver")
+    md = [f"# NFL Week {m.week} player projections",
+          f"_Updated {now:%a %-I:%M%p} MT · median (80% range) · TD = chance of any rush/rec TD · (Q) = questionable_", ""]
+    md += ["## Top plays at a glance"]
+    for stat, lab in [("rec_yds", "Receiving yds"), ("rush_yds", "Rushing yds"), ("anytime_td", "Anytime TD")]:
+        t = p[p.pos != "QB"].sort_values(stat, ascending=False).head(5)
+        vals = [f"{r.player} {r[stat]:.0%}" if stat == "anytime_td" else f"{r.player} {r[stat]:.0f}" for _, r in t.iterrows()]
+        md.append(f"**{lab}:** " + " · ".join(vals))
+    q = p[p.pos == "QB"].sort_values("pass_yds", ascending=False).head(5)
+    md.append("**Passing yds:** " + " · ".join(f"{r.player} {r.pass_yds:.0f}" for _, r in q.iterrows()))
+    md.append("")
+    for game, g in show.sort_values(["order", "game"]).groupby("game", sort=False):
+        md.append(f"## {game} · {g.kick.iloc[0]}")
+        for team, tg in g.groupby("team", sort=False):
+            tg = tg.assign(_q=(tg.pos != "QB")).sort_values(["_q", "rush_rec_yds"], ascending=[True, False])
+            md += [line(r) + "  " for _, r in tg.iterrows()]
+        md.append("")
+    md.append("_Check any line in Colab: notebooks/NFL_Props_v2.ipynb → `m.check(\"player\", \"rec_yds\", 64.5)`_")
+    open("reports/props_this_week.md", "w").write("\n".join(md))
+    print("\n".join(md[:30]))
+
+if __name__ == "__main__":
+    main()

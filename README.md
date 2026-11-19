@@ -9,9 +9,13 @@ The backtest could only test against *closing* lines, which are the sharpest num
 | When (UTC) | What | Odds API credits |
 |---|---|---|
 | Tue 16:00 (9am MT) | Grade last week + write CLV report, then snapshot all books' lines, run the model, log picks | 3 |
+| Sat 16:00 (9am MT) | Player prop projections after Friday's injury reports → `reports/props_this_week.md` | 0 |
 | Hourly, 12:10–03:10 | Free check: does a game kick off in the next 75 min? If yes, snapshot lines (= closing line) | 0 if no / 3 if yes |
 
 About 35–45 credits a week (~170 a month); the free tier gives 500.
+
+## On your phone
+Tuesday picks and Saturday props are posted as **GitHub issues assigned to you** (labels `picks` / `props`). Install the **GitHub mobile app**, sign in, and allow notifications: each report arrives as a push notification and reads cleanly on a phone. Last week's issue closes automatically.
 
 ## Outputs
 - `reports/this_week.md`: this week's picks (best regulated-book price), shadow picks, model vs. consensus for every game
@@ -42,6 +46,7 @@ python report.py
 - `gate.py`: free "is a game about to start?" check (standard library only)
 - `snapshot.py`: early (lines + model + picks) and close (lines only)
 - `report.py`: CLV + grading
+- `props_report.py`: Saturday props report (phone-friendly) + `data/props/` CSV
 - `props.py`: player prop projections (v2); the props notebook writes and uses the same code
 - `notebooks/NFL_Betting_Model_v1_1.ipynb`: game-line model, backtest and tuning log (open in Colab)
 - `notebooks/NFL_Props_v2.ipynb`: player prop projections, line checker and validation (open in Colab)

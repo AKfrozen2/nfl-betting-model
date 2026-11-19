@@ -2,14 +2,15 @@ name: NFL odds tracker
 
 on:
   schedule:
-    - cron: "0 16 * * 2"              # Tue 16:00 UTC (9am MT): grade last week + snapshot early lines + model picks
+    - cron: "0 16 * * 2"              # Tue 16:00 UTC (9am MT): grade last week + early lines + model picks -> phone
+    - cron: "0 16 * * 6"              # Sat 16:00 UTC (9am MT): player prop projections (after Friday injury reports) -> phone
     - cron: "10 0-3,12-23 * * *"      # hourly: if a game kicks off within 75 min, snapshot closing lines
   workflow_dispatch:
     inputs:
       mode:
         description: "What to run"
         type: choice
-        options: [early, close, report]
+        options: [early, props, close, report]
         default: early
 
 concurrency:
@@ -18,6 +19,7 @@ concurrency:
 
 permissions:
   contents: write
+  issues: write
 
 jobs:
   run:
@@ -30,6 +32,7 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then m="${{ inputs.mode }}"
           elif [ "${{ github.event.schedule }}" = "0 16 * * 2" ]; then m=early
+          elif [ "${{ github.event.schedule }}" = "0 16 * * 6" ]; then m=props
           else m=gate; fi
           echo "mode=$m" >> "$GITHUB_OUTPUT"; echo "mode=$m"
 
@@ -58,6 +61,7 @@ jobs:
           case "${{ steps.mode.outputs.mode }}" in
             early)  python report.py || echo "::warning::CLV report failed; continuing with picks"
                     python snapshot.py early ;;
+            props)  python props_report.py ;;
             report) python report.py ;;
             *)      python snapshot.py close ;;
           esac
@@ -77,3 +81,18 @@ jobs:
             sleep 5
           done
           exit 1
+
+      - name: Send to phone (GitHub issue -> GitHub app notification)
+        if: steps.mode.outputs.mode == 'early' || steps.mode.outputs.mode == 'props'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "${{ steps.mode.outputs.mode }}" = "props" ]; then f=reports/props_this_week.md; label=props; color=8250df
+          else f=reports/this_week.md; label=picks; color=1f6feb; fi
+          cp "$f" /tmp/body.md
+          if [ "$label" = "picks" ] && [ -f reports/clv_report.md ] && ! grep -q "No graded picks" reports/clv_report.md; then
+            printf '\n\n---\n<details><summary>Previous weeks: CLV & results</summary>\n\n%s\n</details>\n' "$(tail -n +2 reports/clv_report.md)" >> /tmp/body.md
+          fi
+          gh label create "$label" --color "$color" --force >/dev/null 2>&1 || true
+          for n in $(gh issue list --label "$label" --state open --json number -q '.[].number'); do gh issue close "$n" --reason completed; done
+          gh issue create --title "$(head -1 "$f" | sed 's/^# //')" --body-file /tmp/body.md --label "$label" --assignee "${{ github.repository_owner }}"

@@ -72,6 +72,11 @@ class Model:
         self.inj = _fix(nfl.load_injuries(seasons).to_pandas(), ["team"])
         self.snaps = _fix(nfl.load_snap_counts(seasons).to_pandas(), ["team"])
         self.ids = nfl.load_players().to_pandas()[["gsis_id","pfr_id"]].dropna()
+        try:
+            ros = nfl.load_rosters_weekly([self.season]).to_pandas()
+            self.active_ids = set(ros[(ros.week == ros.week.max()) & (ros.status == "ACT")].gsis_id)
+        except Exception:
+            self.active_ids = None
         self._ratings(); self._qb(); self._injuries()
         self.games = self._build(self.sched[self.sched.season >= c["TRAIN_START"]])
         return self
@@ -132,6 +137,10 @@ class Model:
             t = t.drop(columns=["team","date"]).set_index("game_id").add_prefix(f"{side}_")
             q = G[["game_id", f"{side}_qb_id", f"{side}_team", "gameday"]].copy()
             q["qb_id"] = q[f"{side}_qb_id"].fillna(q[f"{side}_team"].map(last_qb))
+            if self.active_ids:   # upcoming game whose listed QB isn't active (e.g. on IR) -> team's most recent starter
+                fut = G.home_score.isna().values & (G.season == self.season).values
+                bad = fut & ~q.qb_id.isin(self.active_ids).values
+                q.loc[bad, "qb_id"] = q.loc[bad, f"{side}_team"].map(self._active_passer())
             q = pd.merge_asof(q.rename(columns={"gameday":"date"}).sort_values("date")[["game_id","qb_id","date"]],
                               self.qb_ratings, on="date", by="qb_id", allow_exact_matches=False)
             q = q.set_index("game_id")["qb_rating"].fillna(self.c["QB_PRIOR_EPA"]).rename(f"{side}_qb")
@@ -159,6 +168,14 @@ class Model:
         G["s_inj_off"] = G.home_inj_off + G.away_inj_off
         G["s_inj_def"] = G.home_inj_def + G.away_inj_def
         return G
+
+    def _active_passer(self):
+        """Per team: the active QB with the most dropbacks in the team's latest game this season."""
+        p = self.pbp[(self.pbp.season == self.season) & (self.pbp.qb_dropback == 1) & self.pbp.passer_player_id.notna()]
+        p = p[p.passer_player_id.isin(self.active_ids)]
+        latest = p.groupby("posteam").week.transform("max")
+        p = p[p.week == latest]
+        return p.groupby(["posteam","passer_player_id"]).size().reset_index().sort_values(0).groupby("posteam").passer_player_id.last()
 
     # ----------------------------------------------------------------- model
     def fit(self, before=None):

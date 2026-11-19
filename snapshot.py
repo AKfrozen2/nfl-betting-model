@@ -101,35 +101,30 @@ def lean(model, market, hi, lo, unit=""):
 
 
 def write_week_md(picks, proj, season, week):
+    """Phone-friendly: short lines instead of wide tables."""
     picks = picks.assign(game=picks.away_team + " @ " + picks.home_team, bet=picks.apply(bet_label, axis=1))
+    half = lambda x: round(x * 2) / 2
 
-    def table(d, limit=None):
+    def bet_lines(d, limit=None):
         d = d.sort_values("ev", ascending=False).head(limit)
-        if d.empty: return "_None this week._"
-        rows = ["| Game | Kickoff (MT) | Bet | Best book | Model win % | Edge |", "|---|---|---|---|---|---|"]
-        rows += [f"| {r.game} | {mt(r.commence_time)} | **{r.bet}** ({odds_str(r.price)}) | {book_name(r.book)} | "
-                 f"{r.p_win:.0%} | +{r.ev:.0%} |" for r in d.itertuples()]
-        return "\n".join(rows)
-
-    games = ["| Game | Kickoff (MT) | Spread | Model on spread | Total | Model on total |", "|---|---|---|---|---|---|"]
-    for r in proj.sort_values("kickoff").itertuples():
-        home, away = r.game.split(" @ ")[1], r.game.split(" @ ")[0]
-        half = lambda x: round(x * 2) / 2
-        sp = f"{home} {half(r.cons_spread_home):+g}"
-        # home spread is negative when home is favored; a lower model number = model likes home more
-        sl = lean(-r.model_spread_home, -r.cons_spread_home, f"likes {home}", f"likes {away}", " pts")
-        tl = lean(r.model_total, r.cons_total, "Over", "Under", " pts")
-        games.append(f"| {r.game} | {mt(r.kickoff)} | {sp} | {sl} | {half(r.cons_total):g} | {tl} |")
+        if d.empty: return ["_None this week._"]
+        return [f"**{r.game}: {r.bet}** ({odds_str(r.price)}, {book_name(r.book)})  \n"
+                f"{mt(r.commence_time)} · model {r.p_win:.0%} to win · edge +{r.ev:.0%}\n" for r in d.itertuples()]
 
     n_live = int(picks.live.sum())
     md = [f"# NFL Week {week} picks",
-          f"_Lines as of {mt(picks.snap_ts.iloc[0])} MT · prices are the best available at regulated books_", "",
-          f"## Bets ({n_live})", table(picks[picks.live]), "",
-          "**Edge** = expected profit per $1 if the model is right. **Model win %** = how often the model expects the bet to win.", "",
-          "<details><summary>Watching: spreads & moneylines the model likes (tracked, not bet)</summary>", "",
-          table(picks[picks.shadow & ~picks.live], limit=8), "", "</details>", "",
-          "## Every game: where the model disagrees with the market",
-          "_\"agrees\" = within 1 point of the line._", "", "\n".join(games)]
+          f"_Lines as of {mt(picks.snap_ts.iloc[0])} MT · best price at regulated books_", "",
+          f"## Bets ({n_live})", *bet_lines(picks[picks.live]), "",
+          "_Edge = expected profit per $1 if the model is right. Backtest says treat as small stakes / paper until CLV proves an edge._", "",
+          "## Watching (tracked, not bet)", *bet_lines(picks[picks.shadow & ~picks.live], limit=6), "",
+          "## Every game vs. the market", "_Spread · total · where the model differs by 1+ pt_", ""]
+    for r in proj.sort_values("kickoff").itertuples():
+        away, home = r.game.split(" @ ")
+        sl = lean(-r.model_spread_home, -r.cons_spread_home, f"likes {home}", f"likes {away}", "")
+        tl = lean(r.model_total, r.cons_total, "Over", "Under", "")
+        notes = [x for x in (sl, tl) if x != "agrees"]
+        md.append(f"**{r.game}** {mt(r.kickoff)} · {home} {half(r.cons_spread_home):+g} · O/U {half(r.cons_total):g}"
+                  + (f" · _{', '.join(notes)}_" if notes else "") + "  ")
     open("reports/this_week.md", "w").write("\n".join(md)); print("wrote reports/this_week.md")
 
 
