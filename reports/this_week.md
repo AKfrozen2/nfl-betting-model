@@ -1,40 +1,41 @@
-# Week 11, 2026: picks
-_Lines snapshotted Thu 2026-11-19 17:12 UTC. Best price across books. Min EV 3%._
+# NFL Week 11 picks
+_Lines as of Thu 10:12AM MT · prices are the best available at regulated books_
 
-## Live picks (totals)
-| game      | bet        | book       |   price |   p_win |    ev |
-|:----------|:-----------|:-----------|--------:|--------:|------:|
-| TEN @ DAL | Under 54.5 | fanduel    |     100 |   0.533 | 0.065 |
-| NO @ CHI  | Under 48.5 | draftkings |    -104 |   0.534 | 0.048 |
-| TB @ DET  | Over 44.5  | betrivers  |    -108 |   0.541 | 0.042 |
-| GB @ LA   | Over 45    | betmgm     |    -110 |   0.529 | 0.041 |
+## Bets (3)
+| Game | Kickoff (MT) | Bet | Best book | Model win % | Edge |
+|---|---|---|---|---|---|
+| TEN @ DAL | Sun 11AM | **Under 54.5** (+100) | FanDuel | 53% | +7% |
+| NO @ CHI | Sun 11AM | **Under 48.5** (-104) | DraftKings | 53% | +5% |
+| TB @ DET | Sun 11AM | **Over 44.5** (-108) | BetRivers | 54% | +4% |
 
-## Shadow picks (other markets; tracked for CLV, not bet)
-| game      | bet      | book    |   price |   p_win |    ev |
-|:----------|:---------|:--------|--------:|--------:|------:|
-| PHI @ DAL | PHI ML   | fanduel |     360 |   0.248 | 0.140 |
-| TEN @ DAL | TEN ML   | fanduel |     350 |   0.242 | 0.090 |
-| LV @ DEN  | LV ML    | fanduel |     460 |   0.188 | 0.053 |
-| CIN @ WAS | CIN -5.5 | fanduel |    -115 |   0.563 | 0.052 |
-| ARI @ KC  | KC -15.5 | betmgm  |    -110 |   0.542 | 0.034 |
+**Edge** = expected profit per $1 if the model is right. **Model win %** = how often the model expects the bet to win.
 
-## Projections vs. consensus (home spread, sportsbook convention)
-| game      | kickoff           |   cons_spread_home |   model_spread_home |   cons_total |   model_total |   p_home_win |
-|:----------|:------------------|-------------------:|--------------------:|-------------:|--------------:|-------------:|
-| IND @ HOU | Thu 11/19 06:15PM |            -12.500 |             -13.100 |       44.000 |        44.500 |        0.856 |
-| NO @ CHI  | Sun 11/22 11:00AM |            -11.500 |             -12.100 |       48.500 |        48.100 |        0.840 |
-| ARI @ KC  | Sun 11/22 11:00AM |            -16.000 |             -16.800 |       41.000 |        42.200 |        0.909 |
-| TB @ DET  | Sun 11/22 11:00AM |             -6.500 |              -6.800 |       45.000 |        46.600 |        0.710 |
-| BAL @ CAR | Sun 11/22 11:00AM |             -2.500 |              -2.600 |       43.500 |        43.500 |        0.583 |
-| MIA @ BUF | Sun 11/22 11:00AM |            -16.500 |             -17.500 |       44.500 |        44.700 |        0.916 |
-| PIT @ PHI | Sun 11/22 11:00AM |              4.500 |               4.500 |       37.500 |        38.200 |        0.334 |
-| TEN @ DAL | Sun 11/22 11:00AM |             -8.000 |              -8.600 |       55.000 |        54.200 |        0.758 |
-| NYJ @ LAC | Sun 11/22 02:05PM |             -3.000 |              -3.200 |       42.000 |        43.000 |        0.603 |
-| LV @ DEN  | Sun 11/22 02:25PM |            -10.000 |             -10.800 |       40.500 |        41.100 |        0.812 |
-| JAX @ NYG | Sun 11/22 02:25PM |              6.000 |               6.400 |       46.500 |        46.500 |        0.288 |
-| MIN @ SF  | Sun 11/22 06:20PM |             -3.000 |              -3.300 |       46.500 |        47.000 |        0.607 |
-| CIN @ WAS | Mon 11/23 06:15PM |              6.500 |               6.800 |       54.000 |        53.800 |        0.272 |
-| GB @ LA   | Wed 11/25 06:00PM |             -3.500 |              -3.900 |       45.000 |        47.300 |        0.624 |
-| CHI @ DET | Thu 11/26 11:00AM |              2.500 |               2.300 |       55.500 |        55.700 |        0.407 |
-| PHI @ DAL | Thu 11/26 02:30PM |             -8.000 |              -8.500 |       47.500 |        47.900 |        0.752 |
-| KC @ BUF  | Thu 11/26 06:20PM |             -3.000 |              -3.200 |       50.500 |        50.700 |        0.604 |
+<details><summary>Watching: spreads & moneylines the model likes (tracked, not bet)</summary>
+
+| Game | Kickoff (MT) | Bet | Best book | Model win % | Edge |
+|---|---|---|---|---|---|
+| TEN @ DAL | Sun 11AM | **TEN ML** (+350) | FanDuel | 24% | +9% |
+| LV @ DEN | Sun 2:25PM | **LV ML** (+460) | FanDuel | 19% | +5% |
+| CIN @ WAS | Mon 6:15PM | **CIN -5.5** (-115) | FanDuel | 56% | +5% |
+| ARI @ KC | Sun 11AM | **KC -15.5** (-110) | BetMGM | 54% | +3% |
+
+</details>
+
+## Every game: where the model disagrees with the market
+_"agrees" = within 1 point of the line._
+
+| Game | Kickoff (MT) | Spread | Model on spread | Total | Model on total |
+|---|---|---|---|---|---|
+| IND @ HOU | Thu 6:15PM | HOU -12.5 | agrees | 44 | agrees |
+| NO @ CHI | Sun 11AM | CHI -11.5 | agrees | 48.5 | agrees |
+| ARI @ KC | Sun 11AM | KC -16 | agrees | 41 | Over by 1.2 pts |
+| TB @ DET | Sun 11AM | DET -6.5 | agrees | 45 | Over by 1.6 pts |
+| BAL @ CAR | Sun 11AM | CAR -2.5 | agrees | 43.5 | agrees |
+| MIA @ BUF | Sun 11AM | BUF -16.5 | likes BUF by 1.0 pts | 44.5 | agrees |
+| TEN @ DAL | Sun 11AM | DAL -8 | agrees | 55 | agrees |
+| PIT @ PHI | Sun 11AM | PHI +4.5 | agrees | 37.5 | agrees |
+| NYJ @ LAC | Sun 2:05PM | LAC -3 | agrees | 42 | Over by 1.0 pts |
+| LV @ DEN | Sun 2:25PM | DEN -10 | agrees | 40.5 | agrees |
+| JAX @ NYG | Sun 2:25PM | NYG +6 | agrees | 46.5 | agrees |
+| MIN @ SF | Sun 6:20PM | SF -3 | agrees | 46.5 | agrees |
+| CIN @ WAS | Mon 6:15PM | WAS +6.5 | agrees | 54 | agrees |

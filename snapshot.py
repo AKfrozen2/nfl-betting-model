@@ -41,6 +41,7 @@ def early():
     snap = snap[snap.commence_time <= now + pd.Timedelta(days=LOOKAHEAD_DAYS)]
     model = Model(season=current_season(now.tz_localize(None))).load().fit()
     snap = snap.merge(match_games(snap, model.sched), on="event_id")
+    snap = snap[snap.week == snap.week.min()]               # current NFL week only (later weeks would use stale ratings)
     rows, proj = [], []
     for (eid, gid), L in snap.groupby(["event_id","game_id"]):
         row = model.games[model.games.game_id == gid].copy()

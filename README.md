@@ -42,5 +42,8 @@ python report.py
 - `gate.py`: free "is a game about to start?" check (standard library only)
 - `snapshot.py`: early (lines + model + picks) and close (lines only)
 - `report.py`: CLV + grading
+- `props.py`: player prop projections (v2); the props notebook writes and uses the same code
+- `notebooks/NFL_Betting_Model_v1_1.ipynb`: game-line model, backtest and tuning log (open in Colab)
+- `notebooks/NFL_Props_v2.ipynb`: player prop projections, line checker and validation (open in Colab)
 
 _Offshore books are excluded from "best price" picks but kept in the closing consensus._
