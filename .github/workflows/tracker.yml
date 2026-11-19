@@ -56,7 +56,8 @@ jobs:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
         run: |
           case "${{ steps.mode.outputs.mode }}" in
-            early)  python report.py && python snapshot.py early ;;
+            early)  python report.py || echo "::warning::CLV report failed; continuing with picks"
+                    python snapshot.py early ;;
             report) python report.py ;;
             *)      python snapshot.py close ;;
           esac

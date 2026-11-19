@@ -88,6 +88,10 @@ def main():
     close = close[close.other == close.side.map(OTHER)].drop(columns="other")
     d = picks.merge(close, on=["event_id", "mkt", "side"], how="left")
     d = d[d.close_ts > d.snap_ts]                                  # need a close taken after the pick
+    if d.empty:
+        msg = "# CLV & results report\n\n_No graded picks yet: closing lines are captured about an hour before each kickoff._\n"
+        os.makedirs("reports", exist_ok=True); open("reports/clv_report.md", "w").write(msg)
+        print("No picks with a closing line yet."); return
     sched, dm, dt = history(list(range(2019, int(d.season.max()) + 1)))
     d = d.merge(sched[["game_id", "result", "total"]], on="game_id", how="left")
     d[["points_clv", "clv_ev"]] = d.apply(lambda r: pd.Series(clv_row(r, dm, dt)), axis=1)
