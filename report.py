@@ -20,6 +20,8 @@ def load():
     snaps = pd.concat([pd.read_csv(f) for f in sorted(glob.glob("data/snapshots/*.csv"))], ignore_index=True)
     for d in (picks, snaps):
         for c in ("snap_ts", "commence_time"): d[c] = pd.to_datetime(d[c], utc=True)
+    # if "early" ran more than once in a week, the latest run's picks are the ones that count
+    picks = picks[picks.snap_ts == picks.groupby(["season", "week"]).snap_ts.transform("max")]
     return picks, snaps
 
 
