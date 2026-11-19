@@ -82,15 +82,53 @@ def bet_label(r):
     return f"{team} {r.point:+g}" if r.mkt == "spreads" else f"{team} ML"
 
 
+BOOK_NAMES = {"draftkings":"DraftKings","fanduel":"FanDuel","betmgm":"BetMGM","williamhill_us":"Caesars",
+              "betrivers":"BetRivers","espnbet":"ESPN BET","fanatics":"Fanatics","hardrockbet":"Hard Rock",
+              "ballybet":"Bally Bet","betparx":"BetParx","fliff":"Fliff"}
+book_name = lambda b: BOOK_NAMES.get(b, str(b).replace("_", " ").title())
+mt = lambda t: t.tz_convert("America/Denver").strftime("%a %-I:%M%p").replace(":00", "")
+
+
+def odds_str(o): return f"{o:+.0f}"
+
+
+def lean(model, market, hi, lo, unit=""):
+    """Plain-English model lean vs. the market number."""
+    d = model - market
+    if abs(d) < 1: return "agrees"
+    return f"{hi if d > 0 else lo} by {abs(d):.1f}{unit}"
+
+
 def write_week_md(picks, proj, season, week):
-    fmt = lambda d: d.to_markdown(index=False, floatfmt=".3f") if len(d) else "_none_"
-    show = lambda d: d.assign(game=d.away_team + " @ " + d.home_team, bet=d.apply(bet_label, axis=1))[
-        ["game","bet","book","price","p_win","ev"]].sort_values("ev", ascending=False)
-    proj = proj.sort_values("kickoff").assign(kickoff=lambda d: d.kickoff.dt.tz_convert("America/Denver").dt.strftime("%a %m/%d %I:%M%p"))
-    md = [f"# Week {week}, {season}: picks", f"_Lines snapshotted {picks.snap_ts.iloc[0]:%a %Y-%m-%d %H:%M} UTC. Best price across books. Min EV {MIN_EV:.0%}._",
-          "", "## Live picks (totals)", fmt(show(picks[picks.live])),
-          "", "## Shadow picks (other markets; tracked for CLV, not bet)", fmt(show(picks[picks.shadow & ~picks.live])),
-          "", "## Projections vs. consensus (home spread, sportsbook convention)", fmt(proj)]
+    picks = picks.assign(game=picks.away_team + " @ " + picks.home_team, bet=picks.apply(bet_label, axis=1))
+
+    def table(d, limit=None):
+        d = d.sort_values("ev", ascending=False).head(limit)
+        if d.empty: return "_None this week._"
+        rows = ["| Game | Kickoff (MT) | Bet | Best book | Model win % | Edge |", "|---|---|---|---|---|---|"]
+        rows += [f"| {r.game} | {mt(r.commence_time)} | **{r.bet}** ({odds_str(r.price)}) | {book_name(r.book)} | "
+                 f"{r.p_win:.0%} | +{r.ev:.0%} |" for r in d.itertuples()]
+        return "\n".join(rows)
+
+    games = ["| Game | Kickoff (MT) | Spread | Model on spread | Total | Model on total |", "|---|---|---|---|---|---|"]
+    for r in proj.sort_values("kickoff").itertuples():
+        home, away = r.game.split(" @ ")[1], r.game.split(" @ ")[0]
+        half = lambda x: round(x * 2) / 2
+        sp = f"{home} {half(r.cons_spread_home):+g}"
+        # home spread is negative when home is favored; a lower model number = model likes home more
+        sl = lean(-r.model_spread_home, -r.cons_spread_home, f"likes {home}", f"likes {away}", " pts")
+        tl = lean(r.model_total, r.cons_total, "Over", "Under", " pts")
+        games.append(f"| {r.game} | {mt(r.kickoff)} | {sp} | {sl} | {half(r.cons_total):g} | {tl} |")
+
+    n_live = int(picks.live.sum())
+    md = [f"# NFL Week {week} picks",
+          f"_Lines as of {mt(picks.snap_ts.iloc[0])} MT · prices are the best available at regulated books_", "",
+          f"## Bets ({n_live})", table(picks[picks.live]), "",
+          "**Edge** = expected profit per $1 if the model is right. **Model win %** = how often the model expects the bet to win.", "",
+          "<details><summary>Watching: spreads & moneylines the model likes (tracked, not bet)</summary>", "",
+          table(picks[picks.shadow & ~picks.live], limit=8), "", "</details>", "",
+          "## Every game: where the model disagrees with the market",
+          "_\"agrees\" = within 1 point of the line._", "", "\n".join(games)]
     open("reports/this_week.md", "w").write("\n".join(md)); print("wrote reports/this_week.md")
 
 
