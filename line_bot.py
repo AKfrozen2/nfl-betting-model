@@ -13,7 +13,11 @@ STAT_ALIASES = [  # longest phrases first
     ("rush+rec", "rush_rec_yds"), ("rush + rec", "rush_rec_yds"), ("rush and rec", "rush_rec_yds"), ("rush rec", "rush_rec_yds"),
     ("rush+rec yds", "rush_rec_yds"), ("rush & rec", "rush_rec_yds"),
     ("passing yards", "pass_yds"), ("pass yards", "pass_yds"), ("passing yds", "pass_yds"), ("pass yds", "pass_yds"),
-    ("passing tds", "pass_tds"), ("pass tds", "pass_tds"), ("passing td", "pass_tds"), ("pass td", "pass_tds"),
+    ("passing touchdowns", "pass_tds"), ("pass touchdowns", "pass_tds"), ("passtouchdowns", "pass_tds"), ("passing touchdown", "pass_tds"),
+    ("pass touchdown", "pass_tds"), ("passing tds", "pass_tds"), ("pass tds", "pass_tds"), ("passing td", "pass_tds"), ("pass td", "pass_tds"),
+    ("rushing touchdowns", "tds"), ("receiving touchdowns", "tds"), ("anytime touchdown", "tds"), ("anytime td", "tds"),
+    ("touchdowns", "tds"), ("touchdown", "tds"), ("td", "tds"),
+    ("rushing and receiving yards", "rush_rec_yds"), ("rush and rec yards", "rush_rec_yds"), ("rush + rec yds", "rush_rec_yds"),
     ("pass attempts", "pass_att"), ("pass att", "pass_att"), ("attempts", "pass_att"),
     ("completions", "completions"), ("comp", "completions"),
     ("interceptions", "ints"), ("ints", "ints"), ("int", "ints"),
@@ -35,7 +39,7 @@ def norm(s): return re.sub(r"[^a-z0-9 +&.]", "", s.lower().replace("’", "'").r
 
 
 def parse(line):
-    raw = norm(line)
+    raw = re.sub(r"([a-z])(\d)", r"\1 \2", norm(line))          # "yards39.5" -> "yards 39.5"
     m = re.search(r"(?:^|\s)([ou])?(\d+(?:\.\d+)?)\s*$", raw) or re.search(r"(?:^|\s)([ou])?(\d+(?:\.\d+)?)(?=\s|$)", raw)
     if not m: return None
     value = float(m.group(2)); pick = {"o": "over", "u": "under"}.get(m.group(1))
@@ -54,8 +58,9 @@ def parse(line):
 
 def find_player(text, players):
     if not text: return []
-    t = norm(text)
-    names = {pid: norm(p["name"]) for pid, p in players.items()}
+    nm = lambda x: re.sub(r"\s+", " ", norm(x).replace(".", "")).strip()     # "D.J. Moore" == "DJ Moore"
+    t = nm(text)
+    names = {pid: nm(p["name"]) for pid, p in players.items()}
     exact = [pid for pid, n in names.items() if n == t]
     if exact: return exact
     words = t.split()
@@ -64,8 +69,12 @@ def find_player(text, players):
         if last: return last
     contains = [pid for pid, n in names.items() if t in n]
     if contains: return contains
-    last = [pid for pid, n in names.items() if n.split()[-1] == words[-1]]
+    # last name matches only count if the first name agrees too ("Mike Evans" must not become "Mitchell Evans")
+    last = [pid for pid, n in names.items() if n.split()[-1] == words[-1]
+            and (n.split()[0] == words[0] or n.split()[0].startswith(words[0]) or words[0].startswith(n.split()[0])
+                 or difflib.SequenceMatcher(None, n.split()[0], words[0]).ratio() >= 0.8)]
     if last: return last
+    if len(words) > 1: return []
     close = difflib.get_close_matches(t, list(names.values()), n=3, cutoff=0.75)
     return [pid for pid, n in names.items() if n in close]
 
@@ -93,7 +102,7 @@ def main(body, comment_id="", author=""):
         hits = find_player(p["player_text"], players)
         if len(hits) != 1:
             names = ", ".join(players[h]["name"] for h in hits[:4])
-            out_lines.append(f"❓ `{line}`: " + (f"which one? {names}" if hits else "no player found on this week's slate"))
+            out_lines.append(f"❓ `{line}`: " + (f"which one? {names}" if hits else "not in this week's projections (inactive, on a bye, or check spelling)"))
             continue
         pid = hits[0]; pl = players[pid]
         dist = pl["stats"].get(p["stat"])

@@ -185,9 +185,10 @@ class Props:
         qb = P[P.position == "QB"]
         starter = qb.iloc[[0]] if len(qb) else None
         # shares: renormalize among active players (absent players' share flows to teammates)
+        # missing players' share flows to teammates, but at most +25% (the rest goes to call-ups / less volume)
         ts, cs = P.tgt_share.fillna(0).clip(0), P.car_share.fillna(0).clip(0)
-        P["ts"] = ts / ts.sum() if ts.sum() > 0 else 0
-        P["cs"] = cs / cs.sum() if cs.sum() > 0 else 0
+        P["ts"] = ts * min(1 / ts.sum(), 1.25) if ts.sum() > 0 else 0
+        P["cs"] = cs * min(1 / cs.sum(), 1.25) if cs.sum() > 0 else 0
 
         # adjustments: opponent (damped) and starting QB vs. the team's recent passing efficiency
         damp = c["OPP_DAMP"]
@@ -250,7 +251,12 @@ def _project_week(self, week=None, n=None):
     injw = self.inj[(self.inj.season == season) & (self.inj.week == week)]
     out_ids = set(injw[injw.report_status.isin(["Out", "Doubtful"])].gsis_id)
     q_ids = set(injw[injw.report_status == "Questionable"].gsis_id)
-    recent = self.pg_raw[(self.pg_raw.season == season) & (self.pg_raw.week >= week - 4)]
+    # pool: played in the last 4 weeks, OR played this season and has been on the injury report since (returning from injury)
+    this = self.pg_raw[self.pg_raw.season == season]
+    hurt_recent = set(self.inj[(self.inj.season == season) & (self.inj.week.between(week - 6, week - 1))
+                               & self.inj.report_status.isin(["Out", "Doubtful"])].gsis_id)
+    returning = this[this.player_id.isin(hurt_recent)].player_id.unique()
+    recent = this[(this.week >= week - 4) | this.player_id.isin(returning)]
     recent = recent.sort_values("week").drop_duplicates("player_id", keep="last")[["player_id", "name", "position"]]
     last_qb = (tg[tg.qb_id.notna() & (tg.played == 1)].sort_values(["season", "week"]).groupby("team").qb_id.last())
 
