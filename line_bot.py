@@ -31,8 +31,8 @@ STAT_ALIASES = [  # longest phrases first
 LABEL = dict(pass_yds="Pass yds", pass_tds="Pass TDs", pass_att="Pass att", completions="Completions", ints="INTs",
              rec_yds="Rec yds", receptions="Receptions", rush_yds="Rush yds", carries="Carries", targets="Targets",
              rush_rec_yds="Rush+Rec yds", tds="Total TDs")
-OVER = {"over", "o", "higher", "more", "high"}
-UNDER = {"under", "u", "lower", "less", "low"}
+OVER = {"over", "o", "higher", "more", "high", "yes", "y"}
+UNDER = {"under", "u", "lower", "less", "low", "no", "n"}
 
 
 def norm(s): return re.sub(r"[^a-z0-9 +&.]", "", s.lower().replace("’", "'").replace("'", "")).strip(" .")
@@ -47,12 +47,29 @@ def stat_heading(line):
     return None
 
 
+ODDS_RE = re.compile(r"(?<![\w.])([+-]\d{3,4})(?!\.?\d)|(?<![\w.])(\d+(?:\.\d+)?)\s*x\b|\bx\s*(\d+(?:\.\d+)?)")
+
+
+def take_odds(line):
+    """Pull odds out of a line: American (+150 / -130) or a payout multiplier (2.5x). Returns (line_without_odds, odds_text, profit_per_1)."""
+    m = ODDS_RE.search(line.lower())
+    if not m: return line, None, None
+    if m.group(1):
+        o = int(m.group(1)); prof = o / 100 if o > 0 else 100 / abs(o); txt = m.group(1)
+    else:
+        x = float(m.group(2) or m.group(3)); prof = x - 1; txt = f"{x:g}x"
+    return line[:m.start()] + " " + line[m.end():], txt, prof
+
+
 def parse(line):
+    line, odds_txt, profit = take_odds(line)
     raw = re.sub(r"([a-z])(\d)", r"\1 \2", norm(line))          # "yards39.5" -> "yards 39.5"
     m = re.search(r"(?:^|\s)([ou])?(\d+(?:\.\d+)?)\s*$", raw) or re.search(r"(?:^|\s)([ou])?(\d+(?:\.\d+)?)(?=\s|$)", raw)
-    if not m: return None
-    value = float(m.group(2)); pick = {"o": "over", "u": "under"}.get(m.group(1))
-    rest = (raw[:m.start()] + " " + raw[m.end():]).strip()
+    if m:
+        value = float(m.group(2)); pick = {"o": "over", "u": "under"}.get(m.group(1))
+        rest = (raw[:m.start()] + " " + raw[m.end():]).strip()
+    else:
+        value, pick, rest = None, None, raw          # no number: OK for TD lines (default 0.5)
     words = rest.split()
     for w in list(words):
         if w in OVER: pick = "over"; words.remove(w)
@@ -62,7 +79,7 @@ def parse(line):
     for phrase, key in STAT_ALIASES:
         if f" {phrase} " in rest:
             stat = key; rest = rest.replace(f" {phrase} ", " ", 1); break
-    return dict(player_text=rest.strip(), stat=stat, line=value, pick=pick)
+    return dict(player_text=rest.strip(), stat=stat, line=value, pick=pick, odds=odds_txt, profit=profit)
 
 
 def find_player(text, players):
@@ -105,14 +122,17 @@ def main(body, comment_id="", author=""):
     players = D["players"]
     out_lines, rows, bad = [], [], []
     heading = None
-    for line in [l.strip() for l in body.splitlines() if l.strip()]:
+    if "<!-- no-bot -->" in body: return ""
+    for line in [l.strip() for l in body.splitlines() if l.strip() and "→" not in l]:   # skip bot output pasted back
         h = stat_heading(line)
         if h:
             heading = h; continue
         p = parse(line)
         if p and not p["stat"] and heading:
             p["stat"] = heading                      # use the stat heading above this line
-        if not p or not p["stat"]:
+        if p and p["stat"] == "tds" and p["line"] is None:
+            p["line"] = 0.5                          # anytime TD
+        if not p or not p["stat"] or p["line"] is None:
             bad.append(line); continue
         hits = find_player(p["player_text"], players)
         if len(hits) != 1:
@@ -128,24 +148,37 @@ def main(body, comment_id="", author=""):
         conf = max(o, u); pct = round(conf * 100)
         mark = "🟢" if pct >= 60 else ("🟡" if pct >= 55 else "⚪")
         mine = f" · your pick: {p['pick']}" if p["pick"] else ""
-        out_lines.append(f"{mark} **{pl['name']}** ({pl['team']}) {LABEL[p['stat']]} {p['line']:g} → **{lean} {conf:.0%}**"
-                         f" (over {o:.0%} / under {u:.0%}, median {med:g}){mine}")
+        label = "Anytime TD" if p["stat"] == "tds" and p["line"] == 0.5 else f"{LABEL[p['stat']]} {p['line']:g}"
+        if p["stat"] == "tds" and p["line"] == 0.5:
+            head = f"**{'YES' if o > u else 'NO'} {conf:.0%}** (scores {o:.0%})"
+        else:
+            head = f"**{lean} {conf:.0%}** (over {o:.0%} / under {u:.0%}, median {med:g})"
+        price_txt = ""
+        if p["profit"]:
+            side = p["pick"] or "over"                      # odds apply to the side you'd play (default: over / yes)
+            pw, pl_ = (o, u) if side == "over" else (u, o)
+            ev = pw * p["profit"] - pl_
+            implied = 1 / (1 + p["profit"])
+            evmark = "✅" if ev > 0.05 else ("➖" if ev > -0.05 else "❌")
+            price_txt = (f"  \n  ↳ {evmark} at {p['odds']} on {'yes' if (p['stat'] == 'tds' and p['line'] == 0.5 and side == 'over') else side}: "
+                         f"needs {implied:.0%}, model {pw:.0%} → EV {ev:+.0%} per $1")
+        out_lines.append(f"{mark} **{pl['name']}** ({pl['team']}) {label} → {head}{mine}{price_txt}")
         rows.append(dict(logged_at=datetime.now(timezone.utc).isoformat(timespec="seconds"), season=D["season"], week=D["week"],
                          player_id=pid, player=pl["name"], team=pl["team"], stat=p["stat"], line=p["line"], pick=p["pick"] or "",
-                         p_over=round(o, 4), p_under=round(u, 4), median=med, comment_id=comment_id))
+                         p_over=round(o, 4), p_under=round(u, 4), median=med, comment_id=comment_id, odds=p["odds"] or ""))
     if bad:
         out_lines.append("\n⚠️ Couldn't read: " + "; ".join(f"`{b}`" for b in bad) +
                          "\nFormat: `player stat line [over/under]`, e.g. `Chase rec yds 84.5`, or put a stat on its own line "
-                         "with `player line` rows under it · stats: pass yds, pass tds, completions, "
+                         "with `player line` rows under it · odds optional (`+150`, `-130`, `2.5x`) · stats: pass yds, pass tds, completions, "
                          "pass att, ints, rec yds, receptions, targets, rush yds, carries, rush+rec, tds")
     if rows:
         os.makedirs("data/prop_lines", exist_ok=True)
         path = f"data/prop_lines/{D['season']}_wk{D['week']:02d}.csv"
-        new = not os.path.exists(path)
-        with open(path, "a", newline="") as f:
-            w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
-            if new: w.writeheader()
-            w.writerows(rows)
+        old = list(csv.DictReader(open(path))) if os.path.exists(path) else []
+        fields = list(dict.fromkeys([*(old[0].keys() if old else []), *rows[0].keys()]))
+        with open(path, "w", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=fields, restval="")
+            w.writeheader(); w.writerows(old + rows)
         out_lines.append(f"\n_Logged {len(rows)} line(s) for Week {D['week']} grading. 🟢 60%+ · 🟡 55–60% · ⚪ <55%_")
     return "\n".join(out_lines) if out_lines else "Nothing to check. Format: `Chase rec yds 84.5`"
 

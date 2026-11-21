@@ -18,7 +18,8 @@ jobs:
   check:
     if: >-
       contains(github.event.issue.labels.*.name, 'props') &&
-      github.event.comment.user.login == github.repository_owner
+      github.event.comment.user.login == github.repository_owner &&
+      !contains(github.event.comment.body, '<!-- no-bot -->')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
