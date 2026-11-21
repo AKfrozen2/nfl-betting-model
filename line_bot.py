@@ -147,8 +147,10 @@ def main(body, comment_id="", author=""):
         lean = "OVER" if o > u else "UNDER"
         conf = max(o, u); pct = round(conf * 100)
         mark = "🟢" if pct >= 60 else ("🟡" if pct >= 55 else "⚪")
-        mine = f" · your pick: {p['pick']}" if p["pick"] else ""
-        label = "Anytime TD" if p["stat"] == "tds" and p["line"] == 0.5 else f"{LABEL[p['stat']]} {p['line']:g}"
+        is_atd = p["stat"] == "tds" and p["line"] == 0.5
+        shown_pick = {"over": "yes", "under": "no"}.get(p["pick"], p["pick"]) if is_atd else p["pick"]
+        mine = f" · your pick: {shown_pick}" if p["pick"] else ""
+        label = "Anytime TD" if is_atd else f"{LABEL[p['stat']]} {p['line']:g}"
         if p["stat"] == "tds" and p["line"] == 0.5:
             head = f"**{'YES' if o > u else 'NO'} {conf:.0%}** (scores {o:.0%})"
         else:
@@ -160,7 +162,7 @@ def main(body, comment_id="", author=""):
             ev = pw * p["profit"] - pl_
             implied = 1 / (1 + p["profit"])
             evmark = "✅" if ev > 0.05 else ("➖" if ev > -0.05 else "❌")
-            price_txt = (f"  \n  ↳ {evmark} at {p['odds']} on {'yes' if (p['stat'] == 'tds' and p['line'] == 0.5 and side == 'over') else side}: "
+            price_txt = (f"  \n  ↳ {evmark} at {p['odds']} on {({'over': 'yes', 'under': 'no'}[side]) if is_atd else side}: "
                          f"needs {implied:.0%}, model {pw:.0%} → EV {ev:+.0%} per $1")
         out_lines.append(f"{mark} **{pl['name']}** ({pl['team']}) {label} → {head}{mine}{price_txt}")
         rows.append(dict(logged_at=datetime.now(timezone.utc).isoformat(timespec="seconds"), season=D["season"], week=D["week"],
