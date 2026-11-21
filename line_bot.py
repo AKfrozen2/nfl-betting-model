@@ -38,6 +38,15 @@ UNDER = {"under", "u", "lower", "less", "low"}
 def norm(s): return re.sub(r"[^a-z0-9 +&.]", "", s.lower().replace("’", "'").replace("'", "")).strip(" .")
 
 
+def stat_heading(line):
+    """A line that is only a stat name (e.g. 'Pass yds' or 'Receiving yards:') sets the stat for the lines below it."""
+    t = " " + re.sub(r"[:\-]+$", "", norm(line)).strip() + " "
+    if re.search(r"\d", t): return None
+    for phrase, key in STAT_ALIASES:
+        if t.strip() == phrase: return key
+    return None
+
+
 def parse(line):
     raw = re.sub(r"([a-z])(\d)", r"\1 \2", norm(line))          # "yards39.5" -> "yards 39.5"
     m = re.search(r"(?:^|\s)([ou])?(\d+(?:\.\d+)?)\s*$", raw) or re.search(r"(?:^|\s)([ou])?(\d+(?:\.\d+)?)(?=\s|$)", raw)
@@ -95,8 +104,14 @@ def main(body, comment_id="", author=""):
     with gzip.open(cur["dist"], "rt") as f: D = json.load(f)
     players = D["players"]
     out_lines, rows, bad = [], [], []
+    heading = None
     for line in [l.strip() for l in body.splitlines() if l.strip()]:
+        h = stat_heading(line)
+        if h:
+            heading = h; continue
         p = parse(line)
+        if p and not p["stat"] and heading:
+            p["stat"] = heading                      # use the stat heading above this line
         if not p or not p["stat"]:
             bad.append(line); continue
         hits = find_player(p["player_text"], players)
@@ -120,7 +135,8 @@ def main(body, comment_id="", author=""):
                          p_over=round(o, 4), p_under=round(u, 4), median=med, comment_id=comment_id))
     if bad:
         out_lines.append("\n⚠️ Couldn't read: " + "; ".join(f"`{b}`" for b in bad) +
-                         "\nFormat: `player stat line [over/under]`, e.g. `Chase rec yds 84.5` · stats: pass yds, pass tds, completions, "
+                         "\nFormat: `player stat line [over/under]`, e.g. `Chase rec yds 84.5`, or put a stat on its own line "
+                         "with `player line` rows under it · stats: pass yds, pass tds, completions, "
                          "pass att, ints, rec yds, receptions, targets, rush yds, carries, rush+rec, tds")
     if rows:
         os.makedirs("data/prop_lines", exist_ok=True)
