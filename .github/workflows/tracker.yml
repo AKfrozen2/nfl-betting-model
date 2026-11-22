@@ -93,6 +93,9 @@ jobs:
           if [ "$label" = "picks" ] && [ -f reports/winners_report.md ]; then
             printf '\n\n---\n%s\n' "$(cat reports/winners_report.md)" >> /tmp/body.md
           fi
+          if [ "$label" = "picks" ] && [ -f reports/game_lines_report.md ]; then
+            printf '\n\n---\n%s\n' "$(cat reports/game_lines_report.md)" >> /tmp/body.md
+          fi
           if [ "$label" = "picks" ] && [ -f reports/prop_lines_report.md ]; then
             printf '\n\n---\n%s\n' "$(cat reports/prop_lines_report.md)" >> /tmp/body.md
           fi

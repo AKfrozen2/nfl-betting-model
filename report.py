@@ -155,8 +155,46 @@ def grade_winners():
     open("reports/winners_report.md", "w").write("\n".join(md) + "\n"); print("\n".join(md))
 
 
+def grade_game_lines():
+    """Grade spreads / moneylines / totals logged through the line bot -> reports/game_lines_report.md"""
+    files = sorted(glob.glob("data/game_lines/*.csv"))
+    if not files: return
+    L = pd.concat([pd.read_csv(f) for f in files], ignore_index=True)
+    L["line"] = pd.to_numeric(L.line, errors="coerce")
+    L = L.sort_values("logged_at").drop_duplicates(["season", "week", "kind", "team", "home", "away", "line"], keep="last")
+    s = nfl.load_schedules(sorted(L.season.unique().tolist())).to_pandas()
+    for c in ("home_team", "away_team"): s[c] = s[c].replace(TEAM_FIX)
+    s = s[["season", "week", "home_team", "away_team", "result", "total"]].rename(columns={"home_team": "home", "away_team": "away"})
+    d = L.merge(s, on=["season", "week", "home", "away"], how="left").dropna(subset=["result"])
+    if d.empty:
+        open("reports/game_lines_report.md", "w").write("## Your logged game lines\n_Nothing graded yet._\n"); return
+    tm = np.where(d.team == d.home, d.result, -d.result)               # logged team's margin
+    pick_side = d.pick.fillna("").replace("", "over")
+    x = np.select([d.kind == "spread", d.kind == "ml"], [tm + d.line.fillna(0), tm],
+                  np.where(pick_side == "under", d.line - d.total, d.total - d.line))
+    d["outcome"] = np.where(x > 0, "win", np.where(x < 0, "loss", "push"))   # for the logged side
+    d["model_likes"] = d.p_win >= d.p_lose
+    g = d[d.outcome != "push"].copy()
+    g["model_hit"] = (g.outcome == "win") == g.model_likes
+    g["conf"] = g[["p_win", "p_lose"]].max(axis=1)
+    g["bucket"] = pd.cut(g.conf, [0, .55, .60, 1.01], labels=["<55%", "55–60%", "60%+"], right=False)
+    t = g.groupby(["kind", "bucket"]).agg(lines=("model_hit", "size"), model_hit_rate=("model_hit", "mean")).dropna()
+    t["model_hit_rate"] = (t.model_hit_rate * 100).round(0).astype(int).astype(str) + "%"
+    md = ["## Your logged game lines", f"_{len(d)} graded ({(d.outcome == 'push').sum()} pushes). Break-even at -110 is 52.4%._", "",
+          t.to_markdown()]
+    wk = d[d.week == d.week.max()]
+    lab = lambda r: (f"{r.team} {r.line:+g}" if r.kind == "spread" else (f"{r.team} ML" if r.kind == "ml" else f"{r.away}@{r.home} {pick_side[r.Index]} {r.line:g}"))
+    md += ["", f"**Week {int(wk.week.max())}:** " + " · ".join(
+        f"{'➖' if r.outcome == 'push' else ('✅' if (r.outcome == 'win') == r.model_likes else '❌')} {lab(r)}" for r in wk.itertuples())]
+    open("reports/game_lines_report.md", "w").write("\n".join(md) + "\n"); print("\n".join(md))
+
+
 def main():
     os.makedirs("reports", exist_ok=True)
+    try:
+        grade_game_lines()
+    except Exception as e:
+        print("game line grading failed:", e)
     try:
         grade_winners()
     except Exception as e:

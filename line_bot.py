@@ -31,6 +31,37 @@ STAT_ALIASES = [  # longest phrases first
 LABEL = dict(pass_yds="Pass yds", pass_tds="Pass TDs", pass_att="Pass att", completions="Completions", ints="INTs",
              rec_yds="Rec yds", receptions="Receptions", rush_yds="Rush yds", carries="Carries", targets="Targets",
              rush_rec_yds="Rush+Rec yds", tds="Total TDs")
+TEAMS = {  # abbr: names people type
+ "ARI": "arizona cardinals cards", "ATL": "atlanta falcons", "BAL": "baltimore ravens", "BUF": "buffalo bills",
+ "CAR": "carolina panthers", "CHI": "chicago bears", "CIN": "cincinnati bengals cincy", "CLE": "cleveland browns",
+ "DAL": "dallas cowboys", "DEN": "denver broncos", "DET": "detroit lions", "GB": "green bay packers gb pack",
+ "HOU": "houston texans", "IND": "indianapolis colts indy", "JAX": "jacksonville jaguars jags jax", "KC": "kansas city chiefs kc",
+ "LV": "las vegas raiders lv", "LAC": "los angeles chargers lac bolts", "LA": "los angeles rams lar", "MIA": "miami dolphins fins",
+ "MIN": "minnesota vikings vikes", "NE": "new england patriots pats ne", "NO": "new orleans saints", "NYG": "new york giants nyg",
+ "NYJ": "new york jets nyj", "PHI": "philadelphia eagles philly", "PIT": "pittsburgh steelers", "SF": "san francisco 49ers niners sf",
+ "SEA": "seattle seahawks hawks", "TB": "tampa bay buccaneers bucs bucs tb", "TEN": "tennessee titans", "WAS": "washington commanders commies",
+}
+AMBIG = {"los", "angeles", "new", "york", "bay", "city", "las", "vegas", "san", "green", "kansas", "tampa", "england", "orleans"}
+
+
+def team_lookup():
+    m = {}
+    for ab, names in TEAMS.items():
+        m[ab.lower()] = ab
+        for w in names.split():
+            if w not in AMBIG: m[w] = ab
+    return m
+TEAM_WORDS = team_lookup()
+
+
+def teams_in(text):
+    found = []
+    for w in norm(text).replace(".", " ").split():
+        ab = TEAM_WORDS.get(w)
+        if ab and ab not in found: found.append(ab)
+    return found
+
+
 OVER = {"over", "o", "higher", "more", "high", "yes", "y"}
 UNDER = {"under", "u", "lower", "less", "low", "no", "n"}
 
@@ -82,6 +113,58 @@ def parse(line):
     return dict(player_text=rest.strip(), stat=stat, line=value, pick=pick, odds=odds_txt, profit=profit)
 
 
+def parse_game(line, ctx):
+    """Game lines. Returns dict or None. ctx carries the matchup from a 'X favored over Y' line.
+    Understands: 'Lions -4.5', 'DET +3', 'Lions favored over Bucs' then 'Spread 4.5', 'Lions ML', 'Lions to win',
+    'Total 45.5 over', 'Lions Bucs over 45.5'."""
+    line, odds_txt, profit = take_odds(line)
+    low = norm(line).replace("–", "-")
+    rawl = line.lower()
+    tm = teams_in(low)
+    words = set(low.split())
+    low_nt = " ".join(w for w in low.split() if w.strip(".") not in TEAM_WORDS)   # numbers outside team names ("49ers")
+    pick = "over" if words & {"over", "o", "higher"} else ("under" if words & {"under", "u", "lower"} else None)
+    if ("favored" in words or " over " in f" {low} ") and len(tm) == 2 and not re.search(r"\d", low_nt):
+        ctx.clear(); ctx.update(fav=tm[0], dog=tm[1]); return {"context": True}
+    m_spread = re.search(r"(?:^|\s)spread\s*([+-]?\d+(?:\.\d+)?)", low_nt)
+    if m_spread and not tm and ctx.get("fav"):
+        return dict(kind="spread", team=ctx["fav"], line=-abs(float(m_spread.group(1))), opp=ctx["dog"], odds=odds_txt, profit=profit)
+    m_tot = re.search(r"(?:total|o/u|ou)\s*(\d+(?:\.\d+)?)", low_nt) or (re.search(r"(\d{2}(?:\.\d+)?)", low_nt) if len(tm) == 2 and pick else None)
+    if m_tot and (len(tm) == 2 or ctx.get("fav")):
+        a, b = (tm if len(tm) == 2 else (ctx["fav"], ctx["dog"]))
+        return dict(kind="total", team=a, opp=b, line=float(m_tot.group(1)), pick=pick, odds=odds_txt, profit=profit)
+    if len(tm) == 1:
+        if words & {"ml", "moneyline", "win", "wins", "outright"}:
+            return dict(kind="ml", team=tm[0], odds=odds_txt, profit=profit)
+        m = re.search(r"([+-]\d+(?:\.\d+)?)", rawl.replace("–", "-")) if not odds_txt else re.search(r"([+-]\d{1,2}(?:\.\d+)?)(?!\d)", rawl)
+        if m and abs(float(m.group(1))) < 40:
+            return dict(kind="spread", team=tm[0], line=float(m.group(1)), odds=odds_txt, profit=profit)
+    return None
+
+
+def price_game(g, G):
+    """Find the game and return (win_prob_for_bet, lose_prob, description)."""
+    game = next((x for x in G["games"].values() if g["team"] in (x["home"], x["away"])
+                 and (not g.get("opp") or g["opp"] in (x["home"], x["away"]))), None)
+    if not game: return None
+    home = g["team"] == game["home"]
+    mv, mc = game["margin"]; n = sum(mc)
+    if g["kind"] in ("spread", "ml"):
+        line = g.get("line", 0.0)
+        sm = [(v if home else -v) for v in mv]                       # that team's margin
+        win = sum(c for v, c in zip(sm, mc) if v + line > 0) / n
+        lose = sum(c for v, c in zip(sm, mc) if v + line < 0) / n
+        if g["kind"] == "ml":
+            win = win + (1 - win - lose) / 2; lose = 1 - win
+        exp = sum(v * c for v, c in zip(sm, mc)) / n
+        return win, lose, game, exp
+    tv, tc = game["total"]; n = sum(tc)
+    over = sum(c for v, c in zip(tv, tc) if v > g["line"]) / n
+    under = sum(c for v, c in zip(tv, tc) if v < g["line"]) / n
+    exp = sum(v * c for v, c in zip(tv, tc)) / n
+    return (over, under, game, exp) if g.get("pick") != "under" else (under, over, game, exp)
+
+
 def find_player(text, players):
     if not text: return []
     nm = lambda x: re.sub(r"\s+", " ", norm(x).replace(".", "")).strip()     # "D.J. Moore" == "DJ Moore"
@@ -122,11 +205,42 @@ def main(body, comment_id="", author=""):
     players = D["players"]
     out_lines, rows, bad = [], [], []
     heading = None
+    ctx, game_rows = {}, []
+    G = None
+    if os.path.exists("data/games/current.json"):
+        gc = json.load(open("data/games/current.json"))
+        with gzip.open(gc["dist"], "rt") as f: G = json.load(f)
     if "<!-- no-bot -->" in body: return ""
     for line in [l.strip() for l in body.splitlines() if l.strip() and "→" not in l]:   # skip bot output pasted back
         h = stat_heading(line)
         if h:
             heading = h; continue
+        g = parse_game(line, ctx) if G else None
+        if g and g.get("context"): continue
+        if g:
+            pr = price_game(g, G)
+            if not pr:
+                out_lines.append(f"❓ `{line}`: no game found for {g['team']} this week"); continue
+            w, l_, game, exp = pr
+            pct = round(max(w, l_) * 100); mark = "🟢" if pct >= 60 else ("🟡" if pct >= 55 else "⚪")
+            other = game["away"] if g["team"] == game["home"] else game["home"]
+            if g["kind"] == "spread":
+                txt = f"**{g['team']} {g['line']:+g}** vs {other} → **{'COVER' if w > l_ else 'NO COVER'} {max(w, l_):.0%}** (model: {g['team']} by {exp:+.1f})"
+            elif g["kind"] == "ml":
+                txt = f"**{g['team']} to win** vs {other} → **{'YES' if w > l_ else 'NO'} {max(w, l_):.0%}** (model: {g['team']} by {exp:+.1f})"
+            else:
+                side = (g.get("pick") or "over")
+                txt = (f"**{game['away']} @ {game['home']} total {g['line']:g}** → **{('OVER' if (w > l_) == (side == 'over') else 'UNDER')} "
+                       f"{max(w, l_):.0%}** (model total {exp:.1f})")
+            if g.get("profit"):
+                ev = w * g["profit"] - l_; imp = 1 / (1 + g["profit"])
+                txt += f"  \n  ↳ {'✅' if ev > .05 else ('➖' if ev > -.05 else '❌')} at {g['odds']}: needs {imp:.0%}, model {w:.0%} → EV {ev:+.0%} per $1"
+            out_lines.append(f"{mark} {txt}")
+            game_rows.append(dict(logged_at=datetime.now(timezone.utc).isoformat(timespec="seconds"), season=G["season"], week=G["week"],
+                                  kind=g["kind"], team=g["team"], home=game["home"], away=game["away"], line=g.get("line", ""),
+                                  pick=g.get("pick") or "", p_win=round(w, 4), p_lose=round(l_, 4), odds=g.get("odds") or "",
+                                  comment_id=comment_id))
+            continue
         p = parse(line)
         if p and not p["stat"] and heading:
             p["stat"] = heading                      # use the stat heading above this line
@@ -173,6 +287,14 @@ def main(body, comment_id="", author=""):
                          "\nFormat: `player stat line [over/under]`, e.g. `Chase rec yds 84.5`, or put a stat on its own line "
                          "with `player line` rows under it · odds optional (`+150`, `-130`, `2.5x`) · stats: pass yds, pass tds, completions, "
                          "pass att, ints, rec yds, receptions, targets, rush yds, carries, rush+rec, tds")
+    if game_rows:
+        os.makedirs("data/game_lines", exist_ok=True)
+        gp = f"data/game_lines/{G['season']}_wk{G['week']:02d}.csv"
+        old = list(csv.DictReader(open(gp))) if os.path.exists(gp) else []
+        fields = list(dict.fromkeys([*(old[0].keys() if old else []), *game_rows[0].keys()]))
+        with open(gp, "w", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=fields, restval=""); w.writeheader(); w.writerows(old + game_rows)
+        out_lines.append(f"_Logged {len(game_rows)} game line(s)._")
     if rows:
         os.makedirs("data/prop_lines", exist_ok=True)
         path = f"data/prop_lines/{D['season']}_wk{D['week']:02d}.csv"

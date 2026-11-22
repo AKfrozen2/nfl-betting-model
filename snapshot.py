@@ -2,7 +2,7 @@
     python snapshot.py early   # Tuesday: snapshot every book's lines + run the model + log picks
     python snapshot.py close   # before kickoffs: snapshot lines only (these become the closing lines)
 """
-import os, sys
+import os, sys, json, gzip
 import numpy as np, pandas as pd
 from odds import odds_snapshot, now_utc
 from nflmodel import Model, current_season, american_to_profit, side_probs
@@ -42,7 +42,7 @@ def early():
     model = Model(season=current_season(now.tz_localize(None))).load().fit()
     snap = snap.merge(match_games(snap, model.sched), on="event_id")
     snap = snap[snap.week == snap.week.min()]               # current NFL week only (later weeks would use stale ratings)
-    rows, proj = [], []
+    rows, proj, game_dist = [], [], {}
     for (eid, gid), L in snap.groupby(["event_id","game_id"]):
         row = model.games[model.games.game_id == gid].copy()
         hs = L[(L.mkt == "spreads") & (L.side == "home")].point.median()
@@ -52,6 +52,9 @@ def early():
         if row[model.mm.X + model.tm.X].isna().any(axis=None): continue
         M, T, pm, pt = model.draws(row)
         r0 = L.iloc[0]
+        mv, mc = np.unique(M, return_counts=True); tv, tc = np.unique(T, return_counts=True)
+        game_dist[gid] = dict(home=r0.home_team, away=r0.away_team, kickoff=str(r0.commence_time),
+                              margin=[mv.astype(int).tolist(), mc.tolist()], total=[tv.astype(int).tolist(), tc.tolist()])
         proj.append(dict(game=f"{r0.away_team} @ {r0.home_team}", kickoff=r0.commence_time, cons_spread_home=hs,
                          model_spread_home=round(-pm, 1), cons_total=ov, model_total=round(pt, 1),
                          p_home_win=round(side_probs(M, T, "h2h", "home", None)[0], 3)))
@@ -74,6 +77,10 @@ def early():
     season, week = int(picks.season.mode()[0]), int(picks.week.mode()[0])
     path = f"data/picks/{season}_wk{week:02d}_{picks.snap_ts.iloc[0]:%Y-%m-%dT%H%MZ}.csv"
     picks.to_csv(path, index=False); print("saved", path)
+    os.makedirs("data/games", exist_ok=True)
+    gpath = f"data/games/{season}_wk{week:02d}_dist.json.gz"     # simulated margins/totals for the line bot
+    with gzip.open(gpath, "wt") as f: json.dump(dict(season=season, week=week, games=game_dist), f, separators=(",", ":"))
+    json.dump(dict(season=season, week=week, dist=gpath), open("data/games/current.json", "w"))
     write_week_md(picks, pd.DataFrame(proj), season, week)
 
 
