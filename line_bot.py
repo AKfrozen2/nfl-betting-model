@@ -81,6 +81,21 @@ def stat_heading(line):
 ODDS_RE = re.compile(r"(?<![\w.])([+-]\d{3,4})(?!\.?\d)|(?<![\w.])(\d+(?:\.\d+)?)\s*x\b|\bx\s*(\d+(?:\.\d+)?)")
 
 
+def _profit(m):
+    if m.group(1):
+        o = int(m.group(1)); return (o / 100 if o > 0 else 100 / abs(o)), m.group(1)
+    x = float(m.group(2) or m.group(3)); return x - 1, f"{x:g}x"
+
+
+def take_two_odds(line):
+    """'O 44.5 1.83x / U 1.76x' style: two prices on one line -> (line_without_odds, (over_txt, over_profit), (under_txt, under_profit))."""
+    ms = list(ODDS_RE.finditer(line.lower()))
+    if len(ms) != 2: return None
+    (p1, t1), (p2, t2) = _profit(ms[0]), _profit(ms[1])
+    rest = line[:ms[0].start()] + " " + line[ms[0].end():ms[1].start()] + " " + line[ms[1].end():]
+    return rest, (t1, p1), (t2, p2)
+
+
 def take_odds(line):
     """Pull odds out of a line: American (+150 / -130) or a payout multiplier (2.5x). Returns (line_without_odds, odds_text, profit_per_1)."""
     m = ODDS_RE.search(line.lower())
@@ -93,7 +108,12 @@ def take_odds(line):
 
 
 def parse(line):
-    line, odds_txt, profit = take_odds(line)
+    two = take_two_odds(line)
+    if two:
+        line, over_px, under_px = two; odds_txt, profit = None, None
+    else:
+        over_px = under_px = None
+        line, odds_txt, profit = take_odds(line)
     raw = re.sub(r"([a-z])(\d)", r"\1 \2", norm(line))          # "yards39.5" -> "yards 39.5"
     m = re.search(r"(?:^|\s)([ou])?(\d+(?:\.\d+)?)\s*$", raw) or re.search(r"(?:^|\s)([ou])?(\d+(?:\.\d+)?)(?=\s|$)", raw)
     if m:
@@ -110,10 +130,13 @@ def parse(line):
     for phrase, key in STAT_ALIASES:
         if f" {phrase} " in rest:
             stat = key; rest = rest.replace(f" {phrase} ", " ", 1); break
-    return dict(player_text=rest.strip(), stat=stat, line=value, pick=pick, odds=odds_txt, profit=profit)
+    return dict(player_text=rest.strip(), stat=stat, line=value, pick=pick, odds=odds_txt, profit=profit,
+                over_px=over_px, under_px=under_px)
 
 
 def parse_game(line, ctx):
+    two = take_two_odds(line)
+    if two: line = two[0] + f" {two[1][0]}" if two[1][0].endswith("x") or two[1][0][0] in "+-" else two[0]
     """Game lines. Returns dict or None. ctx carries the matchup from a 'X favored over Y' line.
     Understands: 'Lions -4.5', 'DET +3', 'Lions favored over Bucs' then 'Spread 4.5', 'Lions ML', 'Lions to win',
     'Total 45.5 over', 'Lions Bucs over 45.5'."""
@@ -270,7 +293,16 @@ def main(body, comment_id="", author=""):
         else:
             head = f"**{lean} {conf:.0%}** (over {o:.0%} / under {u:.0%}, median {med:g})"
         price_txt = ""
-        if p["profit"]:
+        if p.get("over_px"):                                   # both sides priced: show the better one
+            (ot, op), (ut, up) = p["over_px"], p["under_px"]
+            ev_o, ev_u = o * op - u, u * up - o
+            yes, no = ("yes", "no") if is_atd else ("over", "under")
+            best = (yes, ot, ev_o, o, op) if ev_o >= ev_u else (no, ut, ev_u, u, up)
+            evmark = "✅" if best[2] > 0.05 else ("➖" if best[2] > -0.05 else "❌")
+            price_txt = (f"  \n  ↳ {evmark} best side: **{best[0]} at {best[1]}** (needs {1 / (1 + best[4]):.0%}, model {best[3]:.0%}) "
+                         f"→ EV {best[2]:+.0%} per $1 · other side EV {(ev_u if best[0] in ('over', 'yes') else ev_o):+.0%}")
+            p["odds"] = f"o{ot}/u{ut}"
+        elif p["profit"]:
             side = p["pick"] or "over"                      # odds apply to the side you'd play (default: over / yes)
             pw, pl_ = (o, u) if side == "over" else (u, o)
             ev = pw * p["profit"] - pl_
