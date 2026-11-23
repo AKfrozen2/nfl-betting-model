@@ -21,6 +21,7 @@ Tuesday picks and Saturday props are posted as **GitHub issues assigned to you**
 
 ## Outputs
 - `reports/this_week.md`: this week's picks (best regulated-book price), shadow picks, model vs. consensus for every game
+- `reports/line_moves.md`: how lines moved since the Tuesday picks, and where your bets stand (updates after every snapshot)
 - `reports/clv_report.md`: CLV and results by market: live picks, shadow picks, and an all-sides baseline
 - `data/picks/`: every side of every game the model priced on Tuesday (EV, probabilities, best book)
 - `data/snapshots/`: raw lines from every book at each snapshot
