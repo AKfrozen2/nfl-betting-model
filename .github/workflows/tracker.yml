@@ -4,13 +4,14 @@ on:
   schedule:
     - cron: "0 16 * * 2"              # Tue 16:00 UTC (9am MT): grade last week + early lines + model picks -> phone
     - cron: "0 16 * * 6"              # Sat 16:00 UTC (9am MT): player prop projections (after Friday injury reports) -> phone
+    - cron: "30 15 * * 0"             # Sun 15:30 UTC (8:30am MT): fresh lines + line-movement report -> Discord
     - cron: "10 0-3,12-23 * * *"      # hourly: if a game kicks off within 75 min, snapshot closing lines
   workflow_dispatch:
     inputs:
       mode:
         description: "What to run"
         type: choice
-        options: [early, props, close, report]
+        options: [early, props, moves, close, report]
         default: early
 
 concurrency:
@@ -33,6 +34,7 @@ jobs:
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then m="${{ inputs.mode }}"
           elif [ "${{ github.event.schedule }}" = "0 16 * * 2" ]; then m=early
           elif [ "${{ github.event.schedule }}" = "0 16 * * 6" ]; then m=props
+          elif [ "${{ github.event.schedule }}" = "30 15 * * 0" ]; then m=moves
           else m=gate; fi
           echo "mode=$m" >> "$GITHUB_OUTPUT"; echo "mode=$m"
 
@@ -63,6 +65,8 @@ jobs:
                     python snapshot.py early
                     python line_moves.py || echo "::warning::line moves page failed" ;;
             props)  python props_report.py ;;
+            moves)  python snapshot.py close
+                    python line_moves.py ;;
             report) python report.py ;;
             *)      python snapshot.py close
                     python line_moves.py || echo "::warning::line moves page failed" ;;
@@ -117,9 +121,13 @@ jobs:
           fi
 
       - name: Send to Discord
-        if: steps.mode.outputs.mode == 'early' || steps.mode.outputs.mode == 'props'
+        if: steps.mode.outputs.mode == 'early' || steps.mode.outputs.mode == 'props' || steps.mode.outputs.mode == 'moves'
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
         run: |
-          if [ "${{ steps.mode.outputs.mode }}" = "props" ]; then f=reports/props_this_week.md; else f=reports/this_week.md; fi
+          case "${{ steps.mode.outputs.mode }}" in
+            props) f=reports/props_this_week.md ;;
+            moves) f=reports/line_moves.md ;;
+            *)     f=reports/this_week.md ;;
+          esac
           python3 discord_post.py "$f" || echo "::warning::Discord post failed"
