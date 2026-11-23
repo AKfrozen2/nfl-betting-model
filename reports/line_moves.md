@@ -1,5 +1,5 @@
 # Line moves: Week 11
-_Updated Sun 7:16PM MT · picks lines from Thu 11:44AM → latest snapshot (closing line once a game kicks off)_
+_Updated Sun 7:52PM MT · picks lines from Thu 11:44AM → latest snapshot (closing line once a game kicks off)_
 
 ## Your bets vs. the market
 **NO @ CHI: Under 48.5 (-104)** → now 48 (-107) · closed  
@@ -20,6 +20,7 @@ _Updated Sun 7:16PM MT · picks lines from Thu 11:44AM → latest snapshot (clos
 ✅ JAX -5.5 → now JAX -6  
 ✅ DEN -10.5 → now DEN -11.5  
 ✅ SF -3.5 → now SF -4  
+❌ CIN -6.5 → now CIN -6  
 
 ## Every game (biggest moves first)
 _Home spread · total. ⚡ = moved 1.5+ points, often injury or QB news_
