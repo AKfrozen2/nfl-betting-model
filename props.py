@@ -195,7 +195,13 @@ class Props:
         adj_pass = 1 + damp * (trow.opp_ypa / self.lg["ypa"] - 1) if pd.notna(trow.opp_ypa) else 1
         adj_rush = 1 + damp * (trow.opp_ypc / self.lg["ypc"] - 1) if pd.notna(trow.opp_ypc) else 1
         adj_td = 1 + damp * (trow.opp_td_play / self.lg["td_play"] - 1) if pd.notna(trow.opp_td_play) else 1
-        adj_qb = float(np.clip(starter.qb_ypa.iloc[0] / trow.e_ypa, .75, 1.25)) if starter is not None and pd.notna(trow.e_ypa) else 1
+        # QB adjustment only when the starter ISN'T the team's usual passer (his shrunk rating vs the team's raw
+        # efficiency would otherwise dock every good QB a few %, which biased passing/receiving props low)
+        adj_qb = 1.0
+        if starter is not None and pd.notna(trow.e_ypa) and pd.notna(trow.get("d_pass_att")) and trow.d_pass_att > 0:
+            share = (starter.d_attempts.iloc[0] if pd.notna(starter.d_attempts.iloc[0]) else 0) / trow.d_pass_att
+            if share < 0.6:
+                adj_qb = float(np.clip(starter.qb_ypa.iloc[0] / trow.e_ypa, .75, 1.25))
 
         # expected TDs: scale player TD rates so the team total matches the implied team total
         exp_tgt, exp_car = P.ts * TT.mean(), P.cs * R.mean()
