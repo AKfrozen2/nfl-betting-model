@@ -1,0 +1,208 @@
+"""NBA player projections (v1): minutes x per-minute rates x pace x opponent, with negative-binomial distributions.
+
+    from nba_model import NBA
+    m = NBA().load()                 # box scores 2021-22 -> today (sportsdataverse / hoopR data on GitHub)
+    feats = m.features()             # pre-game features for every player-game (+ query rows)
+    proj = m.project(feats)          # mean projection per stat
+    m.fit_dispersion(train)          # spread of outcomes around the projection, per stat
+
+Why minutes first: an NBA stat line is mostly minutes. A 30-minute player and a 20-minute player with the same
+per-minute rate are 50% apart. So we project minutes, then multiply by per-minute production.
+"""
+import warnings; warnings.filterwarnings("ignore")
+import numpy as np, pandas as pd
+
+STATS = ["points", "rebounds", "assists", "threes", "steals", "blocks", "turnovers"]
+COMBOS = {"pra": ["points", "rebounds", "assists"], "pr": ["points", "rebounds"], "pa": ["points", "assists"],
+          "ra": ["rebounds", "assists"], "stocks": ["steals", "blocks"]}
+CFG = dict(FIRST_SEASON=2022, HL_MIN=5, HL_RATE=20, HL_TEAM=12, PRIOR_MIN=30.0, OPP_DAMP=0.5, MIN_CAP=1.25, ANCHOR=0.5)
+# Median calibration (fit on 2022-23/2023-24, verified on 2024-25 -> now): NBA stat distributions are skewed, so the
+# projection's median sat a bit low (actuals went over it ~53%). These factors re-center over/under at 50%.
+CAL = {"points": 1.04, "rebounds": 1.01, "assists": 1.05, "threes": 1.08, "pra": 1.03, "pr": 1.03, "pa": 1.035,
+       "ra": 1.02, "steals": 1.08, "blocks": 1.0, "stocks": 1.035, "turnovers": 1.025}
+
+
+def current_season(today=None):
+    t = pd.Timestamp(today or pd.Timestamp.now())
+    return t.year + 1 if t.month >= 8 else t.year          # 2026-27 season is labeled 2027
+
+
+def dsum(df, by, cols, hl):
+    g = df.groupby(by, sort=False)
+    return pd.DataFrame({c: g[c].transform(lambda s: s.ewm(halflife=hl, ignore_na=True).sum().shift(1)) for c in cols},
+                        index=df.index)
+
+
+class NBA:
+    def __init__(self, season=None, **cfg):
+        self.season = season or current_season()
+        self.c = {**CFG, **cfg}
+
+    # ------------------------------------------------------------------ data
+    def load(self):
+        import sportsdataverse.nba as nba
+        seasons = list(range(self.c["FIRST_SEASON"], self.season + 1))
+        pb = nba.load_nba_player_boxscore(seasons=seasons, return_as_pandas=True)
+        tb = nba.load_nba_team_boxscore(seasons=seasons, return_as_pandas=True)
+        sch = nba.load_nba_schedule(seasons=[self.season], return_as_pandas=True)
+        pb = pb[pb.season_type.isin([2, 3])].copy()
+        num = ["minutes", "points", "rebounds", "assists", "three_point_field_goals_made", "steals", "blocks", "turnovers",
+               "field_goals_attempted", "free_throws_attempted"]
+        for c in num: pb[c] = pd.to_numeric(pb[c], errors="coerce")
+        pb = pb.rename(columns={"three_point_field_goals_made": "threes", "athlete_id": "pid", "athlete_display_name": "name",
+                                "team_abbreviation": "team", "athlete_position_abbreviation": "pos"})
+        pb["game_date"] = pd.to_datetime(pb.game_date)
+        played = pb[pb.minutes > 0]
+        ok = played.groupby(["game_id", "team"]).minutes.transform("sum") >= 200      # drop broken box scores
+        self.pb = played[ok].copy()
+        self.pb_all = pb                                                               # includes DNPs (injury reasons)
+        tb = tb[tb.season_type.isin([2, 3])].copy()
+        for c in ["field_goals_attempted", "offensive_rebounds", "total_turnovers", "free_throws_attempted", "team_score",
+                  "opponent_team_score", "total_rebounds", "assists", "three_point_field_goals_made"]:
+            tb[c] = pd.to_numeric(tb[c], errors="coerce")
+        tb["game_date"] = pd.to_datetime(tb.game_date)
+        tb["poss"] = tb.field_goals_attempted - tb.offensive_rebounds + tb.total_turnovers + 0.44 * tb.free_throws_attempted
+        self.tb = tb.rename(columns={"team_abbreviation": "team", "opponent_team_abbreviation": "opp"})
+        self.sch = sch
+        self._team_features()
+        return self
+
+    def _team_features(self):
+        t = self.tb[["game_id", "game_date", "season", "team", "opp", "team_home_away", "poss", "team_score",
+                     "opponent_team_score", "total_rebounds", "assists", "three_point_field_goals_made"]].copy()
+        # what each team ALLOWED = the opponent's numbers in that game
+        opp = t[["game_id", "team", "poss", "total_rebounds", "assists", "three_point_field_goals_made"]].rename(
+            columns={"team": "opp", "poss": "opp_poss", "total_rebounds": "reb_allowed", "assists": "ast_allowed",
+                     "three_point_field_goals_made": "threes_allowed"})
+        t = t.merge(opp, on=["game_id", "opp"], how="left").sort_values("game_date").reset_index(drop=True)
+        t["one"] = 1.0
+        cols = ["poss", "team_score", "opponent_team_score", "reb_allowed", "ast_allowed", "threes_allowed", "opp_poss", "one"]
+        D = dsum(t, "team", cols, self.c["HL_TEAM"]).add_prefix("d_")
+        t = pd.concat([t, D], axis=1)
+        t["pace"] = t.d_poss / t.d_one
+        t["ortg"] = t.d_team_score / t.d_poss * 100
+        t["drtg"] = t.d_opponent_team_score / t.d_opp_poss * 100
+        t["reb_allowed_pp"] = t.d_reb_allowed / t.d_opp_poss
+        t["ast_allowed_pp"] = t.d_ast_allowed / t.d_opp_poss
+        t["thr_allowed_pp"] = t.d_threes_allowed / t.d_opp_poss
+        self.team_hist = t
+
+    def team_state(self, asof=None):
+        """Latest pre-game team ratings (for projecting upcoming games)."""
+        t = self.team_hist.copy()
+        D = t.groupby("team").apply(lambda g: g.sort_values("game_date").iloc[-1]).reset_index(drop=True)
+        return D
+
+    # -------------------------------------------------------------- players
+    def features(self, query=None):
+        """Pre-game player features for every played player-game, plus optional query rows (upcoming games)."""
+        p = self.pb[["game_id", "game_date", "season", "pid", "name", "team", "pos", "starter", "minutes"] + STATS[:3]
+                    + ["threes", "steals", "blocks", "turnovers"]].copy()
+        p["starter"] = p.starter.astype(float)
+        if query is not None: p = pd.concat([p, query], ignore_index=True)
+        p = p.sort_values("game_date").reset_index(drop=True)
+        p["one"] = p.minutes.notna().astype(float)
+        m = dsum(p, "pid", ["minutes", "one", "starter"], self.c["HL_MIN"]).add_prefix("m_")
+        r = dsum(p, "pid", ["minutes"] + STATS, self.c["HL_RATE"]).add_prefix("r_")
+        p = pd.concat([p, m, r], axis=1)
+        p["exp_min"] = p.m_minutes / p.m_one
+        p["start_rate"] = p.m_starter / p.m_one
+        # position priors (per minute), from history
+        h = p[p.minutes.notna()]
+        pos = h.groupby("pos")[STATS + ["minutes"]].sum()
+        prior = pos[STATS].div(pos.minutes, axis=0)
+        glob = h[STATS].sum() / h.minutes.sum()
+        P = self.c["PRIOR_MIN"]
+        for s in STATS:
+            pr = p.pos.map(prior[s]).fillna(glob[s])
+            p[f"rate_{s}"] = (p[f"r_{s}"] + pr * P) / (p.r_minutes + P)
+        for s in STATS:                                                     # naive baseline: recent per-game average
+            p[f"naive_{s}"] = p[f"r_{s}"] / (p.r_minutes / p.exp_min.replace(0, np.nan))
+        # attach team / opponent pre-game state for this game
+        th = self.team_hist[["game_id", "team", "opp", "team_home_away", "pace", "ortg", "drtg",
+                             "reb_allowed_pp", "ast_allowed_pp", "thr_allowed_pp"]]
+        tt = self.team_hist[["game_id", "team", "d_team_score", "d_poss"]].copy()
+        tr = dsum(self.team_hist.assign(reb=self.team_hist.total_rebounds, ast=self.team_hist.assists,
+                                        thr=self.team_hist.three_point_field_goals_made),
+                  "team", ["reb", "ast", "thr"], self.c["HL_TEAM"])
+        tt["pts_pp"] = tt.d_team_score / tt.d_poss
+        tt["reb_pp"], tt["ast_pp"], tt["thr_pp"] = tr.reb / tt.d_poss, tr.ast / tt.d_poss, tr.thr / tt.d_poss
+        p = p.merge(th[["game_id", "team", "opp", "team_home_away", "pace"]], on=["game_id", "team"], how="left")
+        p = p.merge(tt[["game_id", "team", "pts_pp", "reb_pp", "ast_pp", "thr_pp"]], on=["game_id", "team"], how="left")
+        o = th.rename(columns={"team": "opp2", "pace": "opp_pace", "drtg": "opp_drtg", "reb_allowed_pp": "opp_reb_pp",
+                               "ast_allowed_pp": "opp_ast_pp", "thr_allowed_pp": "opp_thr_pp"})[
+            ["game_id", "opp2", "opp_pace", "opp_drtg", "opp_reb_pp", "opp_ast_pp", "opp_thr_pp"]]
+        p = p.merge(o, left_on=["game_id", "opp"], right_on=["game_id", "opp2"], how="left").drop(columns="opp2")
+        return p
+
+    def league(self, upto=None):
+        t = self.team_hist if upto is None else self.team_hist[self.team_hist.game_date < upto]
+        t = t.tail(1500)
+        return dict(pace=t.poss.mean(), rtg=(t.team_score.sum() / t.poss.sum()) * 100,
+                    reb_pp=(t.reb_allowed.sum() / t.opp_poss.sum()), ast_pp=(t.ast_allowed.sum() / t.opp_poss.sum()),
+                    thr_pp=(t.threes_allowed.sum() / t.opp_poss.sum()))
+
+    # ------------------------------------------------------------ projection
+    def project(self, f, lg=None):
+        """Mean projection per stat for each row (team's active pool must be the rows of that game/team)."""
+        lg = lg or self.league()
+        f = f.copy()
+        # minutes: active players share 240; if teammates are out, the rest absorb it (capped)
+        tot = f.groupby(["game_id", "team"]).exp_min.transform("sum")
+        scale = np.clip(240 / tot, 0.75, self.c["MIN_CAP"])
+        f["proj_min"] = np.clip(f.exp_min * scale, 0, 42)
+        game_pace = (f.pace.fillna(lg["pace"]) + f.opp_pace.fillna(lg["pace"])) / 2
+        pace_f = game_pace / lg["pace"]
+        d = self.c["OPP_DAMP"]
+        team_adj = {"points": 1 + d * (f.opp_drtg.fillna(lg["rtg"]) / lg["rtg"] - 1)}
+        for s, col, lgk in [("points", "pts_pp", None), ("rebounds", "reb_pp", None), ("assists", "ast_pp", None), ("threes", "thr_pp", None)]:
+            if col in f:
+                oa = {"points": team_adj["points"], "rebounds": 1 + d * (f.opp_reb_pp.fillna(lg["reb_pp"]) / lg["reb_pp"] - 1),
+                      "assists": 1 + d * (f.opp_ast_pp.fillna(lg["ast_pp"]) / lg["ast_pp"] - 1),
+                      "threes": 1 + d * (f.opp_thr_pp.fillna(lg["thr_pp"]) / lg["thr_pp"] - 1)}[s]
+                f[f"team_mu_{s}"] = f[col] * game_pace * oa
+        adj = {"points": 1 + d * (f.opp_drtg.fillna(lg["rtg"]) / lg["rtg"] - 1),
+               "rebounds": 1 + d * (f.opp_reb_pp.fillna(lg["reb_pp"]) / lg["reb_pp"] - 1),
+               "assists": 1 + d * (f.opp_ast_pp.fillna(lg["ast_pp"]) / lg["ast_pp"] - 1),
+               "threes": 1 + d * (f.opp_thr_pp.fillna(lg["thr_pp"]) / lg["thr_pp"] - 1)}
+        for s in STATS:
+            f[f"mu_{s}"] = f.proj_min * f[f"rate_{s}"] * pace_f * adj.get(s, 1.0)
+        # usage: anchor each team's players to what the TEAM should produce. If a high-usage player is out,
+        # the players left get a bigger share of the shots (and rebounds/assists), not just more minutes.
+        if self.c.get("ANCHOR", 0) > 0 and "team_mu_points" in f:
+            for s in ["points", "rebounds", "assists", "threes"]:
+                pool = f.groupby(["game_id", "team"])[f"mu_{s}"].transform("sum")
+                fac = np.clip(f[f"team_mu_{s}"] / pool, 0.85, 1.25) ** self.c["ANCHOR"]
+                f[f"mu_{s}"] = f[f"mu_{s}"] * fac.fillna(1.0)
+        for c, parts in COMBOS.items():
+            f[f"mu_{c}"] = sum(f[f"mu_{s}"] for s in parts)
+        return f
+
+    # ------------------------------------------------------------- dispersion
+    def fit_dispersion(self, proj):
+        """Negative binomial 'k' per stat: Var = mu + mu^2/k, fitted on history (method of moments)."""
+        self.k = {}
+        for s in STATS + list(COMBOS):
+            y = proj[s] if s in proj else sum(proj[x] for x in COMBOS[s])
+            mu = proj[f"mu_{s}"]
+            ok = mu.notna() & y.notna() & (mu > 0.05)
+            excess = ((y[ok] - mu[ok]) ** 2 - mu[ok]).sum()
+            self.k[s] = float(np.clip((mu[ok] ** 2).sum() / max(excess, 1e-9), 0.5, 500))
+        return self.k
+
+    def quantiles(self, mu, stat, qs=(0.1, 0.5, 0.9)):
+        from scipy.stats import nbinom
+        mu = np.asarray(mu) * CAL.get(stat, 1.0)
+        k = self.k[stat]; p = k / (k + mu)
+        return [nbinom.ppf(q, k, p) for q in qs]
+
+    def p_over(self, mu, stat, line):
+        from scipy.stats import nbinom
+        mu = np.asarray(mu) * CAL.get(stat, 1.0)
+        k = self.k[stat]; p = k / (k + mu)
+        return 1 - nbinom.cdf(np.floor(line), k, p)
+
+    def sample(self, mu, stat, n, rng):
+        mu = mu * CAL.get(stat, 1.0)
+        k = self.k[stat]; lam = rng.gamma(k, mu / k, size=n)
+        return rng.poisson(lam)
