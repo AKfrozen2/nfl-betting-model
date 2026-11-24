@@ -49,7 +49,7 @@ def main():
     p["kick"] = p.apply(kick, axis=1)
     p["order"] = pd.to_datetime(p.kickoff.astype(str) + " " + p.gametime)
     show = p[(p.pos == "QB") | (p.targets >= 3) | (p.carries >= 6)]
-    save_distributions(m, p[(p.pos == "QB") | (p.targets >= 1) | (p.carries >= 2)], season)
+    save_distributions(m, p, season)          # every projected player, so any line can be priced
     now = pd.Timestamp.now(tz="America/Denver")
     md = [f"# NFL Week {m.week} player projections",
           f"_Updated {now:%a %-I:%M%p} MT · median (80% range) · TD = chance of any rush/rec TD · (Q) = questionable_", ""]

@@ -247,8 +247,12 @@ def _project_week(self, week=None, n=None):
     games = tg[(tg.season == season) & (tg.week == week) & (tg.played == 0)]     # games not yet played
     ros = _fix(nfl.load_rosters_weekly([season]).to_pandas(), ["team"])
     rw = ros[ros.week == week] if (ros.week == week).any() else ros[ros.week == ros.week.max()]
-    active = rw[rw.status == "ACT"][["gsis_id", "team"]].rename(columns={"gsis_id": "player_id"})
     injw = self.inj[(self.inj.season == season) & (self.inj.week == week)]
+    # active = roster ACT, plus anyone on this week's injury report who isn't ruled out
+    # (IR players aren't on the report, so being listed means they've been activated; roster data can lag)
+    act_ids = set(rw[rw.status == "ACT"].gsis_id) | set(injw[~injw.report_status.isin(["Out", "Doubtful"])].gsis_id)
+    active = (pd.concat([rw[["gsis_id", "team"]], injw[["gsis_id", "team"]]]).drop_duplicates("gsis_id", keep="last")
+              .query("gsis_id in @act_ids").rename(columns={"gsis_id": "player_id"}))
     out_ids = set(injw[injw.report_status.isin(["Out", "Doubtful"])].gsis_id)
     q_ids = set(injw[injw.report_status == "Questionable"].gsis_id)
     # pool: played in the last 4 weeks, OR played this season and has been on the injury report since (returning from injury)
