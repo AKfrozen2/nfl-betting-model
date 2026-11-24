@@ -11,7 +11,7 @@ on:
       mode:
         description: "What to run"
         type: choice
-        options: [early, props, moves, close, report]
+        options: [early, props, moves, close, report, gate]
         default: early
 
 concurrency:
