@@ -154,8 +154,24 @@ class NBA:
         lg = lg or self.league()
         f = f.copy()
         # minutes: active players share 240; if teammates are out, the rest absorb it (capped)
-        tot = f.groupby(["game_id", "team"]).exp_min.transform("sum")
-        scale = np.clip(240 / tot, 0.75, self.c["MIN_CAP"])
+        # Each player's minutes IF he plays = his recent minutes. The team has 240 to hand out:
+        #  - too few projected (teammates out): everyone scales up, capped
+        #  - too many (healthy scratches / deep bench in the pool): trim the BENCH first, weighting players
+        #    who often sit (p_play) by how often they actually play; starters keep their minutes
+        pp = f["p_play"].fillna(1.0) if "p_play" in f else pd.Series(1.0, index=f.index)
+        eff = f.exp_min * pp
+        key = [f.game_id, f.team]
+        tot = eff.groupby(key).transform("sum")
+        bench = f.exp_min < 24
+        bench_tot = eff.where(bench, 0).groupby(key).transform("sum")
+        excess = (tot - 240).clip(lower=0)
+        bench_cut = np.where(bench_tot > 0, (excess.clip(upper=bench_tot) / bench_tot.replace(0, np.nan)).fillna(0), 0)
+        starters_tot = eff.where(~bench, 0).groupby(key).transform("sum")
+        left = (excess - bench_tot).clip(lower=0)
+        starter_scale = np.where(starters_tot > 0, 1 - left / starters_tot.replace(0, np.nan), 1)
+        down = np.where(bench, 1 - bench_cut, np.nan_to_num(starter_scale, nan=1.0))
+        up = np.clip(240 / tot, 1.0, self.c["MIN_CAP"])
+        scale = np.where(tot > 240, down, up)
         f["proj_min"] = np.clip(f.exp_min * scale, 0, 42)
         game_pace = (f.pace.fillna(lg["pace"]) + f.opp_pace.fillna(lg["pace"])) / 2
         pace_f = game_pace / lg["pace"]

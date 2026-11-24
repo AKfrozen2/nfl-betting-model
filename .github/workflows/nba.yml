@@ -28,13 +28,15 @@ jobs:
           cache: pip
       - name: Install
         run: pip install -q -r requirements.txt -r nba/requirements.txt
-      - name: Project today's games
-        run: python nba/daily.py ${{ inputs.date }}
+      - name: Grade previous nights, then project today's games
+        run: |
+          python nba/grade.py || echo "::warning::grading failed"
+          python nba/daily.py ${{ inputs.date }}
       - name: Commit results
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/nba reports/nba_today.md
+          git add data/nba reports/nba_today.md reports/nba_grading.md reports/nba_yesterday.md 2>/dev/null || git add data/nba reports/nba_today.md
           if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
           git commit -m "nba projections $(date -u +%Y-%m-%dT%H:%MZ)"
           for i in 1 2 3; do
@@ -52,12 +54,16 @@ jobs:
           gh label create nba --color F97316 --force >/dev/null 2>&1 || true
           title="$(head -1 "$f" | sed 's/^# //')"
           same=$(gh issue list --label nba --state open --json number,title -q ".[] | select(.title == \"$title\") | .number" | head -1)
+          cp "$f" /tmp/body.md
+          if [ -s reports/nba_grading.md ]; then
+            printf '\n\n---\n<details><summary>Grading so far</summary>\n\n%s\n</details>\n' "$(cat reports/nba_grading.md)" >> /tmp/body.md
+          fi
           if [ -n "$same" ]; then
-            gh issue edit "$same" --body-file "$f"
+            gh issue edit "$same" --body-file /tmp/body.md
             gh issue comment "$same" --body "<!-- no-bot -->🔄 Updated $(TZ=America/Denver date +'%a %-I:%M%p') MT with the latest injury news."
           else
             for n in $(gh issue list --label nba --state open --json number -q '.[].number'); do gh issue close "$n" --reason completed; done
-            gh issue create --title "$title" --body-file "$f" --label nba --assignee "${{ github.repository_owner }}"
+            gh issue create --title "$title" --body-file /tmp/body.md --label nba --assignee "${{ github.repository_owner }}"
           fi
       - name: Post to Discord
         env:

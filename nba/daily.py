@@ -41,10 +41,10 @@ def espn_injuries():
     return out
 
 
-def todays_games(m, day):
+def todays_games(m, day, replay=False):
     s = m.sch.copy()
     s["t"] = pd.to_datetime(s.game_date_time, utc=True).dt.tz_convert(MT)
-    g = s[(s.t.dt.date == day) & (s.status_type_completed != True)]
+    g = s[(s.t.dt.date == day) & ((s.status_type_completed != True) | replay)]
     return g.rename(columns={"home_abbreviation": "home", "away_abbreviation": "away"})[["game_id", "game_date", "t", "home", "away"]]
 
 
@@ -66,26 +66,36 @@ def player_pool(m, games, inj):
                 status = (inj or {}).get(str(r.pid), "")
                 if status.lower() in ("out", "suspension", "suspended"): continue
                 rows.append(dict(game_id=g.game_id, game_date=pd.Timestamp(g.game_date), season=m.season, pid=r.pid, name=r.name,
-                                 team=team, pos=r.pos, status=status, tip=g.t))
+                                 team=team, pos=r.pos, status=status, tip=g.t,
+                                 p_play=min(games_played.get(r.pid, 0) / max(len(last), 1), 1.0) if r.pid in games_played else 0.8))
     return pd.DataFrame(rows)
 
 
-def main(day=None):
+def main(day=None, replay=False):
+    """replay=True re-runs a past date using only data from before it (for testing/grading checks; no injuries)."""
     day = pd.Timestamp(day).date() if day else pd.Timestamp.now(tz=MT).date()
     m = NBA().load()
-    games = todays_games(m, day)
+    if replay:
+        cut = pd.Timestamp(day)
+        m.pb = m.pb[m.pb.game_date < cut]; m.tb = m.tb[m.tb.game_date < cut]; m._team_features()
+    games = todays_games(m, day, replay)
     os.makedirs("reports", exist_ok=True); os.makedirs("data/nba", exist_ok=True)
     if games.empty:
         open("reports/nba_today.md", "w").write(f"# NBA {day:%a %b %-d}: no games\n"); print("no games"); return
-    inj = espn_injuries()
+    if replay:   # stand-in for the injury list: players who missed THIS game for a non-coaching reason
+        dd = m.pb_all[(pd.to_datetime(m.pb_all.game_date).dt.date == day) & (m.pb_all.minutes.fillna(0) == 0)]
+        dd = dd[~dd.reason.fillna("").str.upper().str.contains("COACH")]
+        inj = {str(x): "Out" for x in dd.pid}
+    else:
+        inj = espn_injuries()
     m.add_upcoming(games)
     pool = player_pool(m, games, inj)
-    q = pool.drop(columns=["status", "tip"]).assign(starter=np.nan, minutes=np.nan)
+    q = pool.drop(columns=["status", "tip", "p_play"]).assign(starter=np.nan, minutes=np.nan)
     f = m.features(q)
     hist = f[f.minutes.notna() & f.exp_min.notna() & (f.m_one >= 3)]
     m.fit_dispersion(_with_combos(m.project(hist[hist.season >= m.season - 2])))
     f = f[f.minutes.isna() & f.game_id.isin(games.game_id)]
-    f = f.merge(pool[["game_id", "pid", "status", "tip"]], on=["game_id", "pid"], how="left")
+    f = f.merge(pool[["game_id", "pid", "status", "tip", "p_play"]], on=["game_id", "pid"], how="left")
     pr = m.project(f)
     pr = pr[pr.proj_min >= 8].copy()
 
@@ -102,7 +112,11 @@ def main(day=None):
     path = f"data/nba/{day}_dist.json.gz"
     with gzip.open(path, "wt") as fh: json.dump(dist, fh, separators=(",", ":"))
     json.dump({"sport": "nba", "date": str(day), "dist": path}, open("data/nba/current.json", "w"))
-    keep = ["game_id", "pid", "name", "team", "opp", "pos", "status", "proj_min"] + [f"mu_{s}" for s in STATS + list(COMBOS)]
+    for s in SHOW + ["pr", "pa", "ra"]:                          # saved so tomorrow's grading can check ranges/medians
+        q10, q50, q90 = m.quantiles(pr[f"mu_{s}"], s)
+        pr[f"q10_{s}"], pr[f"q50_{s}"], pr[f"q90_{s}"] = q10, q50, q90
+    keep = ["game_id", "pid", "name", "team", "opp", "pos", "status", "proj_min"] + [f"mu_{s}" for s in STATS + list(COMBOS)] \
+        + [c for c in pr.columns if c[:4] in ("q10_", "q50_", "q90_")]
     pr[keep].round(2).to_csv(f"data/nba/{day}_projections.csv", index=False)
     write_report(m, pr, games, day, inj is not None)
 
@@ -120,6 +134,8 @@ def write_report(m, pr, games, day, have_inj):
         return f"{mid:.0f} ({lo:.0f}–{hi:.0f})"
     md = [f"# NBA {day:%a %b %-d} projections",
           f"_Median (80% range) · minutes projected from recent games · {'injuries applied (ESPN)' if have_inj else '⚠️ injury list unavailable, check before using'} · (DTD) = day-to-day_", ""]
+    yday = open("reports/nba_yesterday.md").read().strip() if os.path.exists("reports/nba_yesterday.md") else ""
+    if yday: md += ["## Last night", yday, ""]
     md.append("## Top plays at a glance")
     for s, lab in [("points", "Points"), ("rebounds", "Rebounds"), ("assists", "Assists"), ("pra", "PRA")]:
         t = pr.sort_values(f"mu_{s}", ascending=False).head(5)
@@ -143,4 +159,5 @@ def write_report(m, pr, games, day, have_inj):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else None)
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    main(args[0] if args else None, replay="--replay" in sys.argv)
