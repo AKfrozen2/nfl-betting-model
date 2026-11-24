@@ -1,8 +1,7 @@
 name: NBA daily projections
 
 on:
-  schedule:
-    - cron: "0 17 * * *"          # 17:00 UTC = 10am MT daily (GitHub may run it late; cron-job.org can trigger it on time)
+  # Scheduled by cron-job.org: daily 10:00 MT
   workflow_dispatch:
     inputs:
       date:

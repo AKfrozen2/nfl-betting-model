@@ -5,7 +5,7 @@ Runs the v1.1 NFL model on **early-week lines** from every US book, saves the li
 ## Why CLV
 The backtest could only test against *closing* lines, which are the sharpest numbers there are. A model can still have an edge by betting **earlier**, before the market corrects. If our Tuesday prices consistently beat the close, that's real evidence of an edge after ~100 bets. Win/loss alone needs thousands of bets to separate skill from luck.
 
-## Weekly cycle (automatic)
+## Weekly cycle (automatic, triggered by cron-job.org)
 | When (UTC) | What | Odds API credits |
 |---|---|---|
 | Tue 16:00 (9am MT) | Grade last week + write CLV report, then snapshot all books' lines, run the model, log picks | 3 |

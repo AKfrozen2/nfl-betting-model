@@ -1,11 +1,8 @@
 name: NFL odds tracker
 
 on:
-  schedule:
-    - cron: "0 16 * * 2"              # Tue 16:00 UTC (9am MT): grade last week + early lines + model picks -> phone
-    - cron: "0 16 * * 6"              # Sat 16:00 UTC (9am MT): player prop projections (after Friday injury reports) -> phone
-    - cron: "30 15 * * 0"             # Sun 15:30 UTC (8:30am MT): fresh lines + line-movement report -> Discord
-    - cron: "10 0-3,12-23 * * *"      # hourly: if a game kicks off within 75 min, snapshot closing lines
+  # Scheduling is done by cron-job.org (GitHub's own scheduler ran hours late or skipped runs):
+  #   Tue 9:00 MT early · Sat 9:00 props · Sun 8:30 moves · hourly :10 (6am-7pm) gate
   workflow_dispatch:
     inputs:
       mode:
