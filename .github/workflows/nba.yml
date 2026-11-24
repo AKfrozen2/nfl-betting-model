@@ -1,0 +1,68 @@
+name: NBA daily projections
+
+on:
+  schedule:
+    - cron: "0 17 * * *"          # 17:00 UTC = 10am MT daily (GitHub may run it late; cron-job.org can trigger it on time)
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Date (YYYY-MM-DD, Mountain time). Blank = today"
+        required: false
+        default: ""
+
+concurrency:
+  group: nfl-tracker
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: pip install -q -r requirements.txt -r nba/requirements.txt
+      - name: Project today's games
+        run: python nba/daily.py ${{ inputs.date }}
+      - name: Commit results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/nba reports/nba_today.md
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git commit -m "nba projections $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3; do
+            git pull --rebase -X theirs && git push && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep 5
+          done
+          exit 1
+      - name: Post to GitHub (phone notification)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          f=reports/nba_today.md
+          grep -q "no games" "$f" && { echo "no games today"; exit 0; }
+          gh label create nba --color F97316 --force >/dev/null 2>&1 || true
+          title="$(head -1 "$f" | sed 's/^# //')"
+          same=$(gh issue list --label nba --state open --json number,title -q ".[] | select(.title == \"$title\") | .number" | head -1)
+          if [ -n "$same" ]; then
+            gh issue edit "$same" --body-file "$f"
+            gh issue comment "$same" --body "<!-- no-bot -->🔄 Updated $(TZ=America/Denver date +'%a %-I:%M%p') MT with the latest injury news."
+          else
+            for n in $(gh issue list --label nba --state open --json number -q '.[].number'); do gh issue close "$n" --reason completed; done
+            gh issue create --title "$title" --body-file "$f" --label nba --assignee "${{ github.repository_owner }}"
+          fi
+      - name: Post to Discord
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL_NBA || secrets.DISCORD_WEBHOOK_URL }}
+        run: |
+          grep -q "no games" reports/nba_today.md && exit 0
+          python3 discord_post.py reports/nba_today.md || echo "::warning::Discord post failed"

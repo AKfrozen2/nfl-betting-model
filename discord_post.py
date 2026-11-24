@@ -3,7 +3,7 @@ Usage: DISCORD_WEBHOOK_URL=... python3 discord_post.py reports/props_this_week.m
 Standard library only. Set DRY_RUN=1 to print the payloads instead of sending."""
 import json, os, re, sys, time, urllib.request
 
-COLORS = {"picks": 0x1F6FEB, "props": 0x8250DF, "moves": 0xD29922}
+COLORS = {"picks": 0x1F6FEB, "props": 0x8250DF, "moves": 0xD29922, "nba": 0xF97316}
 
 
 def sections(md):
@@ -53,7 +53,7 @@ def send(url, payload):
 
 if __name__ == "__main__":
     path = sys.argv[1]
-    kind = "props" if "props" in path else ("moves" if "line_moves" in path else "picks")
+    kind = "nba" if "nba" in path else ("props" if "props" in path else ("moves" if "line_moves" in path else "picks"))
     msgs = payloads(open(path).read(), COLORS[kind])
     url = os.environ.get("DISCORD_WEBHOOK_URL", "")
     if os.environ.get("DRY_RUN"):

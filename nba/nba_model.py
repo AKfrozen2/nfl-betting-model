@@ -67,9 +67,11 @@ class NBA:
         self._team_features()
         return self
 
-    def _team_features(self):
+    def _team_features(self, upcoming=None):
         t = self.tb[["game_id", "game_date", "season", "team", "opp", "team_home_away", "poss", "team_score",
                      "opponent_team_score", "total_rebounds", "assists", "three_point_field_goals_made"]].copy()
+        if upcoming is not None:                       # future games: no stats yet, but they get pre-game ratings
+            t = pd.concat([t, upcoming], ignore_index=True)
         # what each team ALLOWED = the opponent's numbers in that game
         opp = t[["game_id", "team", "poss", "total_rebounds", "assists", "three_point_field_goals_made"]].rename(
             columns={"team": "opp", "poss": "opp_poss", "total_rebounds": "reb_allowed", "assists": "ast_allowed",
@@ -87,11 +89,15 @@ class NBA:
         t["thr_allowed_pp"] = t.d_threes_allowed / t.d_opp_poss
         self.team_hist = t
 
-    def team_state(self, asof=None):
-        """Latest pre-game team ratings (for projecting upcoming games)."""
-        t = self.team_hist.copy()
-        D = t.groupby("team").apply(lambda g: g.sort_values("game_date").iloc[-1]).reset_index(drop=True)
-        return D
+    def add_upcoming(self, games):
+        """games: DataFrame with game_id, game_date, home, away. Rebuild team features including these games."""
+        rows = []
+        for g in games.itertuples():
+            for team, opp, ha in [(g.home, g.away, "home"), (g.away, g.home, "away")]:
+                rows.append(dict(game_id=g.game_id, game_date=pd.Timestamp(g.game_date), season=self.season,
+                                 team=team, opp=opp, team_home_away=ha))
+        self._team_features(pd.DataFrame(rows))
+        return self
 
     # -------------------------------------------------------------- players
     def features(self, query=None):

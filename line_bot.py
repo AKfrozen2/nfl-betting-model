@@ -28,6 +28,21 @@ STAT_ALIASES = [  # longest phrases first
     ("targets", "targets"),
     ("total tds", "tds"), ("tds", "tds"),
 ]
+SPORT = os.environ.get("SPORT", "nfl").lower()
+NBA_ALIASES = [
+    ("points rebounds assists", "pra"), ("pts+rebs+asts", "pra"), ("pts+reb+ast", "pra"), ("p+r+a", "pra"), ("pra", "pra"),
+    ("points+rebounds", "pr"), ("pts+rebs", "pr"), ("pts+reb", "pr"), ("p+r", "pr"), ("pr", "pr"),
+    ("points+assists", "pa"), ("pts+asts", "pa"), ("pts+ast", "pa"), ("p+a", "pa"), ("pa", "pa"),
+    ("rebounds+assists", "ra"), ("rebs+asts", "ra"), ("reb+ast", "ra"), ("r+a", "ra"), ("ra", "ra"),
+    ("blks+stls", "stocks"), ("stls+blks", "stocks"), ("stl+blk", "stocks"), ("blk+stl", "stocks"), ("stocks", "stocks"),
+    ("3-pointers made", "threes"), ("3 pointers made", "threes"), ("3-pointers", "threes"), ("3pt made", "threes"),
+    ("3ptm", "threes"), ("3pm", "threes"), ("threes", "threes"), ("3s", "threes"),
+    ("points", "points"), ("pts", "points"), ("rebounds", "rebounds"), ("rebs", "rebounds"), ("reb", "rebounds"),
+    ("assists", "assists"), ("asts", "assists"), ("ast", "assists"), ("steals", "steals"), ("stl", "steals"),
+    ("blocks", "blocks"), ("blk", "blocks"), ("turnovers", "turnovers"), ("tos", "turnovers"), ("to", "turnovers"),
+]
+NBA_LABEL = dict(points="PTS", rebounds="REB", assists="AST", threes="3PM", pra="PRA", pr="P+R", pa="P+A", ra="R+A",
+                 steals="STL", blocks="BLK", stocks="STL+BLK", turnovers="TO")
 LABEL = dict(pass_yds="Pass yds", pass_tds="Pass TDs", pass_att="Pass att", completions="Completions", ints="INTs",
              rec_yds="Rec yds", receptions="Receptions", rush_yds="Rush yds", carries="Carries", targets="Targets",
              rush_rec_yds="Rush+Rec yds", tds="Total TDs")
@@ -62,6 +77,9 @@ def teams_in(text):
     return found
 
 
+if SPORT == "nba":
+    STAT_ALIASES, LABEL = NBA_ALIASES, NBA_LABEL
+
 OVER = {"over", "o", "higher", "more", "high", "yes", "y"}
 UNDER = {"under", "u", "lower", "less", "low", "no", "n"}
 
@@ -72,8 +90,7 @@ def norm(s): return re.sub(r"[^a-z0-9 +&.]", "", s.lower().replace("’", "'").r
 def stat_heading(line):
     """A line that is only a stat name (e.g. 'Pass yds' or 'Receiving yards:') sets the stat for the lines below it."""
     t = " " + re.sub(r"[:\-]+$", "", norm(line)).strip() + " "
-    if re.search(r"\d", t): return None
-    for phrase, key in STAT_ALIASES:
+    for phrase, key in STAT_ALIASES:                 # exact stat name first ("3pm" contains a digit but is a heading)
         if t.strip() == phrase: return key
     return None
 
@@ -223,14 +240,15 @@ def price(dist, line):
 
 
 def main(body, comment_id="", author=""):
-    cur = json.load(open("data/props/current.json"))
+    cur = json.load(open("data/nba/current.json" if SPORT == "nba" else "data/props/current.json"))
     with gzip.open(cur["dist"], "rt") as f: D = json.load(f)
+    if SPORT == "nba": D.setdefault("week", D.get("date"))
     players = D["players"]
     out_lines, rows, bad = [], [], []
     heading = None
     ctx, game_rows = {}, []
     G = None
-    if os.path.exists("data/games/current.json"):
+    if SPORT != "nba" and os.path.exists("data/games/current.json"):
         gc = json.load(open("data/games/current.json"))
         with gzip.open(gc["dist"], "rt") as f: G = json.load(f)
     if "<!-- no-bot -->" in body: return ""
@@ -316,9 +334,10 @@ def main(body, comment_id="", author=""):
                          p_over=round(o, 4), p_under=round(u, 4), median=med, comment_id=comment_id, odds=p["odds"] or ""))
     if bad:
         out_lines.append("\n⚠️ Couldn't read: " + "; ".join(f"`{b}`" for b in bad) +
-                         "\nFormat: `player stat line [over/under]`, e.g. `Chase rec yds 84.5`, or put a stat on its own line "
-                         "with `player line` rows under it · odds optional (`+150`, `-130`, `2.5x`) · stats: pass yds, pass tds, completions, "
-                         "pass att, ints, rec yds, receptions, targets, rush yds, carries, rush+rec, tds")
+                         "\nFormat: `player stat line [over/under]`, e.g. " + ("`Tatum pts 26.5`" if SPORT == "nba" else "`Chase rec yds 84.5`") + ", or put a stat on its own line "
+                         "with `player line` rows under it · odds optional (`+150`, `-130`, `2.5x`) · stats: " +
+                         ("pts, reb, ast, 3pm, pra, pr, pa, ra, stl, blk, stocks, to" if SPORT == "nba" else
+                          "pass yds, pass tds, completions, pass att, ints, rec yds, receptions, targets, rush yds, carries, rush+rec, tds"))
     if game_rows:
         os.makedirs("data/game_lines", exist_ok=True)
         gp = f"data/game_lines/{G['season']}_wk{G['week']:02d}.csv"
@@ -328,14 +347,15 @@ def main(body, comment_id="", author=""):
             w = csv.DictWriter(f, fieldnames=fields, restval=""); w.writeheader(); w.writerows(old + game_rows)
         out_lines.append(f"_Logged {len(game_rows)} game line(s)._")
     if rows:
-        os.makedirs("data/prop_lines", exist_ok=True)
-        path = f"data/prop_lines/{D['season']}_wk{D['week']:02d}.csv"
+        os.makedirs("data/prop_lines", exist_ok=True); os.makedirs("data/nba_lines", exist_ok=True)
+        path = (f"data/nba_lines/{D['date']}.csv" if SPORT == "nba" else f"data/prop_lines/{D['season']}_wk{D['week']:02d}.csv")
         old = list(csv.DictReader(open(path))) if os.path.exists(path) else []
         fields = list(dict.fromkeys([*(old[0].keys() if old else []), *rows[0].keys()]))
         with open(path, "w", newline="") as f:
             w = csv.DictWriter(f, fieldnames=fields, restval="")
             w.writeheader(); w.writerows(old + rows)
-        out_lines.append(f"\n_Logged {len(rows)} line(s) for Week {D['week']} grading. 🟢 60%+ · 🟡 55–60% · ⚪ <55%_")
+        when = f"{D['date']}" if SPORT == "nba" else f"Week {D['week']}"
+        out_lines.append(f"\n_Logged {len(rows)} line(s) for {when} grading. 🟢 60%+ · 🟡 55–60% · ⚪ <55%_")
     return "\n".join(out_lines) if out_lines else "Nothing to check. Format: `Chase rec yds 84.5`"
 
 
