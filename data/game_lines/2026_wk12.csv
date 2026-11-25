@@ -15,3 +15,7 @@ logged_at,season,week,kind,team,home,away,line,pick,p_win,p_lose,odds,comment_id
 2026-11-25T16:37:24+00:00,2026,12,ml,DAL,DAL,PHI,,,0.7783,0.2217,1.22x,phidal_wk12
 2026-11-25T16:37:24+00:00,2026,12,spread,PHI,DAL,PHI,8.5,,0.4796,0.5204,1.93x,phidal_wk12
 2026-11-25T16:37:24+00:00,2026,12,total,PHI,DAL,PHI,48.5,,0.4653,0.5347,1.93x,phidal_wk12
+2026-11-25T16:41:04+00:00,2026,12,ml,KC,BUF,KC,,,0.411,0.589,2.29x,kcbuf_wk12
+2026-11-25T16:41:04+00:00,2026,12,ml,BUF,BUF,KC,,,0.589,0.411,1.65x,kcbuf_wk12
+2026-11-25T16:41:04+00:00,2026,12,spread,KC,BUF,KC,2.5,,0.5065,0.4934,2.01x,kcbuf_wk12
+2026-11-25T16:41:04+00:00,2026,12,total,KC,BUF,KC,47.5,,0.4993,0.5007,2.01x,kcbuf_wk12
