@@ -3,7 +3,7 @@ _Median (80% range) · minutes projected from recent games · injuries applied (
 
 ## Top plays at a glance
 **Points:** Shai Gilgeous-Alexander 31 · Jalen Brunson 29 · Victor Wembanyama 27 · Donovan Mitchell 27 · Giannis Antetokounmpo 26
-**Rebounds:** Karl-Anthony Towns 14 · Victor Wembanyama 11 · Domantas Sabonis 11 · Moussa Diabate 11 · Isaiah Hartenstein 11
+**Rebounds:** Karl-Anthony Towns 14 · Moussa Diabate 12 · Victor Wembanyama 11 · Domantas Sabonis 11 · Isaiah Hartenstein 11
 **Assists:** Josh Giddey 9 · Davion Mitchell 8 · Darius Acuff Jr. 7 · Jalen Brunson 7 · James Harden 7
 **PRA:** Giannis Antetokounmpo 42 · Shai Gilgeous-Alexander 42 · Victor Wembanyama 42 · Karl-Anthony Towns 42 · Jalen Brunson 40
 
@@ -34,14 +34,13 @@ _Median (80% range) · minutes projected from recent games · injuries applied (
 **Buddy Hield** CHI · 23 min · PTS 11 (5–20) · REB 3 · AST 2 · 3PM 2 · PRA 16 (9–26)  
 **Isaac Okoro** CHI · 31 min · PTS 10 (4–17) · REB 3 · AST 2 · 3PM 1 · PRA 15 (8–24)  
 **Patrick Williams** CHI · 24 min · PTS 7 (3–13) · REB 3 · AST 2 · 3PM 1 · PRA 12 (6–20)  
-**Naz Reid** CHA · 39 min · PTS 20 (10–34) · REB 9 · AST 3 · 3PM 3 · PRA 33 (19–51)  
-**Brandon Miller** CHA · 36 min · PTS 23 (12–38) · REB 5 · AST 4 · 3PM 4 · PRA 32 (19–50)  
-**Moussa Diabate** CHA · 36 min · PTS 11 (5–19) · REB 11 · AST 3 · 3PM 0 · PRA 25 (14–39)  
-**Coby White** CHA · 26 min · PTS 17 (9–30) · REB 3 · AST 4 · 3PM 2 · PRA 25 (14–39)  
-**Sion James** (DTD) CHA · 33 min · PTS 8 (3–14) · REB 5 · AST 4 · 3PM 1 · PRA 16 (9–26)  
-**Christian Anderson** CHA · 20 min · PTS 9 (4–17) · REB 2 · AST 3 · 3PM 2 · PRA 14 (8–23)  
-**Royce O'Neale** CHA · 25 min · PTS 8 (3–15) · REB 4 · AST 2 · 3PM 2 · PRA 14 (7–23)  
-**Ryan Kalkbrenner** (DTD) CHA · 21 min · PTS 6 (2–12) · REB 5 · AST 1 · 3PM 0 · PRA 13 (7–21)  
+**Naz Reid** CHA · 41 min · PTS 21 (11–36) · REB 10 · AST 3 · 3PM 3 · PRA 35 (21–54)  
+**Brandon Miller** CHA · 38 min · PTS 24 (12–40) · REB 6 · AST 4 · 3PM 4 · PRA 34 (20–52)  
+**Moussa Diabate** CHA · 38 min · PTS 11 (5–20) · REB 12 · AST 3 · 3PM 0 · PRA 27 (16–42)  
+**Coby White** CHA · 27 min · PTS 18 (9–31) · REB 3 · AST 4 · 3PM 2 · PRA 26 (15–41)  
+**Sion James** (DTD) CHA · 35 min · PTS 8 (3–15) · REB 5 · AST 4 · 3PM 1 · PRA 17 (10–28)  
+**Christian Anderson** CHA · 21 min · PTS 10 (4–17) · REB 2 · AST 3 · 3PM 2 · PRA 15 (8–24)  
+**Royce O'Neale** CHA · 26 min · PTS 8 (4–15) · REB 4 · AST 2 · 3PM 2 · PRA 15 (8–24)  
 
 ## CLE @ NY · 5:30PM MT
 **Donovan Mitchell** CLE · 41 min · PTS 27 (14–45) · REB 5 · AST 5 · 3PM 3 · PRA 37 (22–56)  
