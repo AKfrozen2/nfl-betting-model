@@ -8,6 +8,7 @@
 import warnings; warnings.filterwarnings("ignore")
 import numpy as np, pandas as pd, polars as pl
 import nflreadpy as nfl
+from nfl_data import load_schedules
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.linear_model import Ridge, LinearRegression
@@ -62,7 +63,7 @@ class Model:
     # ------------------------------------------------------------------ data
     def load(self):
         c = self.c; seasons = list(range(c["FIRST_SEASON"], self.season + 1))
-        s = _fix(nfl.load_schedules(seasons).to_pandas(), ["home_team","away_team"])
+        s = _fix(load_schedules(seasons).to_pandas(), ["home_team","away_team"])
         s["gameday"] = pd.to_datetime(s["gameday"]); self.sched = s
         cols = ["game_id","season","week","posteam","defteam","play_type","epa","success",
                 "pass","rush","qb_dropback","passer_player_id","qb_epa","wp"]

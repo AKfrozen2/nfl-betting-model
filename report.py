@@ -9,6 +9,7 @@ Beating the close over 100+ bets is the most reliable sign of a real edge; resul
 import glob, os
 import numpy as np, pandas as pd
 import nflreadpy as nfl
+from nfl_data import load_schedules
 from nflmodel import american_to_profit, TEAM_FIX
 
 def implied(o): o = np.asarray(o, float); return np.where(o > 0, 100 / (o + 100), -o / (-o + 100))
@@ -36,7 +37,7 @@ def closing_lines(snaps):
 
 
 def history(seasons):
-    h = nfl.load_schedules(seasons).to_pandas()
+    h = load_schedules(seasons).to_pandas()
     for c in ("home_team", "away_team"): h[c] = h[c].replace(TEAM_FIX)
     done = h[h.result.notna() & h.spread_line.notna() & h.total_line.notna()]
     return h, (done.result - done.spread_line).values, (done.total - done.total_line).values
@@ -134,7 +135,7 @@ def grade_winners():
     P["snap_ts"] = pd.to_datetime(P.snap_ts, utc=True)
     P = P[P.snap_ts == P.groupby(["season", "week"]).snap_ts.transform("max")]
     h = P[(P.mkt == "h2h") & (P.side == "home")][["season", "week", "game_id", "home_team", "away_team", "p_win"]]
-    s = nfl.load_schedules(sorted(h.season.unique().tolist())).to_pandas()[["game_id", "result"]]
+    s = load_schedules(sorted(h.season.unique().tolist())).to_pandas()[["game_id", "result"]]
     d = h.merge(s, on="game_id").dropna(subset=["result"])
     d = d[d.result != 0]
     if d.empty:
@@ -162,7 +163,7 @@ def grade_game_lines():
     L = pd.concat([pd.read_csv(f) for f in files], ignore_index=True)
     L["line"] = pd.to_numeric(L.line, errors="coerce")
     L = L.sort_values("logged_at").drop_duplicates(["season", "week", "kind", "team", "home", "away", "line"], keep="last")
-    s = nfl.load_schedules(sorted(L.season.unique().tolist())).to_pandas()
+    s = load_schedules(sorted(L.season.unique().tolist())).to_pandas()
     for c in ("home_team", "away_team"): s[c] = s[c].replace(TEAM_FIX)
     s = s[["season", "week", "home_team", "away_team", "result", "total"]].rename(columns={"home_team": "home", "away_team": "away"})
     d = L.merge(s, on=["season", "week", "home", "away"], how="left").dropna(subset=["result"])

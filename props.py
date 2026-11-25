@@ -8,6 +8,7 @@ Pipeline: team volume (pass att / carries, with game script from the spread & to
 import warnings; warnings.filterwarnings("ignore")
 import numpy as np, pandas as pd
 import nflreadpy as nfl
+from nfl_data import load_schedules
 from sklearn.linear_model import LinearRegression
 
 TEAM_FIX = {"OAK": "LV", "SD": "LAC", "STL": "LA"}
@@ -40,7 +41,7 @@ class Props:
     def load(self):
         seasons = list(range(self.c["FIRST_SEASON"], self.season + 1))
         ps = _fix(nfl.load_player_stats(seasons).to_pandas(), ["team", "opponent_team"])
-        self.sched = _fix(nfl.load_schedules(seasons).to_pandas(), ["home_team", "away_team"])
+        self.sched = _fix(load_schedules(seasons).to_pandas(), ["home_team", "away_team"])
         sn = _fix(nfl.load_snap_counts(seasons).to_pandas(), ["team"])
         ids = nfl.load_players().to_pandas()[["gsis_id", "pfr_id"]].dropna().drop_duplicates("pfr_id")
         self.inj = _fix(nfl.load_injuries(seasons).to_pandas(), ["team"])
