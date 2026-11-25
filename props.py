@@ -261,6 +261,18 @@ def _project_week(self, week=None, n=None):
     active = (pd.concat([rw[["gsis_id", "team"]], injw[["gsis_id", "team"]]]).drop_duplicates("gsis_id", keep="last")
               .query("gsis_id in @act_ids").rename(columns={"gsis_id": "player_id"}))
     out_ids = set(injw[injw.report_status.isin(["Out", "Doubtful"])].gsis_id)
+    # manual overrides for news that lands before nflverse updates (data/overrides_out.csv: season,week,player,team)
+    try:
+        ov = pd.read_csv("data/overrides_out.csv")
+        ov = ov[(ov.season == season) & (ov.week == week)]
+        for o in ov.itertuples():
+            ids = set(rw[(rw.full_name == o.player) & (rw.team == o.team)].gsis_id)
+            print(f"override OUT: {o.player} ({o.team}) -> {len(ids)} match")
+            out_ids |= ids
+            act_ids -= ids
+        active = active[~active.player_id.isin(out_ids)]
+    except FileNotFoundError:
+        pass
     q_ids = set(injw[injw.report_status == "Questionable"].gsis_id)
     # pool: played in the last 4 weeks, OR played this season and has been on the injury report since (returning from injury)
     this = self.pg_raw[self.pg_raw.season == season]
