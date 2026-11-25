@@ -1,9 +1,9 @@
 # NFL Week 12 player projections
-_Updated Wed 9:48AM MT · median (80% range) · TD = chance of any rush/rec TD · (Q) = questionable_
+_Updated Wed 10:02AM MT · median (80% range) · TD = chance of any rush/rec TD · (Q) = questionable_
 
 ## Top plays at a glance
-**Receiving yds:** Jaxon Smith-Njigba 95 · Ja'Marr Chase 87 · Parker Washington 82 · CeeDee Lamb 81 · Trey McBride 81
-**Rushing yds:** Jahmyr Gibbs 93 · Javonte Williams 86 · Bijan Robinson 86 · James Cook 83 · Tony Pollard 78
+**Receiving yds:** Jaxon Smith-Njigba 95 · Ja'Marr Chase 87 · Parker Washington 82 · Trey McBride 81 · CeeDee Lamb 81
+**Rushing yds:** Jahmyr Gibbs 93 · Bijan Robinson 86 · Javonte Williams 86 · James Cook 83 · Tony Pollard 78
 **Anytime TD:** Jahmyr Gibbs 68% · Javonte Williams 60% · Bucky Irving 56% · Christian McCaffrey 55% · Bhayshul Tuten 55%
 **Passing yds:** Joe Burrow 284 · Trevor Lawrence 280 · Jared Goff 270 · Dak Prescott 264 · Caleb Williams 249
 
