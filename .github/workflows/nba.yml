@@ -32,6 +32,16 @@ jobs:
         run: |
           python nba/grade.py || echo "::warning::grading failed"
           python nba/daily.py ${{ inputs.date }}
+      - name: Post results to Discord (once per day)
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL_NBA_RESULTS || secrets.DISCORD_WEBHOOK_URL_NBA || secrets.DISCORD_WEBHOOK_URL }}
+          DISCORD_KIND: nba_results
+        run: |
+          today=$(TZ=America/Denver date +%F)
+          [ "$(cat data/nba/results_posted.txt 2>/dev/null)" = "$today" ] && { echo "results already posted today"; exit 0; }
+          python3 results_discord.py nba && [ -f /tmp/nba_results.md ] || exit 0
+          python3 discord_post.py /tmp/nba_results.md && echo "$today" > data/nba/results_posted.txt || echo "::warning::Discord results post failed"
+
       - name: Commit results
         run: |
           git config user.name "github-actions[bot]"

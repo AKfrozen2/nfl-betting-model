@@ -128,3 +128,12 @@ jobs:
             *)     f=reports/this_week.md ;;
           esac
           python3 discord_post.py "$f" || echo "::warning::Discord post failed"
+
+      - name: Send results to Discord
+        if: steps.mode.outputs.mode == 'report'
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL_NFL_RESULTS || secrets.DISCORD_WEBHOOK_URL }}
+          DISCORD_KIND: nfl_results
+        run: |
+          python3 results_discord.py nfl && [ -f /tmp/nfl_results.md ] || exit 0
+          python3 discord_post.py /tmp/nfl_results.md || echo "::warning::Discord results post failed"

@@ -20,12 +20,13 @@ jobs:
       (contains(github.event.issue.labels.*.name, 'props') || contains(github.event.issue.labels.*.name, 'picks') ||
        contains(github.event.issue.labels.*.name, 'nba')) &&
       github.event.comment.user.login == github.repository_owner &&
-      !contains(github.event.comment.body, '<!-- no-bot -->')
+      (!contains(github.event.comment.body, '<!-- no-bot -->') || contains(github.event.comment.body, '<!-- relay -->'))
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
       - name: Price the lines
+        if: ${{ !contains(github.event.comment.body, '<!-- relay -->') }}
         env:
           COMMENT_BODY: ${{ github.event.comment.body }}
           COMMENT_ID: ${{ github.event.comment.id }}
@@ -33,11 +34,29 @@ jobs:
         run: python3 line_bot.py
 
       - name: Reply
+        if: ${{ !contains(github.event.comment.body, '<!-- relay -->') }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh issue comment ${{ github.event.issue.number }} --body-file /tmp/reply.md
 
+      - name: Send to Discord
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL_LINES || (contains(github.event.issue.labels.*.name, 'nba') && secrets.DISCORD_WEBHOOK_URL_NBA) || secrets.DISCORD_WEBHOOK_URL }}
+          DISCORD_KIND: lines
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          COMMENT_BODY: ${{ github.event.comment.body }}
+          RELAY: ${{ contains(github.event.comment.body, '<!-- relay -->') }}
+        run: |
+          if [ "$RELAY" = "true" ]; then
+            body="$(printf '%s' "$COMMENT_BODY" | sed 's/<!-- [a-z-]* -->//g')"
+            printf '# 🎯 Lines priced · %s\n\n%s\n' "$ISSUE_TITLE" "$body" > /tmp/lines_post.md
+          else
+            printf '# 🎯 Lines priced · %s\n\n## Your lines\n\n%s\n' "$ISSUE_TITLE" "$(cat /tmp/reply.md)" > /tmp/lines_post.md
+          fi
+          python3 discord_post.py /tmp/lines_post.md || echo "::warning::Discord post failed"
+
       - name: Save logged lines
+        if: ${{ !contains(github.event.comment.body, '<!-- relay -->') }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
