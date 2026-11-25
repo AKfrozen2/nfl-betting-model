@@ -1,9 +1,9 @@
 # NFL Week 12 player projections
-_Updated Wed 9:36AM MT · median (80% range) · TD = chance of any rush/rec TD · (Q) = questionable_
+_Updated Wed 9:48AM MT · median (80% range) · TD = chance of any rush/rec TD · (Q) = questionable_
 
 ## Top plays at a glance
-**Receiving yds:** Jaxon Smith-Njigba 96 · Ja'Marr Chase 87 · Parker Washington 82 · CeeDee Lamb 81 · Trey McBride 81
-**Rushing yds:** Jahmyr Gibbs 93 · Bijan Robinson 86 · Javonte Williams 86 · James Cook 83 · Tony Pollard 78
+**Receiving yds:** Jaxon Smith-Njigba 95 · Ja'Marr Chase 87 · Parker Washington 82 · CeeDee Lamb 81 · Trey McBride 81
+**Rushing yds:** Jahmyr Gibbs 93 · Javonte Williams 86 · Bijan Robinson 86 · James Cook 83 · Tony Pollard 78
 **Anytime TD:** Jahmyr Gibbs 68% · Javonte Williams 60% · Bucky Irving 56% · Christian McCaffrey 55% · Bhayshul Tuten 55%
 **Passing yds:** Joe Burrow 284 · Trevor Lawrence 280 · Jared Goff 270 · Dak Prescott 264 · Caleb Williams 249
 
@@ -58,13 +58,12 @@ WR **DJ Moore** · 3 rec, 38 (7–88) yds · TD 29%
 TE **Dalton Kincaid** · 3 rec, 32 (6–72) yds · TD 20%  
 RB **Ty Johnson** · 2 rec, 15 (0–44) yds · TD 12%  
 WR **Keon Coleman** · 2 rec, 20 (0–60) yds · TD 16%  
-QB **Patrick Mahomes** · 218 (124–338) pass yds · 1 TD, 0 INT · TD 7%  
-RB **Kenneth Walker III** · 63 (27–109) rush yds · 3 rec, 14 (1–43) yds · TD 46%  
-RB **Emmett Johnson** · 30 (7–62) rush yds · 2 rec, 15 (0–43) yds · TD 29%  
-WR **Rashee Rice** · 4 rec, 36 (7–86) yds · TD 20%  
-TE **Travis Kelce** · 3 rec, 33 (7–73) yds · TD 24%  
-WR **Josh Downs** · 3 rec, 27 (3–72) yds · TD 19%  
-WR **Xavier Worthy** · 2 rec, 22 (1–63) yds · TD 17%  
+QB **Patrick Mahomes** · 225 (127–347) pass yds · 1 TD, 0 INT · 10 rush yds · TD 12%  
+RB **Emmett Johnson** · 49 (17–88) rush yds · 2 rec, 17 (1–47) yds · TD 41%  
+WR **Rashee Rice** · 4 rec, 42 (10–93) yds · TD 25%  
+TE **Travis Kelce** · 4 rec, 37 (10–79) yds · TD 29%  
+WR **Josh Downs** · 3 rec, 31 (4–78) yds · TD 22%  
+WR **Xavier Worthy** · 3 rec, 25 (2–69) yds · TD 21%  
 
 ## DEN @ PIT · Fri 1PM
 QB **Mason Rudolph** · 206 (115–322) pass yds · 1 TD, 1 INT · TD 4%  
@@ -76,12 +75,12 @@ TE **Pat Freiermuth** · 3 rec, 24 (3–59) yds · TD 18%
 WR **Roman Wilson** · 2 rec, 22 (0–63) yds · TD 13%  
 TE **Darnell Washington** · 2 rec, 20 (0–53) yds · TD 13%  
 QB **Bo Nix** · 208 (114–328) pass yds · 1 TD, 0 INT · 14 rush yds · TD 15%  
-RB **Jonah Coleman** · 47 (16–87) rush yds · 2 rec, 16 (0–45) yds · TD 46%  
-WR **Jaylen Waddle** · 3 rec, 34 (5–81) yds · TD 17%  
-RB **J.K. Dobbins** · 29 (4–60) rush yds · TD 21%  
+RB **Jonah Coleman** · 48 (16–87) rush yds · 2 rec, 15 (0–44) yds · TD 45%  
+WR **Jaylen Waddle** · 3 rec, 34 (5–82) yds · TD 17%  
+RB **J.K. Dobbins** · 29 (5–60) rush yds · TD 20%  
 WR **Courtland Sutton** · 2 rec, 27 (2–71) yds · TD 17%  
 TE **Evan Engram** · 2 rec, 22 (1–56) yds · TD 12%  
-WR **Pat Bryant** · 2 rec, 19 (0–59) yds · TD 12%  
+WR **Pat Bryant** · 2 rec, 19 (0–59) yds · TD 13%  
 
 ## ATL @ MIN · Sun 11AM
 QB **Kirk Cousins** · 212 (115–336) pass yds · 1 TD, 1 INT · TD 14%  
@@ -91,11 +90,11 @@ WR **Justin Jefferson** · 4 rec, 51 (14–108) yds · TD 31%
 WR **Jordan Addison** · 2 rec, 32 (3–79) yds · TD 22%  
 TE **T.J. Hockenson** · 3 rec, 30 (6–69) yds · TD 26%  
 WR **Jauan Jennings** · 2 rec, 16 (0–53) yds · TD 15%  
-QB **Michael Penix Jr.** · 201 (107–320) pass yds · 1 TD, 1 INT · 12 rush yds · TD 10%  
-RB **Bijan Robinson** · 86 (43–140) rush yds · 3 rec, 19 (2–51) yds · TD 44%  
-WR **Drake London** · 4 rec, 58 (17–119) yds · TD 21%  
-TE **Kyle Pitts** · 3 rec, 27 (5–65) yds · TD 19%  
-WR **Jahan Dotson** · 2 rec, 25 (0–67) yds · TD 11%  
+QB **Michael Penix Jr.** · 199 (106–321) pass yds · 1 TD, 1 INT · 12 rush yds · TD 10%  
+RB **Bijan Robinson** · 86 (42–139) rush yds · 3 rec, 19 (2–51) yds · TD 44%  
+WR **Drake London** · 4 rec, 57 (17–119) yds · TD 21%  
+TE **Kyle Pitts** · 3 rec, 28 (5–65) yds · TD 19%  
+WR **Jahan Dotson** · 2 rec, 24 (0–68) yds · TD 11%  
 
 ## BAL @ HOU · Sun 11AM
 QB **C.J. Stroud** · 247 (142–381) pass yds · 2 TD, 1 INT · TD 12%  
@@ -106,12 +105,12 @@ WR **Tank Dell** · 3 rec, 33 (4–82) yds · TD 24%
 WR **Xavier Hutchinson** · 2 rec, 28 (2–72) yds · TD 26%  
 TE **Dalton Schultz** · 2 rec, 22 (1–57) yds · TD 19%  
 WR **Marvin Harrison Jr.** · 2 rec, 19 (0–58) yds · TD 20%  
-QB **Jacoby Brissett** · 212 (118–335) pass yds · 1 TD, 1 INT · 11 rush yds · TD 12%  
-RB **Derrick Henry** · 65 (27–112) rush yds · 2 rec, 8 (0–32) yds · TD 51%  
-WR **Zay Flowers** · 5 rec, 62 (20–125) yds · TD 27%  
+QB **Jacoby Brissett** · 211 (115–335) pass yds · 1 TD, 1 INT · 11 rush yds · TD 12%  
+RB **Derrick Henry** · 64 (26–111) rush yds · 2 rec, 8 (0–32) yds · TD 51%  
+WR **Zay Flowers** · 5 rec, 62 (20–124) yds · TD 28%  
 RB **Justice Hill** · 3 rec, 17 (1–47) yds · TD 20%  
-TE **Mark Andrews** · 3 rec, 27 (5–63) yds · TD 18%  
-WR **Rashod Bateman** · 2 rec, 25 (0–69) yds · TD 15%  
+TE **Mark Andrews** · 3 rec, 26 (5–64) yds · TD 18%  
+WR **Rashod Bateman** · 2 rec, 25 (0–68) yds · TD 15%  
 WR **Ja'Kobi Lane** · 2 rec, 18 (0–57) yds · TD 11%  
 
 ## NO @ CIN · Sun 11AM
@@ -121,14 +120,14 @@ RB **Chase Brown** · 53 (19–95) rush yds · 5 rec, 28 (7–64) yds · TD 49%
 WR **Tee Higgins** · 4 rec, 59 (18–119) yds · TD 45%  
 RB **Samaje Perine** · 29 (5–60) rush yds · 1 rec, 9 (0–33) yds · TD 34%  
 TE **Mike Gesicki** · 2 rec, 23 (1–59) yds · TD 24%  
-QB **Tyler Shough** · 236 (139–360) pass yds · 1 TD, 1 INT · 14 rush yds · TD 13%  
-WR **Chris Olave** · 5 rec, 61 (20–120) yds · TD 26%  
-RB **Travis Etienne** · 35 (9–69) rush yds · 2 rec, 11 (0–37) yds · TD 23%  
+QB **Tyler Shough** · 234 (138–359) pass yds · 1 TD, 1 INT · 14 rush yds · TD 12%  
+WR **Chris Olave** · 5 rec, 60 (20–120) yds · TD 26%  
+RB **Travis Etienne** · 36 (9–70) rush yds · 2 rec, 11 (0–37) yds · TD 22%  
 WR **Jordyn Tyson** · 4 rec, 34 (6–82) yds · TD 19%  
-RB **Alvin Kamara** · 2 rec, 13 (0–40) yds · TD 24%  
+RB **Alvin Kamara** · 2 rec, 13 (0–39) yds · TD 24%  
 RB **Audric Estime** · 24 (3–52) rush yds · TD 21%  
-WR **Devaughn Vele** · 3 rec, 29 (4–75) yds · TD 17%  
-TE **Juwan Johnson** · 2 rec, 19 (0–52) yds · TD 15%  
+WR **Devaughn Vele** · 3 rec, 29 (4–75) yds · TD 18%  
+TE **Juwan Johnson** · 2 rec, 19 (0–51) yds · TD 15%  
 
 ## NYG @ IND · Sun 11AM
 QB **Anthony Richardson** · 197 (107–313) pass yds · 1 TD, 1 INT · 16 rush yds · TD 17%  
@@ -136,13 +135,13 @@ RB **Jonathan Taylor** · 56 (22–99) rush yds · 3 rec, 23 (4–56) yds · TD 
 TE **Tyler Warren** · 5 rec, 43 (13–87) yds · TD 23%  
 WR **Quez Watkins** · 2 rec, 22 (0–62) yds · TD 12%  
 WR **Laquon Treadwell** · 1 rec, 15 (0–52) yds · TD 10%  
-QB **J.J. McCarthy** · 225 (127–350) pass yds · 1 TD, 1 INT · 19 rush yds · TD 18%  
-RB **Cam Skattebo** · 64 (28–109) rush yds · 2 rec, 12 (0–39) yds · TD 49%  
-WR **Malik Nabers** · 5 rec, 63 (22–125) yds · TD 33%  
-TE **Isaiah Likely** · 4 rec, 46 (14–92) yds · TD 33%  
-RB **Devin Singletary** · 26 (4–55) rush yds · TD 26%  
-WR **Malachi Fields** · 2 rec, 28 (0–73) yds · TD 15%  
-WR **Darnell Mooney** · 2 rec, 19 (0–58) yds · TD 15%  
+QB **J.J. McCarthy** · 227 (127–352) pass yds · 1 TD, 1 INT · 19 rush yds · TD 18%  
+RB **Cam Skattebo** · 65 (28–109) rush yds · 2 rec, 12 (0–39) yds · TD 49%  
+WR **Malik Nabers** · 5 rec, 63 (21–125) yds · TD 33%  
+TE **Isaiah Likely** · 4 rec, 47 (14–93) yds · TD 34%  
+RB **Devin Singletary** · 26 (4–55) rush yds · TD 25%  
+WR **Malachi Fields** · 2 rec, 28 (1–74) yds · TD 16%  
+WR **Darnell Mooney** · 2 rec, 19 (0–57) yds · TD 15%  
 
 ## NYJ @ MIA · Sun 11AM
 QB **Kyle McCord** · 173 (85–287) pass yds · 1 TD, 0 INT · 10 rush yds · TD 13%  
@@ -151,12 +150,12 @@ WR **Caleb Douglas** · 3 rec, 40 (8–93) yds · TD 22%
 WR **Malik Washington** · 3 rec, 25 (2–69) yds · TD 19%  
 TE **Greg Dulcich** · 2 rec, 20 (0–54) yds · TD 14%  
 WR **Chris Bell** · 2 rec, 14 (0–50) yds · TD 12%  
-QB **Geno Smith** · 214 (113–339) pass yds · 1 TD, 0 INT · TD 7%  
-RB **Breece Hall** · 50 (18–90) rush yds · 2 rec, 13 (0–41) yds · TD 36%  
+QB **Geno Smith** · 214 (115–337) pass yds · 1 TD, 0 INT · TD 7%  
+RB **Breece Hall** · 51 (18–91) rush yds · 2 rec, 13 (0–41) yds · TD 35%  
 RB **Braelon Allen** · 48 (17–87) rush yds · TD 30%  
-WR **Garrett Wilson** · 4 rec, 48 (13–103) yds · TD 28%  
-WR **Adonai Mitchell** · 2 rec, 31 (2–77) yds · TD 21%  
-WR **Omar Cooper** · 2 rec, 21 (0–62) yds · TD 16%  
+WR **Garrett Wilson** · 4 rec, 48 (12–104) yds · TD 28%  
+WR **Adonai Mitchell** · 2 rec, 31 (2–77) yds · TD 20%  
+WR **Omar Cooper** · 2 rec, 21 (0–62) yds · TD 17%  
 TE **Mason Taylor** · 2 rec, 17 (0–49) yds · TD 17%  
 
 ## TEN @ JAX · Sun 11AM
@@ -168,13 +167,13 @@ RB **Chris Rodriguez Jr.** · 28 (5–58) rush yds · TD 35%
 TE **Brenton Strange** · 3 rec, 32 (6–73) yds · TD 26%  
 WR **Josh Cameron** · 2 rec, 23 (0–64) yds · TD 19%  
 WR **Brian Thomas Jr.** · 2 rec, 21 (0–62) yds · TD 23%  
-QB **Cam Ward** · 219 (124–343) pass yds · 1 TD, 1 INT · 12 rush yds · TD 12%  
+QB **Cam Ward** · 220 (123–343) pass yds · 1 TD, 0 INT · 12 rush yds · TD 12%  
 RB **Tony Pollard** · 78 (34–132) rush yds · 2 rec, 14 (0–42) yds · TD 41%  
-WR **Carnell Tate** · 5 rec, 58 (18–117) yds · TD 24%  
-WR **Elic Ayomanor** · 3 rec, 31 (4–78) yds · TD 13%  
-WR **Chimere Dike** · 2 rec, 22 (1–63) yds · TD 13%  
-TE **Gunnar Helm** · 3 rec, 21 (2–53) yds · TD 11%  
+WR **Carnell Tate** · 5 rec, 58 (18–118) yds · TD 25%  
+WR **Elic Ayomanor** · 3 rec, 31 (4–77) yds · TD 13%  
+WR **Chimere Dike** · 2 rec, 22 (1–64) yds · TD 13%  
 WR **Calvin Ridley** · 2 rec, 20 (0–60) yds · TD 11%  
+TE **Gunnar Helm** · 3 rec, 20 (2–54) yds · TD 11%  
 
 ## NE @ LAC · Sun 2:05PM
 QB **Justin Herbert** · 198 (103–320) pass yds · 1 TD, 1 INT · 22 rush yds · TD 20%  
@@ -184,11 +183,11 @@ WR **Ladd McConkey** · 2 rec, 28 (1–73) yds · TD 19%
 WR **Tre Harris** · 2 rec, 25 (0–69) yds · TD 11%  
 WR **Quentin Johnston** · 2 rec, 21 (0–62) yds · TD 13%  
 TE **David Njoku** · 2 rec, 15 (0–45) yds · TD 12%  
-QB **Drake Maye** · 198 (104–321) pass yds · 1 TD, 1 INT · 22 rush yds · TD 19%  
-RB **Rhamondre Stevenson** · 48 (16–87) rush yds · 2 rec, 11 (0–38) yds · TD 27%  
-WR **A.J. Brown** · 3 rec, 36 (6–87) yds · TD 17%  
-RB **Corey Kiner** · 33 (8–66) rush yds · TD 17%  
-WR **Mack Hollins** · 3 rec, 29 (2–74) yds · TD 12%  
+QB **Drake Maye** · 197 (103–319) pass yds · 1 TD, 1 INT · 22 rush yds · TD 19%  
+RB **Rhamondre Stevenson** · 47 (16–86) rush yds · 2 rec, 11 (0–37) yds · TD 27%  
+WR **A.J. Brown** · 3 rec, 36 (6–87) yds · TD 16%  
+RB **Corey Kiner** · 34 (8–66) rush yds · TD 17%  
+WR **Mack Hollins** · 3 rec, 28 (2–73) yds · TD 13%  
 WR **DeMario Douglas** · 2 rec, 25 (0–69) yds · TD 14%  
 TE **Hunter Henry** · 2 rec, 21 (1–55) yds · TD 12%  
 
@@ -200,13 +199,13 @@ TE **George Kittle** · 4 rec, 35 (9–76) yds · TD 29%
 RB **Kaelon Black** · 29 (5–60) rush yds · TD 23%  
 WR **Deebo Samuel Sr.** · 2 rec, 22 (1–62) yds · TD 25%  
 WR **Keenan Allen** · 3 rec, 28 (3–73) yds · TD 15%  
-QB **Sam Darnold** · 226 (126–351) pass yds · 1 TD, 1 INT · TD 8%  
-WR **Jaxon Smith-Njigba** · 7 rec, 96 (40–171) yds · TD 44%  
-RB **Zach Charbonnet** · 52 (19–93) rush yds · 1 rec, 6 (0–29) yds · TD 35%  
-RB **Jadarian Price** · 37 (9–71) rush yds · 2 rec, 11 (0–37) yds · TD 29%  
+QB **Sam Darnold** · 224 (124–350) pass yds · 1 TD, 1 INT · TD 8%  
+WR **Jaxon Smith-Njigba** · 7 rec, 95 (39–170) yds · TD 44%  
+RB **Zach Charbonnet** · 52 (20–93) rush yds · 1 rec, 6 (0–28) yds · TD 34%  
+RB **Jadarian Price** · 37 (9–71) rush yds · 2 rec, 11 (0–38) yds · TD 29%  
 TE **AJ Barner** · 3 rec, 22 (2–56) yds · TD 23%  
-WR **Rashid Shaheed** · 2 rec, 21 (0–62) yds · TD 15%  
-WR **Cooper Kupp** · 2 rec, 23 (1–66) yds · TD 19%  
+WR **Rashid Shaheed** · 2 rec, 21 (0–61) yds · TD 15%  
+WR **Cooper Kupp** · 2 rec, 23 (0–65) yds · TD 18%  
 
 ## WAS @ ARI · Sun 2:25PM
 QB **Josh Johnson** · 232 (135–353) pass yds · 1 TD, 1 INT · TD 8%  
@@ -214,14 +213,14 @@ TE **Trey McBride** · 9 rec, 81 (37–139) yds · TD 38%
 RB **Tyler Allgeier** · 43 (14–82) rush yds · 2 rec, 10 (0–36) yds · TD 26%  
 RB **Bam Knight** · 30 (6–62) rush yds · 2 rec, 9 (0–33) yds · TD 18%  
 WR **Harrison Wallace III** · 3 rec, 35 (6–83) yds · TD 16%  
-QB **Jayden Daniels** · 221 (121–347) pass yds · 1 TD, 0 INT · 27 rush yds · TD 25%  
-RB **Jacory Croskey-Merritt** · 39 (11–74) rush yds · TD 39%  
-WR **Stefon Diggs** · 4 rec, 40 (9–92) yds · TD 31%  
-WR **Antonio Williams** · 3 rec, 39 (8–91) yds · TD 22%  
-RB **Austin Ekeler** · 23 (2–49) rush yds · 2 rec, 10 (0–36) yds · TD 21%  
-RB **Rachaad White** · 23 (2–50) rush yds · 1 rec, 8 (0–31) yds · TD 22%  
-TE **Chig Okonkwo** · 3 rec, 33 (7–74) yds · TD 20%  
-WR **Treylon Burks** · 2 rec, 23 (0–66) yds · TD 15%  
+QB **Jayden Daniels** · 221 (122–347) pass yds · 1 TD, 0 INT · 27 rush yds · TD 25%  
+RB **Jacory Croskey-Merritt** · 39 (11–74) rush yds · TD 38%  
+WR **Stefon Diggs** · 4 rec, 41 (9–92) yds · TD 31%  
+WR **Antonio Williams** · 3 rec, 39 (8–89) yds · TD 23%  
+RB **Austin Ekeler** · 23 (2–50) rush yds · 2 rec, 10 (0–35) yds · TD 21%  
+RB **Rachaad White** · 23 (3–50) rush yds · 1 rec, 8 (0–31) yds · TD 22%  
+TE **Chig Okonkwo** · 3 rec, 34 (7–74) yds · TD 20%  
+WR **Treylon Burks** · 2 rec, 23 (0–65) yds · TD 16%  
 
 ## LV @ CLE · Sun 6:20PM
 QB **Deshaun Watson** · 233 (130–365) pass yds · 1 TD, 0 INT · 26 rush yds · TD 26%  
@@ -231,13 +230,13 @@ WR **KC Concepcion** · 3 rec, 41 (8–92) yds · TD 25%
 RB **Dylan Sampson** · 3 rec, 20 (2–52) yds · TD 20%  
 WR **Denzel Boston** · 3 rec, 38 (7–90) yds · TD 22%  
 WR **Jerry Jeudy** · 2 rec, 24 (0–67) yds · TD 13%  
-QB **Fernando Mendoza** · 198 (107–312) pass yds · 1 TD, 0 INT · 16 rush yds · TD 15%  
+QB **Fernando Mendoza** · 197 (107–310) pass yds · 1 TD, 1 INT · 16 rush yds · TD 15%  
 RB **Ashton Jeanty** · 44 (14–82) rush yds · 4 rec, 26 (5–62) yds · TD 29%  
-TE **Brock Bowers** · 5 rec, 46 (14–93) yds · TD 31%  
-RB **Mike Washington Jr.** · 35 (9–69) rush yds · TD 15%  
-WR **Tre Tucker** · 3 rec, 31 (4–78) yds · TD 19%  
+TE **Brock Bowers** · 5 rec, 46 (14–92) yds · TD 32%  
+RB **Mike Washington Jr.** · 35 (8–68) rush yds · TD 16%  
+WR **Tre Tucker** · 3 rec, 31 (4–77) yds · TD 18%  
 TE **Michael Mayer** · 3 rec, 20 (2–53) yds · TD 13%  
-WR **Jack Bech** · 2 rec, 17 (0–56) yds · TD 13%  
+WR **Jack Bech** · 2 rec, 17 (0–57) yds · TD 13%  
 WR **Jalen Nailor** · 2 rec, 13 (0–48) yds · TD 11%  
 
 ## CAR @ TB · Mon 6:15PM
@@ -248,12 +247,12 @@ WR **Emeka Egbuka** · 3 rec, 33 (5–82) yds · TD 26%
 WR **Chris Godwin Jr.** · 3 rec, 26 (2–70) yds · TD 18%  
 TE **Cade Otton** · 3 rec, 22 (2–58) yds · TD 18%  
 WR **Ted Hurst III** · 2 rec, 20 (0–59) yds · TD 21%  
-QB **Bryce Young** · 228 (130–350) pass yds · 1 TD, 1 INT · TD 6%  
-RB **Chuba Hubbard** · 64 (27–111) rush yds · 2 rec, 14 (0–42) yds · TD 49%  
-WR **Tetairoa McMillan** · 4 rec, 51 (14–107) yds · TD 25%  
-WR **Jalen Coker** · 3 rec, 34 (6–82) yds · TD 19%  
-TE **Darren Waller** · 2 rec, 25 (3–61) yds · TD 17%  
-TE **Tommy Tremble** · 2 rec, 16 (0–46) yds · TD 13%  
+QB **Bryce Young** · 225 (127–349) pass yds · 1 TD, 1 INT · TD 6%  
+RB **Chuba Hubbard** · 64 (26–111) rush yds · 2 rec, 14 (0–42) yds · TD 49%  
+WR **Tetairoa McMillan** · 4 rec, 50 (14–106) yds · TD 25%  
+WR **Jalen Coker** · 3 rec, 34 (5–81) yds · TD 19%  
+TE **Darren Waller** · 2 rec, 25 (2–61) yds · TD 17%  
+TE **Tommy Tremble** · 2 rec, 16 (0–47) yds · TD 13%  
 WR **Xavier Legette** · 1 rec, 15 (0–52) yds · TD 10%  
 
 **Check & log your lines:** reply to this post, one per line, e.g. `Chase rec yds 84.5` or `Burrow pass yds 264.5 over`. The bot answers with Over/Under % in about a minute and grades them Tuesday.
