@@ -180,3 +180,9 @@ logged_at,season,week,player_id,player,team,stat,line,pick,p_over,p_under,median
 2026-11-25T16:48:47+00:00,2026,12,00-0034857,Josh Allen,BUF,rush_yds,39.5,,0.1694,0.8306,20,kcbuf_wk12,o2.01x/u1.73x
 2026-11-25T16:48:47+00:00,2026,12,00-0033873,Patrick Mahomes,KC,rush_yds,14.5,,0.3836,0.6163,10,kcbuf_wk12,o1.83x/u1.93x
 2026-11-25T16:48:47+00:00,2026,12,00-0035537,Ty Johnson,BUF,rush_yds,1.5,,0.6078,0.3922,5,kcbuf_wk12,o1.86x/u1.73x
+2026-11-26T14:39:52+00:00,2026,12,00-0039139,Jahmyr Gibbs,DET,tds,0.5,over,0.6804,0.3196,1,entry_wk12_1,
+2026-11-26T14:39:52+00:00,2026,12,00-0033077,Dak Prescott,DAL,pass_yds,229.5,over,0.6462,0.3538,264,entry_wk12_1,
+2026-11-26T14:39:52+00:00,2026,12,00-0039918,Caleb Williams,CHI,rush_yds,39.5,under,0.0714,0.9286,13,entry_wk12_1,
+2026-11-26T14:39:52+00:00,2026,12,00-0036997,Javonte Williams,DAL,tds,0.5,over,0.6015,0.3986,1,entry_wk12_1,
+2026-11-26T14:39:52+00:00,2026,12,00-0033873,Patrick Mahomes,KC,pass_yds,199.5,over,0.6155,0.3846,225,entry_wk12_1,
+2026-11-26T14:39:52+00:00,2026,12,00-0037248,James Cook,BUF,rush_yds,59.5,over,0.7538,0.2462,83,entry_wk12_1,
