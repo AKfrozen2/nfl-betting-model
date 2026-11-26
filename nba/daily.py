@@ -115,7 +115,7 @@ def main(day=None, replay=False):
     for s in SHOW + ["pr", "pa", "ra"]:                          # saved so tomorrow's grading can check ranges/medians
         q10, q50, q90 = m.quantiles(pr[f"mu_{s}"], s)
         pr[f"q10_{s}"], pr[f"q50_{s}"], pr[f"q90_{s}"] = q10, q50, q90
-    keep = ["game_id", "pid", "name", "team", "opp", "pos", "status", "proj_min"] + [f"mu_{s}" for s in STATS + list(COMBOS)] \
+    keep = ["game_id", "pid", "name", "team", "opp", "pos", "status", "rest", "opp_rest", "proj_min"] + [f"mu_{s}" for s in STATS + list(COMBOS)] \
         + [c for c in pr.columns if c[:4] in ("q10_", "q50_", "q90_")]
     pr[keep].round(2).to_csv(f"data/nba/{day}_projections.csv", index=False)
     write_report(m, pr, games, day, inj is not None)
@@ -133,7 +133,7 @@ def write_report(m, pr, games, day, have_inj):
         lo, mid, hi = (x[0] for x in m.quantiles([getattr(r, f"mu_{s}")], s, qs=(0.1, 0.5, 0.9)))
         return f"{mid:.0f} ({lo:.0f}–{hi:.0f})"
     md = [f"# NBA {day:%a %b %-d} projections",
-          f"_Median (80% range) · minutes projected from recent games · {'injuries applied (ESPN)' if have_inj else '⚠️ injury list unavailable, check before using'} · (DTD) = day-to-day_", ""]
+          f"_Median (80% range) · minutes projected from recent games · {'injuries applied (ESPN)' if have_inj else '⚠️ injury list unavailable, check before using'} · (DTD) = day-to-day · 😴 B2B = 2nd night of a back-to-back (starters trimmed, bench bumped)_", ""]
     yday = open("reports/nba_yesterday.md").read().strip() if os.path.exists("reports/nba_yesterday.md") else ""
     if yday: md += ["## Last night", yday, ""]
     md.append("## Top plays at a glance")
@@ -142,8 +142,9 @@ def write_report(m, pr, games, day, have_inj):
         md.append(f"**{lab}:** " + " · ".join(f"{r.name} {med(r, s):.0f}" for r in t.itertuples()))
     md.append("")
     for g in games.sort_values("t").itertuples():
-        md.append(f"## {g.away} @ {g.home} · {g.t:%-I:%M%p} MT".replace(":00", ""))
         gp = pr[pr.game_id == g.game_id]
+        tired = [t for t in (g.away, g.home) if "rest" in gp and (gp[gp.team == t].rest == 1).any()]
+        md.append(f"## {g.away} @ {g.home} · {g.t:%-I:%M%p} MT".replace(":00", "") + (f" · 😴 B2B: {', '.join(tired)}" if tired else ""))
         for team in (g.away, g.home):
             tp = gp[gp.team == team].sort_values("mu_pra", ascending=False)
             tp = tp[tp.proj_min >= 18]

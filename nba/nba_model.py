@@ -22,6 +22,15 @@ CAL = {"points": 1.04, "rebounds": 1.01, "assists": 1.05, "threes": 1.08, "pra":
        "ra": 1.02, "steals": 1.08, "blocks": 1.0, "stocks": 1.035, "turnovers": 1.025}
 
 
+# Back-to-backs (2nd night), measured vs. the model's own projections 2022-23 -> 2026-27 and checked on held-out
+# seasons: coaches trim starters' minutes and the bench picks them up; tired legs cost rebounds most.
+# Factors are relative to the same player on normal rest. Tier = the player's usual minutes.
+B2B = {"bench":   {"minutes": 1.020, "points": 1.024, "rebounds": 1.009, "assists": 1.033},   # < 22 min
+       "rotation": {"minutes": 0.990, "points": 0.993, "rebounds": 0.974, "assists": 0.980},  # 22-30
+       "starter": {"minutes": 0.975, "points": 0.983, "rebounds": 0.964, "assists": 0.975}}   # 30+
+OPP_B2B = {"points": 1.010, "rebounds": 1.007, "assists": 1.015}                            # opponent on 2nd night
+
+
 def current_season(today=None):
     t = pd.Timestamp(today or pd.Timestamp.now())
     return t.year + 1 if t.month >= 8 else t.year          # 2026-27 season is labeled 2027
@@ -87,6 +96,9 @@ class NBA:
         t["reb_allowed_pp"] = t.d_reb_allowed / t.d_opp_poss
         t["ast_allowed_pp"] = t.d_ast_allowed / t.d_opp_poss
         t["thr_allowed_pp"] = t.d_threes_allowed / t.d_opp_poss
+        # days since the team's previous game (1 = second night of a back-to-back); season breaks -> NaN
+        rest = t.groupby("team").game_date.diff().dt.days
+        t["rest"] = rest.where(rest <= 10)
         self.team_hist = t
 
     def add_upcoming(self, games):
@@ -133,11 +145,13 @@ class NBA:
                   "team", ["reb", "ast", "thr"], self.c["HL_TEAM"])
         tt["pts_pp"] = tt.d_team_score / tt.d_poss
         tt["reb_pp"], tt["ast_pp"], tt["thr_pp"] = tr.reb / tt.d_poss, tr.ast / tt.d_poss, tr.thr / tt.d_poss
-        p = p.merge(th[["game_id", "team", "opp", "team_home_away", "pace"]], on=["game_id", "team"], how="left")
+        p = p.merge(self.team_hist[["game_id", "team", "opp", "team_home_away", "pace", "rest"]], on=["game_id", "team"], how="left")
         p = p.merge(tt[["game_id", "team", "pts_pp", "reb_pp", "ast_pp", "thr_pp"]], on=["game_id", "team"], how="left")
         o = th.rename(columns={"team": "opp2", "pace": "opp_pace", "drtg": "opp_drtg", "reb_allowed_pp": "opp_reb_pp",
                                "ast_allowed_pp": "opp_ast_pp", "thr_allowed_pp": "opp_thr_pp"})[
             ["game_id", "opp2", "opp_pace", "opp_drtg", "opp_reb_pp", "opp_ast_pp", "opp_thr_pp"]]
+        o = o.merge(self.team_hist[["game_id", "team", "rest"]].rename(columns={"team": "opp2", "rest": "opp_rest"}),
+                    on=["game_id", "opp2"], how="left")
         p = p.merge(o, left_on=["game_id", "opp"], right_on=["game_id", "opp2"], how="left").drop(columns="opp2")
         return p
 
@@ -196,6 +210,17 @@ class NBA:
                 pool = f.groupby(["game_id", "team"])[f"mu_{s}"].transform("sum")
                 fac = np.clip(f[f"team_mu_{s}"] / pool, 0.85, 1.25) ** self.c["ANCHOR"]
                 f[f"mu_{s}"] = f[f"mu_{s}"] * fac.fillna(1.0)
+        # rest: second night of a back-to-back (for this team, and for the opponent)
+        if self.c.get("REST", True) and "rest" in f:
+            tier = np.where(f.exp_min >= 30, "starter", np.where(f.exp_min >= 22, "rotation", "bench"))
+            b2b = (f.rest == 1).to_numpy()
+            ob2b = (f.opp_rest == 1).to_numpy() if "opp_rest" in f else np.zeros(len(f), bool)
+            for s in STATS:
+                key = s if s in B2B["starter"] else "minutes"        # threes/steals/blocks/TO follow minutes
+                fac = np.array([B2B[t][key] for t in tier])
+                f[f"mu_{s}"] = f[f"mu_{s}"] * np.where(b2b, fac, 1.0) * np.where(ob2b, OPP_B2B.get(s, 1.0), 1.0)
+            f["proj_min"] = f.proj_min * np.where(b2b, [B2B[t]["minutes"] for t in tier], 1.0)
+            f["b2b"] = b2b
         for c, parts in COMBOS.items():
             f[f"mu_{c}"] = sum(f[f"mu_{s}"] for s in parts)
         return f
