@@ -76,9 +76,6 @@ def main():
     open("reports/props_this_week.md", "w").write("\n".join(md))
     print("\n".join(md[:30]))
 
-if __name__ == "__main__":
-    main()
-
 
 def _news_alert(season, week, news):
     """Write /tmp/news_alert.md only when ESPN shows players out that we haven't alerted on yet this week."""
@@ -96,3 +93,7 @@ def _news_alert(season, week, news):
         f"# 📰 Injury/news update · {now:%a %-I:%M%p} MT\n\n## Now out of the projections\n"
         + "\n".join(f"- {x}" for x in new)
         + "\n\n_Projections refreshed: teammates pick up the share. Lines you log now are priced on the new numbers._\n")
+
+
+if __name__ == "__main__":
+    main()
