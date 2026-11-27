@@ -66,7 +66,9 @@ jobs:
                     python line_moves.py ;;
             report) python report.py ;;
             *)      python snapshot.py close
-                    python line_moves.py || echo "::warning::line moves page failed" ;;
+                    python line_moves.py || echo "::warning::line moves page failed"
+                    # inactives come out ~90 min before kickoff: refresh props with live ESPN news
+                    python props_report.py || echo "::warning::props news refresh failed" ;;
           esac
 
       - name: Commit results
@@ -137,3 +139,13 @@ jobs:
         run: |
           python3 results_discord.py nfl && [ -f /tmp/nfl_results.md ] || exit 0
           python3 discord_post.py /tmp/nfl_results.md || echo "::warning::Discord results post failed"
+
+      - name: Send injury/news alert to Discord
+        # pre-kickoff refreshes only (the props post already lists news in its own section)
+        if: steps.mode.outputs.mode == 'close' || (steps.mode.outputs.mode == 'gate' && steps.gate.outputs.run == 'true')
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          DISCORD_KIND: props
+        run: |
+          [ -f /tmp/news_alert.md ] || { echo "no new news"; exit 0; }
+          python3 discord_post.py /tmp/news_alert.md || echo "::warning::news alert post failed"

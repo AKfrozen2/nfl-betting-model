@@ -53,6 +53,10 @@ def main():
     now = pd.Timestamp.now(tz="America/Denver")
     md = [f"# NFL Week {m.week} player projections",
           f"_Updated {now:%a %-I:%M%p} MT · median (80% range) · TD = chance of any rush/rec TD · (Q) = questionable_", ""]
+    news = getattr(m, "news", None) or []
+    if news:
+        md += ["## 📰 News applied (ESPN)", "_Removed from projections; teammates' shares adjusted._"] + [f"- {x}" for x in news] + [""]
+    _news_alert(m.season, m.week, news)
     md += ["## Top plays at a glance"]
     for stat, lab in [("rec_yds", "Receiving yds"), ("rush_yds", "Rushing yds"), ("anytime_td", "Anytime TD")]:
         t = p[p.pos != "QB"].sort_values(stat, ascending=False).head(5)
@@ -74,3 +78,21 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+def _news_alert(season, week, news):
+    """Write /tmp/news_alert.md only when ESPN shows players out that we haven't alerted on yet this week."""
+    import json, os
+    path = "data/props/news_seen.json"
+    seen = json.load(open(path)) if os.path.exists(path) else {}
+    key = f"{season}_wk{week:02d}"
+    new = [x for x in news if x not in seen.get(key, [])]
+    if not new:
+        return
+    seen[key] = seen.get(key, []) + new
+    json.dump(seen, open(path, "w"), indent=1)
+    now = pd.Timestamp.now(tz="America/Denver")
+    open("/tmp/news_alert.md", "w").write(
+        f"# 📰 Injury/news update · {now:%a %-I:%M%p} MT\n\n## Now out of the projections\n"
+        + "\n".join(f"- {x}" for x in new)
+        + "\n\n_Projections refreshed: teammates pick up the share. Lines you log now are priced on the new numbers._\n")

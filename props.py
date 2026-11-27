@@ -274,6 +274,19 @@ def _project_week(self, week=None, n=None):
     except FileNotFoundError:
         pass
     q_ids = set(injw[injw.report_status == "Questionable"].gsis_id)
+    # live news from ESPN (game-day statuses, inactives, cuts) - nflverse can lag a day or more
+    self.news = []
+    if self.c.get("ESPN_NEWS", True):
+        try:
+            import espn_nfl
+            pool_ids = set(self.pg_raw[(self.pg_raw.season == season) & (self.pg_raw.week >= week - 6)].player_id)
+            nw = espn_nfl.news(rw, list(games.team.unique()), ids=pool_ids)
+            if nw["ok"]:
+                out_ids |= set(nw["out"]); act_ids -= set(nw["out"]); q_ids |= nw["quest"]
+                active = active[~active.player_id.isin(out_ids)]
+                self.news = nw["lines"]
+        except Exception as e:
+            print("ESPN news step failed (continuing with nflverse only):", e)
     # pool: played in the last 4 weeks, OR played this season and has been on the injury report since (returning from injury)
     this = self.pg_raw[self.pg_raw.season == season]
     hurt_recent = set(self.inj[(self.inj.season == season) & (self.inj.week.between(week - 6, week - 1))
