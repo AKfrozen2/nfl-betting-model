@@ -144,7 +144,7 @@ jobs:
         # pre-kickoff refreshes only (the props post already lists news in its own section)
         if: steps.mode.outputs.mode == 'close' || (steps.mode.outputs.mode == 'gate' && steps.gate.outputs.run == 'true')
         env:
-          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL_NFL_NEWS || secrets.DISCORD_WEBHOOK_URL }}
           DISCORD_KIND: props
         run: |
           [ -f /tmp/news_alert.md ] || { echo "no new news"; exit 0; }

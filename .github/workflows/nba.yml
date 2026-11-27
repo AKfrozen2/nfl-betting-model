@@ -30,6 +30,8 @@ jobs:
         run: pip install -q -r requirements.txt -r nba/requirements.txt
       - name: Grade previous nights, then project today's games
         run: |
+          cp data/nba/proj_posted.txt /tmp/proj_posted_before 2>/dev/null || true
+          TZ=America/Denver date +%F > data/nba/proj_posted.txt
           python nba/grade.py || echo "::warning::grading failed"
           python nba/daily.py ${{ inputs.date }}
       - name: Post results to Discord (once per day)
@@ -75,9 +77,18 @@ jobs:
             for n in $(gh issue list --label nba --state open --json number -q '.[].number'); do gh issue close "$n" --reason completed; done
             gh issue create --title "$title" --body-file /tmp/body.md --label nba --assignee "${{ github.repository_owner }}"
           fi
-      - name: Post to Discord
+      - name: Post projections to Discord (first run of the day)
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL_NBA || secrets.DISCORD_WEBHOOK_URL }}
         run: |
           grep -q "no games" reports/nba_today.md && exit 0
+          today=$(TZ=America/Denver date +%F)
+          [ "$(cat /tmp/proj_posted_before 2>/dev/null)" = "$today" ] && { echo "projections already posted today; later runs post news only"; exit 0; }
           python3 discord_post.py reports/nba_today.md || echo "::warning::Discord post failed"
+      - name: Post injury news to Discord
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL_NBA_NEWS || secrets.DISCORD_WEBHOOK_URL_NBA || secrets.DISCORD_WEBHOOK_URL }}
+          DISCORD_KIND: nba
+        run: |
+          [ -f /tmp/nba_news.md ] || { echo "no new injury news"; exit 0; }
+          python3 discord_post.py /tmp/nba_news.md || echo "::warning::news post failed"

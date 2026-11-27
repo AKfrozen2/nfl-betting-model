@@ -48,6 +48,30 @@ def todays_games(m, day, replay=False):
     return g.rename(columns={"home_abbreviation": "home", "away_abbreviation": "away"})[["game_id", "game_date", "t", "home", "away"]]
 
 
+NEWS = []   # (kind, line) for rotation players ruled out / day-to-day, filled by player_pool
+
+
+def news_alert(day):
+    """Write /tmp/nba_news.md only for injury news not already alerted today (runs can repeat through the day)."""
+    path = "data/nba/news_seen.json"
+    seen = json.load(open(path)) if os.path.exists(path) else {}
+    key = str(day)
+    seen = {k: v for k, v in seen.items() if k >= str(pd.Timestamp(day) - pd.Timedelta(days=3))[:10]}
+    new = [(k, x) for k, x in NEWS if f"{k}|{x}" not in seen.get(key, [])]
+    if not new:
+        print("no new injury news"); return
+    seen[key] = seen.get(key, []) + [f"{k}|{x}" for k, x in new]
+    json.dump(seen, open(path, "w"), indent=1)
+    now = pd.Timestamp.now(tz=MT)
+    first = len(seen[key]) == len(new)
+    md = [f"# 🏀 {'Injury report' if first else 'Injury update'} · {now:%a %-I:%M%p} MT", ""]
+    outs = [x for k, x in new if k == "out"]; dtd = [x for k, x in new if k == "dtd"]
+    if outs: md += ["## Out (removed from projections)"] + [f"- {x}" for x in outs] + [""]
+    if dtd: md += ["## Day-to-day (still projected, check before tip)"] + [f"- {x}" for x in dtd] + [""]
+    md.append("_Projections refreshed: teammates pick up the minutes. Lines you log now are priced on the new numbers._")
+    open("/tmp/nba_news.md", "w").write("\n".join(md) + "\n")
+
+
 def player_pool(m, games, inj):
     """Players who've played for each team recently, minus those ruled Out."""
     pb = m.pb[m.pb.season == m.season].sort_values("game_date")
@@ -64,7 +88,12 @@ def player_pool(m, games, inj):
             recent = tp[tp.pid.isin(keep)].drop_duplicates("pid", keep="last")
             for r in recent.itertuples():
                 status = (inj or {}).get(str(r.pid), "")
-                if status.lower() in ("out", "suspension", "suspended"): continue
+                mpg = season_min.get(r.pid, 0)
+                if status.lower() in ("out", "suspension", "suspended"):
+                    NEWS.append(("out", f"{r.name} ({team}) — {status} · {mpg:.0f} min/g"))
+                    continue
+                if status and mpg >= 15:
+                    NEWS.append(("dtd", f"{r.name} ({team}) — {status} · {mpg:.0f} min/g"))
                 rows.append(dict(game_id=g.game_id, game_date=pd.Timestamp(g.game_date), season=m.season, pid=r.pid, name=r.name,
                                  team=team, pos=r.pos, status=status, tip=g.t,
                                  p_play=min(games_played.get(r.pid, 0) / max(len(last), 1), 1.0) if r.pid in games_played else 0.8))
@@ -90,6 +119,8 @@ def main(day=None, replay=False):
         inj = espn_injuries()
     m.add_upcoming(games)
     pool = player_pool(m, games, inj)
+    if not replay and inj is not None:
+        news_alert(day)
     q = pool.drop(columns=["status", "tip", "p_play"]).assign(starter=np.nan, minutes=np.nan)
     f = m.features(q)
     hist = f[f.minutes.notna() & f.exp_min.notna() & (f.m_one >= 3)]
