@@ -1,5 +1,5 @@
 # Line moves: Week 12
-_Updated Thu 1:37PM MT · picks lines from Tue 12:14PM → latest snapshot (closing line once a game kicks off)_
+_Updated Thu 5:26PM MT · picks lines from Tue 12:14PM → latest snapshot (closing line once a game kicks off)_
 
 ## Your bets vs. the market
 **GB @ LA: Over 44.5 (+100)** → now 43.5 (-110) · closed  
@@ -21,11 +21,11 @@ _Updated Thu 1:37PM MT · picks lines from Tue 12:14PM → latest snapshot (clos
 _Home spread · total. ⚡ = moved 1.5+ points, often injury or QB news_
 
 ⚡ **NE @ LAC** Sun 2:05PM · LAC -1 → +2 · O/U 35.5  
-⚡ **DEN @ PIT** Fri 1PM · PIT +2.5 → +4.5 · O/U 38 → 37  
+⚡ **DEN @ PIT** Fri 1PM · PIT +2.5 → +5 · O/U 38 → 37  
 ⚡ **TEN @ JAX** Sun 11AM · JAX -14.5 · O/U 47.5 → 49.5  
 ⚡ **SEA @ SF** Sun 2:25PM · SF -3 · O/U 45.5 → 43.5  
 ⚡ **CHI @ DET** Thu 11AM · closed · DET +2.5 → +1 · O/U 55.5 → 56  
-⚡ **PHI @ DAL** Thu 2:30PM · DAL -9 → -8.5 · O/U 48 → 49.5  
+⚡ **PHI @ DAL** Thu 2:30PM · closed · DAL -9 → -8.5 · O/U 48 → 49.5  
 ⚡ **KC @ BUF** Thu 6:20PM · BUF -2.5 → -3 · O/U 47.5 → 46  
 ⚡ **NYJ @ MIA** Sun 11AM · MIA +3.5 → +5 · O/U 41 → 40  
 **ATL @ MIN** Sun 11AM · MIN -7 · O/U 42.5 → 41.5  
