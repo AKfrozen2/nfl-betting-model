@@ -43,6 +43,11 @@ def early():
     snap = snap.merge(match_games(snap, model.sched), on="event_id")
     snap = snap[snap.week == snap.week.min()]               # current NFL week only (later weeks would use stale ratings)
     rows, proj, game_dist = [], [], {}
+    try:
+        import weather
+        wx = weather.game_weather(model.sched[model.sched.game_id.isin(snap.game_id.unique())])
+    except Exception as e:
+        print("weather step failed (continuing without):", e); wx = {}
     for (eid, gid), L in snap.groupby(["event_id","game_id"]):
         row = model.games[model.games.game_id == gid].copy()
         hs = L[(L.mkt == "spreads") & (L.side == "home")].point.median()
@@ -51,13 +56,16 @@ def early():
         row["spread_line"], row["total_line"] = -hs, ov          # price against today's consensus, not nflverse's
         if row[model.mm.X + model.tm.X].isna().any(axis=None): continue
         M, T, pm, pt = model.draws(row)
+        w = wx.get(gid) or {}
+        if w.get("total_adj"):                                    # market under-reacts to 10-19 mph wind
+            T, pt = T + w["total_adj"], pt + w["total_adj"]
         r0 = L.iloc[0]
         mv, mc = np.unique(M, return_counts=True); tv, tc = np.unique(T, return_counts=True)
         game_dist[gid] = dict(home=r0.home_team, away=r0.away_team, kickoff=str(r0.commence_time),
                               margin=[mv.astype(int).tolist(), mc.tolist()], total=[tv.astype(int).tolist(), tc.tolist()])
         proj.append(dict(game=f"{r0.away_team} @ {r0.home_team}", kickoff=r0.commence_time, cons_spread_home=hs,
                          model_spread_home=round(-pm, 1), cons_total=ov, model_total=round(pt, 1),
-                         p_home_win=round(side_probs(M, T, "h2h", "home", None)[0], 3)))
+                         p_home_win=round(side_probs(M, T, "h2h", "home", None)[0], 3), weather=w.get("label", "")))
         for (mkt, side), S in L.groupby(["mkt","side"]):
             best = None
             if S.book.isin(EXCLUDE_BOOKS).all(): continue
@@ -136,7 +144,8 @@ def write_week_md(picks, proj, season, week):
         notes = [x for x in (sl, tl) if x != "agrees"]
         md.append(f"**{r.game}** {mt(r.kickoff)}  \n"
                   f"**{win} {pw:.0%}** · {away} {as_:.0f}–{hs:.0f} {home} · {home} {half(r.cons_spread_home):+g} · O/U {half(r.cons_total):g}"
-                  + (f" · _{', '.join(notes)}_" if notes else "") + "\n")
+                  + (f" · _{', '.join(notes)}_" if notes else "")
+                  + (f"  \n{r.weather}" if isinstance(getattr(r, "weather", ""), str) and r.weather else "") + "\n")
     open("reports/this_week.md", "w").write("\n".join(md)); print("wrote reports/this_week.md")
 
 

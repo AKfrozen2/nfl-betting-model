@@ -178,8 +178,11 @@ class Props:
         mp = self.vp.predict(trow[self.VX_P].to_frame().T.astype(float))[0]
         mr = self.vr.predict(trow[self.VX_R].to_frame().T.astype(float))[0]
         i = rng.integers(len(self.vresid), size=n)
-        A = np.clip(np.round(mp + self.vresid[i, 0]), 12, None)          # team pass attempts
-        R = np.clip(np.round(mr + self.vresid[i, 1]), 8, None)           # team carries
+        # weather (see weather.py): wind trims attempts, completion rate and yards per catch; strong wind adds carries
+        wx = lambda k: float(trow[k]) if k in trow and pd.notna(trow[k]) else 1.0
+        w_att, w_cmp, w_ypc, w_car = wx("wx_att"), wx("wx_cmp"), wx("wx_ypc"), wx("wx_car")
+        A = np.clip(np.round((mp + self.vresid[i, 0]) * w_att), 12, None)          # team pass attempts
+        R = np.clip(np.round((mr + self.vresid[i, 1]) * w_car), 8, None)           # team carries
         TT = np.round(A * np.clip(trow.e_tpa if pd.notna(trow.e_tpa) else .95, .85, 1.0))
 
         P = players.copy()
@@ -214,8 +217,8 @@ class Props:
         team_rec_yds = np.zeros(n); team_rec_td = np.zeros(n)
         for r in P.itertuples():
             tg = rng.binomial(TT.astype(int), min(r.ts, 1.0))
-            rec = rng.binomial(tg, float(np.clip(r.catch, .2, .95)))
-            ypr = r.ypt / r.catch * adj_pass * adj_qb
+            rec = rng.binomial(tg, float(np.clip(r.catch * w_cmp, .2, .95)))
+            ypr = r.ypt / r.catch * adj_pass * adj_qb * w_ypc
             k = (ypr / self.sd_catch.get(r.position, 9)) ** 2                # gamma shape per catch
             ry = np.where(rec > 0, rng.gamma(np.maximum(rec * k, 1e-9), ypr / k), 0.0)
             car = rng.binomial(R.astype(int), min(r.cs, 1.0))
@@ -229,7 +232,7 @@ class Props:
                                     tds=rtd + utd)
         if starter is not None:
             s = starter.iloc[0]
-            comp = rng.binomial(A.astype(int), float(np.clip(s.qb_comp, .5, .75)))
+            comp = rng.binomial(A.astype(int), float(np.clip(s.qb_comp * w_cmp, .45, .75)))
             # passing yards/TDs are the team's receiving totals (keeps QB and receivers consistent)
             cov = max(P.ts.sum(), 1e-6)
             o = out.setdefault(s.player_id, {})
@@ -315,9 +318,21 @@ def _project_week(self, week=None, n=None):
     feats = feats[feats["query"] == True]
     self.fit_volume(season + 1)
     rng = np.random.default_rng(self.c["SEED"])
+    self.wx = {}
+    if self.c.get("WEATHER", True):
+        try:
+            import weather
+            self.wx = weather.game_weather(self.sched[self.sched.game_id.isin(games.game_id)])
+        except Exception as e:
+            print("weather step failed (continuing without):", e)
     sims, rows = {}, []
     for t in games.itertuples():
-        trow = games.loc[t.Index]
+        trow = games.loc[t.Index].copy()
+        w = self.wx.get(t.game_id)
+        if w:
+            trow["wx_att"], trow["wx_cmp"], trow["wx_ypc"], trow["wx_car"] = w["att"], w["cmp"], w["ypc"], w["car"]
+            if pd.notna(trow.imp_total):
+                trow["imp_total"] = trow.imp_total + w["total_adj"] / 2     # market under-reacts to 10-19 mph wind
         P = feats[(feats.team == t.team) & feats.tgt_share.notna()]
         if P.empty: continue
         res = self.simulate_team(P, trow, rng, n)
@@ -327,7 +342,8 @@ def _project_week(self, week=None, n=None):
             row = dict(player_id=r.player_id, player=r.name, pos=r.position, team=t.team, opp=t.opp,
                        game_id=t.game_id, gametime=t.gametime,
                        game=f"{t.opp} @ {t.team}" if t.is_home else f"{t.team} @ {t.opp}",
-                       kickoff=t.gameday, questionable=r.player_id in q_ids)
+                       kickoff=t.gameday, questionable=r.player_id in q_ids,
+                       weather=(self.wx.get(t.game_id) or {}).get("label", ""))
             for k, v in s.items():
                 row[k] = v.mean() if k == "anytime_td" else np.median(v)
                 if k != "anytime_td":

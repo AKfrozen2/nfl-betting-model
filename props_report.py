@@ -67,6 +67,9 @@ def main():
     md.append("")
     for game, g in show.sort_values(["order", "game"]).groupby("game", sort=False):
         md.append(f"## {game} · {g.kick.iloc[0]}")
+        wl = g.weather.iloc[0] if "weather" in g and isinstance(g.weather.iloc[0], str) else ""
+        if wl:
+            md.append(f"_{wl}_  ")
         for team, tg in g.groupby("team", sort=False):
             tg = tg.assign(_q=(tg.pos != "QB")).sort_values(["_q", "rush_rec_yds"], ascending=[True, False])
             md += [line(r) + "  " for _, r in tg.iterrows()]
