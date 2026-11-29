@@ -497,3 +497,4 @@ logged_at,season,week,player_id,player,team,stat,line,pick,p_over,p_under,median
 2026-11-28T20:30:15+00:00,2026,12,00-0033699,Austin Ekeler,WAS,rush_yds,19.5,,0.5603,0.4397,22,sun2_wk12,o1.67x/u2.05x
 2026-11-28T20:30:15+00:00,2026,12,00-0026300,Josh Johnson,ARI,rush_yds,13.5,,0.2995,0.7005,7,sun2_wk12,o1.79x/u1.79x
 2026-11-28T20:30:15+00:00,2026,12,00-0037256,Rachaad White,WAS,rush_yds,9.5,,0.7927,0.2072,23,sun2_wk12,o1.86x/u1.88x
+2026-11-29T17:32:52+00:00,2026,12,00-0036900,Ja'Marr Chase,CIN,tds,0.5,over,0.5138,0.4862,1,entry_wk12_2,1.67x
