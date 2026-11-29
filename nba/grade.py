@@ -113,7 +113,10 @@ def main(today=None):
             lines = [f"{'➖' if r.result == 'push' else ('✅' if r.result == r.model_side else '❌')} {r.player} {LAB.get(r.stat, r.stat)} "
                      f"{r.line:g}: model {r.model_side} {r.conf:.0%} → {r.actual:g}" for r in y.itertuples()]
             md += ["", head, *[l + "  " for l in lines]]
-            yday_md = [head]
+            # only the most recent slate belongs in "Last night"; older results stay in the cumulative report
+            yday = (pd.Timestamp.now(tz="America/Denver") - pd.Timedelta(days=1)).date()
+            if pd.Timestamp(last).date() >= yday:
+                yday_md = [head]
     open("reports/nba_grading.md", "w").write("\n".join(md) + "\n")
     open("reports/nba_yesterday.md", "w").write("\n".join(yday_md) + ("\n" if yday_md else ""))
     print("\n".join(md))
