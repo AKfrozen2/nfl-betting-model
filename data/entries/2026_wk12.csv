@@ -1,3 +1,5 @@
 entry_id,logged,season,week,type,legs,multiplier,stake,to_win,model_p_all,model_ev,leg_ids
 entry_wk12_1,2026-11-26T14:39Z,2026,12,power,6,6.64,10,66.4,0.1139,-0.243,see prop_lines comment_id=entry_wk12_1
 entry_wk12_2,2026-11-29T17:35Z,2026,12,single,1,1.67,,,0.51,-0.148,Ja'Marr Chase anytime TD yes (comment_id=entry_wk12_2)
+entry_wk12_3,2026-11-29T17:48Z,2026,12,single,1,,,,0.53,,TEN@JAX under 47.5 (multiplier not given)
+entry_wk12_4,2026-11-29T17:48Z,2026,12,single,1,1.7,,,0.55,-0.065,Bucky Irving anytime TD yes (comment_id=entry_wk12_3)
