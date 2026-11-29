@@ -4,11 +4,11 @@ _Targets: over median ≈ 50%, inside 80% range ≈ 80%._
 
 | stat   |   players | over_median   | inside_80   |   avg_miss |
 |:-------|----------:|:--------------|:------------|-----------:|
-| PTS    |       333 | 41%           | 86%         |        4.6 |
-| REB    |       333 | 51%           | 87%         |        2   |
-| AST    |       333 | 43%           | 89%         |        1.5 |
-| 3PM    |       333 | 43%           | 96%         |        0.9 |
-| PRA    |       333 | 44%           | 84%         |        6   |
+| PTS    |       398 | 43%           | 84%         |        4.8 |
+| REB    |       398 | 49%           | 87%         |        2   |
+| AST    |       398 | 46%           | 89%         |        1.5 |
+| 3PM    |       398 | 46%           | 95%         |        1   |
+| PRA    |       398 | 45%           | 83%         |        6.2 |
 
 ### Your logged lines (model's side)
 _39 graded · 1 void (didn't play) · pushes excluded · units = 1 unit on the model's side at your multipliers_
