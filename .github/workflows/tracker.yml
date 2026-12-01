@@ -132,13 +132,21 @@ jobs:
           python3 discord_post.py "$f" || echo "::warning::Discord post failed"
 
       - name: Send results to Discord
-        if: steps.mode.outputs.mode == 'report'
+        # Tuesday's picks run grades last week (report.py), so it posts results too; a fingerprint of the results
+        # keeps it to one post per new set of results (re-runs and the report mode don't double-post)
+        if: steps.mode.outputs.mode == 'report' || steps.mode.outputs.mode == 'early'
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL_NFL_RESULTS || secrets.DISCORD_WEBHOOK_URL }}
           DISCORD_KIND: nfl_results
         run: |
           python3 results_discord.py nfl && [ -f /tmp/nfl_results.md ] || exit 0
-          python3 discord_post.py /tmp/nfl_results.md || echo "::warning::Discord results post failed"
+          fp=$(grep -v "^_Graded" /tmp/nfl_results.md | sha1sum | cut -c1-16)
+          [ "$(cat data/nfl_results_posted.txt 2>/dev/null)" = "$fp" ] && { echo "these results were already posted"; exit 0; }
+          if python3 discord_post.py /tmp/nfl_results.md; then
+            echo "$fp" > data/nfl_results_posted.txt
+            git add data/nfl_results_posted.txt && git commit -q -m "nfl results posted" && \
+              (git pull -q --rebase -X theirs && git push -q) || echo "::warning::couldn't save results marker"
+          else echo "::warning::Discord results post failed"; fi
 
       - name: Send injury/news alert to Discord
         # pre-kickoff refreshes only (the props post already lists news in its own section)
