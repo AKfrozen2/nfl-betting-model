@@ -75,11 +75,11 @@ def main(before_path=None):
         s1, e1 = best(o, u, po, pu)
         flipped = ("over" if ref > 0.5 else "under") != ("over" if o > 0.5 else "under")
         if abs(o - ref) >= MOVE or (flipped and abs(o - ref) >= 0.03):
-            p0 = r.p_over if s0 == "over" else r.p_under
-            p1 = o if s1 == "over" else u
-            ev = "" if e0 is None else f" · EV {e0:+.0%} → **{e1:+.0%}**"
+            l0, p0 = ("over", r.p_over) if r.p_over > r.p_under else ("under", r.p_under)
+            l1, p1 = ("over", o) if o > u else ("under", u)
+            ev = "" if e0 is None else f" · best EV {e0:+.0%} → **{e1:+.0%}** ({s1})"
             moved.append((abs(o - ref), f"- **{r.player}** ({r.team}) {LAB.get(r.stat, r.stat)} {r.line:g}: "
-                                        f"{s0} {p0:.0%} → **{s1} {p1:.0%}**{ev}"))
+                                        f"{l0} {p0:.0%} → **{l1} {p1:.0%}**{ev}"))
 
     os.makedirs("data/nba_lines_recheck", exist_ok=True)
     pd.DataFrame(rows).assign(checked_at=datetime.now(timezone.utc).isoformat(timespec="seconds")).to_csv(out_path, index=False)
