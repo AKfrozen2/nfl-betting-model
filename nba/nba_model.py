@@ -15,7 +15,9 @@ import numpy as np, pandas as pd
 STATS = ["points", "rebounds", "assists", "threes", "steals", "blocks", "turnovers"]
 COMBOS = {"pra": ["points", "rebounds", "assists"], "pr": ["points", "rebounds"], "pa": ["points", "assists"],
           "ra": ["rebounds", "assists"], "stocks": ["steals", "blocks"]}
-CFG = dict(FIRST_SEASON=2022, HL_MIN=5, HL_RATE=20, HL_TEAM=12, PRIOR_MIN=30.0, OPP_DAMP=0.5, MIN_CAP=1.25, ANCHOR=0.5)
+CFG = dict(FIRST_SEASON=2022, HL_MIN=5, HL_RATE=20, HL_TEAM=12, PRIOR_MIN=30.0, OPP_DAMP=0.5, MIN_CAP=1.25, ANCHOR=0.5,
+           TEAM_MIN=228.0)   # minutes the projected pool shares: 240 minus ~5% that live grading shows goes to
+                             # deep bench / garbage time (pool players played 94% of projected minutes, 639 player-games)
 # Median calibration (fit on 2022-23/2023-24, verified on 2024-25 -> now): NBA stat distributions are skewed, so the
 # projection's median sat a bit low (actuals went over it ~53%). These factors re-center over/under at 50%.
 CAL = {"points": 1.04, "rebounds": 1.01, "assists": 1.05, "threes": 1.08, "pra": 1.03, "pr": 1.03, "pa": 1.035,
@@ -167,7 +169,7 @@ class NBA:
         """Mean projection per stat for each row (team's active pool must be the rows of that game/team)."""
         lg = lg or self.league()
         f = f.copy()
-        # minutes: active players share 240; if teammates are out, the rest absorb it (capped)
+        # minutes: active players share TEAM_MIN (240 less garbage time / deep bench); if teammates are out, the rest absorb it (capped)
         # Each player's minutes IF he plays = his recent minutes. The team has 240 to hand out:
         #  - too few projected (teammates out): everyone scales up, capped
         #  - too many (healthy scratches / deep bench in the pool): trim the BENCH first, weighting players
@@ -175,17 +177,18 @@ class NBA:
         pp = f["p_play"].fillna(1.0) if "p_play" in f else pd.Series(1.0, index=f.index)
         eff = f.exp_min * pp
         key = [f.game_id, f.team]
+        T = self.c.get("TEAM_MIN", 240.0)
         tot = eff.groupby(key).transform("sum")
         bench = f.exp_min < 24
         bench_tot = eff.where(bench, 0).groupby(key).transform("sum")
-        excess = (tot - 240).clip(lower=0)
+        excess = (tot - T).clip(lower=0)
         bench_cut = np.where(bench_tot > 0, (excess.clip(upper=bench_tot) / bench_tot.replace(0, np.nan)).fillna(0), 0)
         starters_tot = eff.where(~bench, 0).groupby(key).transform("sum")
         left = (excess - bench_tot).clip(lower=0)
         starter_scale = np.where(starters_tot > 0, 1 - left / starters_tot.replace(0, np.nan), 1)
         down = np.where(bench, 1 - bench_cut, np.nan_to_num(starter_scale, nan=1.0))
-        up = np.clip(240 / tot, 1.0, self.c["MIN_CAP"])
-        scale = np.where(tot > 240, down, up)
+        up = np.clip(T / tot, 1.0, self.c["MIN_CAP"])
+        scale = np.where(tot > T, down, up)
         f["proj_min"] = np.clip(f.exp_min * scale, 0, 42)
         game_pace = (f.pace.fillna(lg["pace"]) + f.opp_pace.fillna(lg["pace"])) / 2
         pace_f = game_pace / lg["pace"]
@@ -208,7 +211,8 @@ class NBA:
         if self.c.get("ANCHOR", 0) > 0 and "team_mu_points" in f:
             for s in ["points", "rebounds", "assists", "threes"]:
                 pool = f.groupby(["game_id", "team"])[f"mu_{s}"].transform("sum")
-                fac = np.clip(f[f"team_mu_{s}"] / pool, 0.85, 1.25) ** self.c["ANCHOR"]
+                share = self.c.get("TEAM_MIN", 240.0) / 240.0          # the pool's share; the rest is deep bench / garbage time
+                fac = np.clip(f[f"team_mu_{s}"] * share / pool, 0.85, 1.25) ** self.c["ANCHOR"]
                 f[f"mu_{s}"] = f[f"mu_{s}"] * fac.fillna(1.0)
         # rest: second night of a back-to-back (for this team, and for the opponent)
         if self.c.get("REST", True) and "rest" in f:

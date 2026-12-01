@@ -8,7 +8,7 @@
 import warnings; warnings.filterwarnings("ignore")
 import numpy as np, pandas as pd, polars as pl
 import nflreadpy as nfl
-from nfl_data import load_schedules
+from nfl_data import load_schedules, load_injuries
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.linear_model import Ridge, LinearRegression
@@ -70,7 +70,7 @@ class Model:
         self.pbp = _fix(nfl.load_pbp(seasons).select(cols)
                         .filter(pl.col("play_type").is_in(["pass","run"]) & pl.col("epa").is_not_null())
                         .to_pandas(), ["posteam","defteam"])
-        self.inj = _fix(nfl.load_injuries(seasons).to_pandas(), ["team"])
+        self.inj = _fix(load_injuries(seasons).to_pandas(), ["team"])
         self.snaps = _fix(nfl.load_snap_counts(seasons).to_pandas(), ["team"])
         self.ids = nfl.load_players().to_pandas()[["gsis_id","pfr_id"]].dropna()
         try:

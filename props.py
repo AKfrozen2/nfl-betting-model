@@ -8,7 +8,7 @@ Pipeline: team volume (pass att / carries, with game script from the spread & to
 import warnings; warnings.filterwarnings("ignore")
 import numpy as np, pandas as pd
 import nflreadpy as nfl
-from nfl_data import load_schedules
+from nfl_data import load_schedules, load_injuries
 from sklearn.linear_model import LinearRegression
 
 TEAM_FIX = {"OAK": "LV", "SD": "LAC", "STL": "LA"}
@@ -44,7 +44,7 @@ class Props:
         self.sched = _fix(load_schedules(seasons).to_pandas(), ["home_team", "away_team"])
         sn = _fix(nfl.load_snap_counts(seasons).to_pandas(), ["team"])
         ids = nfl.load_players().to_pandas()[["gsis_id", "pfr_id"]].dropna().drop_duplicates("pfr_id")
-        self.inj = _fix(nfl.load_injuries(seasons).to_pandas(), ["team"])
+        self.inj = _fix(load_injuries(seasons).to_pandas(), ["team"])
 
         stat_cols = ["attempts", "completions", "passing_yards", "passing_tds", "passing_interceptions",
                      "carries", "rushing_yards", "rushing_tds", "targets", "receptions", "receiving_yards", "receiving_tds"]
@@ -129,6 +129,9 @@ class Props:
         g = lambda k: pr.map(lambda d: d[k])
         pg["tgt_share"] = pg.d_targets / pg.d_team_targets
         pg["car_share"] = pg.d_carries / pg.d_team_carries
+        # a starting QB's typical share of team carries (scrambles + designed runs); used for QBs with little history
+        st = pg[(pg.position == "QB") & (pg.attempts >= 20) & (pg.team_carries > 0)]
+        self.qb_car_prior = float((st.carries / st.team_carries).median()) if len(st) else 0.10
         pg["catch"] = (pg.d_receptions + g("catch") * P["catch"]) / (pg.d_targets + P["catch"])
         pg["ypt"] = (pg.d_receiving_yards + g("ypt") * P["ypt"]) / (pg.d_targets + P["ypt"])
         pg["ypc"] = (pg.d_rushing_yards + g("ypc") * P["ypc"]) / (pg.d_carries + P["ypc"])
@@ -188,6 +191,14 @@ class Props:
         P = players.copy()
         qb = P[P.position == "QB"]
         starter = qb.iloc[[0]] if len(qb) else None
+        # a starting QB with little history (new starter / backup stepping in) gets the typical starter's carry share,
+        # blended with his own by how many games we've seen; otherwise a QB with a few kneel-downs projects 0 rush yds
+        if starter is not None:
+            i0 = starter.index[0]
+            seen = float(P.at[i0, "d_one"]) if "d_one" in P and pd.notna(P.at[i0, "d_one"]) else 0.0
+            own = P.at[i0, "car_share"] if pd.notna(P.at[i0, "car_share"]) else 0.0
+            w = min(seen / 4.0, 1.0)
+            P.at[i0, "car_share"] = w * own + (1 - w) * self.qb_car_prior
         # shares: renormalize among active players (absent players' share flows to teammates)
         # missing players' share flows to teammates, but at most +25% (the rest goes to call-ups / less volume)
         ts, cs = P.tgt_share.fillna(0).clip(0), P.car_share.fillna(0).clip(0)

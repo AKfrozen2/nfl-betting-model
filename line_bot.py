@@ -153,7 +153,15 @@ def parse(line):
 
 def parse_game(line, ctx):
     two = take_two_odds(line)
+    other_px = two[2] if two else None                     # second price = the other side (dog / under)
     if two: line = two[0] + f" {two[1][0]}" if two[1][0].endswith("x") or two[1][0][0] in "+-" else two[0]
+    g = _parse_game(line, ctx)
+    if g and other_px and not g.get("context"):
+        g["odds2"], g["profit2"] = other_px
+    return g
+
+
+def _parse_game(line, ctx):
     """Game lines. Returns dict or None. ctx carries the matchup from a 'X favored over Y' line.
     Understands: 'Lions -4.5', 'DET +3', 'Lions favored over Bucs' then 'Spread 4.5', 'Lions ML', 'Lions to win',
     'Total 45.5 over', 'Lions Bucs over 45.5'."""
@@ -228,6 +236,17 @@ def find_player(text, players):
     return [pid for pid, n in names.items() if n in close]
 
 
+BIG_EV = 0.30   # Weeks 11-12: model edges above +30% won only 46% (-12% ROI) - usually news/role changes the model hasn't caught
+
+
+def ev_mark(ev):
+    return "⚠️" if ev > BIG_EV else ("✅" if ev > 0.05 else ("➖" if ev > -0.05 else "❌"))
+
+
+def big_note(ev):
+    return " · _too big to trust: check news / role change_" if ev > BIG_EV else ""
+
+
 def price(dist, line):
     v, c = dist; n = sum(c)
     over = sum(ci for vi, ci in zip(v, c) if vi > line) / n
@@ -273,14 +292,24 @@ def main(body, comment_id="", author=""):
                 side = (g.get("pick") or "over")
                 txt = (f"**{game['away']} @ {game['home']} total {g['line']:g}** → **{('OVER' if (w > l_) == (side == 'over') else 'UNDER')} "
                        f"{max(w, l_):.0%}** (model total {exp:.1f})")
-            if g.get("profit"):
+            if g.get("profit") and g.get("profit2") is not None:     # both sides priced: show the better one
+                ev1, ev2 = w * g["profit"] - l_, l_ * g["profit2"] - w
+                if g["kind"] == "total":
+                    s1, s2 = ("under", "over") if g.get("pick") == "under" else ("over", "under")
+                else:
+                    s1, s2 = (f"{g['team']} {g['line']:+g}" if g["kind"] == "spread" else g["team"]), \
+                             (f"{other} {-g['line']:+g}" if g["kind"] == "spread" else other)
+                best = (s1, g["odds"], ev1, w, g["profit"]) if ev1 >= ev2 else (s2, g["odds2"], ev2, l_, g["profit2"])
+                txt += (f"  \n  ↳ {ev_mark(best[2])} best side: **{best[0]} at {best[1]}** (needs {1 / (1 + best[4]):.0%}, model {best[3]:.0%}) "
+                        f"→ EV {best[2]:+.0%} per $1 · other side EV {(ev2 if best[2] == ev1 else ev1):+.0%}{big_note(best[2])}")
+            elif g.get("profit"):
                 ev = w * g["profit"] - l_; imp = 1 / (1 + g["profit"])
-                txt += f"  \n  ↳ {'✅' if ev > .05 else ('➖' if ev > -.05 else '❌')} at {g['odds']}: needs {imp:.0%}, model {w:.0%} → EV {ev:+.0%} per $1"
+                txt += f"  \n  ↳ {ev_mark(ev)} at {g['odds']}: needs {imp:.0%}, model {w:.0%} → EV {ev:+.0%} per $1{big_note(ev)}"
             out_lines.append(f"{mark} {txt}")
             game_rows.append(dict(logged_at=datetime.now(timezone.utc).isoformat(timespec="seconds"), season=G["season"], week=G["week"],
                                   kind=g["kind"], team=g["team"], home=game["home"], away=game["away"], line=g.get("line", ""),
                                   pick=g.get("pick") or "", p_win=round(w, 4), p_lose=round(l_, 4), odds=g.get("odds") or "",
-                                  comment_id=comment_id))
+                                  odds_other=g.get("odds2") or "", comment_id=comment_id))
             continue
         p = parse(line)
         if p and not p["stat"] and heading:
@@ -316,18 +345,16 @@ def main(body, comment_id="", author=""):
             ev_o, ev_u = o * op - u, u * up - o
             yes, no = ("yes", "no") if is_atd else ("over", "under")
             best = (yes, ot, ev_o, o, op) if ev_o >= ev_u else (no, ut, ev_u, u, up)
-            evmark = "✅" if best[2] > 0.05 else ("➖" if best[2] > -0.05 else "❌")
-            price_txt = (f"  \n  ↳ {evmark} best side: **{best[0]} at {best[1]}** (needs {1 / (1 + best[4]):.0%}, model {best[3]:.0%}) "
-                         f"→ EV {best[2]:+.0%} per $1 · other side EV {(ev_u if best[0] in ('over', 'yes') else ev_o):+.0%}")
+            price_txt = (f"  \n  ↳ {ev_mark(best[2])} best side: **{best[0]} at {best[1]}** (needs {1 / (1 + best[4]):.0%}, model {best[3]:.0%}) "
+                         f"→ EV {best[2]:+.0%} per $1 · other side EV {(ev_u if best[0] in ('over', 'yes') else ev_o):+.0%}{big_note(best[2])}")
             p["odds"] = f"o{ot}/u{ut}"
         elif p["profit"]:
             side = p["pick"] or "over"                      # odds apply to the side you'd play (default: over / yes)
             pw, pl_ = (o, u) if side == "over" else (u, o)
             ev = pw * p["profit"] - pl_
             implied = 1 / (1 + p["profit"])
-            evmark = "✅" if ev > 0.05 else ("➖" if ev > -0.05 else "❌")
-            price_txt = (f"  \n  ↳ {evmark} at {p['odds']} on {({'over': 'yes', 'under': 'no'}[side]) if is_atd else side}: "
-                         f"needs {implied:.0%}, model {pw:.0%} → EV {ev:+.0%} per $1")
+            price_txt = (f"  \n  ↳ {ev_mark(ev)} at {p['odds']} on {({'over': 'yes', 'under': 'no'}[side]) if is_atd else side}: "
+                         f"needs {implied:.0%}, model {pw:.0%} → EV {ev:+.0%} per $1{big_note(ev)}")
         out_lines.append(f"{mark} **{pl['name']}** ({pl['team']}) {label} → {head}{mine}{price_txt}")
         rows.append(dict(logged_at=datetime.now(timezone.utc).isoformat(timespec="seconds"), season=D["season"], week=D["week"],
                          player_id=pid, player=pl["name"], team=pl["team"], stat=p["stat"], line=p["line"], pick=p["pick"] or "",
@@ -355,7 +382,9 @@ def main(body, comment_id="", author=""):
             w = csv.DictWriter(f, fieldnames=fields, restval="")
             w.writeheader(); w.writerows(old + rows)
         when = f"{D['date']}" if SPORT == "nba" else f"Week {D['week']}"
-        out_lines.append(f"\n_Logged {len(rows)} line(s) for {when} grading. 🟢 60%+ · 🟡 55–60% · ⚪ <55%_")
+        out_lines.append(f"\n_Logged {len(rows)} line(s) for {when} grading. 🟢 60%+ · 🟡 55–60% · ⚪ <55% · ⚠️ EV over +30%: usually missing news_")
+        if SPORT == "nba":
+            out_lines.append("_NBA: the model hasn't beaten Underdog's lines yet (−11% on its first 107 +EV picks). Treat these as projections, not bets._")
     return "\n".join(out_lines) if out_lines else "Nothing to check. Format: `Chase rec yds 84.5`"
 
 
