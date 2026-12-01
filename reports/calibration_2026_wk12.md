@@ -48,3 +48,27 @@ By stat (EV 5%+): TDs (mostly "no") +41%, receptions +23%, rush yds +6%, rec yds
 5. **Data:** any nflverse file that's missing or half-uploaded now falls back to CSV automatically (every loader, not just the schedule).
 
 **Caveat:** two weeks of lines, and several strategies looked at. The NFL edge (+8% overall) is promising, not proven. The 90% range still touches zero.
+
+## Role changes: faster carry share (added Dec 1)
+
+Carry share now uses a 1.5-game half-life (was 4). Targets stay at 4: receivers' week-to-week targets are noisy, and a faster memory didn't help.
+
+**Backtest: predicting next game's carries (RB/WR/TE, 45,749 player-games)**
+
+| Carry-share memory | Error, all (fit / held-out) | Error, role shifts (fit / held-out) |
+|---|---|---|
+| 4 games (old) | 0.92 / 0.86 | 5.52 / 5.67 |
+| 2 games | 0.89 / 0.84 | 4.73 / 4.61 |
+| **1.5 games (new)** | **0.89 / 0.83** | **4.58 / 4.50** |
+
+_Fit 2019–24, held out 2025–26. Role shift = recent usage differs from usual by 5+ touches (about 1% of games, where the big misses come from)._
+
+**Week 12 replay, same lines, old vs new** (absolute ROI is inflated because the replay knows who played; only the comparison counts):
+
+| Lines | Log loss old → new | Model's side won (old → new) |
+|---|---|---|
+| Rushing yards (72) | 0.610 → 0.579 | 71% → 81% |
+| Anytime TD (130) | 0.539 → 0.532 | 87% → 88% |
+| Lines the change moved 3+ pts (64) | 0.672 → 0.628 | 67% → 81% |
+
+Example: Emmett Johnson's expected carries before Week 12 went from 7 to 11 (he got 17).

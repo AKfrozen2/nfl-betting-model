@@ -13,7 +13,9 @@ from sklearn.linear_model import LinearRegression
 
 TEAM_FIX = {"OAK": "LV", "SD": "LAC", "STL": "LA"}
 POS = ["QB", "RB", "WR", "TE"]
-CFG = dict(FIRST_SEASON=2019, HL_PLAYER=4, HL_TEAM=6, N_SIMS=20_000, SEED=11,
+CFG = dict(FIRST_SEASON=2019, HL_PLAYER=4, HL_TEAM=6,
+           HL_CARRY=1.5,                     # carry share reacts faster: backtest 2019-26, role shifts miss 20% less (targets stay at 4)
+           N_SIMS=20_000, SEED=11,
            OPP_DAMP=0.5,                     # how much of the opponent's over/under-performance we believe
            PRIOR=dict(catch=30, ypt=40, ypc=60, rec_td=80, rush_td=80, ypa=150, int=300))
 
@@ -128,7 +130,10 @@ class Props:
         pr = pg.position.map(pos_rates)
         g = lambda k: pr.map(lambda d: d[k])
         pg["tgt_share"] = pg.d_targets / pg.d_team_targets
-        pg["car_share"] = pg.d_carries / pg.d_team_carries
+        # carry share on a short memory: backfield roles change fast (injuries, a new lead back) and the
+        # backtest (2019-24 fit, 2025-26 held out) favours a 1.5-game half-life for carries; targets stay at HL_PLAYER
+        Dc = dsum(pg, "player_id", ["carries", "team_carries"], self.c.get("HL_CARRY", self.c["HL_PLAYER"]))
+        pg["car_share"] = Dc.carries / Dc.team_carries
         # a starting QB's typical share of team carries (scrambles + designed runs); used for QBs with little history
         st = pg[(pg.position == "QB") & (pg.attempts >= 20) & (pg.team_carries > 0)]
         self.qb_car_prior = float((st.carries / st.team_carries).median()) if len(st) else 0.10
