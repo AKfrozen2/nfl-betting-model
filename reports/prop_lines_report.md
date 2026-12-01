@@ -12,8 +12,8 @@ _564 graded lines (0 pushes) · weeks [11, 12]_
 **Your picks:** 75% hit (8 picks) · when you agreed with the model: 6/8
 
 **Week 12 results**
-✅ DJ Uiagalelei tds 0.5: model under 100% → actual 0
 ❌ DJ Uiagalelei rush yds 14.5: model under 100% → actual 25
+✅ DJ Uiagalelei tds 0.5: model under 100% → actual 0
 ✅ Caleb Williams rush yds 39.5: model under 93% → actual 15
 ✅ Chris Bell tds 0.5: model under 90% → actual 0
 ✅ Noah Fant tds 0.5: model under 89% → actual 0
@@ -28,8 +28,8 @@ _564 graded lines (0 pushes) · weeks [11, 12]_
 ✅ Tommy DeVito tds 0.5: model under 87% → actual 0
 ✅ Kaleb Johnson tds 0.5: model under 87% → actual 0
 ✅ Tai Felton tds 0.5: model under 87% → actual 0
-✅ Konata Mumpfield tds 0.5: model under 86% → actual 0
 ✅ Eli Raridon tds 0.5: model under 86% → actual 0
+✅ Konata Mumpfield tds 0.5: model under 86% → actual 0
 ✅ Dohnte Meyers tds 0.5: model under 86% → actual 0
 ✅ Rashid Shaheed tds 0.5: model under 86% → actual 0
 ✅ Darnell Mooney tds 0.5: model under 86% → actual 0
@@ -148,8 +148,8 @@ _564 graded lines (0 pushes) · weeks [11, 12]_
 ✅ Jacoby Brissett pass tds 1.5: model under 70% → actual 1
 ✅ Stefon Diggs tds 0.5: model under 69% → actual 0
 ✅ Woody Marks tds 0.5: model under 69% → actual 0
-✅ Jacory Croskey-Merritt rush yds 52.5: model under 69% → actual 14
 ✅ Justin Jefferson rec yds 83.5: model under 69% → actual 74
+✅ Jacory Croskey-Merritt rush yds 52.5: model under 69% → actual 14
 ✅ Garrett Wilson tds 0.5: model under 69% → actual 0
 ❌ Jordan Mason tds 0.5: model under 69% → actual 1
 ❌ Justin Jefferson receptions 6.5: model under 69% → actual 8
@@ -166,8 +166,8 @@ _564 graded lines (0 pushes) · weeks [11, 12]_
 ✅ Ollie Gordon II tds 0.5: model under 68% → actual 0
 ✅ Joe Milton III pass yds 198.5: model over 68% → actual 331
 ✅ Dak Prescott pass tds 2.5: model under 68% → actual 2
-❌ Ollie Gordon II rec yds 9.5: model under 68% → actual 48
 ✅ Rhamondre Stevenson rush yds 39.5: model over 68% → actual 109
+❌ Ollie Gordon II rec yds 9.5: model under 68% → actual 48
 ❌ Kyle Monangai tds 0.5: model under 67% → actual 2
 ✅ Malik Nabers tds 0.5: model under 67% → actual 0
 ❌ Joe Milton III pass tds 1.5: model under 67% → actual 3
@@ -240,8 +240,8 @@ _564 graded lines (0 pushes) · weeks [11, 12]_
 ❌ Zay Flowers rec yds 74.5: model under 61% → actual 110
 ❌ T.J. Hockenson receptions 4.5: model under 61% → actual 5
 ✅ Bam Knight rush yds 24.5: model over 61% → actual 54
-✅ Dak Prescott rush yds 9.5: model over 61% → actual 19
 ❌ Michael Penix Jr. pass tds 0.5: model over 61% → actual 0
+✅ Dak Prescott rush yds 9.5: model over 61% → actual 19
 ❌ Ty Johnson rush yds 1.5: model over 61% → actual 0
 ✅ Matthew Stafford pass tds 1.5: model under 61% → actual 0
 ❌ Elijah Higgins rec yds 9.5: model over 61% → actual 0
@@ -259,11 +259,11 @@ _564 graded lines (0 pushes) · weeks [11, 12]_
 ✅ Devaughn Vele receptions 3.5: model under 60% → actual 3
 ❌ Deion Burks rec yds 14.5: model under 60% → actual 17
 ✅ Devaughn Vele rec yds 24.5: model over 60% → actual 27
-❌ DJ Uiagalelei pass tds 0.5: model over 60% → actual 0
 ✅ Kyle McCord pass tds 0.5: model over 60% → actual 1
+❌ DJ Uiagalelei pass tds 0.5: model over 60% → actual 0
 ✅ Darius Cooper rec yds 29.5: model under 60% → actual 14
-❌ Mac Jones rush yds 9.5: model under 60% → actual 18
 ✅ Breece Hall rec yds 19.5: model under 60% → actual 0
+❌ Mac Jones rush yds 9.5: model under 60% → actual 18
 ✅ Rome Odunze rec yds 39.5: model over 60% → actual 87
 ❌ Jordan Love rush yds 3.5: model under 60% → actual 7
 ✅ Bijan Robinson rec yds 19.5: model over 60% → actual 32
@@ -311,8 +311,8 @@ _564 graded lines (0 pushes) · weeks [11, 12]_
 ❌ Mark Andrews rec yds 22.5: model over 57% → actual 20
 ❌ Pat Freiermuth rec yds 19.5: model over 57% → actual 1
 ✅ Jauan Jennings rec yds 24.5: model under 57% → actual 10
-✅ Kyle McCord rush yds 7.5: model over 57% → actual 11
 ✅ Makai Lemon rec yds 29.5: model over 57% → actual 51
+✅ Kyle McCord rush yds 7.5: model over 57% → actual 11
 ✅ Chase Brown receptions 4.5: model under 57% → actual 1
 ✅ J.J. McCarthy pass tds 1.5: model under 57% → actual 1
 ❌ Jaxon Smith-Njigba tds 0.5: model under 57% → actual 1
@@ -403,8 +403,8 @@ _564 graded lines (0 pushes) · weeks [11, 12]_
 ❌ KaVontae Turpin rec yds 4.5: model under 53% → actual 31
 ❌ Nico Collins rec yds 59.5: model under 53% → actual 102
 ✅ Chris Bell receptions 1.5: model over 53% → actual 3
-❌ Amon-Ra St. Brown rec yds 79.5: model under 53% → actual 146
 ❌ Kyren Williams tds 0.5: model under 53% → actual 1
+❌ Amon-Ra St. Brown rec yds 79.5: model under 53% → actual 146
 ✅ Cam Skattebo tds 0.5: model under 53% → actual 0
 ✅ Javonte Williams rec yds 7.5: model over 53% → actual 22
 ❌ Cyrus Allen rec yds 11.5: model under 53% → actual 19
@@ -448,8 +448,8 @@ _564 graded lines (0 pushes) · weeks [11, 12]_
 ✅ Kyle McCord pass yds 169.5: model over 50% → actual 218
 ❌ Samaje Perine rush yds 29.5: model under 50% → actual 64
 ❌ Chris Bell rec yds 14.5: model under 50% → actual 24
-❌ Saquon Barkley rec yds 4.5: model over 50% → actual 0
 ✅ Bo Nix pass yds 199.5: model under 50% → actual 169
+❌ Saquon Barkley rec yds 4.5: model over 50% → actual 0
 ❌ Keon Coleman rec yds 19.5: model over 50% → actual 0
 ✅ Tyler Higbee rec yds 29.5: model under 50% → actual 14
 ✅ Jared Goff pass yds 269.5: model over 50% → actual 313
