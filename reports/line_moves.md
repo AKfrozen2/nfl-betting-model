@@ -1,11 +1,11 @@
 # Line moves: Week 13
-_Updated Tue 9:16AM MT · picks lines from Tue 9:15AM → latest snapshot (closing line once a game kicks off)_
+_Updated Tue 9:31AM MT · picks lines from Tue 9:30AM → latest snapshot (closing line once a game kicks off)_
 
 ## Your bets vs. the market
 **KC @ LA: Over 43.5 (-108)** → now 43.5 (-110)  
 ✅ same number, better price
 
-**WAS @ TEN: Under 48.5 (-114)** → now 47.5 (-110)  
+**WAS @ TEN: Under 48.5 (-114)** → now 47.5 (-112)  
 ✅ beating the market by 1 pts
 
 **DET @ ATL: Under 52.5 (-108)** → now 52.5 (-108)  
