@@ -1,0 +1,19 @@
+name: Discord channel test
+on:
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ping each channel
+        env:
+          NFL_NEWS: ${{ secrets.DISCORD_WEBHOOK_URL_NFL_NEWS }}
+          NBA_NEWS: ${{ secrets.DISCORD_WEBHOOK_URL_NBA_NEWS }}
+        run: |
+          for pair in "NFL_NEWS|📰 NFL news" "NBA_NEWS|🏀 NBA news"; do
+            var=${pair%%|*}; label=${pair#*|}; url=${!var}
+            if [ -z "$url" ]; then echo "$var: secret NOT set"; continue; fi
+            printf '# %s · test\n\n## Channel connected\nInjury and roster news will post here automatically.\n' "$label" > /tmp/t.md
+            DISCORD_WEBHOOK_URL="$url" DISCORD_KIND=props python3 discord_post.py /tmp/t.md && echo "$var: posted" || echo "$var: FAILED"
+          done
