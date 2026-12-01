@@ -1,5 +1,5 @@
 # NFL Week 13 picks
-_Lines as of Tue 9:30AM MT · best price at regulated books_
+_Lines as of Tue 9:46AM MT · best price at regulated books_
 
 ## Bets (3)
 **WAS @ TEN: Under 48.5** (-114, BetRivers)  
