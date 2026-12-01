@@ -6,8 +6,8 @@ _Median (80% range) · minutes projected from recent games · injuries applied (
 
 ## Top plays at a glance
 **Points:** Jalen Brunson 28 · Joel Embiid 26 · Giannis Antetokounmpo 26 · Tyrese Maxey 26 · Donovan Mitchell 25
-**Rebounds:** Karl-Anthony Towns 14 · Donovan Clingan 11 · Giannis Antetokounmpo 11 · Rudy Gobert 10 · Joel Embiid 9
-**Assists:** Josh Giddey 8 · Davion Mitchell 8 · LeBron James 8 · Andrew Nembhard 7 · Keyonte George 7
+**Rebounds:** Karl-Anthony Towns 14 · Donovan Clingan 12 · Giannis Antetokounmpo 11 · Rudy Gobert 10 · Joel Embiid 9
+**Assists:** Josh Giddey 8 · Davion Mitchell 8 · LeBron James 8 · Andrew Nembhard 7 · Ja Morant 7
 **PRA:** Giannis Antetokounmpo 43 · Karl-Anthony Towns 41 · Joel Embiid 41 · Jalen Brunson 38 · Jalen Johnson 37
 
 ## IND @ CLE · 5PM MT
@@ -18,7 +18,7 @@ _Median (80% range) · minutes projected from recent games · injuries applied (
 **Kelly Oubre Jr.** IND · 27 min · PTS 11 (5–20) · REB 4 · AST 1 · 3PM 1 · PRA 16 (9–27)  
 **Quenton Jackson** IND · 18 min · PTS 7 (3–14) · REB 2 · AST 2 · 3PM 1 · PRA 12 (6–21)  
 **Donovan Mitchell** CLE · 36 min · PTS 25 (13–42) · REB 4 · AST 5 · 3PM 3 · PRA 34 (20–54)  
-**James Harden** CLE · 37 min · PTS 19 (10–33) · REB 4 · AST 6 · 3PM 3 · PRA 31 (17–48)  
+**James Harden** (DTD) CLE · 37 min · PTS 19 (10–33) · REB 4 · AST 6 · 3PM 3 · PRA 31 (17–48)  
 **Jarrett Allen** CLE · 31 min · PTS 14 (7–24) · REB 8 · AST 1 · 3PM 0 · PRA 24 (13–38)  
 **Peyton Watson** CLE · 29 min · PTS 12 (6–21) · REB 4 · AST 2 · 3PM 1 · PRA 19 (10–30)  
 **Meleek Thomas** CLE · 24 min · PTS 12 (5–21) · REB 2 · AST 2 · 3PM 2 · PRA 17 (9–27)  
@@ -52,10 +52,10 @@ _Median (80% range) · minutes projected from recent games · injuries applied (
 **Aaron Wiggins** ATL · 25 min · PTS 12 (5–21) · REB 3 · AST 2 · 3PM 2 · PRA 17 (9–28)  
 **Kingston Flemings** ATL · 26 min · PTS 8 (3–15) · REB 3 · AST 4 · 3PM 1 · PRA 16 (8–26)  
 **Luguentz Dort** ATL · 27 min · PTS 9 (4–17) · REB 3 · AST 1 · 3PM 2 · PRA 14 (7–23)  
-**Giannis Antetokounmpo** (DTD) MIA · 33 min · PTS 26 (13–45) · REB 11 · AST 5 · 3PM 0 · PRA 43 (25–67)  
+**Giannis Antetokounmpo** MIA · 33 min · PTS 26 (13–45) · REB 11 · AST 5 · 3PM 0 · PRA 43 (25–67)  
 **Bam Adebayo** MIA · 35 min · PTS 19 (9–33) · REB 9 · AST 3 · 3PM 1 · PRA 32 (18–50)  
 **Davion Mitchell** MIA · 36 min · PTS 14 (6–24) · REB 3 · AST 8 · 3PM 2 · PRA 24 (14–39)  
-**Pelle Larsson** (DTD) MIA · 29 min · PTS 11 (5–20) · REB 3 · AST 3 · 3PM 1 · PRA 18 (10–29)  
+**Pelle Larsson** MIA · 29 min · PTS 11 (5–20) · REB 3 · AST 3 · 3PM 1 · PRA 18 (10–29)  
 **Klay Thompson** MIA · 25 min · PTS 13 (6–23) · REB 2 · AST 2 · 3PM 3 · PRA 17 (9–27)  
 **Andrew Wiggins** MIA · 26 min · PTS 10 (4–18) · REB 3 · AST 2 · 3PM 1 · PRA 15 (8–25)  
 **Bobby Portis** MIA · 19 min · PTS 9 (4–16) · REB 5 · AST 1 · 3PM 1 · PRA 15 (8–24)  
@@ -137,13 +137,12 @@ _Median (80% range) · minutes projected from recent games · injuries applied (
 **Bones Hyland** MIN · 20 min · PTS 11 (5–20) · REB 2 · AST 3 · 3PM 2 · PRA 17 (9–27)  
 **Trey Lyles** MIN · 23 min · PTS 8 (3–14) · REB 5 · AST 1 · 3PM 1 · PRA 14 (7–23)  
 **Joan Beringer** MIN · 19 min · PTS 6 (2–11) · REB 5 · AST 0 · 3PM 0 · PRA 12 (6–21)  
-**Deni Avdija** (DTD) POR · 34 min · PTS 22 (11–37) · REB 6 · AST 5 · 3PM 2 · PRA 34 (19–53)  
-**Ja Morant** POR · 30 min · PTS 19 (9–33) · REB 3 · AST 7 · 3PM 1 · PRA 29 (16–46)  
-**Donovan Clingan** POR · 31 min · PTS 12 (5–21) · REB 11 · AST 2 · 3PM 1 · PRA 26 (14–41)  
-**Jrue Holiday** POR · 33 min · PTS 15 (7–26) · REB 4 · AST 5 · 3PM 2 · PRA 24 (13–38)  
-**Scoot Henderson** POR · 29 min · PTS 13 (6–22) · REB 3 · AST 3 · 3PM 2 · PRA 18 (10–30)  
-**Toumani Camara** POR · 35 min · PTS 12 (5–21) · REB 4 · AST 2 · 3PM 2 · PRA 18 (10–30)  
-**Robert Williams III** (DTD) POR · 19 min · PTS 6 (3–12) · REB 6 · AST 1 · 3PM 0 · PRA 14 (7–23)  
-**Sidy Cissoko** POR · 30 min · PTS 8 (3–15) · REB 3 · AST 2 · 3PM 1 · PRA 14 (7–23)  
+**Deni Avdija** (DTD) POR · 37 min · PTS 23 (12–40) · REB 7 · AST 6 · 3PM 2 · PRA 36 (21–57)  
+**Ja Morant** POR · 32 min · PTS 20 (10–35) · REB 3 · AST 7 · 3PM 1 · PRA 31 (18–49)  
+**Donovan Clingan** POR · 33 min · PTS 12 (6–22) · REB 12 · AST 2 · 3PM 1 · PRA 28 (16–44)  
+**Jrue Holiday** POR · 36 min · PTS 16 (8–27) · REB 4 · AST 5 · 3PM 2 · PRA 26 (14–41)  
+**Scoot Henderson** POR · 31 min · PTS 14 (6–24) · REB 3 · AST 3 · 3PM 2 · PRA 20 (11–32)  
+**Toumani Camara** POR · 37 min · PTS 13 (6–22) · REB 5 · AST 2 · 3PM 2 · PRA 20 (11–32)  
+**Sidy Cissoko** POR · 32 min · PTS 9 (4–16) · REB 4 · AST 2 · 3PM 1 · PRA 15 (8–24)  
 
 **Check & log your lines:** reply to this post, e.g. `Tatum pts 27.5`, `Jokic pra 52.5 1.83x 1.76x`, or send screenshots. Stats: pts, reb, ast, 3pm, pra, pr, pa, ra, stl, blk, stocks, to.
