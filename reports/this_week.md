@@ -1,5 +1,5 @@
 # NFL Week 13 picks
-_Lines as of Tue 9:04AM MT · best price at regulated books_
+_Lines as of Tue 9:15AM MT · best price at regulated books_
 
 ## Bets (3)
 **WAS @ TEN: Under 48.5** (-114, BetRivers)  
@@ -68,7 +68,7 @@ _Winner & win % · projected score · market spread & total · where the model d
 **BUF 80%** · BUF 27–17 NE · NE +9.5 · O/U 43
 
 **CAR @ MIN** Sun 2:25PM  
-**MIN 72%** · CAR 19–26 MIN · MIN -6.5 · O/U 43.5
+**MIN 72%** · CAR 19–25 MIN · MIN -6.5 · O/U 43 · _Over by 1.0_
 
 **HOU @ PIT** Sun 6:20PM  
 **HOU 62%** · HOU 22–19 PIT · PIT +3 · O/U 40

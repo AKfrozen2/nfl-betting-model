@@ -1,5 +1,5 @@
 # Line moves: Week 13
-_Updated Tue 9:05AM MT · picks lines from Tue 9:04AM → latest snapshot (closing line once a game kicks off)_
+_Updated Tue 9:16AM MT · picks lines from Tue 9:15AM → latest snapshot (closing line once a game kicks off)_
 
 ## Your bets vs. the market
 **KC @ LA: Over 43.5 (-108)** → now 43.5 (-110)  
@@ -25,6 +25,6 @@ _Home spread · total. ⚡ = moved 1.5+ points, often injury or QB news_
 **LAC @ TB** Sun 11AM · TB -7 · O/U 40.5  
 **PHI @ ARI** Sun 2:05PM · ARI +4.5 · O/U 38  
 **BUF @ NE** Sun 2:25PM · NE +9.5 · O/U 43  
-**CAR @ MIN** Sun 2:25PM · MIN -6.5 · O/U 43.5  
+**CAR @ MIN** Sun 2:25PM · MIN -6.5 · O/U 43  
 **HOU @ PIT** Sun 6:20PM · PIT +3 · O/U 40  
 **DAL @ SEA** Mon 6:15PM · SEA -6.5 · O/U 51.5  
