@@ -1,12 +1,16 @@
 ## Your logged game lines
-_15 graded (0 pushes). Break-even at -110 is 52.4%._
+_64 graded (0 pushes). Break-even at -110 is 52.4%._
 
 |                      |   lines | model_hit_rate   |
 |:---------------------|--------:|:-----------------|
-| ('ml', '60%+')       |       2 | 0%               |
-| ('spread', '<55%')   |       8 | 25%              |
-| ('spread', '55–60%') |       3 | 33%              |
-| ('spread', '60%+')   |       1 | 100%             |
-| ('total', '<55%')    |       1 | 100%             |
+| ('ml', '<55%')       |       2 | 0%               |
+| ('ml', '55–60%')     |       6 | 100%             |
+| ('ml', '60%+')       |      18 | 78%              |
+| ('spread', '<55%')   |      15 | 40%              |
+| ('spread', '55–60%') |       6 | 33%              |
+| ('spread', '60%+')   |       3 | 67%              |
+| ('total', '<55%')    |      12 | 42%              |
+| ('total', '55–60%')  |       1 | 0%               |
+| ('total', '60%+')    |       1 | 0%               |
 
-**Week 11:** ✅ DET -4.5 · ❌ CHI -10.5 · ✅ BUF -16.5 · ❌ KC -16.5 · ❌ PIT -3.5 · ✅ DAL -7.5 · ❌ CAR -2.5 · ✅ NYJ -3.5 · ❌ JAX -5.5 · ❌ DEN -10.5 · ❌ SF -3.5 · ❌ CIN -6.5 · ✅ CIN@WAS over 54.5 · ❌ CIN ML · ❌ WAS ML
+**Week 12:** ✅ GB ML · ✅ LA ML · ✅ LA -2.5 · ❌ GB@LA over 44.5 · ✅ CHI ML · ✅ DET ML · ✅ CHI -1.5 · ❌ CHI@DET over 56.5 · ❌ PHI ML · ❌ DAL ML · ❌ PHI +8.5 · ❌ PHI@DAL over 48.5 · ✅ KC ML · ✅ BUF ML · ❌ KC +2.5 · ✅ KC@BUF over 47.5 · ✅ ATL ML · ✅ MIN ML · ✅ ATL +6.5 · ✅ ATL@MIN over 41.5 · ✅ NYG ML · ✅ IND ML · ❌ NYG -5.5 · ❌ NYG@IND over 41.5 · ✅ NO ML · ✅ CIN ML · ✅ NO +9.5 · ❌ NO@CIN over 48.5 · ✅ BAL ML · ✅ HOU ML · ❌ BAL +6.5 · ❌ BAL@HOU over 47.5 · ✅ NYJ ML · ✅ MIA ML · ❌ NYJ -5.5 · ❌ NYJ@MIA over 39.5 · ❌ NE ML · ❌ LAC ML · ❌ NE -2.5 · ✅ NE@LAC over 36.5 · ✅ SEA ML · ✅ SF ML · ✅ SEA -1.5 · ❌ SEA@SF over 40.5 · ✅ WAS ML · ✅ ARI ML · ✅ WAS -6.5 · ✅ WAS@ARI over 41.5 · ❌ TEN@JAX under 47.5
