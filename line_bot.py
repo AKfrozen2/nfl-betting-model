@@ -56,12 +56,22 @@ TEAMS = {  # abbr: names people type
  "NYJ": "new york jets nyj", "PHI": "philadelphia eagles philly", "PIT": "pittsburgh steelers", "SF": "san francisco 49ers niners sf",
  "SEA": "seattle seahawks hawks", "TB": "tampa bay buccaneers bucs bucs tb", "TEN": "tennessee titans", "WAS": "washington commanders commies",
 }
-AMBIG = {"los", "angeles", "new", "york", "bay", "city", "las", "vegas", "san", "green", "kansas", "tampa", "england", "orleans"}
+NBA_TEAMS = {  # ESPN abbreviations, as in the NBA projections
+ "ATL": "atlanta hawks", "BOS": "boston celtics", "BKN": "brooklyn nets bkn", "CHA": "charlotte hornets cha", "CHI": "chicago bulls",
+ "CLE": "cleveland cavaliers cavs", "DAL": "dallas mavericks mavs", "DEN": "denver nuggets", "DET": "detroit pistons",
+ "GS": "golden state warriors gsw gs dubs", "HOU": "houston rockets", "IND": "indiana pacers", "LAC": "la clippers lac clips",
+ "LAL": "la lakers lal lakers", "MEM": "memphis grizzlies grizz", "MIA": "miami heat", "MIL": "milwaukee bucks",
+ "MIN": "minnesota timberwolves wolves twolves", "NO": "new orleans pelicans pels nop", "NY": "new york knicks nyk knicks",
+ "OKC": "oklahoma city thunder okc", "ORL": "orlando magic", "PHI": "philadelphia 76ers sixers philly", "PHX": "phoenix suns phx",
+ "POR": "portland trail blazers blazers", "SAC": "sacramento kings", "SA": "san antonio spurs sas", "TOR": "toronto raptors raps",
+ "UTAH": "utah jazz uta", "WSH": "washington wizards wsh was wiz",
+}
+AMBIG = {"los", "angeles", "la", "trail", "golden", "state", "oklahoma", "antonio", "new", "york", "bay", "city", "las", "vegas", "san", "green", "kansas", "tampa", "england", "orleans"}
 
 
 def team_lookup():
     m = {}
-    for ab, names in TEAMS.items():
+    for ab, names in (NBA_TEAMS if SPORT == "nba" else TEAMS).items():
         m[ab.lower()] = ab
         for w in names.split():
             if w not in AMBIG: m[w] = ab
@@ -267,6 +277,8 @@ def main(body, comment_id="", author=""):
     heading = None
     ctx, game_rows = {}, []
     G = None
+    if SPORT == "nba" and D.get("games"):
+        G = {"games": D["games"], "season": D["season"], "week": D["date"]}
     if SPORT != "nba" and os.path.exists("data/games/current.json"):
         gc = json.load(open("data/games/current.json"))
         with gzip.open(gc["dist"], "rt") as f: G = json.load(f)
@@ -305,6 +317,8 @@ def main(body, comment_id="", author=""):
             elif g.get("profit"):
                 ev = w * g["profit"] - l_; imp = 1 / (1 + g["profit"])
                 txt += f"  \n  ↳ {ev_mark(ev)} at {g['odds']}: needs {imp:.0%}, model {w:.0%} → EV {ev:+.0%} per $1{big_note(ev)}"
+            if SPORT == "nba":       # team model not validated against the market yet
+                mark = "📋"; txt += "  \n  _NBA game lines are tracking only for now: logged and graded, not a betting signal._"
             out_lines.append(f"{mark} {txt}")
             game_rows.append(dict(logged_at=datetime.now(timezone.utc).isoformat(timespec="seconds"), season=G["season"], week=G["week"],
                                   kind=g["kind"], team=g["team"], home=game["home"], away=game["away"], line=g.get("line", ""),
@@ -366,8 +380,8 @@ def main(body, comment_id="", author=""):
                          ("pts, reb, ast, 3pm, pra, pr, pa, ra, stl, blk, stocks, to" if SPORT == "nba" else
                           "pass yds, pass tds, completions, pass att, ints, rec yds, receptions, targets, rush yds, carries, rush+rec, tds"))
     if game_rows:
-        os.makedirs("data/game_lines", exist_ok=True)
-        gp = f"data/game_lines/{G['season']}_wk{G['week']:02d}.csv"
+        os.makedirs("data/game_lines", exist_ok=True); os.makedirs("data/nba_game_lines", exist_ok=True)
+        gp = (f"data/nba_game_lines/{G['week']}.csv" if SPORT == "nba" else f"data/game_lines/{G['season']}_wk{G['week']:02d}.csv")
         old = list(csv.DictReader(open(gp))) if os.path.exists(gp) else []
         fields = list(dict.fromkeys([*(old[0].keys() if old else []), *game_rows[0].keys()]))
         with open(gp, "w", newline="") as f:

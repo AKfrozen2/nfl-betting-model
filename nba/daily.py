@@ -100,6 +100,30 @@ def player_pool(m, games, inj):
     return pd.DataFrame(rows)
 
 
+# Team scores -> margin / total. Fit 2022-23..2024-25 on the model's projected team points, checked on 2025-26 (1,577
+# games held out): winner right 66%, margin off by 11.7 pts on average. It doesn't know who sits beyond the props pool,
+# so the line bot treats NBA game lines as TRACKING ONLY until logged lines show it can compete.
+GAME = dict(m_slope=0.89, hca=2.16, b2b_home=-3.06, b2b_away=2.70, m_sd=14.9, t_slope=0.77, t_int=52.68, t_sd=19.6)
+
+
+def game_dists(pr, games, rng, n=20000):
+    out = {}
+    for g in games.itertuples():
+        t = pr[pr.game_id == g.game_id].drop_duplicates("team").set_index("team")
+        if g.home not in t.index or g.away not in t.index or "team_mu_points" not in t:
+            continue
+        mh, ma = float(t.at[g.home, "team_mu_points"]), float(t.at[g.away, "team_mu_points"])
+        b2b = lambda tm: float(t.at[tm, "rest"] == 1) if "rest" in t else 0.0
+        mu_m = GAME["m_slope"] * (mh - ma) + GAME["hca"] + GAME["b2b_home"] * b2b(g.home) + GAME["b2b_away"] * b2b(g.away)
+        mu_t = GAME["t_slope"] * (mh + ma) + GAME["t_int"]
+        mar = np.round(rng.normal(mu_m, GAME["m_sd"], n)); mar[mar == 0] = rng.choice([-1, 1], (mar == 0).sum())
+        tot = np.round(rng.normal(mu_t, GAME["t_sd"], n))
+        hist = lambda a: [x.tolist() for x in np.unique(a, return_counts=True)]
+        out[str(g.game_id)] = dict(home=g.home, away=g.away, margin=hist(mar), total=hist(tot),
+                                   proj_margin=round(mu_m, 1), proj_total=round(mu_t, 1))
+    return out
+
+
 def main(day=None, replay=False):
     """replay=True re-runs a past date using only data from before it (for testing/grading checks; no injuries)."""
     day = pd.Timestamp(day).date() if day else pd.Timestamp.now(tz=MT).date()
@@ -140,6 +164,7 @@ def main(day=None, replay=False):
             v, c = np.unique(arr, return_counts=True); stats[s] = [v.tolist(), c.tolist()]
         g = games[games.game_id == r.game_id].iloc[0]
         dist["players"][str(r.pid)] = dict(name=r.name, team=r.team, pos=r.pos, game=f"{g.away} @ {g.home}", stats=stats)
+    dist["games"] = game_dists(pr, games, rng)
     path = f"data/nba/{day}_dist.json.gz"
     with gzip.open(path, "wt") as fh: json.dump(dist, fh, separators=(",", ":"))
     json.dump({"sport": "nba", "date": str(day), "dist": path}, open("data/nba/current.json", "w"))

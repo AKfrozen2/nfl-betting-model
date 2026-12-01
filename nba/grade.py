@@ -41,6 +41,37 @@ def odds_profit(txt, side):
         return np.nan
 
 
+def grade_game_lines(today):
+    """NBA game lines logged through the bot (tracking only): did the team model's side win?"""
+    files = [f for f in sorted(glob.glob("data/nba_game_lines/*.csv")) if os.path.basename(f)[:10] < today]
+    if not files:
+        return []
+    import sportsdataverse.nba as nba
+    G = pd.concat([pd.read_csv(f, dtype=str).assign(date=os.path.basename(f)[:10]) for f in files], ignore_index=True)
+    seasons = sorted({(pd.Timestamp(d).year + 1 if pd.Timestamp(d).month >= 8 else pd.Timestamp(d).year) for d in G.date})
+    sch = nba.load_nba_schedule(seasons=seasons, return_as_pandas=True)
+    sch["date"] = pd.to_datetime(sch.game_date_time, utc=True).dt.tz_convert("America/Denver").dt.date.astype(str)
+    sch = sch[pd.to_numeric(sch.home_score, errors="coerce").fillna(0) > 0]
+    sc = sch.rename(columns={"home_abbreviation": "home", "away_abbreviation": "away"})[["date", "home", "away", "home_score", "away_score"]]
+    d = G.merge(sc, on=["date", "home", "away"], how="inner")
+    if d.empty:
+        return []
+    hs, as_ = d.home_score.astype(float), d.away_score.astype(float)
+    tm = np.where(d.team == d.home, hs - as_, as_ - hs)                       # bet team's margin
+    line = pd.to_numeric(d.line, errors="coerce").fillna(0)
+    under = d.pick.fillna("") == "under"
+    won = np.where(d.kind == "total", np.where(under, hs + as_ < line, hs + as_ > line),
+                   np.where(d.kind == "ml", tm > 0, tm + line > 0))
+    push = np.where(d.kind == "total", hs + as_ == line, (d.kind == "spread") & (tm + line == 0))
+    pw = d.p_win.astype(float)
+    model_won = np.where(pw >= 0.5, won, ~won)
+    k = ~push
+    t = pd.DataFrame({"kind": d.kind[k], "model_won": model_won[k]}).groupby("kind").model_won.agg(["size", "mean"])
+    t.columns = ["lines", "model_side_won"]; t["model_side_won"] = (t.model_side_won * 100).round(0).astype(int).astype(str) + "%"
+    return ["", "### NBA game lines (tracking only)", f"_{int(k.sum())} graded · the team model isn't a betting signal yet_", "",
+            t.to_markdown(), ""]
+
+
 def main(today=None):
     today = str(pd.Timestamp(today).date() if today else pd.Timestamp.now(tz="America/Denver").date())
     proj_files = [f for f in sorted(glob.glob("data/nba/*_projections.csv")) if os.path.basename(f)[:10] < today]
@@ -117,6 +148,7 @@ def main(today=None):
             yday = (pd.Timestamp.now(tz="America/Denver") - pd.Timedelta(days=1)).date()
             if pd.Timestamp(last).date() >= yday:
                 yday_md = [head]
+    md += grade_game_lines(today)
     open("reports/nba_grading.md", "w").write("\n".join(md) + "\n")
     open("reports/nba_yesterday.md", "w").write("\n".join(yday_md) + ("\n" if yday_md else ""))
     print("\n".join(md))

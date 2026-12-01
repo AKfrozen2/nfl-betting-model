@@ -67,7 +67,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for i in 1 2 3 4 5; do
-            git add data/prop_lines data/game_lines data/nba_lines
+            git add data/prop_lines data/game_lines data/nba_lines data/nba_game_lines 2>/dev/null || git add data/prop_lines data/game_lines data/nba_lines
             if git diff --cached --quiet; then exit 0; fi
             git commit -q -m "log prop lines $(date -u +%Y-%m-%dT%H:%MZ)"
             git push && exit 0
