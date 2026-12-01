@@ -339,6 +339,7 @@ def _project_week(self, week=None, n=None):
         try:
             import weather
             self.wx = weather.game_weather(self.sched[self.sched.game_id.isin(games.game_id)])
+            weather.record(self.wx, season, week)
         except Exception as e:
             print("weather step failed (continuing without):", e)
     sims, rows = {}, []

@@ -114,3 +114,23 @@ def label(w):
     if w["total_adj"]:
         tail += f", total {w['total_adj']:+.1f}"
     return " · ".join(bits) + tail
+
+
+def record(wx, season, week, path_dir="data/weather"):
+    """Append this run's forecasts (one row per outdoor game) so rain/snow effects can be measured once there's a sample.
+    The last forecast before kickoff (the pre-kickoff refresh) is the one to use."""
+    import csv, os
+    from datetime import datetime, timezone
+    rows = [dict(logged_at=datetime.now(timezone.utc).isoformat(timespec="seconds"), season=season, week=week, game_id=g,
+                 indoor=int(w["indoor"]), wind=w.get("wind"), gust=w.get("gust"), temp=w.get("temp"),
+                 precip=w.get("precip"), snow=w.get("snow"))
+            for g, w in wx.items() if not w["indoor"] and w.get("wind") is not None]
+    if not rows:
+        return
+    os.makedirs(path_dir, exist_ok=True)
+    path = f"{path_dir}/{season}_wk{week:02d}.csv"
+    new = not os.path.exists(path)
+    with open(path, "a", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0]))
+        if new: w.writeheader()
+        w.writerows(rows)
