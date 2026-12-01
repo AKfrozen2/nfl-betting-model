@@ -1,3 +1,4 @@
+from retry import retry
 """NBA player projections (v1): minutes x per-minute rates x pace x opponent, with negative-binomial distributions.
 
     from nba_model import NBA
@@ -53,9 +54,9 @@ class NBA:
     def load(self):
         import sportsdataverse.nba as nba
         seasons = list(range(self.c["FIRST_SEASON"], self.season + 1))
-        pb = nba.load_nba_player_boxscore(seasons=seasons, return_as_pandas=True)
-        tb = nba.load_nba_team_boxscore(seasons=seasons, return_as_pandas=True)
-        sch = nba.load_nba_schedule(seasons=[self.season], return_as_pandas=True)
+        pb = retry(nba.load_nba_player_boxscore, seasons=seasons, return_as_pandas=True)
+        tb = retry(nba.load_nba_team_boxscore, seasons=seasons, return_as_pandas=True)
+        sch = retry(nba.load_nba_schedule, seasons=[self.season], return_as_pandas=True)
         pb = pb[pb.season_type.isin([2, 3])].copy()
         num = ["minutes", "points", "rebounds", "assists", "three_point_field_goals_made", "steals", "blocks", "turnovers",
                "field_goals_attempted", "free_throws_attempted"]

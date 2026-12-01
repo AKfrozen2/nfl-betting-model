@@ -1,3 +1,4 @@
+from retry import retry
 """Grade NBA projections and logged lines against box scores -> reports/nba_grading.md (+ a short 'yesterday' block).
 
 1. Projections: did players land inside the 80% range? How often over the median? (should be ~80% / ~50%)
@@ -18,7 +19,7 @@ LAB = dict(points="PTS", rebounds="REB", assists="AST", threes="3PM", pra="PRA",
 def box_scores(dates):
     import sportsdataverse.nba as nba
     seasons = sorted({(pd.Timestamp(d).year + 1 if pd.Timestamp(d).month >= 8 else pd.Timestamp(d).year) for d in dates})
-    pb = nba.load_nba_player_boxscore(seasons=seasons, return_as_pandas=True)
+    pb = retry(nba.load_nba_player_boxscore, seasons=seasons, return_as_pandas=True)
     for c in ["minutes", "points", "rebounds", "assists", "three_point_field_goals_made", "steals", "blocks", "turnovers"]:
         pb[c] = pd.to_numeric(pb[c], errors="coerce")
     pb = pb.rename(columns={"three_point_field_goals_made": "threes", "athlete_id": "pid"})
@@ -49,7 +50,7 @@ def grade_game_lines(today):
     import sportsdataverse.nba as nba
     G = pd.concat([pd.read_csv(f, dtype=str).assign(date=os.path.basename(f)[:10]) for f in files], ignore_index=True)
     seasons = sorted({(pd.Timestamp(d).year + 1 if pd.Timestamp(d).month >= 8 else pd.Timestamp(d).year) for d in G.date})
-    sch = nba.load_nba_schedule(seasons=seasons, return_as_pandas=True)
+    sch = retry(nba.load_nba_schedule, seasons=seasons, return_as_pandas=True)
     sch["date"] = pd.to_datetime(sch.game_date_time, utc=True).dt.tz_convert("America/Denver").dt.date.astype(str)
     sch = sch[pd.to_numeric(sch.home_score, errors="coerce").fillna(0) > 0]
     sc = sch.rename(columns={"home_abbreviation": "home", "away_abbreviation": "away"})[["date", "home", "away", "home_score", "away_score"]]
