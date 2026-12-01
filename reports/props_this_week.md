@@ -1,5 +1,5 @@
 # NFL Week 13 player projections
-_Updated Tue 9:47AM MT · median (80% range) · TD = chance of any rush/rec TD · (Q) = questionable_
+_Updated Tue 10:39AM MT · median (80% range) · TD = chance of any rush/rec TD · (Q) = questionable_
 
 ## 📰 News applied (ESPN)
 _Removed from projections; teammates' shares adjusted._
@@ -26,9 +26,9 @@ _Removed from projections; teammates' shares adjusted._
 
 ## Top plays at a glance
 **Receiving yds:** Jaxon Smith-Njigba 114 · Drake London 90 · CeeDee Lamb 86 · Amon-Ra St. Brown 83 · Trey McBride 78
-**Rushing yds:** Jahmyr Gibbs 111 · Chuba Hubbard 99 · James Cook 91 · Bucky Irving 84 · Bijan Robinson 79
-**Anytime TD:** Jahmyr Gibbs 76% · Jonah Coleman 67% · Christian McCaffrey 60% · Bucky Irving 59% · James Cook 58%
-**Passing yds:** Jared Goff 274 · Sam Darnold 260 · Jordan Love 254 · Dak Prescott 248 · Trevor Lawrence 237
+**Rushing yds:** Jahmyr Gibbs 111 · Chuba Hubbard 99 · James Cook 92 · Bucky Irving 84 · Bijan Robinson 79
+**Anytime TD:** Jahmyr Gibbs 76% · Jonah Coleman 67% · Christian McCaffrey 60% · Bucky Irving 59% · James Cook 59%
+**Passing yds:** Jared Goff 274 · Sam Darnold 260 · Jordan Love 254 · Dak Prescott 249 · Trevor Lawrence 237
 
 ## KC @ LA · Thu 6:15PM
 QB **Matthew Stafford** · 205 (110–328) pass yds · 1 TD, 1 INT · TD 5%  
@@ -111,10 +111,10 @@ WR **Emeka Egbuka** · 3 rec, 36 (7–86) yds · TD 25%
 WR **Chris Godwin Jr.** · 3 rec, 27 (3–72) yds · TD 16%  
 TE **Cade Otton** · 3 rec, 26 (3–62) yds · TD 17%  
 WR **Ted Hurst III** · 2 rec, 22 (0–64) yds · TD 18%  
-QB **DJ Uiagalelei** · 193 (102–312) pass yds · 1 TD, 0 INT · 10 rush yds · TD 9%  
-RB **Omarion Hampton** · 71 (31–119) rush yds · 1 rec, 6 (0–29) yds · TD 35%  
-WR **Ladd McConkey** · 3 rec, 35 (5–83) yds · TD 19%  
+QB **DJ Uiagalelei** · 193 (102–312) pass yds · 1 TD, 1 INT · 13 rush yds · TD 11%  
+RB **Omarion Hampton** · 71 (31–120) rush yds · 1 rec, 6 (0–29) yds · TD 35%  
 WR **Tre Harris** · 3 rec, 35 (6–84) yds · TD 13%  
+WR **Ladd McConkey** · 3 rec, 34 (5–83) yds · TD 19%  
 WR **Quentin Johnston** · 2 rec, 24 (0–67) yds · TD 14%  
 TE **David Njoku** · 2 rec, 17 (0–48) yds · TD 12%  
 
@@ -146,9 +146,9 @@ WR **Calvin Ridley** · 2 rec, 17 (0–56) yds · TD 12%
 QB **Jayden Daniels** · 224 (126–350) pass yds · 1 TD, 0 INT · 26 rush yds · TD 25%  
 WR **Stefon Diggs** · 5 rec, 57 (18–117) yds · TD 38%  
 RB **Jacory Croskey-Merritt** · 38 (10–73) rush yds · 1 rec, 8 (0–33) yds · TD 49%  
-TE **Chig Okonkwo** · 4 rec, 44 (13–90) yds · TD 27%  
-RB **Austin Ekeler** · 23 (2–50) rush yds · 2 rec, 15 (0–43) yds · TD 24%  
-WR **Treylon Burks** (Q) · 2 rec, 29 (0–75) yds · TD 19%  
+TE **Chig Okonkwo** · 4 rec, 44 (13–91) yds · TD 27%  
+RB **Austin Ekeler** · 23 (2–50) rush yds · 2 rec, 15 (0–44) yds · TD 24%  
+WR **Treylon Burks** (Q) · 2 rec, 29 (0–74) yds · TD 19%  
 
 ## MIA @ DEN · Sun 2:05PM
 QB **Bo Nix** · 207 (111–326) pass yds · 1 TD, 1 INT · 21 rush yds · TD 25%  
@@ -157,12 +157,12 @@ WR **Jaylen Waddle** · 3 rec, 38 (7–89) yds · TD 23%
 WR **Courtland Sutton** · 2 rec, 28 (2–72) yds · TD 22%  
 WR **Pat Bryant** · 2 rec, 24 (0–66) yds · TD 17%  
 TE **Evan Engram** · 2 rec, 20 (0–54) yds · TD 15%  
-QB **Kyle McCord** · 164 (81–272) pass yds · 0 TD, 1 INT · TD 4%  
-RB **Ollie Gordon II** · 66 (28–113) rush yds · 2 rec, 10 (0–36) yds · TD 16%  
+QB **Kyle McCord** · 163 (82–271) pass yds · 0 TD, 1 INT · TD 5%  
+RB **Ollie Gordon II** · 65 (28–111) rush yds · 2 rec, 10 (0–36) yds · TD 16%  
 WR **Caleb Douglas** · 4 rec, 46 (11–102) yds · TD 12%  
-TE **Greg Dulcich** · 3 rec, 27 (5–65) yds · TD 10%  
+TE **Greg Dulcich** · 3 rec, 27 (5–64) yds · TD 10%  
 WR **Chris Bell** · 2 rec, 18 (0–57) yds · TD 6%  
-WR **Kevin Coleman Jr.** · 1 rec, 12 (0–46) yds · TD 7%  
+WR **Kevin Coleman Jr.** · 1 rec, 11 (0–46) yds · TD 7%  
 
 ## PHI @ ARI · Sun 2:05PM
 QB **Josh Johnson** · 224 (128–344) pass yds · 1 TD, 1 INT · TD 9%  
@@ -170,13 +170,13 @@ TE **Trey McBride** · 8 rec, 78 (35–136) yds · TD 39%
 RB **Tyler Allgeier** · 56 (21–100) rush yds · 2 rec, 9 (0–33) yds · TD 29%  
 WR **Harrison Wallace III** (Q) · 3 rec, 39 (7–90) yds · TD 17%  
 WR **Simi Fehoko** · 1 rec, 15 (0–51) yds · TD 12%  
-QB **Joe Milton III** · 231 (128–363) pass yds · 1 TD, 0 INT · 20 rush yds · TD 21%  
-WR **DeVonta Smith** (Q) · 5 rec, 73 (26–141) yds · TD 33%  
-RB **Saquon Barkley** (Q) · 55 (20–95) rush yds · TD 39%  
+QB **Joe Milton III** · 230 (129–363) pass yds · 1 TD, 0 INT · 20 rush yds · TD 21%  
+WR **DeVonta Smith** (Q) · 5 rec, 73 (26–140) yds · TD 33%  
+RB **Saquon Barkley** (Q) · 55 (20–96) rush yds · TD 40%  
 WR **Makai Lemon** · 3 rec, 35 (6–83) yds · TD 20%  
 TE **Dallas Goedert** (Q) · 3 rec, 27 (4–65) yds · TD 18%  
 WR **Darius Cooper** · 2 rec, 20 (0–60) yds · TD 13%  
-TE **Zach Ertz** · 2 rec, 19 (0–52) yds · TD 12%  
+TE **Zach Ertz** · 2 rec, 18 (0–51) yds · TD 12%  
 
 ## BUF @ NE · Sun 2:25PM
 QB **Tommy DeVito** · 156 (79–260) pass yds · 1 TD, 1 INT · 11 rush yds · TD 8%  
@@ -186,13 +186,13 @@ WR **Mack Hollins** (Q) · 3 rec, 27 (4–73) yds · TD 17%
 WR **DeMario Douglas** · 3 rec, 23 (2–67) yds · TD 16%  
 TE **Hunter Henry** · 3 rec, 22 (3–57) yds · TD 15%  
 TE **Eli Raridon** · 2 rec, 17 (0–49) yds · TD 11%  
-QB **Josh Allen** · 223 (122–349) pass yds · 1 TD, 1 INT · 22 rush yds · TD 34%  
-RB **James Cook** · 91 (48–145) rush yds · 1 rec, 6 (0–28) yds · TD 58%  
-WR **Khalil Shakir** · 4 rec, 43 (10–96) yds · TD 22%  
-WR **DJ Moore** · 3 rec, 40 (8–93) yds · TD 30%  
-TE **Dalton Kincaid** · 3 rec, 31 (6–72) yds · TD 21%  
-RB **Ty Johnson** · 2 rec, 16 (0–45) yds · TD 13%  
-WR **Keon Coleman** · 2 rec, 19 (0–59) yds · TD 16%  
+QB **Josh Allen** · 224 (121–349) pass yds · 1 TD, 1 INT · 22 rush yds · TD 34%  
+RB **James Cook** · 92 (48–144) rush yds · 1 rec, 6 (0–28) yds · TD 59%  
+WR **Khalil Shakir** · 4 rec, 43 (9–96) yds · TD 22%  
+WR **DJ Moore** · 3 rec, 40 (8–92) yds · TD 30%  
+TE **Dalton Kincaid** · 3 rec, 32 (6–73) yds · TD 21%  
+RB **Ty Johnson** · 2 rec, 16 (0–46) yds · TD 12%  
+WR **Keon Coleman** · 2 rec, 19 (0–58) yds · TD 16%  
 
 ## CAR @ MIN · Sun 2:25PM
 QB **Kirk Cousins** · 204 (112–321) pass yds · 1 TD, 1 INT · TD 15%  
@@ -201,11 +201,11 @@ RB **Aaron Jones** · 50 (18–89) rush yds · 2 rec, 10 (0–37) yds · TD 46%
 RB **Jordan Mason** · 51 (19–92) rush yds · TD 36%  
 TE **T.J. Hockenson** · 5 rec, 44 (14–90) yds · TD 36%  
 WR **Tai Felton** · 2 rec, 15 (0–52) yds · TD 14%  
-QB **Bryce Young** · 223 (124–349) pass yds · 1 TD, 0 INT · TD 5%  
-RB **Chuba Hubbard** · 99 (51–156) rush yds · 2 rec, 15 (0–44) yds · TD 55%  
-WR **Tetairoa McMillan** · 4 rec, 51 (14–106) yds · TD 20%  
-WR **Jalen Coker** · 3 rec, 43 (9–96) yds · TD 18%  
-TE **Darren Waller** · 2 rec, 23 (0–58) yds · TD 13%  
+QB **Bryce Young** · 222 (123–348) pass yds · 1 TD, 0 INT · TD 5%  
+RB **Chuba Hubbard** · 99 (50–155) rush yds · 2 rec, 15 (0–43) yds · TD 56%  
+WR **Tetairoa McMillan** · 4 rec, 50 (13–106) yds · TD 20%  
+WR **Jalen Coker** · 3 rec, 42 (9–96) yds · TD 18%  
+TE **Darren Waller** · 2 rec, 23 (1–59) yds · TD 13%  
 
 ## HOU @ PIT · Sun 6:20PM
 _🌬️ 12 mph wind (gusts 31) · 🌧️ rain → passing -2%, total -1.5_  
@@ -217,14 +217,14 @@ WR **Germie Bernard** · 3 rec, 28 (2–73) yds · TD 14%
 WR **Michael Pittman** · 2 rec, 22 (0–62) yds · TD 13%  
 TE **Pat Freiermuth** · 2 rec, 17 (0–48) yds · TD 16%  
 WR **Max Hurleman** · 2 rec, 18 (0–57) yds · TD 13%  
-QB **C.J. Stroud** · 223 (126–348) pass yds · 1 TD, 1 INT · TD 10%  
-WR **Nico Collins** · 4 rec, 53 (15–110) yds · TD 31%  
-RB **Woody Marks** · 35 (8–70) rush yds · 2 rec, 10 (0–35) yds · TD 24%  
-RB **David Montgomery** · 33 (6–65) rush yds · 1 rec, 5 (0–27) yds · TD 24%  
-WR **Tank Dell** · 3 rec, 35 (5–84) yds · TD 19%  
+QB **C.J. Stroud** · 224 (126–347) pass yds · 1 TD, 1 INT · TD 10%  
+WR **Nico Collins** · 4 rec, 52 (15–110) yds · TD 31%  
+RB **Woody Marks** · 35 (8–69) rush yds · 2 rec, 10 (0–35) yds · TD 24%  
+RB **David Montgomery** · 32 (6–65) rush yds · 1 rec, 5 (0–28) yds · TD 25%  
+WR **Tank Dell** · 3 rec, 35 (5–84) yds · TD 20%  
 WR **Xavier Hutchinson** · 2 rec, 24 (1–67) yds · TD 20%  
-TE **Dalton Schultz** · 2 rec, 23 (2–58) yds · TD 19%  
-WR **Marvin Harrison Jr.** · 2 rec, 21 (0–61) yds · TD 18%  
+TE **Dalton Schultz** · 2 rec, 23 (2–57) yds · TD 19%  
+WR **Marvin Harrison Jr.** · 2 rec, 22 (0–62) yds · TD 18%  
 
 ## DAL @ SEA · Mon 6:15PM
 QB **Sam Darnold** · 260 (151–398) pass yds · 2 TD, 1 INT · TD 11%  
@@ -234,10 +234,10 @@ RB **Jadarian Price** · 39 (12–75) rush yds · 2 rec, 12 (0–38) yds · TD 3
 WR **Cooper Kupp** · 3 rec, 31 (3–77) yds · TD 30%  
 TE **AJ Barner** · 3 rec, 28 (5–65) yds · TD 32%  
 WR **Rashid Shaheed** · 2 rec, 22 (0–63) yds · TD 19%  
-QB **Dak Prescott** · 248 (146–378) pass yds · 1 TD, 1 INT · TD 14%  
-WR **CeeDee Lamb** · 7 rec, 86 (36–159) yds · TD 38%  
-RB **Javonte Williams** · 67 (28–115) rush yds · 2 rec, 9 (0–35) yds · TD 53%  
-WR **George Pickens** · 6 rec, 67 (23–129) yds · TD 35%  
+QB **Dak Prescott** · 249 (147–378) pass yds · 1 TD, 1 INT · TD 14%  
+WR **CeeDee Lamb** · 8 rec, 86 (37–157) yds · TD 38%  
+RB **Javonte Williams** · 67 (27–116) rush yds · 2 rec, 9 (0–35) yds · TD 53%  
+WR **George Pickens** · 6 rec, 67 (24–129) yds · TD 35%  
 WR **Ryan Flournoy** · 2 rec, 24 (1–67) yds · TD 15%  
 
 **Check & log your lines:** reply to this post, one per line, e.g. `Chase rec yds 84.5` or `Burrow pass yds 264.5 over`. The bot answers with Over/Under % in about a minute and grades them Tuesday.
