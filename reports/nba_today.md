@@ -5,26 +5,26 @@ _Median (80% range) · minutes projected from recent games · injuries applied (
 **Mon Nov 30 results:** model 109–75 · 🟢 40–20 · +0.34 units
 
 ## Top plays at a glance
-**Points:** Jalen Brunson 28 · Joel Embiid 26 · Giannis Antetokounmpo 26 · Tyrese Maxey 26 · Donovan Mitchell 25
-**Rebounds:** Karl-Anthony Towns 14 · Donovan Clingan 12 · Giannis Antetokounmpo 11 · Rudy Gobert 10 · Joel Embiid 9
-**Assists:** Josh Giddey 8 · Davion Mitchell 8 · LeBron James 8 · Andrew Nembhard 7 · Ja Morant 7
-**PRA:** Giannis Antetokounmpo 43 · Karl-Anthony Towns 41 · Joel Embiid 41 · Jalen Brunson 38 · Jalen Johnson 37
+**Points:** Donovan Mitchell 29 · Jalen Brunson 28 · Joel Embiid 26 · Giannis Antetokounmpo 26 · Tyrese Maxey 26
+**Rebounds:** Karl-Anthony Towns 14 · Donovan Clingan 12 · Giannis Antetokounmpo 11 · Rudy Gobert 10 · Jarrett Allen 10
+**Assists:** Josh Giddey 8 · Tyrese Haliburton 8 · Davion Mitchell 8 · LeBron James 8 · Andrew Nembhard 7
+**PRA:** Giannis Antetokounmpo 43 · Karl-Anthony Towns 41 · Joel Embiid 41 · Donovan Mitchell 40 · Jalen Brunson 38
 
 ## IND @ CLE · 5PM MT
-**Pascal Siakam** IND · 31 min · PTS 20 (10–35) · REB 5 · AST 3 · 3PM 1 · PRA 29 (17–46)  
+**Pascal Siakam** IND · 31 min · PTS 20 (10–34) · REB 5 · AST 3 · 3PM 1 · PRA 29 (17–46)  
+**Tyrese Haliburton** IND · 31 min · PTS 16 (8–28) · REB 4 · AST 8 · 3PM 2 · PRA 28 (16–45)  
 **Andrew Nembhard** IND · 33 min · PTS 15 (7–26) · REB 2 · AST 7 · 3PM 2 · PRA 25 (14–39)  
 **Ivica Zubac** IND · 27 min · PTS 11 (5–20) · REB 9 · AST 2 · 3PM 0 · PRA 22 (12–36)  
 **Aaron Nesmith** IND · 29 min · PTS 12 (5–21) · REB 3 · AST 2 · 3PM 2 · PRA 17 (9–28)  
 **Kelly Oubre Jr.** IND · 27 min · PTS 11 (5–20) · REB 4 · AST 1 · 3PM 1 · PRA 16 (9–27)  
-**Quenton Jackson** IND · 18 min · PTS 7 (3–14) · REB 2 · AST 2 · 3PM 1 · PRA 12 (6–21)  
-**Donovan Mitchell** CLE · 36 min · PTS 25 (13–42) · REB 4 · AST 5 · 3PM 3 · PRA 34 (20–54)  
-**James Harden** (DTD) CLE · 37 min · PTS 19 (10–33) · REB 4 · AST 6 · 3PM 3 · PRA 31 (17–48)  
-**Jarrett Allen** CLE · 31 min · PTS 14 (7–24) · REB 8 · AST 1 · 3PM 0 · PRA 24 (13–38)  
-**Peyton Watson** CLE · 29 min · PTS 12 (6–21) · REB 4 · AST 2 · 3PM 1 · PRA 19 (10–30)  
-**Meleek Thomas** CLE · 24 min · PTS 12 (5–21) · REB 2 · AST 2 · 3PM 2 · PRA 17 (9–27)  
-**Tyrese Proctor** CLE · 22 min · PTS 9 (4–17) · REB 3 · AST 2 · 3PM 1 · PRA 15 (8–24)  
-**Jaylon Tyson** CLE · 23 min · PTS 8 (3–15) · REB 4 · AST 2 · 3PM 1 · PRA 14 (7–23)  
-**Sam Merrill** CLE · 24 min · PTS 8 (4–15) · REB 2 · AST 2 · 3PM 2 · PRA 12 (6–21)  
+**Donovan Mitchell** CLE · 42 min · PTS 29 (15–49) · REB 5 · AST 6 · 3PM 3 · PRA 40 (23–62)  
+**Jarrett Allen** CLE · 36 min · PTS 16 (8–28) · REB 10 · AST 2 · 3PM 0 · PRA 28 (16–45)  
+**Peyton Watson** CLE · 34 min · PTS 14 (7–25) · REB 5 · AST 2 · 3PM 2 · PRA 22 (12–35)  
+**Meleek Thomas** CLE · 28 min · PTS 14 (7–25) · REB 3 · AST 2 · 3PM 3 · PRA 19 (11–31)  
+**Tyrese Proctor** CLE · 26 min · PTS 11 (5–19) · REB 3 · AST 3 · 3PM 2 · PRA 17 (9–28)  
+**Jaylon Tyson** CLE · 27 min · PTS 10 (4–18) · REB 4 · AST 2 · 3PM 1 · PRA 17 (9–27)  
+**Mario Hezonja** CLE · 21 min · PTS 8 (4–15) · REB 5 · AST 2 · 3PM 1 · PRA 16 (8–26)  
+**Sam Merrill** CLE · 28 min · PTS 10 (4–18) · REB 2 · AST 2 · 3PM 2 · PRA 15 (8–24)  
 
 ## MEM @ PHI · 5PM MT
 **Ty Jerome** MEM · 32 min · PTS 21 (11–37) · REB 3 · AST 5 · 3PM 3 · PRA 30 (17–48)  
@@ -33,7 +33,7 @@ _Median (80% range) · minutes projected from recent games · injuries applied (
 **Javon Small** MEM · 23 min · PTS 10 (4–18) · REB 3 · AST 4 · 3PM 1 · PRA 18 (9–28)  
 **Jaylen Wells** MEM · 29 min · PTS 12 (6–22) · REB 3 · AST 1 · 3PM 2 · PRA 17 (9–28)  
 **Taylor Hendricks** MEM · 23 min · PTS 9 (4–17) · REB 4 · AST 1 · 3PM 1 · PRA 15 (8–24)  
-**Isaiah Stewart** (DTD) MEM · 20 min · PTS 9 (4–16) · REB 4 · AST 1 · 3PM 0 · PRA 14 (7–23)  
+**Isaiah Stewart** MEM · 20 min · PTS 9 (4–16) · REB 4 · AST 1 · 3PM 0 · PRA 14 (7–23)  
 **Kris Murray** MEM · 22 min · PTS 5 (2–10) · REB 3 · AST 1 · 3PM 0 · PRA 10 (5–16)  
 **Jahmai Mashack** MEM · 20 min · PTS 5 (2–9) · REB 2 · AST 2 · 3PM 0 · PRA 9 (4–16)  
 **Joel Embiid** PHI · 39 min · PTS 26 (13–45) · REB 9 · AST 5 · 3PM 1 · PRA 41 (24–64)  
@@ -46,7 +46,7 @@ _Median (80% range) · minutes projected from recent games · injuries applied (
 
 ## ATL @ MIA · 5:30PM MT
 **Jalen Johnson** ATL · 36 min · PTS 21 (10–36) · REB 9 · AST 7 · 3PM 1 · PRA 37 (22–58)  
-**Nickeil Alexander-Walker** (DTD) ATL · 33 min · PTS 20 (10–35) · REB 3 · AST 3 · 3PM 3 · PRA 27 (15–43)  
+**Nickeil Alexander-Walker** ATL · 33 min · PTS 20 (10–35) · REB 3 · AST 3 · 3PM 3 · PRA 27 (15–43)  
 **Onyeka Okongwu** ATL · 33 min · PTS 15 (7–26) · REB 8 · AST 3 · 3PM 2 · PRA 26 (14–41)  
 **Dyson Daniels** ATL · 35 min · PTS 11 (5–20) · REB 8 · AST 6 · 3PM 0 · PRA 25 (14–40)  
 **Aaron Wiggins** ATL · 25 min · PTS 12 (5–21) · REB 3 · AST 2 · 3PM 2 · PRA 17 (9–28)  
