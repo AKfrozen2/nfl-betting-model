@@ -5,16 +5,16 @@ _Median (80% range) · minutes projected from recent games · injuries applied (
 **Tue Dec 1 results:** model 186–163 · 🟢 68–43 · -29.02 units
 
 ## Top plays at a glance
-**Points:** Luka Doncic 32 · Shai Gilgeous-Alexander 30 · Victor Wembanyama 30 · Nikola Jokic 26 · Jamal Murray 25
+**Points:** Tyrese Maxey 32 · Luka Doncic 32 · Shai Gilgeous-Alexander 30 · Victor Wembanyama 30 · Scottie Barnes 29
 **Rebounds:** Nikola Jokic 13 · Victor Wembanyama 12 · Karl-Anthony Towns 12 · Domantas Sabonis 11 · Walker Kessler 11
-**Assists:** Nikola Jokic 10 · LeBron James 8 · Darius Acuff Jr. 7 · Luka Doncic 7 · Andrew Nembhard 7
-**PRA:** Nikola Jokic 49 · Victor Wembanyama 46 · Luka Doncic 46 · Shai Gilgeous-Alexander 41 · Joel Embiid 38
+**Assists:** Nikola Jokic 10 · Scottie Barnes 8 · Tyrese Maxey 8 · Jamal Shead 8 · Darius Acuff Jr. 7
+**PRA:** Nikola Jokic 49 · Victor Wembanyama 46 · Luka Doncic 46 · Scottie Barnes 45 · Tyrese Maxey 45
 
 ## MEM @ DET · 5PM MT · 😴 B2B: MEM
 **Ty Jerome** MEM · 29 min · PTS 19 (9–32) · REB 3 · AST 5 · 3PM 2 · PRA 27 (15–42)  
 **Cedric Coward** MEM · 30 min · PTS 15 (7–26) · REB 6 · AST 3 · 3PM 2 · PRA 25 (14–39)  
 **Cam Spencer** MEM · 27 min · PTS 12 (5–21) · REB 3 · AST 6 · 3PM 2 · PRA 20 (11–32)  
-**Zach Edey** (DTD) MEM · 21 min · PTS 8 (3–15) · REB 7 · AST 1 · 3PM 0 · PRA 16 (9–27)  
+**Zach Edey** MEM · 21 min · PTS 8 (3–15) · REB 7 · AST 1 · 3PM 0 · PRA 16 (9–27)  
 **Javon Small** MEM · 22 min · PTS 9 (4–16) · REB 3 · AST 4 · 3PM 1 · PRA 16 (8–26)  
 **Jaylen Wells** MEM · 27 min · PTS 11 (5–19) · REB 3 · AST 1 · 3PM 2 · PRA 15 (8–25)  
 **Taylor Hendricks** MEM · 23 min · PTS 9 (4–16) · REB 4 · AST 1 · 3PM 1 · PRA 14 (7–23)  
@@ -39,14 +39,12 @@ _Median (80% range) · minutes projected from recent games · injuries applied (
 **Christian Braun** (DTD) DEN · 35 min · PTS 13 (6–23) · REB 5 · AST 3 · 3PM 1 · PRA 21 (11–33)  
 **Cameron Johnson** DEN · 33 min · PTS 14 (6–24) · REB 4 · AST 3 · 3PM 2 · PRA 20 (11–33)  
 **DeMar DeRozan** DEN · 23 min · PTS 12 (5–21) · REB 2 · AST 3 · 3PM 0 · PRA 17 (9–27)  
-**Joel Embiid** PHI · 37 min · PTS 25 (12–42) · REB 9 · AST 5 · 3PM 1 · PRA 38 (22–60)  
-**LeBron James** PHI · 38 min · PTS 20 (10–35) · REB 7 · AST 8 · 3PM 1 · PRA 35 (20–55)  
-**Tyrese Maxey** PHI · 40 min · PTS 25 (12–42) · REB 3 · AST 6 · 3PM 2 · PRA 34 (20–54)  
-**VJ Edgecombe** PHI · 40 min · PTS 15 (7–26) · REB 6 · AST 5 · 3PM 2 · PRA 26 (15–42)  
-**Anfernee Simons** PHI · 26 min · PTS 12 (6–22) · REB 2 · AST 2 · 3PM 2 · PRA 17 (9–27)  
-**Kentavious Caldwell-Pope** PHI · 28 min · PTS 8 (3–15) · REB 3 · AST 2 · 3PM 1 · PRA 13 (7–22)  
-**Jabari Walker** PHI · 20 min · PTS 7 (3–13) · REB 4 · AST 1 · 3PM 1 · PRA 13 (7–22)  
-**Dominick Barlow** PHI · 20 min · PTS 6 (2–12) · REB 4 · AST 1 · 3PM 0 · PRA 11 (6–19)  
+**Tyrese Maxey** PHI · 42 min · PTS 32 (16–54) · REB 4 · AST 8 · 3PM 3 · PRA 45 (26–70)  
+**VJ Edgecombe** PHI · 42 min · PTS 20 (10–34) · REB 8 · AST 6 · 3PM 2 · PRA 34 (20–54)  
+**Anfernee Simons** PHI · 29 min · PTS 16 (8–29) · REB 3 · AST 3 · 3PM 3 · PRA 22 (12–36)  
+**Kentavious Caldwell-Pope** PHI · 31 min · PTS 11 (5–20) · REB 4 · AST 3 · 3PM 2 · PRA 18 (10–29)  
+**Jabari Walker** PHI · 22 min · PTS 10 (4–17) · REB 6 · AST 1 · 3PM 1 · PRA 18 (10–29)  
+**Adem Bona** PHI · 19 min · PTS 5 (2–10) · REB 5 · AST 1 · 3PM 0 · PRA 12 (6–20)  
 
 ## CHA @ BOS · 5:30PM MT
 **Naz Reid** CHA · 33 min · PTS 15 (7–26) · REB 7 · AST 2 · 3PM 2 · PRA 25 (14–40)  
@@ -88,14 +86,14 @@ _Median (80% range) · minutes projected from recent games · injuries applied (
 **Josh Hart** (DTD) NY · 32 min · PTS 9 (4–16) · REB 7 · AST 4 · 3PM 1 · PRA 21 (11–33)  
 **Mikal Bridges** NY · 31 min · PTS 11 (5–19) · REB 3 · AST 3 · 3PM 1 · PRA 17 (9–28)  
 **Landry Shamet** NY · 29 min · PTS 10 (5–19) · REB 2 · AST 2 · 3PM 2 · PRA 14 (8–24)  
-**Tyler Herro** MIL · 37 min · PTS 22 (11–37) · REB 5 · AST 5 · 3PM 3 · PRA 31 (18–50)  
-**Jaime Jaquez Jr.** (DTD) MIL · 32 min · PTS 15 (7–26) · REB 5 · AST 4 · 3PM 1 · PRA 24 (13–38)  
-**Ryan Rollins** MIL · 31 min · PTS 14 (7–25) · REB 4 · AST 5 · 3PM 2 · PRA 23 (13–37)  
-**Brayden Burries** MIL · 29 min · PTS 13 (6–23) · REB 6 · AST 3 · 3PM 1 · PRA 22 (12–35)  
-**Kyle Kuzma** MIL · 32 min · PTS 14 (6–24) · REB 5 · AST 3 · 3PM 2 · PRA 22 (12–35)  
-**Kel'el Ware** MIL · 26 min · PTS 11 (5–20) · REB 8 · AST 1 · 3PM 1 · PRA 22 (12–35)  
-**Kasparas Jakucionis** MIL · 18 min · PTS 7 (3–12) · REB 2 · AST 3 · 3PM 1 · PRA 12 (6–20)  
-**Nate Ament** MIL · 22 min · PTS 7 (3–12) · REB 3 · AST 1 · 3PM 1 · PRA 11 (5–18)  
+**Tyler Herro** MIL · 40 min · PTS 23 (12–39) · REB 5 · AST 5 · 3PM 3 · PRA 33 (19–53)  
+**Jaime Jaquez Jr.** (DTD) MIL · 34 min · PTS 16 (8–28) · REB 5 · AST 4 · 3PM 1 · PRA 26 (14–41)  
+**Ryan Rollins** MIL · 33 min · PTS 15 (7–26) · REB 5 · AST 5 · 3PM 2 · PRA 25 (14–40)  
+**Brayden Burries** MIL · 31 min · PTS 14 (6–24) · REB 6 · AST 3 · 3PM 1 · PRA 23 (13–37)  
+**Kyle Kuzma** MIL · 34 min · PTS 14 (7–25) · REB 5 · AST 3 · 3PM 2 · PRA 23 (13–37)  
+**Kel'el Ware** MIL · 28 min · PTS 12 (6–22) · REB 9 · AST 1 · 3PM 1 · PRA 23 (13–37)  
+**Nate Ament** MIL · 23 min · PTS 7 (3–13) · REB 4 · AST 1 · 3PM 1 · PRA 12 (6–20)  
+**AJ Green** MIL · 19 min · PTS 6 (2–12) · REB 1 · AST 1 · 3PM 2 · PRA 9 (4–16)  
 
 ## LAL @ NO · 6PM MT
 **Luka Doncic** LAL · 37 min · PTS 32 (16–54) · REB 6 · AST 7 · 3PM 4 · PRA 46 (27–71)  
@@ -106,15 +104,15 @@ _Median (80% range) · minutes projected from recent games · injuries applied (
 **Sandro Mamukelashvili** LAL · 21 min · PTS 8 (4–15) · REB 4 · AST 1 · 3PM 1 · PRA 14 (7–23)  
 **Jake LaRavia** LAL · 27 min · PTS 7 (3–13) · REB 4 · AST 2 · 3PM 1 · PRA 13 (7–21)  
 **Ziaire Williams** LAL · 21 min · PTS 8 (3–15) · REB 2 · AST 1 · 3PM 1 · PRA 12 (6–19)  
-**Matisse Thybulle** (DTD) LAL · 24 min · PTS 7 (3–13) · REB 2 · AST 1 · 3PM 1 · PRA 11 (5–18)  
-**Zion Williamson** NO · 36 min · PTS 22 (11–38) · REB 6 · AST 3 · 3PM 0 · PRA 31 (18–50)  
-**Jeremiah Fears** NO · 36 min · PTS 17 (8–30) · REB 4 · AST 5 · 3PM 1 · PRA 28 (16–44)  
-**Trey Murphy III** (DTD) NO · 36 min · PTS 18 (9–32) · REB 5 · AST 3 · 3PM 3 · PRA 27 (15–42)  
-**Saddiq Bey** NO · 34 min · PTS 16 (8–28) · REB 5 · AST 2 · 3PM 2 · PRA 24 (13–38)  
-**Derik Queen** NO · 25 min · PTS 11 (5–20) · REB 7 · AST 2 · 3PM 0 · PRA 21 (11–33)  
-**Jordan Poole** NO · 26 min · PTS 14 (6–24) · REB 2 · AST 3 · 3PM 2 · PRA 19 (10–30)  
-**Yves Missi** (DTD) NO · 25 min · PTS 6 (2–12) · REB 7 · AST 1 · 3PM 0 · PRA 15 (8–25)  
-**Herbert Jones** (DTD) NO · 30 min · PTS 7 (3–14) · REB 3 · AST 2 · 3PM 1 · PRA 13 (7–22)  
+**Matisse Thybulle** LAL · 24 min · PTS 7 (3–13) · REB 2 · AST 1 · 3PM 1 · PRA 11 (5–18)  
+**Zion Williamson** NO · 42 min · PTS 26 (13–44) · REB 7 · AST 4 · 3PM 0 · PRA 36 (21–57)  
+**Jeremiah Fears** NO · 42 min · PTS 20 (10–35) · REB 5 · AST 6 · 3PM 2 · PRA 32 (18–50)  
+**Trey Murphy III** (DTD) NO · 42 min · PTS 21 (11–37) · REB 6 · AST 4 · 3PM 3 · PRA 31 (18–49)  
+**Saddiq Bey** NO · 40 min · PTS 19 (9–32) · REB 6 · AST 3 · 3PM 2 · PRA 28 (16–44)  
+**Derik Queen** NO · 29 min · PTS 13 (6–23) · REB 8 · AST 3 · 3PM 0 · PRA 24 (13–38)  
+**Jordan Poole** NO · 29 min · PTS 16 (8–27) · REB 2 · AST 3 · 3PM 3 · PRA 22 (12–35)  
+**Yves Missi** (DTD) NO · 29 min · PTS 7 (3–14) · REB 8 · AST 2 · 3PM 0 · PRA 18 (10–29)  
+**Jaron Pierre Jr.** NO · 19 min · PTS 7 (3–14) · REB 3 · AST 1 · 3PM 1 · PRA 11 (5–19)  
 
 ## BKN @ OKC · 6PM MT
 **Julius Randle** BKN · 34 min · PTS 19 (9–33) · REB 6 · AST 4 · 3PM 1 · PRA 29 (17–46)  
@@ -137,12 +135,13 @@ _Median (80% range) · minutes projected from recent games · injuries applied (
 **Nique Clifford** OKC · 18 min · PTS 6 (2–11) · REB 2 · AST 1 · 3PM 0 · PRA 10 (5–17)  
 
 ## IND @ ATL · 6PM MT · 😴 B2B: IND, ATL
-**Pascal Siakam** IND · 31 min · PTS 20 (10–35) · REB 5 · AST 3 · 3PM 1 · PRA 29 (16–46)  
-**Andrew Nembhard** IND · 31 min · PTS 14 (6–24) · REB 2 · AST 7 · 3PM 2 · PRA 23 (13–37)  
-**Ivica Zubac** IND · 27 min · PTS 11 (5–19) · REB 9 · AST 2 · 3PM 0 · PRA 22 (12–35)  
+**Pascal Siakam** IND · 31 min · PTS 20 (10–35) · REB 5 · AST 3 · 3PM 1 · PRA 29 (17–46)  
+**Andrew Nembhard** IND · 31 min · PTS 14 (6–24) · REB 2 · AST 7 · 3PM 2 · PRA 23 (13–38)  
+**Ivica Zubac** IND · 27 min · PTS 11 (5–20) · REB 9 · AST 2 · 3PM 0 · PRA 22 (12–35)  
 **Aaron Nesmith** IND · 29 min · PTS 11 (5–20) · REB 3 · AST 2 · 3PM 2 · PRA 17 (9–28)  
 **Kelly Oubre Jr.** IND · 27 min · PTS 11 (5–20) · REB 4 · AST 1 · 3PM 1 · PRA 17 (9–27)  
-**Quenton Jackson** IND · 18 min · PTS 7 (3–14) · REB 2 · AST 2 · 3PM 1 · PRA 12 (6–21)  
+**Obi Toppin** IND · 20 min · PTS 10 (5–19) · REB 4 · AST 2 · 3PM 1 · PRA 16 (8–26)  
+**Quenton Jackson** IND · 21 min · PTS 9 (4–16) · REB 3 · AST 3 · 3PM 1 · PRA 14 (7–24)  
 **Jalen Johnson** ATL · 35 min · PTS 21 (10–36) · REB 9 · AST 6 · 3PM 1 · PRA 37 (22–58)  
 **Nickeil Alexander-Walker** ATL · 32 min · PTS 20 (10–34) · REB 3 · AST 3 · 3PM 3 · PRA 26 (15–42)  
 **Onyeka Okongwu** ATL · 32 min · PTS 14 (7–25) · REB 8 · AST 3 · 3PM 2 · PRA 25 (14–40)  
@@ -152,14 +151,12 @@ _Median (80% range) · minutes projected from recent games · injuries applied (
 **Luguentz Dort** ATL · 27 min · PTS 10 (4–18) · REB 3 · AST 1 · 3PM 2 · PRA 15 (8–24)  
 
 ## TOR @ SA · 6PM MT · 😴 B2B: TOR
-**Scottie Barnes** TOR · 37 min · PTS 23 (12–39) · REB 6 · AST 6 · 3PM 1 · PRA 36 (21–57)  
-**Immanuel Quickley** TOR · 34 min · PTS 17 (8–29) · REB 3 · AST 6 · 3PM 3 · PRA 27 (15–43)  
-**Jakob Poeltl** TOR · 28 min · PTS 11 (5–19) · REB 7 · AST 2 · 3PM 0 · PRA 20 (11–33)  
-**Ja'Kobe Walter** TOR · 33 min · PTS 12 (6–21) · REB 4 · AST 2 · 3PM 2 · PRA 18 (10–29)  
-**Collin Murray-Boyles** TOR · 26 min · PTS 11 (5–19) · REB 5 · AST 2 · 3PM 0 · PRA 18 (10–29)  
-**Jamal Shead** TOR · 25 min · PTS 7 (3–14) · REB 2 · AST 6 · 3PM 1 · PRA 15 (8–24)  
-**Allen Graves** TOR · 26 min · PTS 9 (4–16) · REB 5 · AST 1 · 3PM 1 · PRA 14 (8–24)  
-**Jamison Battle** TOR · 23 min · PTS 9 (4–17) · REB 3 · AST 0 · 3PM 2 · PRA 13 (7–21)  
+**Scottie Barnes** (DTD) TOR · 42 min · PTS 29 (15–49) · REB 8 · AST 8 · 3PM 1 · PRA 45 (26–70)  
+**Jakob Poeltl** TOR · 35 min · PTS 15 (7–26) · REB 9 · AST 3 · 3PM 0 · PRA 27 (15–43)  
+**Ja'Kobe Walter** TOR · 42 min · PTS 16 (8–28) · REB 5 · AST 3 · 3PM 3 · PRA 24 (14–39)  
+**Jamal Shead** TOR · 31 min · PTS 10 (4–18) · REB 2 · AST 8 · 3PM 1 · PRA 20 (11–32)  
+**Allen Graves** TOR · 32 min · PTS 11 (5–20) · REB 6 · AST 1 · 3PM 2 · PRA 19 (10–31)  
+**Jamison Battle** TOR · 28 min · PTS 12 (6–22) · REB 4 · AST 1 · 3PM 2 · PRA 17 (9–28)  
 **Victor Wembanyama** SA · 37 min · PTS 30 (15–50) · REB 12 · AST 3 · 3PM 2 · PRA 46 (27–71)  
 **Dylan Harper** SA · 35 min · PTS 18 (9–31) · REB 5 · AST 5 · 3PM 1 · PRA 28 (16–44)  
 **De'Aaron Fox** SA · 34 min · PTS 14 (7–25) · REB 3 · AST 6 · 3PM 1 · PRA 24 (13–38)  
@@ -180,7 +177,7 @@ _Median (80% range) · minutes projected from recent games · injuries applied (
 **Devin Booker** PHX · 35 min · PTS 24 (12–42) · REB 3 · AST 6 · 3PM 2 · PRA 34 (19–53)  
 **Miles Bridges** PHX · 29 min · PTS 14 (7–25) · REB 6 · AST 3 · 3PM 2 · PRA 23 (13–37)  
 **Dillon Brooks** PHX · 29 min · PTS 16 (8–28) · REB 3 · AST 2 · 3PM 2 · PRA 22 (12–36)  
-**Jalen Green** PHX · 27 min · PTS 15 (7–26) · REB 4 · AST 3 · 3PM 2 · PRA 22 (12–35)  
+**Jalen Green** (DTD) PHX · 27 min · PTS 15 (7–26) · REB 4 · AST 3 · 3PM 2 · PRA 22 (12–35)  
 **Collin Gillespie** PHX · 25 min · PTS 10 (4–18) · REB 3 · AST 3 · 3PM 2 · PRA 17 (9–27)  
 **Oso Ighodaro** PHX · 26 min · PTS 7 (3–13) · REB 5 · AST 3 · 3PM 0 · PRA 16 (8–26)  
 
@@ -188,17 +185,17 @@ _Median (80% range) · minutes projected from recent games · injuries applied (
 **Ayo Dosunmu** MIN · 37 min · PTS 20 (10–35) · REB 4 · AST 5 · 3PM 3 · PRA 30 (17–47)  
 **Jaden McDaniels** MIN · 35 min · PTS 18 (9–31) · REB 6 · AST 3 · 3PM 2 · PRA 27 (16–44)  
 **Jonathan Kuminga** MIN · 34 min · PTS 17 (8–29) · REB 6 · AST 3 · 3PM 1 · PRA 26 (15–41)  
-**Rudy Gobert** MIN · 32 min · PTS 10 (4–18) · REB 10 · AST 2 · 3PM 0 · PRA 23 (13–36)  
+**Rudy Gobert** (DTD) MIN · 32 min · PTS 10 (4–18) · REB 10 · AST 2 · 3PM 0 · PRA 23 (13–36)  
 **Terrence Shannon Jr.** MIN · 27 min · PTS 14 (7–25) · REB 3 · AST 3 · 3PM 1 · PRA 21 (11–33)  
 **Bones Hyland** MIN · 23 min · PTS 13 (6–24) · REB 2 · AST 4 · 3PM 3 · PRA 20 (11–33)  
 **Trey Lyles** MIN · 27 min · PTS 9 (4–16) · REB 6 · AST 2 · 3PM 2 · PRA 17 (9–28)  
 **Joan Beringer** MIN · 21 min · PTS 7 (3–13) · REB 6 · AST 1 · 3PM 0 · PRA 14 (8–24)  
-**Darius Garland** LAC · 32 min · PTS 18 (9–31) · REB 2 · AST 6 · 3PM 2 · PRA 27 (15–42)  
-**Brandon Ingram** LAC · 30 min · PTS 16 (8–27) · REB 4 · AST 3 · 3PM 1 · PRA 24 (13–38)  
-**Rui Hachimura** LAC · 31 min · PTS 13 (6–23) · REB 4 · AST 1 · 3PM 2 · PRA 19 (10–31)  
-**Max Strus** LAC · 25 min · PTS 8 (3–15) · REB 4 · AST 2 · 3PM 2 · PRA 15 (8–25)  
-**Brook Lopez** LAC · 20 min · PTS 9 (4–16) · REB 4 · AST 1 · 3PM 1 · PRA 14 (7–23)  
-**Derrick Jones Jr.** LAC · 27 min · PTS 9 (4–16) · REB 3 · AST 1 · 3PM 1 · PRA 14 (7–23)  
-**Kris Dunn** LAC · 19 min · PTS 5 (2–9) · REB 3 · AST 2 · 3PM 0 · PRA 10 (5–17)  
+**Darius Garland** LAC · 33 min · PTS 20 (10–34) · REB 2 · AST 7 · 3PM 2 · PRA 29 (17–46)  
+**Rui Hachimura** (DTD) LAC · 32 min · PTS 14 (7–25) · REB 5 · AST 1 · 3PM 2 · PRA 21 (12–34)  
+**Brook Lopez** LAC · 25 min · PTS 12 (5–21) · REB 5 · AST 2 · 3PM 1 · PRA 19 (10–30)  
+**Max Strus** LAC · 26 min · PTS 9 (4–17) · REB 4 · AST 3 · 3PM 2 · PRA 16 (9–27)  
+**Keaton Wagler** LAC · 20 min · PTS 10 (4–17) · REB 3 · AST 2 · 3PM 1 · PRA 15 (8–25)  
+**Derrick Jones Jr.** LAC · 27 min · PTS 10 (4–18) · REB 4 · AST 1 · 3PM 1 · PRA 15 (8–25)  
+**Kris Dunn** LAC · 24 min · PTS 6 (2–12) · REB 3 · AST 3 · 3PM 0 · PRA 13 (7–22)  
 
 **Check & log your lines:** reply to this post, e.g. `Tatum pts 27.5`, `Jokic pra 52.5 1.83x 1.76x`, or send screenshots. Stats: pts, reb, ast, 3pm, pra, pr, pa, ra, stl, blk, stocks, to.
