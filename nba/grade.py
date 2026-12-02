@@ -2,6 +2,7 @@
 
 1. Projections: did players land inside the 80% range? How often over the median? (should be ~80% / ~50%)
 2. Your logged lines (data/nba_lines/): model's side hit rate by confidence, your picks, and value at the multipliers.
+3. NBA game lines (tracking only): did the team model's side win?
 Players who didn't play are voided.
 """
 import glob, os, sys
@@ -10,21 +11,44 @@ import numpy as np, pandas as pd
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.dirname(HERE)]          # nba/ modules + the repo-root pricing helpers
 from nba_model import COMBOS, STAT_LABELS, STATS
-from pricing import profit_from_text, two_sided_profits
+from pricing import LEAN_PCT, STRONG_LEAN_PCT, profit_from_text, two_sided_profits
 from retry import retry
 
+MT = "America/Denver"
 BOX = STATS
 LAB = STAT_LABELS
+RANGE_STATS = ["points", "rebounds", "assists", "threes", "pra"]
+RANGE_MIN_MIN = 18              # same cut as the phone report: grade the players it actually lists
+STRONG, LEAN = STRONG_LEAN_PCT / 100, LEAN_PCT / 100
+BUCKETS = dict(bins=[0, LEAN, STRONG, 1.01], labels=["⚪ <55%", "🟡 55–60%", "🟢 60%+"])
+BOX_NUMERIC = ["minutes", "points", "rebounds", "assists", "three_point_field_goals_made", "steals", "blocks", "turnovers"]
+OUT_REPORT, OUT_YESTERDAY = "reports/nba_grading.md", "reports/nba_yesterday.md"
+
+
+# ---------- inputs
+
+def season_of(date):
+    """NBA seasons are named by the year they end in (Dec 2026 -> 2027)."""
+    t = pd.Timestamp(date)
+    return t.year + 1 if t.month >= 8 else t.year
+
+
+def files_before(pattern, today):
+    """Dated files (name starts YYYY-MM-DD) for slates before today: today's games haven't finished."""
+    return [f for f in sorted(glob.glob(pattern)) if os.path.basename(f)[:10] < today]
+
+
+def file_date(path):
+    return os.path.basename(path)[:10]
 
 
 def box_scores(dates):
     import sportsdataverse.nba as nba
-    seasons = sorted({(pd.Timestamp(d).year + 1 if pd.Timestamp(d).month >= 8 else pd.Timestamp(d).year) for d in dates})
-    pb = retry(nba.load_nba_player_boxscore, seasons=seasons, return_as_pandas=True)
-    for c in ["minutes", "points", "rebounds", "assists", "three_point_field_goals_made", "steals", "blocks", "turnovers"]:
+    pb = retry(nba.load_nba_player_boxscore, seasons=sorted({season_of(d) for d in dates}), return_as_pandas=True)
+    for c in BOX_NUMERIC:
         pb[c] = pd.to_numeric(pb[c], errors="coerce")
     pb = pb.rename(columns={"three_point_field_goals_made": "threes", "athlete_id": "pid"})
-    pb["date"] = pd.to_datetime(pb.game_date_time, utc=True).dt.tz_convert("America/Denver").dt.date.astype(str)
+    pb["date"] = pd.to_datetime(pb.game_date_time, utc=True).dt.tz_convert(MT).dt.date.astype(str)
     for c, parts in COMBOS.items(): pb[c] = sum(pb[p] for p in parts)
     return pb[pb.minutes > 0][["pid", "date", "game_id", "minutes"] + BOX + list(COMBOS)]
 
@@ -37,19 +61,133 @@ def odds_profit(txt, side):
     return np.nan if profit is None else profit
 
 
+def pct(series):
+    return (series * 100).round(0).astype(int).astype(str) + "%"
+
+
+# ---------- 1. projections
+
+def grade_projections(proj_files, box):
+    P = pd.concat([pd.read_csv(f).assign(date=file_date(f)) for f in proj_files], ignore_index=True)
+    if "q50_points" not in P:          # files from before ranges were saved
+        return []
+    P = P.merge(box, on=["pid", "date"], how="inner", suffixes=("", "_act"))
+    P = P[P.proj_min >= RANGE_MIN_MIN]
+    rows = []
+    for s in RANGE_STATS:
+        if f"q50_{s}" not in P: continue
+        d = P.dropna(subset=[f"q50_{s}"])
+        y = d[s]; nonpush = y != d[f"q50_{s}"]
+        rows.append(dict(stat=LAB[s], players=len(d),
+                         over_median=f"{((y > d[f'q50_{s}']) & nonpush).sum() / max(nonpush.sum(), 1):.0%}",
+                         inside_80=f"{((y >= d[f'q10_{s}']) & (y <= d[f'q90_{s}'])).mean():.0%}",
+                         avg_miss=round((d[f"mu_{s}"] - y).abs().mean(), 1)))
+    if not rows:
+        return []
+    return ["### Projections vs. box scores (players projected 18+ min)",
+            "_Targets: over median ≈ 50%, inside 80% range ≈ 80%._", "", pd.DataFrame(rows).to_markdown(index=False), ""]
+
+
+# ---------- 2. logged lines
+
+def load_logged_lines(line_files):
+    """Every logged line; a line re-logged the same day keeps its latest price."""
+    L = pd.concat([pd.read_csv(f, dtype={"player_id": str}).assign(date=file_date(f)) for f in line_files], ignore_index=True)
+    L = L.sort_values("logged_at").drop_duplicates(["date", "player_id", "stat", "line"], keep="last")
+    L["player_id"] = L.player_id.astype(str)
+    return L
+
+
+def attach_results(L, box):
+    """-> (lines that were played, count voided). Adds actual, result, the model's side and its confidence."""
+    box = box.assign(pid=box.pid.astype(str))
+    act = box.melt(id_vars=["pid", "date"], value_vars=BOX + list(COMBOS), var_name="stat", value_name="actual")
+    d = L.merge(act, left_on=["player_id", "date", "stat"], right_on=["pid", "date", "stat"], how="left")
+    void = d.actual.isna().sum()
+    d = d.dropna(subset=["actual"])
+    d["result"] = np.where(d.actual > d.line, "over", np.where(d.actual < d.line, "under", "push"))
+    d["model_side"] = np.where(d.p_over >= d.p_under, "over", "under")
+    d["conf"] = d[["p_over", "p_under"]].max(axis=1)
+    return d, void
+
+
+def decided(d):
+    """Non-push lines with hit/bucket and units won betting the model's side 1 unit at the logged multipliers."""
+    g = d[d.result != "push"].copy()
+    g["hit"] = g.model_side == g.result
+    g["bucket"] = pd.cut(g.conf, right=False, **BUCKETS)
+    g["prof"] = [odds_profit(o, s) for o, s in zip(g.get("odds", pd.Series([""] * len(g))).fillna(""), g.model_side)]
+    g["units"] = np.where(g.prof.notna(), np.where(g.hit, g.prof, -1.0), np.nan)
+    return g
+
+
+def bucket_table(g):
+    t = g.groupby("bucket", observed=True).agg(lines=("hit", "size"), model_hit=("hit", "mean"),
+                                               units=("units", "sum"), priced=("units", "count"))
+    t["model_hit"] = pct(t.model_hit)
+    t["units"] = t.units.round(2)
+    return t
+
+
+def your_picks_line(g):
+    mine = g[g.pick.fillna("").isin(["over", "under"])]
+    if not len(mine):
+        return []
+    won = mine.pick == mine.result
+    return [f"**Your picks:** {won.sum()}–{(~won).sum()} ({won.mean():.0%})"]
+
+
+def slate_summary(d, g, day):
+    """-> (headline, one line per graded line) for one slate."""
+    y = d[d.date == day].sort_values("conf", ascending=False)
+    yb = g[g.date == day]
+    head = f"**{pd.Timestamp(day):%a %b %-d} results:** model {int(yb.hit.sum())}–{int((~yb.hit).sum())}"
+    strong = yb[yb.conf >= STRONG]
+    if len(strong): head += f" · 🟢 {int(strong.hit.sum())}–{int((~strong.hit).sum())}"
+    if yb.units.notna().any(): head += f" · {yb.units.sum():+.2f} units"
+    lines = [f"{'➖' if r.result == 'push' else ('✅' if r.result == r.model_side else '❌')} {r.player} {LAB.get(r.stat, r.stat)} "
+             f"{r.line:g}: model {r.model_side} {r.conf:.0%} → {r.actual:g}" for r in y.itertuples()]
+    return head, lines
+
+
+def is_last_night(day):
+    """Only the most recent slate belongs in 'Last night'; older results stay in the cumulative report."""
+    return pd.Timestamp(day).date() >= (pd.Timestamp.now(tz=MT) - pd.Timedelta(days=1)).date()
+
+
+def grade_logged_lines(line_files, box):
+    """-> (report markdown, 'last night' markdown)."""
+    d, void = attach_results(load_logged_lines(line_files), box)
+    if not len(d):
+        return [], []
+    g = decided(d)
+    md = ["### Your logged lines (model's side)",
+          f"_{len(d)} graded · {void} void (didn't play) · pushes excluded · units = 1 unit on the model's side at your multipliers_",
+          "", bucket_table(g).to_markdown(), ""]
+    md += your_picks_line(g)
+    last = d.date.max()
+    head, lines = slate_summary(d, g, last)
+    md += ["", head, *[l + "  " for l in lines]]
+    return md, ([head] if is_last_night(last) else [])
+
+
+# ---------- 3. game lines
+
+def final_scores(dates):
+    import sportsdataverse.nba as nba
+    sch = retry(nba.load_nba_schedule, seasons=sorted({season_of(d) for d in dates}), return_as_pandas=True)
+    sch["date"] = pd.to_datetime(sch.game_date_time, utc=True).dt.tz_convert(MT).dt.date.astype(str)
+    sch = sch[pd.to_numeric(sch.home_score, errors="coerce").fillna(0) > 0]
+    return sch.rename(columns={"home_abbreviation": "home", "away_abbreviation": "away"})[["date", "home", "away", "home_score", "away_score"]]
+
+
 def grade_game_lines(today):
     """NBA game lines logged through the bot (tracking only): did the team model's side win?"""
-    files = [f for f in sorted(glob.glob("data/nba_game_lines/*.csv")) if os.path.basename(f)[:10] < today]
+    files = files_before("data/nba_game_lines/*.csv", today)
     if not files:
         return []
-    import sportsdataverse.nba as nba
-    G = pd.concat([pd.read_csv(f, dtype=str).assign(date=os.path.basename(f)[:10]) for f in files], ignore_index=True)
-    seasons = sorted({(pd.Timestamp(d).year + 1 if pd.Timestamp(d).month >= 8 else pd.Timestamp(d).year) for d in G.date})
-    sch = retry(nba.load_nba_schedule, seasons=seasons, return_as_pandas=True)
-    sch["date"] = pd.to_datetime(sch.game_date_time, utc=True).dt.tz_convert("America/Denver").dt.date.astype(str)
-    sch = sch[pd.to_numeric(sch.home_score, errors="coerce").fillna(0) > 0]
-    sc = sch.rename(columns={"home_abbreviation": "home", "away_abbreviation": "away"})[["date", "home", "away", "home_score", "away_score"]]
-    d = G.merge(sc, on=["date", "home", "away"], how="inner")
+    G = pd.concat([pd.read_csv(f, dtype=str).assign(date=file_date(f)) for f in files], ignore_index=True)
+    d = G.merge(final_scores(G.date), on=["date", "home", "away"], how="inner")
     if d.empty:
         return []
     hs, as_ = d.home_score.astype(float), d.away_score.astype(float)
@@ -59,94 +197,32 @@ def grade_game_lines(today):
     won = np.where(d.kind == "total", np.where(under, hs + as_ < line, hs + as_ > line),
                    np.where(d.kind == "ml", tm > 0, tm + line > 0))
     push = np.where(d.kind == "total", hs + as_ == line, (d.kind == "spread") & (tm + line == 0))
-    pw = d.p_win.astype(float)
-    model_won = np.where(pw >= 0.5, won, ~won)
+    model_won = np.where(d.p_win.astype(float) >= 0.5, won, ~won)
     k = ~push
     t = pd.DataFrame({"kind": d.kind[k], "model_won": model_won[k]}).groupby("kind").model_won.agg(["size", "mean"])
-    t.columns = ["lines", "model_side_won"]; t["model_side_won"] = (t.model_side_won * 100).round(0).astype(int).astype(str) + "%"
+    t.columns = ["lines", "model_side_won"]; t["model_side_won"] = pct(t.model_side_won)
     return ["", "### NBA game lines (tracking only)", f"_{int(k.sum())} graded · the team model isn't a betting signal yet_", "",
             t.to_markdown(), ""]
 
 
+# ---------- run
+
 def main(today=None):
-    today = str(pd.Timestamp(today).date() if today else pd.Timestamp.now(tz="America/Denver").date())
-    proj_files = [f for f in sorted(glob.glob("data/nba/*_projections.csv")) if os.path.basename(f)[:10] < today]
-    line_files = [f for f in sorted(glob.glob("data/nba_lines/*.csv")) if os.path.basename(f)[:10] < today]
+    today = str(pd.Timestamp(today).date() if today else pd.Timestamp.now(tz=MT).date())
+    proj_files = files_before("data/nba/*_projections.csv", today)
+    line_files = files_before("data/nba_lines/*.csv", today)
     if not proj_files and not line_files:
         print("nothing to grade yet"); return
-    dates = [os.path.basename(f)[:10] for f in proj_files + line_files]
-    box = box_scores(dates)
-    md = ["## NBA grading"]
-    yday_md = []
-
-    # ---- 1. projections
+    box = box_scores([file_date(f) for f in proj_files + line_files])
+    md, yday_md = ["## NBA grading"], []
     if proj_files:
-        P = pd.concat([pd.read_csv(f).assign(date=os.path.basename(f)[:10]) for f in proj_files], ignore_index=True)
-        if "q50_points" in P:
-            P = P.merge(box, on=["pid", "date"], how="inner", suffixes=("", "_act"))
-            P = P[P.proj_min >= 18]
-            rows = []
-            for s in ["points", "rebounds", "assists", "threes", "pra"]:
-                if f"q50_{s}" not in P: continue
-                d = P.dropna(subset=[f"q50_{s}"])
-                y = d[s]; nonpush = y != d[f"q50_{s}"]
-                rows.append(dict(stat=LAB[s], players=len(d),
-                                 over_median=f"{((y > d[f'q50_{s}']) & nonpush).sum() / max(nonpush.sum(), 1):.0%}",
-                                 inside_80=f"{((y >= d[f'q10_{s}']) & (y <= d[f'q90_{s}'])).mean():.0%}",
-                                 avg_miss=round((d[f"mu_{s}"] - y).abs().mean(), 1)))
-            if rows:
-                md += ["### Projections vs. box scores (players projected 18+ min)",
-                       "_Targets: over median ≈ 50%, inside 80% range ≈ 80%._", "", pd.DataFrame(rows).to_markdown(index=False), ""]
-
-    # ---- 2. logged lines
+        md += grade_projections(proj_files, box)
     if line_files:
-        L = pd.concat([pd.read_csv(f, dtype={"player_id": str}).assign(date=os.path.basename(f)[:10]) for f in line_files],
-                      ignore_index=True)
-        L = L.sort_values("logged_at").drop_duplicates(["date", "player_id", "stat", "line"], keep="last")
-        L["player_id"] = L.player_id.astype(str)
-        box["pid"] = box.pid.astype(str)
-        act = box.melt(id_vars=["pid", "date"], value_vars=BOX + list(COMBOS), var_name="stat", value_name="actual")
-        d = L.merge(act, left_on=["player_id", "date", "stat"], right_on=["pid", "date", "stat"], how="left")
-        void = d.actual.isna().sum()
-        d = d.dropna(subset=["actual"])
-        if len(d):
-            d["result"] = np.where(d.actual > d.line, "over", np.where(d.actual < d.line, "under", "push"))
-            d["model_side"] = np.where(d.p_over >= d.p_under, "over", "under")
-            d["conf"] = d[["p_over", "p_under"]].max(axis=1)
-            g = d[d.result != "push"].copy()
-            g["hit"] = g.model_side == g.result
-            g["bucket"] = pd.cut(g.conf, [0, .55, .60, 1.01], labels=["⚪ <55%", "🟡 55–60%", "🟢 60%+"], right=False)
-            # value at the actual multipliers, betting the model's side 1 unit each
-            g["prof"] = [odds_profit(o, s) for o, s in zip(g.get("odds", pd.Series([""] * len(g))).fillna(""), g.model_side)]
-            g["units"] = np.where(g.prof.notna(), np.where(g.hit, g.prof, -1.0), np.nan)
-            t = g.groupby("bucket", observed=True).agg(lines=("hit", "size"), model_hit=("hit", "mean"),
-                                                       units=("units", "sum"), priced=("units", "count"))
-            t["model_hit"] = (t.model_hit * 100).round(0).astype(int).astype(str) + "%"
-            t["units"] = t.units.round(2)
-            md += ["### Your logged lines (model's side)",
-                   f"_{len(d)} graded · {void} void (didn't play) · pushes excluded · units = 1 unit on the model's side at your multipliers_",
-                   "", t.to_markdown(), ""]
-            mine = g[g.pick.fillna("").isin(["over", "under"])]
-            if len(mine):
-                md.append(f"**Your picks:** {(mine.pick == mine.result).sum()}–{(mine.pick != mine.result).sum()} "
-                          f"({(mine.pick == mine.result).mean():.0%})")
-            last = d.date.max()
-            y = d[d.date == last].sort_values("conf", ascending=False)
-            yb = g[g.date == last]
-            head = f"**{pd.Timestamp(last):%a %b %-d} results:** model {int(yb.hit.sum())}–{int((~yb.hit).sum())}"
-            gr = yb[yb.conf >= .6]
-            if len(gr): head += f" · 🟢 {int(gr.hit.sum())}–{int((~gr.hit).sum())}"
-            if yb.units.notna().any(): head += f" · {yb.units.sum():+.2f} units"
-            lines = [f"{'➖' if r.result == 'push' else ('✅' if r.result == r.model_side else '❌')} {r.player} {LAB.get(r.stat, r.stat)} "
-                     f"{r.line:g}: model {r.model_side} {r.conf:.0%} → {r.actual:g}" for r in y.itertuples()]
-            md += ["", head, *[l + "  " for l in lines]]
-            # only the most recent slate belongs in "Last night"; older results stay in the cumulative report
-            yday = (pd.Timestamp.now(tz="America/Denver") - pd.Timedelta(days=1)).date()
-            if pd.Timestamp(last).date() >= yday:
-                yday_md = [head]
+        lines_md, yday_md = grade_logged_lines(line_files, box)
+        md += lines_md
     md += grade_game_lines(today)
-    open("reports/nba_grading.md", "w").write("\n".join(md) + "\n")
-    open("reports/nba_yesterday.md", "w").write("\n".join(yday_md) + ("\n" if yday_md else ""))
+    open(OUT_REPORT, "w").write("\n".join(md) + "\n")
+    open(OUT_YESTERDAY, "w").write("\n".join(yday_md) + ("\n" if yday_md else ""))
     print("\n".join(md))
 
 
