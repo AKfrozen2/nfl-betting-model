@@ -1,0 +1,26 @@
+name: Tests
+
+# Runs the unit tests whenever code changes, so a broken change shows up here instead of in a scheduled job.
+# Data-only commits (lines, projections) don't touch .py files and are skipped. Pushes made by the other workflows
+# use the built-in token, which GitHub doesn't let trigger workflows, so those never run this either.
+on:
+  push:
+    paths: ["**.py", "tests/**", ".github/workflows/tests.yml"]
+  pull_request:
+    paths: ["**.py", "tests/**", ".github/workflows/tests.yml"]
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        # only what the tested modules import; the full data stack isn't needed
+        run: pip install -q pytest pandas numpy
+      - name: Run tests
+        run: python -m pytest tests -q
