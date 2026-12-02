@@ -168,19 +168,13 @@ class NBA:
                     thr_pp=(t.threes_allowed.sum() / t.opp_poss.sum()))
 
     # ------------------------------------------------------------ projection
-    def project(self, f, lg=None):
-        """Mean projection per stat for each row (team's active pool must be the rows of that game/team)."""
-        lg = lg or self.league()
-        f = f.copy()
-        # minutes: active players share TEAM_MIN (240 less garbage time / deep bench); if teammates are out, the rest absorb it (capped)
-        # Each player's minutes IF he plays = his recent minutes. The team has 240 to hand out:
-        #  - too few projected (teammates out): everyone scales up, capped
-        #  - too many (healthy scratches / deep bench in the pool): trim the BENCH first, weighting players
-        #    who often sit (p_play) by how often they actually play; starters keep their minutes
-        pp = f["p_play"].fillna(1.0) if "p_play" in f else pd.Series(1.0, index=f.index)
-        eff = f.exp_min * pp
+    def _minute_scale(self, f, eff, T):
+        """Each player's minutes IF he plays = his recent minutes; eff = his expected claim on them. The team has T
+        to hand out:
+         - too few claimed (teammates out): everyone scales up, capped at MIN_CAP
+         - too many (healthy scratches / deep bench in the pool): trim the BENCH first, weighting players who often
+           sit by how often they actually play; starters keep their minutes"""
         key = [f.game_id, f.team]
-        T = self.c.get("TEAM_MIN", 240.0)
         tot = eff.groupby(key).transform("sum")
         bench = f.exp_min < 24
         bench_tot = eff.where(bench, 0).groupby(key).transform("sum")
@@ -191,7 +185,22 @@ class NBA:
         starter_scale = np.where(starters_tot > 0, 1 - left / starters_tot.replace(0, np.nan), 1)
         down = np.where(bench, 1 - bench_cut, np.nan_to_num(starter_scale, nan=1.0))
         up = np.clip(T / tot, 1.0, self.c["MIN_CAP"])
-        scale = np.where(tot > T, down, up)
+        return np.where(tot > T, down, up)
+
+    def project(self, f, lg=None):
+        """Mean projection per stat for each row (team's active pool must be the rows of that game/team)."""
+        lg = lg or self.league()
+        f = f.copy()
+        # minutes: active players share TEAM_MIN (240 less garbage time / deep bench); see _minute_scale
+        pp = f["p_play"].fillna(1.0) if "p_play" in f else pd.Series(1.0, index=f.index)
+        # p_avail: chance he's available tonight (day-to-day < 1). It shrinks his claim on the team's minutes and
+        # shots, so teammates get the EXPECTED share of what he'd leave. His own projection is computed as if he
+        # plays (avail = 1): a prop on a player who sits is voided, and if he plays nothing is left for him to absorb.
+        avail = f["p_avail"].fillna(1.0) if "p_avail" in f else pd.Series(1.0, index=f.index)
+        dtd = (avail < 1).to_numpy()
+        T = self.c.get("TEAM_MIN", 240.0)
+        scale_if_plays = self._minute_scale(f, f.exp_min * pp, T)
+        scale = np.where(dtd, scale_if_plays, self._minute_scale(f, f.exp_min * pp * avail, T)) if dtd.any() else scale_if_plays
         f["proj_min"] = np.clip(f.exp_min * scale, 0, 42)
         game_pace = (f.pace.fillna(lg["pace"]) + f.opp_pace.fillna(lg["pace"])) / 2
         pace_f = game_pace / lg["pace"]
@@ -213,10 +222,12 @@ class NBA:
         # the players left get a bigger share of the shots (and rebounds/assists), not just more minutes.
         if self.c.get("ANCHOR", 0) > 0 and "team_mu_points" in f:
             for s in ["points", "rebounds", "assists", "threes"]:
-                pool = f.groupby(["game_id", "team"])[f"mu_{s}"].transform("sum")
                 share = self.c.get("TEAM_MIN", 240.0) / 240.0          # the pool's share; the rest is deep bench / garbage time
-                fac = np.clip(f[f"team_mu_{s}"] * share / pool, 0.85, 1.25) ** self.c["ANCHOR"]
-                f[f"mu_{s}"] = f[f"mu_{s}"] * fac.fillna(1.0)
+                fac = lambda pool: (np.clip(f[f"team_mu_{s}"] * share / pool, 0.85, 1.25) ** self.c["ANCHOR"]).fillna(1.0)
+                key = [f.game_id, f.team]
+                fac_if_plays = fac(f.groupby(key)[f"mu_{s}"].transform("sum"))
+                f[f"mu_{s}"] = f[f"mu_{s}"] * (np.where(dtd, fac_if_plays, fac((f[f"mu_{s}"] * avail).groupby(key).transform("sum")))
+                                               if dtd.any() else fac_if_plays)
         # rest: second night of a back-to-back (for this team, and for the opponent)
         if self.c.get("REST", True) and "rest" in f:
             tier = np.where(f.exp_min >= 30, "starter", np.where(f.exp_min >= 22, "rotation", "bench"))
