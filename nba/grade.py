@@ -1,4 +1,3 @@
-from retry import retry
 """Grade NBA projections and logged lines against box scores -> reports/nba_grading.md (+ a short 'yesterday' block).
 
 1. Projections: did players land inside the 80% range? How often over the median? (should be ~80% / ~50%)
@@ -8,12 +7,14 @@ Players who didn't play are voided.
 import glob, os, sys
 import numpy as np, pandas as pd
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from nba_model import COMBOS
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path[:0] = [HERE, os.path.dirname(HERE)]          # nba/ modules + the repo-root pricing helpers
+from nba_model import COMBOS, STAT_LABELS, STATS
+from pricing import profit_from_text, two_sided_profits
+from retry import retry
 
-BOX = ["points", "rebounds", "assists", "threes", "steals", "blocks", "turnovers"]
-LAB = dict(points="PTS", rebounds="REB", assists="AST", threes="3PM", pra="PRA", pr="P+R", pa="P+A", ra="R+A",
-           steals="STL", blocks="BLK", stocks="STL+BLK", turnovers="TO")
+BOX = STATS
+LAB = STAT_LABELS
 
 
 def box_scores(dates):
@@ -29,17 +30,11 @@ def box_scores(dates):
 
 
 def odds_profit(txt, side):
-    """'o1.83x/u1.76x' -> profit per $1 on the given side; plain '1.83x' or American also handled."""
+    """Profit per $1 on the side bet, from the logged odds ('o1.83x/u1.76x', or one price: '1.83x' / '+150'). NaN if unpriced."""
     if not isinstance(txt, str) or not txt: return np.nan
-    part = txt
-    if "/" in txt:
-        o, u = txt.split("/"); part = o[1:] if side == "over" else u[1:]
-    part = part.strip()
-    if part.endswith("x"): return float(part[:-1]) - 1
-    try:
-        a = int(part); return a / 100 if a > 0 else 100 / abs(a)
-    except ValueError:
-        return np.nan
+    both = two_sided_profits(txt)
+    profit = (both[0] if side == "over" else both[1]) if both else profit_from_text(txt)
+    return np.nan if profit is None else profit
 
 
 def grade_game_lines(today):

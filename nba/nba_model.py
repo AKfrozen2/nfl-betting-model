@@ -16,6 +16,8 @@ import numpy as np, pandas as pd
 STATS = ["points", "rebounds", "assists", "threes", "steals", "blocks", "turnovers"]
 COMBOS = {"pra": ["points", "rebounds", "assists"], "pr": ["points", "rebounds"], "pa": ["points", "assists"],
           "ra": ["rebounds", "assists"], "stocks": ["steals", "blocks"]}
+STAT_LABELS = dict(points="PTS", rebounds="REB", assists="AST", threes="3PM", pra="PRA", pr="P+R", pa="P+A", ra="R+A",
+                   steals="STL", blocks="BLK", stocks="STL+BLK", turnovers="TO")
 CFG = dict(FIRST_SEASON=2022, HL_MIN=5, HL_RATE=20, HL_TEAM=12, PRIOR_MIN=30.0, OPP_DAMP=0.5, MIN_CAP=1.25, ANCHOR=0.5,
            TEAM_MIN=228.0)   # minutes the projected pool shares: 240 minus ~5% that live grading shows goes to
                              # deep bench / garbage time (pool players played 94% of projected minutes, 639 player-games)

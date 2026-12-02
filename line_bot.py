@@ -6,8 +6,11 @@ Reply to the Saturday props issue with one line per prop, e.g.
     Gibbs rush+rec 99.5 higher
 The bot answers with the model's Over/Under % and logs the line to data/prop_lines/ for Tuesday grading.
 """
-import csv, difflib, gzip, json, os, re, sys
+import difflib, gzip, json, os, re, sys
 from datetime import datetime, timezone
+
+from pricing import (american_profit, append_csv_rows, big_ev_note, break_even, confidence_mark, ev_mark,
+                     expected_value, price_distribution)
 
 STAT_ALIASES = [  # longest phrases first
     ("rush+rec", "rush_rec_yds"), ("rush + rec", "rush_rec_yds"), ("rush and rec", "rush_rec_yds"), ("rush rec", "rush_rec_yds"),
@@ -106,12 +109,20 @@ def stat_heading(line):
 
 
 ODDS_RE = re.compile(r"(?<![\w.])([+-]\d{3,4})(?!\.?\d)|(?<![\w.])(\d+(?:\.\d+)?)\s*x\b|\bx\s*(\d+(?:\.\d+)?)")
+MAX_SPREAD = 40            # a signed number this big is odds or a total, not a point spread
+ANYTIME_TD_LINE = 0.5      # a TD prop with no number is "anytime TD"
+SKIP_MARKER = "<!-- no-bot -->"
+BOT_ARROW = "→"            # lines containing it are the bot's own replies pasted back
+NBA_GAME_NOTE = "  \n  _NBA game lines are tracking only for now: logged and graded, not a betting signal._"
+NBA_PROPS_NOTE = "_NBA: the model hasn't beaten Underdog's lines yet (−11% on its first 107 +EV picks). Treat these as projections, not bets._"
 
 
 def _profit(m):
+    """ODDS_RE match -> (profit per $1, odds text as shown)."""
     if m.group(1):
-        o = int(m.group(1)); return (o / 100 if o > 0 else 100 / abs(o)), m.group(1)
-    x = float(m.group(2) or m.group(3)); return x - 1, f"{x:g}x"
+        return american_profit(int(m.group(1))), m.group(1)
+    x = float(m.group(2) or m.group(3))
+    return x - 1, f"{x:g}x"
 
 
 def take_two_odds(line):
@@ -127,11 +138,8 @@ def take_odds(line):
     """Pull odds out of a line: American (+150 / -130) or a payout multiplier (2.5x). Returns (line_without_odds, odds_text, profit_per_1)."""
     m = ODDS_RE.search(line.lower())
     if not m: return line, None, None
-    if m.group(1):
-        o = int(m.group(1)); prof = o / 100 if o > 0 else 100 / abs(o); txt = m.group(1)
-    else:
-        x = float(m.group(2) or m.group(3)); prof = x - 1; txt = f"{x:g}x"
-    return line[:m.start()] + " " + line[m.end():], txt, prof
+    profit, txt = _profit(m)
+    return line[:m.start()] + " " + line[m.end():], txt, profit
 
 
 def parse(line):
@@ -164,7 +172,10 @@ def parse(line):
 def parse_game(line, ctx):
     two = take_two_odds(line)
     other_px = two[2] if two else None                     # second price = the other side (dog / under)
-    if two: line = two[0] + f" {two[1][0]}" if two[1][0].endswith("x") or two[1][0][0] in "+-" else two[0]
+    if two:
+        # put the first price back so _parse_game reads it as this side's odds
+        first_txt = two[1][0]
+        line = (two[0] + f" {first_txt}") if first_txt.endswith("x") or first_txt[0] in "+-" else two[0]
     g = _parse_game(line, ctx)
     if g and other_px and not g.get("context"):
         g["odds2"], g["profit2"] = other_px
@@ -195,13 +206,13 @@ def _parse_game(line, ctx):
         if words & {"ml", "moneyline", "win", "wins", "outright"}:
             return dict(kind="ml", team=tm[0], odds=odds_txt, profit=profit)
         m = re.search(r"([+-]\d+(?:\.\d+)?)", rawl.replace("–", "-")) if not odds_txt else re.search(r"([+-]\d{1,2}(?:\.\d+)?)(?!\d)", rawl)
-        if m and abs(float(m.group(1))) < 40:
+        if m and abs(float(m.group(1))) < MAX_SPREAD:
             return dict(kind="spread", team=tm[0], line=float(m.group(1)), odds=odds_txt, profit=profit)
     return None
 
 
 def price_game(g, G):
-    """Find the game and return (win_prob_for_bet, lose_prob, description)."""
+    """Find the game and return (p_bet_wins, p_bet_loses, game, expected margin or total), or None if no such game."""
     game = next((x for x in G["games"].values() if g["team"] in (x["home"], x["away"])
                  and (not g.get("opp") or g["opp"] in (x["home"], x["away"]))), None)
     if not game: return None
@@ -212,7 +223,7 @@ def price_game(g, G):
         sm = [(v if home else -v) for v in mv]                       # that team's margin
         win = sum(c for v, c in zip(sm, mc) if v + line > 0) / n
         lose = sum(c for v, c in zip(sm, mc) if v + line < 0) / n
-        if g["kind"] == "ml":
+        if g["kind"] == "ml":                                        # no ties in the result: split simulated ties
             win = win + (1 - win - lose) / 2; lose = 1 - win
         exp = sum(v * c for v, c in zip(sm, mc)) / n
         return win, lose, game, exp
@@ -246,159 +257,197 @@ def find_player(text, players):
     return [pid for pid, n in names.items() if n in close]
 
 
-BIG_EV = 0.30   # Weeks 11-12: model edges above +30% won only 46% (-12% ROI) - usually news/role changes the model hasn't caught
+# ---------- pricing text (shared by game lines and props)
+
+def best_of_two(side_a, side_b):
+    """Both sides priced: show the better one. Each side is (label, odds_text, p_win, p_lose, profit); ties go to side_a."""
+    ev_a, ev_b = (expected_value(p_win, p_lose, profit) for _, _, p_win, p_lose, profit in (side_a, side_b))
+    (label, odds_txt, p_win, _, profit), ev, other_ev = (side_a, ev_a, ev_b) if ev_a >= ev_b else (side_b, ev_b, ev_a)
+    return (f"  \n  ↳ {ev_mark(ev)} best side: **{label} at {odds_txt}** (needs {break_even(profit):.0%}, model {p_win:.0%}) "
+            f"→ EV {ev:+.0%} per $1 · other side EV {other_ev:+.0%}{big_ev_note(ev)}")
 
 
-def ev_mark(ev):
-    return "⚠️" if ev > BIG_EV else ("✅" if ev > 0.05 else ("➖" if ev > -0.05 else "❌"))
+def one_price_text(odds_txt, profit, p_win, p_lose, side_txt=""):
+    """One price given: EV for the side it applies to."""
+    ev = expected_value(p_win, p_lose, profit)
+    return (f"  \n  ↳ {ev_mark(ev)} at {odds_txt}{side_txt}: needs {break_even(profit):.0%}, model {p_win:.0%} "
+            f"→ EV {ev:+.0%} per $1{big_ev_note(ev)}")
 
 
-def big_note(ev):
-    return " · _too big to trust: check news / role change_" if ev > BIG_EV else ""
+# ---------- game lines
+
+def describe_game(g, w, l_, game, exp, other):
+    conf = max(w, l_)
+    if g["kind"] == "spread":
+        return f"**{g['team']} {g['line']:+g}** vs {other} → **{'COVER' if w > l_ else 'NO COVER'} {conf:.0%}** (model: {g['team']} by {exp:+.1f})"
+    if g["kind"] == "ml":
+        return f"**{g['team']} to win** vs {other} → **{'YES' if w > l_ else 'NO'} {conf:.0%}** (model: {g['team']} by {exp:+.1f})"
+    side = g.get("pick") or "over"
+    lean = "OVER" if (w > l_) == (side == "over") else "UNDER"
+    return f"**{game['away']} @ {game['home']} total {g['line']:g}** → **{lean} {conf:.0%}** (model total {exp:.1f})"
 
 
-def price(dist, line):
-    v, c = dist; n = sum(c)
-    over = sum(ci for vi, ci in zip(v, c) if vi > line) / n
-    under = sum(ci for vi, ci in zip(v, c) if vi < line) / n
-    acc, med = 0, v[-1]
-    for vi, ci in zip(v, c):
-        acc += ci
-        if acc >= n / 2: med = vi; break
-    return over, under, med
+def game_side_labels(g, other):
+    if g["kind"] == "total":
+        return ("under", "over") if g.get("pick") == "under" else ("over", "under")
+    if g["kind"] == "spread":
+        return f"{g['team']} {g['line']:+g}", f"{other} {-g['line']:+g}"
+    return g["team"], other
+
+
+def game_price_text(g, w, l_, other):
+    if g.get("profit") and g.get("profit2") is not None:
+        label_a, label_b = game_side_labels(g, other)
+        return best_of_two((label_a, g["odds"], w, l_, g["profit"]), (label_b, g["odds2"], l_, w, g["profit2"]))
+    if g.get("profit"):
+        return one_price_text(g["odds"], g["profit"], w, l_)
+    return ""
+
+
+def check_game_line(line, g, G, comment_id):
+    """-> (reply line, log row or None)."""
+    priced = price_game(g, G)
+    if not priced:
+        return f"❓ `{line}`: no game found for {g['team']} this week", None
+    w, l_, game, exp = priced
+    other = game["away"] if g["team"] == game["home"] else game["home"]
+    mark = confidence_mark(max(w, l_))
+    txt = describe_game(g, w, l_, game, exp, other) + game_price_text(g, w, l_, other)
+    if SPORT == "nba":       # team model not validated against the market yet
+        mark = "📋"; txt += NBA_GAME_NOTE
+    row = dict(logged_at=now_utc(), season=G["season"], week=G["week"], kind=g["kind"], team=g["team"], home=game["home"],
+               away=game["away"], line=g.get("line", ""), pick=g.get("pick") or "", p_win=round(w, 4), p_lose=round(l_, 4),
+               odds=g.get("odds") or "", odds_other=g.get("odds2") or "", comment_id=comment_id)
+    return f"{mark} {txt}", row
+
+
+# ---------- player props
+
+def read_prop(line, heading):
+    """Parse a prop line, taking the stat from the heading above it if the line has none. None if unreadable."""
+    p = parse(line)
+    if not p["stat"] and heading:
+        p["stat"] = heading
+    if p["stat"] == "tds" and p["line"] is None:
+        p["line"] = ANYTIME_TD_LINE
+    return p if p["stat"] and p["line"] is not None else None
+
+
+def prop_headline(o, u, med, is_atd):
+    conf = max(o, u)
+    if is_atd:
+        return f"**{'YES' if o > u else 'NO'} {conf:.0%}** (scores {o:.0%})"
+    return f"**{'OVER' if o > u else 'UNDER'} {conf:.0%}** (over {o:.0%} / under {u:.0%}, median {med:g})"
+
+
+def prop_price_text(p, o, u, is_atd):
+    """-> (text, odds as logged)."""
+    yes, no = ("yes", "no") if is_atd else ("over", "under")
+    if p.get("over_px"):
+        (ot, op), (ut, up) = p["over_px"], p["under_px"]
+        return best_of_two((yes, ot, o, u, op), (no, ut, u, o, up)), f"o{ot}/u{ut}"
+    if p["profit"]:
+        side = p["pick"] or "over"                      # odds apply to the side you'd play (default: over / yes)
+        p_win, p_lose = (o, u) if side == "over" else (u, o)
+        return one_price_text(p["odds"], p["profit"], p_win, p_lose, f" on {yes if side == 'over' else no}"), p["odds"]
+    return "", p["odds"]
+
+
+def check_prop_line(line, p, D, comment_id):
+    """-> (reply line, log row or None)."""
+    players = D["players"]
+    hits = find_player(p["player_text"], players)
+    if len(hits) != 1:
+        names = ", ".join(players[h]["name"] for h in hits[:4])
+        return f"❓ `{line}`: " + (f"which one? {names}" if hits else "not in this week's projections (inactive, on a bye, or check spelling)"), None
+    pid = hits[0]; pl = players[pid]
+    dist = pl["stats"].get(p["stat"])
+    if not dist:
+        return f"❓ `{line}`: no {LABEL[p['stat']]} projection for {pl['name']}", None
+    o, u, med = price_distribution(dist, p["line"])
+    is_atd = p["stat"] == "tds" and p["line"] == ANYTIME_TD_LINE
+    shown_pick = {"over": "yes", "under": "no"}.get(p["pick"], p["pick"]) if is_atd else p["pick"]
+    mine = f" · your pick: {shown_pick}" if p["pick"] else ""
+    label = "Anytime TD" if is_atd else f"{LABEL[p['stat']]} {p['line']:g}"
+    price_txt, odds_logged = prop_price_text(p, o, u, is_atd)
+    reply = f"{confidence_mark(max(o, u))} **{pl['name']}** ({pl['team']}) {label} → {prop_headline(o, u, med, is_atd)}{mine}{price_txt}"
+    row = dict(logged_at=now_utc(), season=D["season"], week=D["week"], player_id=pid, player=pl["name"], team=pl["team"],
+               stat=p["stat"], line=p["line"], pick=p["pick"] or "", p_over=round(o, 4), p_under=round(u, 4), median=med,
+               comment_id=comment_id, odds=odds_logged or "")
+    return reply, row
+
+
+# ---------- input / output
+
+def now_utc():
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def load_dists():
+    """-> (player distributions, game distributions or None)."""
+    cur = json.load(open("data/nba/current.json" if SPORT == "nba" else "data/props/current.json"))
+    with gzip.open(cur["dist"], "rt") as f: D = json.load(f)
+    if SPORT == "nba":
+        D.setdefault("week", D.get("date"))
+        G = {"games": D["games"], "season": D["season"], "week": D["date"]} if D.get("games") else None
+    elif os.path.exists("data/games/current.json"):
+        gc = json.load(open("data/games/current.json"))
+        with gzip.open(gc["dist"], "rt") as f: G = json.load(f)
+    else:
+        G = None
+    return D, G
+
+
+def unreadable_help(bad):
+    example = "`Tatum pts 26.5`" if SPORT == "nba" else "`Chase rec yds 84.5`"
+    stats = ("pts, reb, ast, 3pm, pra, pr, pa, ra, stl, blk, stocks, to" if SPORT == "nba" else
+             "pass yds, pass tds, completions, pass att, ints, rec yds, receptions, targets, rush yds, carries, rush+rec, tds")
+    return ("\n⚠️ Couldn't read: " + "; ".join(f"`{b}`" for b in bad) +
+            f"\nFormat: `player stat line [over/under]`, e.g. {example}, or put a stat on its own line "
+            f"with `player line` rows under it · odds optional (`+150`, `-130`, `2.5x`) · stats: {stats}")
+
+
+def game_log_path(G):
+    return f"data/nba_game_lines/{G['week']}.csv" if SPORT == "nba" else f"data/game_lines/{G['season']}_wk{G['week']:02d}.csv"
+
+
+def prop_log_path(D):
+    return f"data/nba_lines/{D['date']}.csv" if SPORT == "nba" else f"data/prop_lines/{D['season']}_wk{D['week']:02d}.csv"
 
 
 def main(body, comment_id="", author=""):
-    cur = json.load(open("data/nba/current.json" if SPORT == "nba" else "data/props/current.json"))
-    with gzip.open(cur["dist"], "rt") as f: D = json.load(f)
-    if SPORT == "nba": D.setdefault("week", D.get("date"))
-    players = D["players"]
-    out_lines, rows, bad = [], [], []
-    heading = None
-    ctx, game_rows = {}, []
-    G = None
-    if SPORT == "nba" and D.get("games"):
-        G = {"games": D["games"], "season": D["season"], "week": D["date"]}
-    if SPORT != "nba" and os.path.exists("data/games/current.json"):
-        gc = json.load(open("data/games/current.json"))
-        with gzip.open(gc["dist"], "rt") as f: G = json.load(f)
-    if "<!-- no-bot -->" in body: return ""
-    for line in [l.strip() for l in body.splitlines() if l.strip() and "→" not in l]:   # skip bot output pasted back
+    if SKIP_MARKER in body: return ""
+    D, G = load_dists()
+    out_lines, prop_rows, game_rows, bad = [], [], [], []
+    heading, ctx = None, {}
+    for line in [l.strip() for l in body.splitlines() if l.strip() and BOT_ARROW not in l]:
         h = stat_heading(line)
         if h:
             heading = h; continue
         g = parse_game(line, ctx) if G else None
         if g and g.get("context"): continue
         if g:
-            pr = price_game(g, G)
-            if not pr:
-                out_lines.append(f"❓ `{line}`: no game found for {g['team']} this week"); continue
-            w, l_, game, exp = pr
-            pct = round(max(w, l_) * 100); mark = "🟢" if pct >= 60 else ("🟡" if pct >= 55 else "⚪")
-            other = game["away"] if g["team"] == game["home"] else game["home"]
-            if g["kind"] == "spread":
-                txt = f"**{g['team']} {g['line']:+g}** vs {other} → **{'COVER' if w > l_ else 'NO COVER'} {max(w, l_):.0%}** (model: {g['team']} by {exp:+.1f})"
-            elif g["kind"] == "ml":
-                txt = f"**{g['team']} to win** vs {other} → **{'YES' if w > l_ else 'NO'} {max(w, l_):.0%}** (model: {g['team']} by {exp:+.1f})"
-            else:
-                side = (g.get("pick") or "over")
-                txt = (f"**{game['away']} @ {game['home']} total {g['line']:g}** → **{('OVER' if (w > l_) == (side == 'over') else 'UNDER')} "
-                       f"{max(w, l_):.0%}** (model total {exp:.1f})")
-            if g.get("profit") and g.get("profit2") is not None:     # both sides priced: show the better one
-                ev1, ev2 = w * g["profit"] - l_, l_ * g["profit2"] - w
-                if g["kind"] == "total":
-                    s1, s2 = ("under", "over") if g.get("pick") == "under" else ("over", "under")
-                else:
-                    s1, s2 = (f"{g['team']} {g['line']:+g}" if g["kind"] == "spread" else g["team"]), \
-                             (f"{other} {-g['line']:+g}" if g["kind"] == "spread" else other)
-                best = (s1, g["odds"], ev1, w, g["profit"]) if ev1 >= ev2 else (s2, g["odds2"], ev2, l_, g["profit2"])
-                txt += (f"  \n  ↳ {ev_mark(best[2])} best side: **{best[0]} at {best[1]}** (needs {1 / (1 + best[4]):.0%}, model {best[3]:.0%}) "
-                        f"→ EV {best[2]:+.0%} per $1 · other side EV {(ev2 if best[2] == ev1 else ev1):+.0%}{big_note(best[2])}")
-            elif g.get("profit"):
-                ev = w * g["profit"] - l_; imp = 1 / (1 + g["profit"])
-                txt += f"  \n  ↳ {ev_mark(ev)} at {g['odds']}: needs {imp:.0%}, model {w:.0%} → EV {ev:+.0%} per $1{big_note(ev)}"
-            if SPORT == "nba":       # team model not validated against the market yet
-                mark = "📋"; txt += "  \n  _NBA game lines are tracking only for now: logged and graded, not a betting signal._"
-            out_lines.append(f"{mark} {txt}")
-            game_rows.append(dict(logged_at=datetime.now(timezone.utc).isoformat(timespec="seconds"), season=G["season"], week=G["week"],
-                                  kind=g["kind"], team=g["team"], home=game["home"], away=game["away"], line=g.get("line", ""),
-                                  pick=g.get("pick") or "", p_win=round(w, 4), p_lose=round(l_, 4), odds=g.get("odds") or "",
-                                  odds_other=g.get("odds2") or "", comment_id=comment_id))
-            continue
-        p = parse(line)
-        if p and not p["stat"] and heading:
-            p["stat"] = heading                      # use the stat heading above this line
-        if p and p["stat"] == "tds" and p["line"] is None:
-            p["line"] = 0.5                          # anytime TD
-        if not p or not p["stat"] or p["line"] is None:
-            bad.append(line); continue
-        hits = find_player(p["player_text"], players)
-        if len(hits) != 1:
-            names = ", ".join(players[h]["name"] for h in hits[:4])
-            out_lines.append(f"❓ `{line}`: " + (f"which one? {names}" if hits else "not in this week's projections (inactive, on a bye, or check spelling)"))
-            continue
-        pid = hits[0]; pl = players[pid]
-        dist = pl["stats"].get(p["stat"])
-        if not dist:
-            out_lines.append(f"❓ `{line}`: no {LABEL[p['stat']]} projection for {pl['name']}"); continue
-        o, u, med = price(dist, p["line"])
-        lean = "OVER" if o > u else "UNDER"
-        conf = max(o, u); pct = round(conf * 100)
-        mark = "🟢" if pct >= 60 else ("🟡" if pct >= 55 else "⚪")
-        is_atd = p["stat"] == "tds" and p["line"] == 0.5
-        shown_pick = {"over": "yes", "under": "no"}.get(p["pick"], p["pick"]) if is_atd else p["pick"]
-        mine = f" · your pick: {shown_pick}" if p["pick"] else ""
-        label = "Anytime TD" if is_atd else f"{LABEL[p['stat']]} {p['line']:g}"
-        if p["stat"] == "tds" and p["line"] == 0.5:
-            head = f"**{'YES' if o > u else 'NO'} {conf:.0%}** (scores {o:.0%})"
+            reply, row = check_game_line(line, g, G, comment_id)
+            rows = game_rows
         else:
-            head = f"**{lean} {conf:.0%}** (over {o:.0%} / under {u:.0%}, median {med:g})"
-        price_txt = ""
-        if p.get("over_px"):                                   # both sides priced: show the better one
-            (ot, op), (ut, up) = p["over_px"], p["under_px"]
-            ev_o, ev_u = o * op - u, u * up - o
-            yes, no = ("yes", "no") if is_atd else ("over", "under")
-            best = (yes, ot, ev_o, o, op) if ev_o >= ev_u else (no, ut, ev_u, u, up)
-            price_txt = (f"  \n  ↳ {ev_mark(best[2])} best side: **{best[0]} at {best[1]}** (needs {1 / (1 + best[4]):.0%}, model {best[3]:.0%}) "
-                         f"→ EV {best[2]:+.0%} per $1 · other side EV {(ev_u if best[0] in ('over', 'yes') else ev_o):+.0%}{big_note(best[2])}")
-            p["odds"] = f"o{ot}/u{ut}"
-        elif p["profit"]:
-            side = p["pick"] or "over"                      # odds apply to the side you'd play (default: over / yes)
-            pw, pl_ = (o, u) if side == "over" else (u, o)
-            ev = pw * p["profit"] - pl_
-            implied = 1 / (1 + p["profit"])
-            price_txt = (f"  \n  ↳ {ev_mark(ev)} at {p['odds']} on {({'over': 'yes', 'under': 'no'}[side]) if is_atd else side}: "
-                         f"needs {implied:.0%}, model {pw:.0%} → EV {ev:+.0%} per $1{big_note(ev)}")
-        out_lines.append(f"{mark} **{pl['name']}** ({pl['team']}) {label} → {head}{mine}{price_txt}")
-        rows.append(dict(logged_at=datetime.now(timezone.utc).isoformat(timespec="seconds"), season=D["season"], week=D["week"],
-                         player_id=pid, player=pl["name"], team=pl["team"], stat=p["stat"], line=p["line"], pick=p["pick"] or "",
-                         p_over=round(o, 4), p_under=round(u, 4), median=med, comment_id=comment_id, odds=p["odds"] or ""))
+            p = read_prop(line, heading)
+            if not p:
+                bad.append(line); continue
+            reply, row = check_prop_line(line, p, D, comment_id)
+            rows = prop_rows
+        out_lines.append(reply)
+        if row: rows.append(row)
     if bad:
-        out_lines.append("\n⚠️ Couldn't read: " + "; ".join(f"`{b}`" for b in bad) +
-                         "\nFormat: `player stat line [over/under]`, e.g. " + ("`Tatum pts 26.5`" if SPORT == "nba" else "`Chase rec yds 84.5`") + ", or put a stat on its own line "
-                         "with `player line` rows under it · odds optional (`+150`, `-130`, `2.5x`) · stats: " +
-                         ("pts, reb, ast, 3pm, pra, pr, pa, ra, stl, blk, stocks, to" if SPORT == "nba" else
-                          "pass yds, pass tds, completions, pass att, ints, rec yds, receptions, targets, rush yds, carries, rush+rec, tds"))
+        out_lines.append(unreadable_help(bad))
     if game_rows:
-        os.makedirs("data/game_lines", exist_ok=True); os.makedirs("data/nba_game_lines", exist_ok=True)
-        gp = (f"data/nba_game_lines/{G['week']}.csv" if SPORT == "nba" else f"data/game_lines/{G['season']}_wk{G['week']:02d}.csv")
-        old = list(csv.DictReader(open(gp))) if os.path.exists(gp) else []
-        fields = list(dict.fromkeys([*(old[0].keys() if old else []), *game_rows[0].keys()]))
-        with open(gp, "w", newline="") as f:
-            w = csv.DictWriter(f, fieldnames=fields, restval=""); w.writeheader(); w.writerows(old + game_rows)
+        append_csv_rows(game_log_path(G), game_rows)
         out_lines.append(f"_Logged {len(game_rows)} game line(s)._")
-    if rows:
-        os.makedirs("data/prop_lines", exist_ok=True); os.makedirs("data/nba_lines", exist_ok=True)
-        path = (f"data/nba_lines/{D['date']}.csv" if SPORT == "nba" else f"data/prop_lines/{D['season']}_wk{D['week']:02d}.csv")
-        old = list(csv.DictReader(open(path))) if os.path.exists(path) else []
-        fields = list(dict.fromkeys([*(old[0].keys() if old else []), *rows[0].keys()]))
-        with open(path, "w", newline="") as f:
-            w = csv.DictWriter(f, fieldnames=fields, restval="")
-            w.writeheader(); w.writerows(old + rows)
+    if prop_rows:
+        append_csv_rows(prop_log_path(D), prop_rows)
         when = f"{D['date']}" if SPORT == "nba" else f"Week {D['week']}"
-        out_lines.append(f"\n_Logged {len(rows)} line(s) for {when} grading. 🟢 60%+ · 🟡 55–60% · ⚪ <55% · ⚠️ EV over +30%: usually missing news_")
+        out_lines.append(f"\n_Logged {len(prop_rows)} line(s) for {when} grading. 🟢 60%+ · 🟡 55–60% · ⚪ <55% · ⚠️ EV over +30%: usually missing news_")
         if SPORT == "nba":
-            out_lines.append("_NBA: the model hasn't beaten Underdog's lines yet (−11% on its first 107 +EV picks). Treat these as projections, not bets._")
+            out_lines.append(NBA_PROPS_NOTE)
     return "\n".join(out_lines) if out_lines else "Nothing to check. Format: `Chase rec yds 84.5`"
 
 

@@ -1,0 +1,88 @@
+"""Unit tests for the pricing helpers and the line bot's odds parsing.  Run: python -m pytest tests -q"""
+import os
+import sys
+
+import pytest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path[:0] = [ROOT, os.path.join(ROOT, "nba")]
+
+from pricing import (break_even, confidence_mark, ev_mark, expected_value, price_distribution, profit_from_text,
+                     two_sided_profits)
+
+
+# ---------- probabilities from simulated distributions
+
+def test_price_distribution_counts_ties_as_pushes():
+    dist = [[20, 25, 30], [30, 40, 30]]             # 100 sims
+    over, under, median = price_distribution(dist, 25)
+    assert (over, under, median) == (0.30, 0.30, 25)  # the 40 sims landing on 25 are pushes
+
+
+def test_price_distribution_half_line():
+    over, under, _ = price_distribution([[20, 25, 30], [30, 40, 30]], 24.5)
+    assert over + under == pytest.approx(1.0)
+    assert over == pytest.approx(0.70)
+
+
+# ---------- odds text -> profit per $1
+
+@pytest.mark.parametrize("txt, profit", [("1.83x", 0.83), ("2x", 1.0), ("+150", 1.5), ("-200", 0.5), (" 1.5x ", 0.5)])
+def test_profit_from_text(txt, profit):
+    assert profit_from_text(txt) == pytest.approx(profit)
+
+
+@pytest.mark.parametrize("txt", ["", "abc", "x", "1.8"])
+def test_profit_from_text_unreadable(txt):
+    # "1.8" with no x is ambiguous (not American, not a multiplier): treated as unpriced rather than guessed
+    assert profit_from_text(txt) is None
+
+
+def test_two_sided_profits():
+    assert two_sided_profits("o1.86x/u1.73x") == pytest.approx((0.86, 0.73))
+    assert two_sided_profits("o+120/u-150") == pytest.approx((1.2, 2 / 3))
+    assert two_sided_profits("1.86x") is None
+    assert two_sided_profits(float("nan")) is None
+    assert two_sided_profits("o1.86x/u??") == (pytest.approx(0.86), None)
+
+
+# ---------- EV and labels
+
+def test_expected_value_and_break_even():
+    assert expected_value(0.6, 0.4, 0.83) == pytest.approx(0.6 * 0.83 - 0.4)
+    assert expected_value(break_even(0.83), 1 - break_even(0.83), 0.83) == pytest.approx(0.0)
+
+
+@pytest.mark.parametrize("p, mark", [(0.60, "🟢"), (0.596, "🟢"), (0.594, "🟡"), (0.55, "🟡"), (0.544, "⚪"), (0.5, "⚪")])
+def test_confidence_mark_uses_shown_percent(p, mark):
+    assert confidence_mark(p) == mark
+
+
+@pytest.mark.parametrize("ev, mark", [(0.31, "⚠️"), (0.30, "✅"), (0.06, "✅"), (0.05, "➖"), (-0.05, "❌"), (-0.04, "➖")])
+def test_ev_mark_thresholds(ev, mark):
+    assert ev_mark(ev) == mark
+
+
+# ---------- line bot parsing
+
+def test_line_bot_reads_two_prices():
+    import line_bot
+    p = line_bot.parse("Karl-Anthony Towns 21.5 1.86x 1.76x")
+    assert p["line"] == 21.5
+    assert p["over_px"] == ("1.86x", pytest.approx(0.86)) and p["under_px"] == ("1.76x", pytest.approx(0.76))
+
+
+def test_line_bot_reads_american_odds():
+    import line_bot
+    rest, txt, profit = line_bot.take_odds("Chase rec yds 84.5 -130")
+    assert txt == "-130" and profit == pytest.approx(100 / 130)
+    assert "84.5" in rest
+
+
+# ---------- re-check
+
+def test_recheck_best_ev_handles_american_odds():
+    import recheck
+    side, ev = recheck.best_ev(0.6, 0.4, "o+120/u-150")
+    assert side == "over" and ev == pytest.approx(0.6 * 1.2 - 0.4)
+    assert recheck.best_ev(0.6, 0.4, "1.8x") is None          # one price only: no best side
