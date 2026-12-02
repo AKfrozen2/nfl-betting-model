@@ -19,6 +19,25 @@ CFG = dict(FIRST_SEASON=2019, HL_PLAYER=4, HL_TEAM=6,
            OPP_DAMP=0.5,                     # how much of the opponent's over/under-performance we believe
            PRIOR=dict(catch=30, ypt=40, ypc=60, rec_td=80, rush_td=80, ypa=150, int=300))
 
+# simulation guardrails
+MIN_TEAM_PASS_ATT, MIN_TEAM_CARRIES = 12, 8         # floors on simulated team volume (blowout/weather tails)
+TPA_DEFAULT, TPA_RANGE = .95, (.85, 1.0)            # targets per pass attempt (sacks/throwaways/spikes aren't targets)
+CATCH_RANGE, COMP_RANGE = (.2, .95), (.45, .75)     # keep weather-adjusted catch / completion rates realistic
+DEFAULT_SD_CATCH, DEFAULT_SD_CARRY = 9, 5.5         # yards spread per catch / per carry when a position has no history
+SHARE_BOOST_CAP = 1.25                              # an injured teammate's share is only partly absorbed by the rest
+QB_FULL_HISTORY_GAMES = 4.0                         # games before a QB's own carry share fully replaces the prior
+USUAL_PASSER_SHARE = 0.6                            # starter with fewer of the team's recent attempts = a backup
+QB_ADJ_RANGE = (.75, 1.25)                          # cap the backup-QB efficiency adjustment
+STARTER_MIN_ATT = 20                                # a game with this many attempts counts as a start
+QB_CAR_PRIOR_DEFAULT = 0.10
+# who gets projected
+OUT_STATUSES = ["Out", "Doubtful"]
+RECENT_WEEKS = 4                                    # played within this many weeks = in the pool
+HURT_LOOKBACK_WEEKS = 6                             # ...or was hurt within this window and is back
+NEWS_POOL_WEEKS = 6                                 # ESPN news is checked for players seen this recently
+OVERRIDES_PATH = "data/overrides_out.csv"
+PUSH_SHOWN = 0.005
+
 
 def _fix(df, cols):
     for c in cols:
@@ -135,8 +154,8 @@ class Props:
         Dc = dsum(pg, "player_id", ["carries", "team_carries"], self.c.get("HL_CARRY", self.c["HL_PLAYER"]))
         pg["car_share"] = Dc.carries / Dc.team_carries
         # a starting QB's typical share of team carries (scrambles + designed runs); used for QBs with little history
-        st = pg[(pg.position == "QB") & (pg.attempts >= 20) & (pg.team_carries > 0)]
-        self.qb_car_prior = float((st.carries / st.team_carries).median()) if len(st) else 0.10
+        st = pg[(pg.position == "QB") & (pg.attempts >= STARTER_MIN_ATT) & (pg.team_carries > 0)]
+        self.qb_car_prior = float((st.carries / st.team_carries).median()) if len(st) else QB_CAR_PRIOR_DEFAULT
         pg["catch"] = (pg.d_receptions + g("catch") * P["catch"]) / (pg.d_targets + P["catch"])
         pg["ypt"] = (pg.d_receiving_yards + g("ypt") * P["ypt"]) / (pg.d_targets + P["ypt"])
         pg["ypc"] = (pg.d_rushing_yards + g("ypc") * P["ypc"]) / (pg.d_carries + P["ypc"])
@@ -181,209 +200,278 @@ class Props:
 
     # ---------------------------------------------------------- simulation
     def simulate_team(self, players, trow, rng, n):
-        """players: pre-game feature rows for one team's active players. trow: team-game row."""
-        c = self.c
-        mp = self.vp.predict(trow[self.VX_P].to_frame().T.astype(float))[0]
-        mr = self.vr.predict(trow[self.VX_R].to_frame().T.astype(float))[0]
-        i = rng.integers(len(self.vresid), size=n)
-        # weather (see weather.py): wind trims attempts, completion rate and yards per catch; strong wind adds carries
-        wx = lambda k: float(trow[k]) if k in trow and pd.notna(trow[k]) else 1.0
-        w_att, w_cmp, w_ypc, w_car = wx("wx_att"), wx("wx_cmp"), wx("wx_ypc"), wx("wx_car")
-        A = np.clip(np.round((mp + self.vresid[i, 0]) * w_att), 12, None)          # team pass attempts
-        R = np.clip(np.round((mr + self.vresid[i, 1]) * w_car), 8, None)           # team carries
-        TT = np.round(A * np.clip(trow.e_tpa if pd.notna(trow.e_tpa) else .95, .85, 1.0))
-
+        """players: pre-game feature rows for one team's active players. trow: team-game row.
+        Random draws happen in a fixed order (volume, then each player, then the QB) so a seed reproduces a run."""
+        A, R, TT, w = self._team_volume(trow, rng, n)
         P = players.copy()
         qb = P[P.position == "QB"]
         starter = qb.iloc[[0]] if len(qb) else None
-        # a starting QB with little history (new starter / backup stepping in) gets the typical starter's carry share,
-        # blended with his own by how many games we've seen; otherwise a QB with a few kneel-downs projects 0 rush yds
         if starter is not None:
-            i0 = starter.index[0]
-            seen = float(P.at[i0, "d_one"]) if "d_one" in P and pd.notna(P.at[i0, "d_one"]) else 0.0
-            own = P.at[i0, "car_share"] if pd.notna(P.at[i0, "car_share"]) else 0.0
-            w = min(seen / 4.0, 1.0)
-            P.at[i0, "car_share"] = w * own + (1 - w) * self.qb_car_prior
-        # shares: renormalize among active players (absent players' share flows to teammates)
-        # missing players' share flows to teammates, but at most +25% (the rest goes to call-ups / less volume)
-        ts, cs = P.tgt_share.fillna(0).clip(0), P.car_share.fillna(0).clip(0)
-        P["ts"] = ts * min(1 / ts.sum(), 1.25) if ts.sum() > 0 else 0
-        P["cs"] = cs * min(1 / cs.sum(), 1.25) if cs.sum() > 0 else 0
+            self._blend_qb_carry_share(P, starter.index[0])
+        _renormalize_shares(P)
+        adj_pass, adj_rush, adj_td = self._opponent_adjustments(trow)
+        adj_qb = self._backup_qb_adjustment(starter, trow)
+        td_scale = self._td_scale(P, TT, R, trow, adj_td)
 
-        # adjustments: opponent (damped) and starting QB vs. the team's recent passing efficiency
-        damp = c["OPP_DAMP"]
-        adj_pass = 1 + damp * (trow.opp_ypa / self.lg["ypa"] - 1) if pd.notna(trow.opp_ypa) else 1
-        adj_rush = 1 + damp * (trow.opp_ypc / self.lg["ypc"] - 1) if pd.notna(trow.opp_ypc) else 1
-        adj_td = 1 + damp * (trow.opp_td_play / self.lg["td_play"] - 1) if pd.notna(trow.opp_td_play) else 1
-        # QB adjustment only when the starter ISN'T the team's usual passer (his shrunk rating vs the team's raw
-        # efficiency would otherwise dock every good QB a few %, which biased passing/receiving props low)
-        adj_qb = 1.0
-        if starter is not None and pd.notna(trow.e_ypa) and pd.notna(trow.get("d_pass_att")) and trow.d_pass_att > 0:
-            share = (starter.d_attempts.iloc[0] if pd.notna(starter.d_attempts.iloc[0]) else 0) / trow.d_pass_att
-            if share < 0.6:
-                adj_qb = float(np.clip(starter.qb_ypa.iloc[0] / trow.e_ypa, .75, 1.25))
+        out = {}
+        team_rec_yds, team_rec_td = np.zeros(n), np.zeros(n)
+        for r in P.itertuples():
+            adj = dict(pass_=adj_pass, qb=adj_qb, rush=adj_rush, td=adj_td, td_scale=td_scale, w_ypc=w["ypc"], w_cmp=w["cmp"])
+            sims, rec_yds, rec_td = self._simulate_player(r, TT, R, rng, n, adj)
+            team_rec_yds += rec_yds; team_rec_td += rec_td
+            out[r.player_id] = sims
+        if starter is not None:
+            # passing yards/TDs are the team's receiving totals (keeps QB and receivers consistent)
+            s = starter.iloc[0]
+            cov = max(P.ts.sum(), 1e-6)
+            comp = rng.binomial(A.astype(int), float(np.clip(s.qb_comp * w["cmp"], *COMP_RANGE)))
+            out.setdefault(s.player_id, {}).update(pass_att=A, completions=comp, pass_yds=np.round(team_rec_yds / cov),
+                                                   pass_tds=np.round(team_rec_td / cov), ints=rng.poisson(A * s.qb_int))
+        return out
 
-        # expected TDs: scale player TD rates so the team total matches the implied team total
+    def _team_volume(self, trow, rng, n):
+        """Simulated team pass attempts, carries and targets (with weather), plus the weather factors."""
+        mp = self.vp.predict(trow[self.VX_P].to_frame().T.astype(float))[0]
+        mr = self.vr.predict(trow[self.VX_R].to_frame().T.astype(float))[0]
+        i = rng.integers(len(self.vresid), size=n)                     # resample the fit's real misses
+        w = _weather_factors(trow)
+        A = np.clip(np.round((mp + self.vresid[i, 0]) * w["att"]), MIN_TEAM_PASS_ATT, None)
+        R = np.clip(np.round((mr + self.vresid[i, 1]) * w["car"]), MIN_TEAM_CARRIES, None)
+        tpa = trow.e_tpa if pd.notna(trow.e_tpa) else TPA_DEFAULT
+        TT = np.round(A * np.clip(tpa, *TPA_RANGE))
+        return A, R, TT, w
+
+    def _blend_qb_carry_share(self, P, i0):
+        """A starting QB with little history (new starter / backup stepping in) gets the typical starter's carry share,
+        blended with his own by how many games we've seen; otherwise a QB with a few kneel-downs projects 0 rush yds."""
+        seen = float(P.at[i0, "d_one"]) if "d_one" in P and pd.notna(P.at[i0, "d_one"]) else 0.0
+        own = P.at[i0, "car_share"] if pd.notna(P.at[i0, "car_share"]) else 0.0
+        w = min(seen / QB_FULL_HISTORY_GAMES, 1.0)
+        P.at[i0, "car_share"] = w * own + (1 - w) * self.qb_car_prior
+
+    def _opponent_adjustments(self, trow):
+        """Pass yds, rush yds and TD multipliers from the opponent's allowed rates, damped (they're noisy)."""
+        damp = self.c["OPP_DAMP"]
+        adj = lambda val, lg: 1 + damp * (val / lg - 1) if pd.notna(val) else 1
+        return (adj(trow.opp_ypa, self.lg["ypa"]), adj(trow.opp_ypc, self.lg["ypc"]), adj(trow.opp_td_play, self.lg["td_play"]))
+
+    def _backup_qb_adjustment(self, starter, trow):
+        """Only when the starter ISN'T the team's usual passer: his shrunk rating vs the team's raw efficiency would
+        otherwise dock every good QB a few %, which biased passing/receiving props low."""
+        if starter is None or pd.isna(trow.e_ypa) or pd.isna(trow.get("d_pass_att")) or not trow.d_pass_att > 0:
+            return 1.0
+        att = starter.d_attempts.iloc[0] if pd.notna(starter.d_attempts.iloc[0]) else 0
+        if att / trow.d_pass_att >= USUAL_PASSER_SHARE:
+            return 1.0
+        return float(np.clip(starter.qb_ypa.iloc[0] / trow.e_ypa, *QB_ADJ_RANGE))
+
+    def _td_scale(self, P, TT, R, trow, adj_td):
+        """Scale player TD rates so the expected team total matches the market's implied team total."""
         exp_tgt, exp_car = P.ts * TT.mean(), P.cs * R.mean()
         raw_td = (exp_tgt * P.rec_td + exp_car * P.rush_td).sum() * adj_td
         team_td = self.vtd.predict([[trow.imp_total]])[0] if pd.notna(trow.imp_total) else raw_td
-        td_scale = team_td / raw_td if raw_td > 0 else 1
+        return team_td / raw_td if raw_td > 0 else 1
 
-        out = {}
-        team_rec_yds = np.zeros(n); team_rec_td = np.zeros(n)
-        for r in P.itertuples():
-            tg = rng.binomial(TT.astype(int), min(r.ts, 1.0))
-            rec = rng.binomial(tg, float(np.clip(r.catch * w_cmp, .2, .95)))
-            ypr = r.ypt / r.catch * adj_pass * adj_qb * w_ypc
-            k = (ypr / self.sd_catch.get(r.position, 9)) ** 2                # gamma shape per catch
-            ry = np.where(rec > 0, rng.gamma(np.maximum(rec * k, 1e-9), ypr / k), 0.0)
-            car = rng.binomial(R.astype(int), min(r.cs, 1.0))
-            rush_mu = car * r.ypc * adj_rush
-            uy = np.round(rush_mu + rng.standard_normal(n) * np.sqrt(car) * self.sd_carry.get(r.position, 5.5))
-            rtd = rng.poisson(tg * r.rec_td * adj_td * td_scale)
-            utd = rng.poisson(car * r.rush_td * adj_td * td_scale)
-            team_rec_yds += ry; team_rec_td += rtd
-            out[r.player_id] = dict(targets=tg, receptions=rec, rec_yds=np.round(ry), carries=car, rush_yds=uy,
-                                    rush_rec_yds=np.round(ry) + uy, anytime_td=((rtd + utd) > 0).astype(float),
-                                    tds=rtd + utd)
-        if starter is not None:
-            s = starter.iloc[0]
-            comp = rng.binomial(A.astype(int), float(np.clip(s.qb_comp * w_cmp, .45, .75)))
-            # passing yards/TDs are the team's receiving totals (keeps QB and receivers consistent)
-            cov = max(P.ts.sum(), 1e-6)
-            o = out.setdefault(s.player_id, {})
-            o.update(pass_att=A, completions=comp, pass_yds=np.round(team_rec_yds / cov),
-                     pass_tds=np.round(team_rec_td / cov), ints=rng.poisson(A * s.qb_int))
-        return out
+    def _simulate_player(self, r, TT, R, rng, n, adj):
+        """-> (stat arrays, unrounded receiving yards, receiving TDs) for one player.
+        Multipliers are applied one at a time, in this order, so results match earlier runs to the last digit."""
+        tg = rng.binomial(TT.astype(int), min(r.ts, 1.0))
+        rec = rng.binomial(tg, float(np.clip(r.catch * adj["w_cmp"], *CATCH_RANGE)))
+        ypr = r.ypt / r.catch * adj["pass_"] * adj["qb"] * adj["w_ypc"]
+        k = (ypr / self.sd_catch.get(r.position, DEFAULT_SD_CATCH)) ** 2       # gamma shape per catch
+        ry = np.where(rec > 0, rng.gamma(np.maximum(rec * k, 1e-9), ypr / k), 0.0)
+        car = rng.binomial(R.astype(int), min(r.cs, 1.0))
+        rush_mu = car * r.ypc * adj["rush"]
+        uy = np.round(rush_mu + rng.standard_normal(n) * np.sqrt(car) * self.sd_carry.get(r.position, DEFAULT_SD_CARRY))
+        rtd = rng.poisson(tg * r.rec_td * adj["td"] * adj["td_scale"])
+        utd = rng.poisson(car * r.rush_td * adj["td"] * adj["td_scale"])
+        sims = dict(targets=tg, receptions=rec, rec_yds=np.round(ry), carries=car, rush_yds=uy,
+                    rush_rec_yds=np.round(ry) + uy, anytime_td=((rtd + utd) > 0).astype(float), tds=rtd + utd)
+        return sims, ry, rtd
 
+    # ---------------------------------------------------------- weekly projections
+    def project_week(self, week=None, n=None):
+        season, n = self.season, n or self.c["N_SIMS"]
+        tg = self.tg
+        if week is None:
+            week = int(tg[(tg.season == season) & (tg.played == 0)].week.min())
+        games = tg[(tg.season == season) & (tg.week == week) & (tg.played == 0)]     # games not yet played
+        rw = _week_roster(season, week)
+        active, out_ids, q_ids = self._availability(rw, games, season, week)
+        q = self._query_rows(games, active, out_ids, season, week)
+        feats = self.player_features(q)
+        feats = feats[feats["query"] == True]
+        self.fit_volume(season + 1)
+        rng = np.random.default_rng(self.c["SEED"])
+        self.wx = self._weather(games, season, week)
+        sims, rows = {}, []
+        for t in games.itertuples():
+            P = feats[(feats.team == t.team) & feats.tgt_share.notna()]
+            if P.empty: continue
+            res = self.simulate_team(P, self._game_row(games, t), rng, n)
+            for r in P.itertuples():
+                s = res.get(r.player_id, {})
+                sims[r.player_id] = {k: v.astype(np.int16) for k, v in s.items()}
+                rows.append(self._summary_row(r, t, s, q_ids))
+        self.week, self.sims = week, sims
+        self.proj = pd.DataFrame(rows)
+        return self.proj
 
-# ====================================================================== weekly projections
-STATS = ["pass_att", "completions", "pass_yds", "pass_tds", "ints", "targets", "receptions", "rec_yds",
-         "carries", "rush_yds", "rush_rec_yds", "tds", "anytime_td"]
-LABEL = dict(pass_att="Pass attempts", completions="Completions", pass_yds="Pass yards", pass_tds="Pass TDs", ints="Interceptions",
-             targets="Targets", receptions="Receptions", rec_yds="Receiving yards", carries="Carries", rush_yds="Rushing yards",
-             rush_rec_yds="Rush + rec yards", tds="Total TDs", anytime_td="Anytime TD")
+    def _availability(self, rw, games, season, week):
+        """-> (active players with team, ids ruled out, ids questionable).
+        Active = roster ACT, plus anyone on this week's injury report who isn't ruled out (IR players aren't on the
+        report, so being listed means they've been activated; roster data can lag)."""
+        injw = self.inj[(self.inj.season == season) & (self.inj.week == week)]
+        ruled_out = injw.report_status.isin(OUT_STATUSES)
+        act_ids = set(rw[rw.status == "ACT"].gsis_id) | set(injw[~ruled_out].gsis_id)
+        active = (pd.concat([rw[["gsis_id", "team"]], injw[["gsis_id", "team"]]]).drop_duplicates("gsis_id", keep="last")
+                  .query("gsis_id in @act_ids").rename(columns={"gsis_id": "player_id"}))
+        out_ids = set(injw[ruled_out].gsis_id) | _override_outs(rw, season, week)
+        q_ids = set(injw[injw.report_status == "Questionable"].gsis_id)
+        self.news = []
+        if self.c.get("ESPN_NEWS", True):
+            nw = self._espn_news(rw, games, season, week)
+            if nw:
+                out_ids |= set(nw["out"]); q_ids |= nw["quest"]
+                self.news = nw["lines"]
+        return active[~active.player_id.isin(out_ids)], out_ids, q_ids
 
-
-def _project_week(self, week=None, n=None):
-    season, n = self.season, n or self.c["N_SIMS"]
-    tg = self.tg
-    if week is None:
-        week = int(tg[(tg.season == season) & (tg.played == 0)].week.min())
-    games = tg[(tg.season == season) & (tg.week == week) & (tg.played == 0)]     # games not yet played
-    ros = _fix(nfl.load_rosters_weekly([season]).to_pandas(), ["team"])
-    rw = ros[ros.week == week] if (ros.week == week).any() else ros[ros.week == ros.week.max()]
-    injw = self.inj[(self.inj.season == season) & (self.inj.week == week)]
-    # active = roster ACT, plus anyone on this week's injury report who isn't ruled out
-    # (IR players aren't on the report, so being listed means they've been activated; roster data can lag)
-    act_ids = set(rw[rw.status == "ACT"].gsis_id) | set(injw[~injw.report_status.isin(["Out", "Doubtful"])].gsis_id)
-    active = (pd.concat([rw[["gsis_id", "team"]], injw[["gsis_id", "team"]]]).drop_duplicates("gsis_id", keep="last")
-              .query("gsis_id in @act_ids").rename(columns={"gsis_id": "player_id"}))
-    out_ids = set(injw[injw.report_status.isin(["Out", "Doubtful"])].gsis_id)
-    # manual overrides for news that lands before nflverse updates (data/overrides_out.csv: season,week,player,team)
-    try:
-        ov = pd.read_csv("data/overrides_out.csv")
-        ov = ov[(ov.season == season) & (ov.week == week)]
-        for o in ov.itertuples():
-            ids = set(rw[(rw.full_name == o.player) & (rw.team == o.team)].gsis_id)
-            print(f"override OUT: {o.player} ({o.team}) -> {len(ids)} match")
-            out_ids |= ids
-            act_ids -= ids
-        active = active[~active.player_id.isin(out_ids)]
-    except FileNotFoundError:
-        pass
-    q_ids = set(injw[injw.report_status == "Questionable"].gsis_id)
-    # live news from ESPN (game-day statuses, inactives, cuts) - nflverse can lag a day or more
-    self.news = []
-    if self.c.get("ESPN_NEWS", True):
+    def _espn_news(self, rw, games, season, week):
+        """Live news from ESPN (game-day statuses, inactives, cuts): nflverse can lag a day or more. None if unavailable."""
         try:
             import espn_nfl
-            pool_ids = set(self.pg_raw[(self.pg_raw.season == season) & (self.pg_raw.week >= week - 6)].player_id)
+            pool_ids = set(self.pg_raw[(self.pg_raw.season == season) & (self.pg_raw.week >= week - NEWS_POOL_WEEKS)].player_id)
             nw = espn_nfl.news(rw, list(games.team.unique()), ids=pool_ids)
-            if nw["ok"]:
-                out_ids |= set(nw["out"]); act_ids -= set(nw["out"]); q_ids |= nw["quest"]
-                active = active[~active.player_id.isin(out_ids)]
-                self.news = nw["lines"]
-        except Exception as e:
+            return nw if nw["ok"] else None
+        except Exception as e:      # news is a bonus; never let it stop the projections
             print("ESPN news step failed (continuing with nflverse only):", e)
-    # pool: played in the last 4 weeks, OR played this season and has been on the injury report since (returning from injury)
-    this = self.pg_raw[self.pg_raw.season == season]
-    hurt_recent = set(self.inj[(self.inj.season == season) & (self.inj.week.between(week - 6, week - 1))
-                               & self.inj.report_status.isin(["Out", "Doubtful"])].gsis_id)
-    returning = this[this.player_id.isin(hurt_recent)].player_id.unique()
-    recent = this[(this.week >= week - 4) | this.player_id.isin(returning)]
-    recent = recent.sort_values("week").drop_duplicates("player_id", keep="last")[["player_id", "name", "position"]]
-    last_qb = (tg[tg.qb_id.notna() & (tg.played == 1)].sort_values(["season", "week"]).groupby("team").qb_id.last())
+            return None
 
-    q = []
-    for t in games.itertuples():
-        cand = active[active.team == t.team].merge(recent, on="player_id")
-        cand = cand[~cand.player_id.isin(out_ids)]
+    def _recent_players(self, season, week):
+        """Pool: played in the last RECENT_WEEKS, OR played this season and has been on the injury report since
+        (returning from injury)."""
+        this = self.pg_raw[self.pg_raw.season == season]
+        inj = self.inj
+        hurt_recent = set(inj[(inj.season == season) & (inj.week.between(week - HURT_LOOKBACK_WEEKS, week - 1))
+                              & inj.report_status.isin(OUT_STATUSES)].gsis_id)
+        returning = this[this.player_id.isin(hurt_recent)].player_id.unique()
+        recent = this[(this.week >= week - RECENT_WEEKS) | this.player_id.isin(returning)]
+        return recent.sort_values("week").drop_duplicates("player_id", keep="last")[["player_id", "name", "position"]]
+
+    def _starting_qb(self, t, cand, last_qb, season):
+        """The listed starter, or if he isn't active (e.g. on IR) the active QB with the most attempts in the team's
+        latest game."""
         qb = t.qb_id if pd.notna(t.qb_id) else last_qb.get(t.team)
-        if qb not in set(cand.player_id):
-            # listed starter isn't active (e.g. on IR): use the active QB with the most attempts in the team's latest game
-            tq = self.pg_raw[(self.pg_raw.season == season) & (self.pg_raw.team == t.team) & (self.pg_raw.position == "QB")
-                             & self.pg_raw.player_id.isin(cand.player_id)]
-            if len(tq):
-                qb = tq.sort_values(["week", "attempts"]).iloc[-1].player_id
-                print(f"{t.team}: listed QB not active; using {tq[tq.player_id == qb].name.iloc[-1]}")
-        cand = cand[(cand.position != "QB") | (cand.player_id == qb)]
-        q.append(cand.assign(season=season, week=week, query=True))
-    q = pd.concat(q, ignore_index=True)
-    feats = self.player_features(q)
-    feats = feats[feats["query"] == True]
-    self.fit_volume(season + 1)
-    rng = np.random.default_rng(self.c["SEED"])
-    self.wx = {}
-    if self.c.get("WEATHER", True):
+        if qb in set(cand.player_id):
+            return qb
+        pg = self.pg_raw
+        tq = pg[(pg.season == season) & (pg.team == t.team) & (pg.position == "QB") & pg.player_id.isin(cand.player_id)]
+        if len(tq):
+            qb = tq.sort_values(["week", "attempts"]).iloc[-1].player_id
+            print(f"{t.team}: listed QB not active; using {tq[tq.player_id == qb].name.iloc[-1]}")
+        return qb
+
+    def _query_rows(self, games, active, out_ids, season, week):
+        """One row per player to project: active, recently used, and only the starting QB."""
+        recent = self._recent_players(season, week)
+        tg = self.tg
+        last_qb = tg[tg.qb_id.notna() & (tg.played == 1)].sort_values(["season", "week"]).groupby("team").qb_id.last()
+        q = []
+        for t in games.itertuples():
+            cand = active[active.team == t.team].merge(recent, on="player_id")
+            cand = cand[~cand.player_id.isin(out_ids)]
+            qb = self._starting_qb(t, cand, last_qb, season)
+            cand = cand[(cand.position != "QB") | (cand.player_id == qb)]
+            q.append(cand.assign(season=season, week=week, query=True))
+        return pd.concat(q, ignore_index=True)
+
+    def _weather(self, games, season, week):
+        if not self.c.get("WEATHER", True):
+            return {}
         try:
             import weather
-            self.wx = weather.game_weather(self.sched[self.sched.game_id.isin(games.game_id)])
-            weather.record(self.wx, season, week)
-        except Exception as e:
+            wx = weather.game_weather(self.sched[self.sched.game_id.isin(games.game_id)])
+            weather.record(wx, season, week)
+            return wx
+        except Exception as e:      # forecasts are a bonus; project without them rather than fail
             print("weather step failed (continuing without):", e)
-    sims, rows = {}, []
-    for t in games.itertuples():
+            return {}
+
+    def _game_row(self, games, t):
+        """The team-game row with this game's weather effects attached."""
         trow = games.loc[t.Index].copy()
         w = self.wx.get(t.game_id)
         if w:
             trow["wx_att"], trow["wx_cmp"], trow["wx_ypc"], trow["wx_car"] = w["att"], w["cmp"], w["ypc"], w["car"]
             if pd.notna(trow.imp_total):
                 trow["imp_total"] = trow.imp_total + w["total_adj"] / 2     # market under-reacts to 10-19 mph wind
-        P = feats[(feats.team == t.team) & feats.tgt_share.notna()]
-        if P.empty: continue
-        res = self.simulate_team(P, trow, rng, n)
-        for r in P.itertuples():
-            s = res.get(r.player_id, {})
-            sims[r.player_id] = {k: v.astype(np.int16) for k, v in s.items()}
-            row = dict(player_id=r.player_id, player=r.name, pos=r.position, team=t.team, opp=t.opp,
-                       game_id=t.game_id, gametime=t.gametime,
-                       game=f"{t.opp} @ {t.team}" if t.is_home else f"{t.team} @ {t.opp}",
-                       kickoff=t.gameday, questionable=r.player_id in q_ids,
-                       weather=(self.wx.get(t.game_id) or {}).get("label", ""))
-            for k, v in s.items():
-                row[k] = v.mean() if k == "anytime_td" else np.median(v)
-                if k != "anytime_td":
-                    row[k + "_lo"], row[k + "_hi"] = np.percentile(v, 10), np.percentile(v, 90)
-            rows.append(row)
-    self.week, self.sims = week, sims
-    self.proj = pd.DataFrame(rows)
-    return self.proj
+        return trow
+
+    def _summary_row(self, r, t, s, q_ids):
+        """Medians and 80% ranges for the report and the weekly CSV (anytime TD is a probability)."""
+        row = dict(player_id=r.player_id, player=r.name, pos=r.position, team=t.team, opp=t.opp,
+                   game_id=t.game_id, gametime=t.gametime,
+                   game=f"{t.opp} @ {t.team}" if t.is_home else f"{t.team} @ {t.opp}",
+                   kickoff=t.gameday, questionable=r.player_id in q_ids,
+                   weather=(self.wx.get(t.game_id) or {}).get("label", ""))
+        for k, v in s.items():
+            row[k] = v.mean() if k == "anytime_td" else np.median(v)
+            if k != "anytime_td":
+                row[k + "_lo"], row[k + "_hi"] = np.percentile(v, 10), np.percentile(v, 90)
+        return row
+
+    def check(self, player, stat, line):
+        """P(over/under) for any line, e.g. m.check("Chase", "rec_yds", 74.5)."""
+        hits = self.proj[self.proj.player.str.contains(player, case=False, na=False)]
+        if hits.empty: return print(f"No projected player matching '{player}'.")
+        if len(hits) > 1: return print("Be more specific:", ", ".join(hits.player + " (" + hits.team + ")"))
+        r = hits.iloc[0]; arr = self.sims[r.player_id].get(stat)
+        if arr is None: return print(f"No '{stat}' for {r.player}. Options: {', '.join(self.sims[r.player_id])}")
+        over, under = (arr > line).mean(), (arr < line).mean()
+        push = 1 - over - under
+        print(f"{r.player} ({r.team}) {LABEL.get(stat, stat)} {line}:  OVER {over:.0%}  ·  UNDER {under:.0%}" +
+              (f"  ·  push {push:.0%}" if push > PUSH_SHOWN else "") + f"   (median {np.median(arr):g})")
+        return None
 
 
-def _check(self, player, stat, line):
-    """P(over/under) for any line, e.g. m.check("Chase", "rec_yds", 74.5)."""
-    hits = self.proj[self.proj.player.str.contains(player, case=False, na=False)]
-    if hits.empty: return print(f"No projected player matching '{player}'.")
-    if len(hits) > 1: return print("Be more specific:", ", ".join(hits.player + " (" + hits.team + ")"))
-    r = hits.iloc[0]; arr = self.sims[r.player_id].get(stat)
-    if arr is None: return print(f"No '{stat}' for {r.player}. Options: {', '.join(self.sims[r.player_id])}")
-    over, under = (arr > line).mean(), (arr < line).mean()
-    push = 1 - over - under
-    print(f"{r.player} ({r.team}) {LABEL.get(stat, stat)} {line}:  OVER {over:.0%}  ·  UNDER {under:.0%}" +
-          (f"  ·  push {push:.0%}" if push > 0.005 else "") + f"   (median {np.median(arr):g})")
-    return None
+# ---------------------------------------------------------------------- helpers
+
+def _weather_factors(trow):
+    """Weather (see weather.py): wind trims attempts, completion rate and yards per catch; strong wind adds carries."""
+    wx = lambda k: float(trow[k]) if k in trow and pd.notna(trow[k]) else 1.0
+    return dict(att=wx("wx_att"), cmp=wx("wx_cmp"), ypc=wx("wx_ypc"), car=wx("wx_car"))
 
 
-Props.project_week = _project_week
-Props.check = _check
+def _renormalize_shares(P):
+    """Absent players' target/carry share flows to active teammates, but each share grows at most SHARE_BOOST_CAP
+    (the rest goes to call-ups / less volume)."""
+    ts, cs = P.tgt_share.fillna(0).clip(0), P.car_share.fillna(0).clip(0)
+    P["ts"] = ts * min(1 / ts.sum(), SHARE_BOOST_CAP) if ts.sum() > 0 else 0
+    P["cs"] = cs * min(1 / cs.sum(), SHARE_BOOST_CAP) if cs.sum() > 0 else 0
+
+
+def _week_roster(season, week):
+    """This week's roster, or the latest one if this week's isn't published yet."""
+    ros = _fix(nfl.load_rosters_weekly([season]).to_pandas(), ["team"])
+    return ros[ros.week == week] if (ros.week == week).any() else ros[ros.week == ros.week.max()]
+
+
+def _override_outs(rw, season, week):
+    """Manual outs for news that lands before nflverse updates (data/overrides_out.csv: season,week,player,team)."""
+    try:
+        ov = pd.read_csv(OVERRIDES_PATH)
+    except FileNotFoundError:
+        return set()
+    ids = set()
+    for o in ov[(ov.season == season) & (ov.week == week)].itertuples():
+        match = set(rw[(rw.full_name == o.player) & (rw.team == o.team)].gsis_id)
+        print(f"override OUT: {o.player} ({o.team}) -> {len(match)} match")
+        ids |= match
+    return ids
+
+
+STATS = ["pass_att", "completions", "pass_yds", "pass_tds", "ints", "targets", "receptions", "rec_yds",
+         "carries", "rush_yds", "rush_rec_yds", "tds", "anytime_td"]
+LABEL = dict(pass_att="Pass attempts", completions="Completions", pass_yds="Pass yards", pass_tds="Pass TDs", ints="Interceptions",
+             targets="Targets", receptions="Receptions", rec_yds="Receiving yards", carries="Carries", rush_yds="Rushing yards",
+             rush_rec_yds="Rush + rec yards", tds="Total TDs", anytime_td="Anytime TD")

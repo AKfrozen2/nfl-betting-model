@@ -11,9 +11,18 @@ import numpy as np, pandas as pd
 import nflreadpy as nfl
 from nfl_data import load_schedules
 from nflmodel import american_to_profit, TEAM_FIX
+from pricing import LEAN_PCT, STRONG_LEAN_PCT
 
 def implied(o): o = np.asarray(o, float); return np.where(o > 0, 100 / (o + 100), -o / (-o + 100))
 OTHER = {"home": "away", "away": "home", "over": "under", "under": "over"}
+HISTORY_FIRST_SEASON = 2019     # results history for shifting the close to your number (CLV)
+CONF_BINS = [0, LEAN_PCT / 100, STRONG_LEAN_PCT / 100, 1.01]
+CONF_LABELS = ["<55%", "55–60%", "60%+"]
+
+
+def pct_text(x, dtype=int):
+    """0.567 -> '57%'. dtype "Int64" keeps empty buckets as <NA> instead of failing."""
+    return (x * 100).round(0).astype(dtype).astype(str) + "%"
 
 
 def load():
@@ -107,10 +116,10 @@ def grade_prop_lines():
     d["model_conf"] = d[["p_over", "p_under"]].max(axis=1)
     g = d[d.result != "push"]
     g["model_hit"] = g.model_side == g.result
-    g["bucket"] = pd.cut(g.model_conf, [0, .55, .60, 1.01], labels=["<55%", "55–60%", "60%+"], right=False)
+    g["bucket"] = pd.cut(g.model_conf, CONF_BINS, labels=CONF_LABELS, right=False)
     t = g.groupby("bucket").agg(lines=("model_hit", "size"), model_hit_rate=("model_hit", "mean"), avg_model_conf=("model_conf", "mean"))
-    t["model_hit_rate"] = (t.model_hit_rate * 100).round(0).astype("Int64").astype(str) + "%"
-    t["avg_model_conf"] = (t.avg_model_conf * 100).round(0).astype("Int64").astype(str) + "%"
+    t["model_hit_rate"] = pct_text(t.model_hit_rate, "Int64")
+    t["avg_model_conf"] = pct_text(t.avg_model_conf, "Int64")
     md = ["## Your logged prop lines", f"_{len(d)} graded lines ({(d.result == 'push').sum()} pushes) · weeks {sorted(d.week.unique().tolist())}_", "",
           "**Model's side hit rate by confidence** (Underdog break-even is roughly 55–58% per pick, depending on entry type):", "",
           t.to_markdown()]
@@ -146,7 +155,7 @@ def grade_winners():
     d["bucket"] = pd.cut(d.conf, [.5, .6, .7, .8, 1.01], labels=["50–60%", "60–70%", "70–80%", "80%+"], right=False)
     t = d.groupby("bucket").agg(games=("hit", "size"), predicted=("conf", "mean"), won=("hit", "mean"))
     t = t[t.games > 0]; t.index.name = "Model win %"
-    for c in ("predicted", "won"): t[c] = (t[c] * 100).round(0).astype(int).astype(str) + "%"
+    for c in ("predicted", "won"): t[c] = pct_text(t[c])
     wk = d[d.week == d.week.max()]
     md = ["## Projected winners (straight up)",
           f"**Season: {d.hit.sum()}–{(~d.hit).sum()} ({d.hit.mean():.0%})** · Week {int(wk.week.iloc[0])}: {wk.hit.sum()}–{(~wk.hit).sum()}",
@@ -178,9 +187,9 @@ def grade_game_lines():
     g = d[d.outcome != "push"].copy()
     g["model_hit"] = (g.outcome == "win") == g.model_likes
     g["conf"] = g[["p_win", "p_lose"]].max(axis=1)
-    g["bucket"] = pd.cut(g.conf, [0, .55, .60, 1.01], labels=["<55%", "55–60%", "60%+"], right=False)
+    g["bucket"] = pd.cut(g.conf, CONF_BINS, labels=CONF_LABELS, right=False)
     t = g.groupby(["kind", "bucket"]).agg(lines=("model_hit", "size"), model_hit_rate=("model_hit", "mean")).dropna()
-    t["model_hit_rate"] = (t.model_hit_rate * 100).round(0).astype(int).astype(str) + "%"
+    t["model_hit_rate"] = pct_text(t.model_hit_rate)
     md = ["## Your logged game lines", f"_{len(d)} graded ({(d.outcome == 'push').sum()} pushes). Break-even at -110 is 52.4%._", "",
           t.to_markdown()]
     wk = d[d.week == d.week.max()]
@@ -190,51 +199,62 @@ def grade_game_lines():
     open("reports/game_lines_report.md", "w").write("\n".join(md) + "\n"); print("\n".join(md))
 
 
-def main():
-    os.makedirs("reports", exist_ok=True)
+def run_section(fn, what):
+    """The side reports are independent: one failing (e.g. a data download) shouldn't block the others."""
     try:
-        grade_game_lines()
+        fn()
     except Exception as e:
-        print("game line grading failed:", e)
-    try:
-        grade_winners()
-    except Exception as e:
-        print("winner grading failed:", e)
-    try:
-        grade_prop_lines()
-    except Exception as e:
-        print("prop line grading failed:", e)
-    if not glob.glob("data/picks/*.csv"):
-        print("No picks logged yet; nothing to report."); return
-    picks, snaps = load()
+        print(f"{what} grading failed:", e)
+
+
+def picks_with_close(picks, snaps):
+    """Each pick joined to its closing consensus (and the other side's close, to remove the vig)."""
     close = closing_lines(snaps)
     close = close.merge(close.rename(columns={"side": "other", "close_price": "close_price_other"})[["event_id", "mkt", "other", "close_price_other"]],
                         on=["event_id", "mkt"])
     close = close[close.other == close.side.map(OTHER)].drop(columns="other")
     d = picks.merge(close, on=["event_id", "mkt", "side"], how="left")
-    d = d[d.close_ts > d.snap_ts]                                  # need a close taken after the pick
-    if d.empty:
-        msg = "# CLV & results report\n\n_No graded picks yet: closing lines are captured about an hour before each kickoff._\n"
-        os.makedirs("reports", exist_ok=True); open("reports/clv_report.md", "w").write(msg)
-        print("No picks with a closing line yet."); return
-    sched, dm, dt = history(list(range(2019, int(d.season.max()) + 1)))
+    return d[d.close_ts > d.snap_ts]                               # need a close taken after the pick
+
+
+def grade_picks(d):
+    """Adds points/EV CLV and graded units."""
+    sched, dm, dt = history(list(range(HISTORY_FIRST_SEASON, int(d.season.max()) + 1)))
     d = d.merge(sched[["game_id", "result", "total"]], on="game_id", how="left")
     d[["points_clv", "clv_ev"]] = d.apply(lambda r: pd.Series(clv_row(r, dm, dt)), axis=1)
     d["units"] = d.apply(grade, axis=1)
-    d.to_csv("data/graded.csv", index=False)
+    return d
 
+
+def clv_markdown(d):
     mk = lambda x: x.groupby("mkt").apply(summarize).round(3)
     fmt = lambda t: t.to_markdown(floatfmt=".3f") if len(t) else "_none yet_"
     live, shadow = d[d.live], d[d.shadow]
     weekly = live.groupby(["season", "week"]).apply(summarize).round(3) if len(live) else pd.DataFrame()
-    md = ["# CLV & results report", f"_Updated {pd.Timestamp.now(tz='UTC'):%Y-%m-%d %H:%M} UTC · {d.game_id.nunique()} games with a closing snapshot._", "",
-          "**How to read:** `avg_clv_ev` > 0 means your Tuesday prices beat the closing line on average. Over 100+ bets, "
-          "that is the strongest evidence of a real edge. `units`/`roi` need thousands of bets to mean much.", "",
-          "## Live picks (what v1.1 actually bets)", fmt(mk(live)), "",
-          "## Shadow picks (EV ≥ 3%, all markets: is the model finding early value anywhere?)", fmt(mk(shadow)), "",
-          "## Baseline: every side logged (should average ≈ −vig; a sanity check on the CLV math)", fmt(mk(d)), "",
-          "## Live picks by week", fmt(weekly)]
+    return ["# CLV & results report", f"_Updated {pd.Timestamp.now(tz='UTC'):%Y-%m-%d %H:%M} UTC · {d.game_id.nunique()} games with a closing snapshot._", "",
+            "**How to read:** `avg_clv_ev` > 0 means your Tuesday prices beat the closing line on average. Over 100+ bets, "
+            "that is the strongest evidence of a real edge. `units`/`roi` need thousands of bets to mean much.", "",
+            "## Live picks (what v1.1 actually bets)", fmt(mk(live)), "",
+            "## Shadow picks (EV ≥ 3%, all markets: is the model finding early value anywhere?)", fmt(mk(shadow)), "",
+            "## Baseline: every side logged (should average ≈ −vig; a sanity check on the CLV math)", fmt(mk(d)), "",
+            "## Live picks by week", fmt(weekly)]
+
+
+def main():
     os.makedirs("reports", exist_ok=True)
+    run_section(grade_game_lines, "game line")
+    run_section(grade_winners, "winner")
+    run_section(grade_prop_lines, "prop line")
+    if not glob.glob("data/picks/*.csv"):
+        print("No picks logged yet; nothing to report."); return
+    d = picks_with_close(*load())
+    if d.empty:
+        msg = "# CLV & results report\n\n_No graded picks yet: closing lines are captured about an hour before each kickoff._\n"
+        open("reports/clv_report.md", "w").write(msg)
+        print("No picks with a closing line yet."); return
+    d = grade_picks(d)
+    d.to_csv("data/graded.csv", index=False)
+    md = clv_markdown(d)
     open("reports/clv_report.md", "w").write("\n".join(md))
     print("\n".join(md))
 

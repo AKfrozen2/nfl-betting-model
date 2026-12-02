@@ -6,7 +6,7 @@ Reply to the Saturday props issue with one line per prop, e.g.
     Gibbs rush+rec 99.5 higher
 The bot answers with the model's Over/Under % and logs the line to data/prop_lines/ for Tuesday grading.
 """
-import difflib, gzip, json, os, re, sys
+import difflib, gzip, json, os, re
 from datetime import datetime, timezone
 
 from pricing import (american_profit, append_csv_rows, big_ev_note, break_even, confidence_mark, ev_mark,
