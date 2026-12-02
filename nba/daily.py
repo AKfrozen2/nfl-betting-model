@@ -29,6 +29,12 @@ P_PLAY_RETURNING = 0.8          # a regular with no recent games: assume he usua
 NEWS_MIN_MPG = 15               # day-to-day players worth an alert
 NEWS_KEEP_DAYS = 3
 
+# Teammates of an Out player absorb his minutes/usage. The model's even redistribution under-gives it: replaying every
+# game of 2024-25 (fit) and 2025-26 (check), teammates' PRA error was lowest with 1.25x the model's bump, for fresh
+# and ongoing absences alike (e.g. 40+ min out, 2025-26: bias -3.2 -> -2.2 PRA, MAE 7.87 -> 7.79).
+OUT_ABSORB = 1.25
+
+MAX_MIN = 42                    # same cap the minutes model uses
 MIN_PROJ_MIN = 8                # below this, a player's line is mostly noise (and rarely offered)
 REPORT_MIN_MIN = 18             # the phone report lists rotation players only
 DISPERSION_SEASONS = 2          # spread is fitted on this many past seasons plus the current one
@@ -120,7 +126,8 @@ def team_rotation(tp):
 
 
 def player_pool(m, games, inj):
-    """Players who've played for each team recently, minus those ruled Out."""
+    """Players who've played for each team recently. Those ruled Out stay in (out=True): projecting the team with
+    and without them measures what their teammates absorb (see absorb_absences)."""
     pb = m.pb[m.pb.season == m.season].sort_values("game_date")
     rows = []
     for g in games.itertuples():
@@ -129,14 +136,14 @@ def player_pool(m, games, inj):
             for r in recent.itertuples():
                 status = (inj or {}).get(str(r.pid), "")
                 mpg = season_min.get(r.pid, 0)
-                if status.lower() in OUT_STATUSES:
+                out = status.lower() in OUT_STATUSES
+                if out:
                     NEWS.append(("out", f"{r.name} ({team}) — {status} · {mpg:.0f} min/g"))
-                    continue
-                if status and mpg >= NEWS_MIN_MPG:
+                elif status and mpg >= NEWS_MIN_MPG:
                     NEWS.append(("dtd", f"{r.name} ({team}) — {status} · {mpg:.0f} min/g"))
                 p_play = min(games_played.get(r.pid, 0) / max(len(last), 1), 1.0) if r.pid in games_played else P_PLAY_RETURNING
                 rows.append(dict(game_id=g.game_id, game_date=pd.Timestamp(g.game_date), season=m.season, pid=r.pid, name=r.name,
-                                 team=team, pos=r.pos, status=status, tip=g.t, p_play=p_play))
+                                 team=team, pos=r.pos, status=status, tip=g.t, p_play=p_play, out=out))
     return pd.DataFrame(rows)
 
 
@@ -149,15 +156,33 @@ def _with_combos(df):
 
 
 def project(m, games, pool):
-    """Mean projections for today's pool; the stat spreads are refitted on recent seasons first."""
-    q = pool.drop(columns=["status", "tip", "p_play"]).assign(starter=np.nan, minutes=np.nan)
+    """Mean projections for today's available players; the stat spreads are refitted on recent seasons first."""
+    q = pool.drop(columns=["status", "tip", "p_play", "out"]).assign(starter=np.nan, minutes=np.nan)
     f = m.features(q)
     hist = f[f.minutes.notna() & f.exp_min.notna() & (f.m_one >= DISPERSION_MIN_GAMES)]
     m.fit_dispersion(_with_combos(m.project(hist[hist.season >= m.season - DISPERSION_SEASONS])))
     f = f[f.minutes.isna() & f.game_id.isin(games.game_id)]
-    f = f.merge(pool[["game_id", "pid", "status", "tip", "p_play"]], on=["game_id", "pid"], how="left")
-    pr = m.project(f)
+    f = f.merge(pool[["game_id", "pid", "status", "tip", "p_play", "out"]], on=["game_id", "pid"], how="left")
+    pr = absorb_absences(m, f)
+    # each player's random draws follow row order, so fix the order (it would otherwise shift with who's out)
+    pr = pr.sort_values(["game_id", "team", "pid"], kind="stable")
     return pr[pr.proj_min >= MIN_PROJ_MIN].copy()
+
+
+def absorb_absences(m, f):
+    """Project the available players, scaling what they gain from Out teammates by OUT_ABSORB:
+    available + (OUT_ABSORB - 1) x (available - as if nobody were out). At OUT_ABSORB = 1 this is the plain projection."""
+    out = f.out.fillna(False).astype(bool)
+    avail = m.project(f[~out])
+    if OUT_ABSORB == 1 or not out.any():
+        return avail
+    key = ["game_id", "pid"]
+    cols = ["proj_min"] + [c for c in avail.columns if c.startswith("mu_")]
+    full = m.project(f)[key + cols].set_index(key).loc[avail.set_index(key).index]
+    now, base = avail[cols].to_numpy(float), full[cols].to_numpy(float)
+    avail[cols] = np.clip(now + (OUT_ABSORB - 1) * (now - base), 0, None)
+    avail["proj_min"] = avail.proj_min.clip(upper=MAX_MIN)
+    return avail
 
 
 def _histogram(a):
