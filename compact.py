@@ -105,7 +105,7 @@ def game_info(D, G, sport):
             dt = datetime.fromisoformat(str(when).replace(" ", "T"))
             dt = dt if dt.tzinfo else dt.replace(tzinfo=MT)
             info[key] = (dt.isoformat(), _fmt_time(dt), "")
-    if sport == "nfl":
+    if sport == "nfl" and "season" in D and "week" in D:
         path = f"data/props/{D['season']}_wk{int(D['week']):02d}.csv"
         if os.path.exists(path):
             for r in csv.DictReader(open(path)):
