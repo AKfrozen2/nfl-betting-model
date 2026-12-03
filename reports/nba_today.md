@@ -5,13 +5,13 @@ _Median (80% range) · minutes projected from recent games · injuries applied (
 **Wed Dec 2 results:** model 246–209 · 🟢 63–53 · -27.08 units
 
 ## Top plays at a glance
-**Points:** Giannis Antetokounmpo 27 · Keyonte George 26 · Donovan Mitchell 25 · Deni Avdija 23 · Anthony Davis 22
-**Rebounds:** Donovan Clingan 12 · Giannis Antetokounmpo 11 · Anthony Davis 10 · Bam Adebayo 9 · Mo Bamba 9
+**Points:** Giannis Antetokounmpo 27 · Keyonte George 26 · Donovan Mitchell 25 · Deni Avdija 24 · Anthony Davis 22
+**Rebounds:** Donovan Clingan 13 · Giannis Antetokounmpo 11 · Anthony Davis 10 · Bam Adebayo 9 · Mo Bamba 9
 **Assists:** Josh Giddey 9 · Trae Young 9 · Davion Mitchell 8 · Keyonte George 8 · Ja Morant 7
-**PRA:** Giannis Antetokounmpo 44 · Keyonte George 38 · Anthony Davis 36 · Deni Avdija 35 · Donovan Mitchell 35
+**PRA:** Giannis Antetokounmpo 44 · Keyonte George 38 · Deni Avdija 38 · Anthony Davis 36 · Donovan Mitchell 35
 
 ## WSH @ MIA · 5:30PM MT
-**MIA 76%** · WSH 111–122 MIA · total 233 _(team model: tracking only)_  
+**MIA 77%** · WSH 111–122 MIA · total 233 _(team model: tracking only)_  
 **Anthony Davis** WSH · 35 min · PTS 22 (11–38) · REB 10 · AST 3 · 3PM 1 · PRA 36 (21–56)  
 **Trae Young** WSH · 33 min · PTS 18 (9–31) · REB 2 · AST 9 · 3PM 2 · PRA 29 (16–46)  
 **AJ Dybantsa** WSH · 35 min · PTS 16 (7–27) · REB 7 · AST 3 · 3PM 1 · PRA 26 (14–41)  
@@ -57,13 +57,12 @@ _Median (80% range) · minutes projected from recent games · injuries applied (
 **Mo Bamba** UTAH · 27 min · PTS 9 (4–16) · REB 9 · AST 1 · 3PM 1 · PRA 19 (10–31)  
 **Kyle Filipowski** UTAH · 19 min · PTS 9 (4–16) · REB 6 · AST 2 · 3PM 1 · PRA 17 (9–28)  
 **Josh Okogie** UTAH · 23 min · PTS 5 (2–10) · REB 3 · AST 1 · 3PM 1 · PRA 10 (5–17)  
-**Deni Avdija** POR · 35 min · PTS 23 (11–39) · REB 7 · AST 6 · 3PM 2 · PRA 35 (20–56)  
-**Ja Morant** POR · 30 min · PTS 20 (10–34) · REB 3 · AST 7 · 3PM 1 · PRA 30 (17–47)  
-**Donovan Clingan** POR · 32 min · PTS 12 (6–22) · REB 12 · AST 2 · 3PM 1 · PRA 27 (15–43)  
-**Jrue Holiday** POR · 33 min · PTS 15 (7–26) · REB 4 · AST 5 · 3PM 2 · PRA 25 (14–39)  
-**Toumani Camara** POR · 36 min · PTS 13 (6–23) · REB 5 · AST 2 · 3PM 2 · PRA 20 (11–32)  
-**Scoot Henderson** POR · 29 min · PTS 13 (6–23) · REB 3 · AST 3 · 3PM 2 · PRA 19 (10–31)  
-**Robert Williams III** (DTD) POR · 19 min · PTS 7 (3–13) · REB 7 · AST 1 · 3PM 0 · PRA 15 (8–25)  
-**Sidy Cissoko** POR · 29 min · PTS 8 (3–15) · REB 3 · AST 2 · 3PM 1 · PRA 14 (7–23)  
+**Deni Avdija** POR · 37 min · PTS 24 (12–41) · REB 7 · AST 6 · 3PM 2 · PRA 38 (22–60)  
+**Ja Morant** POR · 32 min · PTS 21 (10–36) · REB 3 · AST 7 · 3PM 1 · PRA 32 (18–50)  
+**Donovan Clingan** POR · 34 min · PTS 13 (6–24) · REB 13 · AST 2 · 3PM 1 · PRA 29 (17–46)  
+**Jrue Holiday** POR · 36 min · PTS 16 (8–28) · REB 4 · AST 6 · 3PM 3 · PRA 27 (15–42)  
+**Toumani Camara** POR · 38 min · PTS 14 (6–24) · REB 5 · AST 2 · 3PM 3 · PRA 21 (12–34)  
+**Scoot Henderson** POR · 31 min · PTS 14 (7–25) · REB 3 · AST 3 · 3PM 2 · PRA 20 (11–33)  
+**Sidy Cissoko** POR · 31 min · PTS 9 (4–16) · REB 4 · AST 2 · 3PM 1 · PRA 15 (8–25)  
 
 **Check & log your lines:** reply to this post, e.g. `Tatum pts 27.5`, `Jokic pra 52.5 1.83x 1.76x`, or send screenshots. Stats: pts, reb, ast, 3pm, pra, pr, pa, ra, stl, blk, stocks, to.
