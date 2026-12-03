@@ -1,6 +1,9 @@
 # NBA Thu Dec 3 projections
 _Median (80% range) · minutes projected from recent games · injuries applied (ESPN) · (DTD) = day-to-day · 😴 B2B = 2nd night of a back-to-back (starters trimmed, bench bumped)_
 
+## Last night
+**Wed Dec 2 results:** model 246–209 · 🟢 63–53 · -27.08 units
+
 ## Top plays at a glance
 **Points:** Giannis Antetokounmpo 27 · Keyonte George 26 · Donovan Mitchell 25 · Deni Avdija 23 · Anthony Davis 22
 **Rebounds:** Donovan Clingan 12 · Giannis Antetokounmpo 11 · Anthony Davis 10 · Bam Adebayo 9 · Mo Bamba 9
