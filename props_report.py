@@ -45,7 +45,13 @@ def main():
     m = Props(season).load()
     p = m.project_week()
     os.makedirs("data/props", exist_ok=True); os.makedirs("reports", exist_ok=True)
-    p.drop(columns=["player_id"]).round(3).to_csv(f"data/props/{season}_wk{m.week:02d}.csv", index=False)
+    path = f"data/props/{season}_wk{m.week:02d}.csv"
+    out = p.drop(columns=["player_id"]).round(3)
+    if os.path.exists(path):
+        # refreshes only project games not yet played: keep the earlier rows for games already kicked off
+        old = pd.read_csv(path)
+        out = pd.concat([old[~old.game.isin(out.game)], out], ignore_index=True)
+    out.to_csv(path, index=False)
     p["kick"] = p.apply(kick, axis=1)
     p["order"] = pd.to_datetime(p.kickoff.astype(str) + " " + p.gametime)
     show = p[(p.pos == "QB") | (p.targets >= 3) | (p.carries >= 6)]

@@ -95,6 +95,45 @@ PROP_ACTUAL = dict(pass_yds="passing_yards", completions="completions", pass_att
                    carries="carries", rush_yds="rushing_yards")
 
 
+ACCURACY_STATS = [("pass_yds", "Pass yds"), ("completions", "Completions"), ("targets", "Targets"), ("receptions", "Receptions"),
+                  ("rec_yds", "Rec yds"), ("carries", "Carries"), ("rush_yds", "Rush yds"), ("rush_rec_yds", "Rush+Rec yds")]
+
+
+def grade_projection_accuracy():
+    """Weekly props projections vs. what happened -> reports/projection_accuracy.md
+    Same three checks as the NBA report: avg miss of the median, % over the median (target 50%), % inside the 80% range
+    (target 80%). Uses each week's last saved projections (the pre-kickoff refresh)."""
+    files = sorted(glob.glob("data/props/*_wk*.csv"))
+    if not files: return
+    P = pd.concat([pd.read_csv(f).assign(season=int(os.path.basename(f)[:4]), week=int(f.split("_wk")[1][:2])) for f in files],
+                  ignore_index=True)
+    ps = nfl.load_player_stats(sorted(P.season.unique().tolist())).to_pandas()
+    ps["rush_rec_yds"] = ps.rushing_yards + ps.receiving_yards
+    ps = ps.rename(columns={v: k for k, v in PROP_ACTUAL.items()})
+    ps = ps.rename(columns={"player_display_name": "player"})
+    if "team" not in ps and "recent_team" in ps: ps = ps.rename(columns={"recent_team": "team"})
+    ps["team"] = ps.team.replace(TEAM_FIX)
+    keep = ["player", "team", "season", "week"] + [s for s, _ in ACCURACY_STATS]
+    d = P.merge(ps[keep], on=["player", "team", "season", "week"], how="inner", suffixes=("", "_act"))
+    if d.empty: return
+    rows = []
+    for s, lab in ACCURACY_STATS:
+        x = d[d[s].notna() & (d[s] > 0) & d[f"{s}_act"].notna()]
+        if x.empty: continue
+        y, med = x[f"{s}_act"], x[s]
+        nonpush = y != med
+        rows.append(dict(stat=lab, players=len(x),
+                         over_median=f"{((y > med) & nonpush).sum() / max(nonpush.sum(), 1):.0%}",
+                         inside_80=f"{((y >= x[f'{s}_lo']) & (y <= x[f'{s}_hi'])).mean():.0%}",
+                         avg_miss=round((med - y).abs().mean(), 1)))
+    weeks = sorted(d.week.unique().tolist())
+    md = ["## Projections vs. box scores",
+          f"_Weeks {weeks[0]}–{weeks[-1]} · players who played · targets: over median ≈ 50%, inside 80% range ≈ 80%_", "",
+          pd.DataFrame(rows).to_markdown(index=False)]
+    open("reports/projection_accuracy.md", "w").write("\n".join(md) + "\n")
+    print("\n".join(md))
+
+
 def grade_prop_lines():
     """Grade the prop lines logged by replying to the Saturday issue -> reports/prop_lines_report.md"""
     files = sorted(glob.glob("data/prop_lines/*.csv"))
@@ -245,6 +284,7 @@ def main():
     run_section(grade_game_lines, "game line")
     run_section(grade_winners, "winner")
     run_section(grade_prop_lines, "prop line")
+    run_section(grade_projection_accuracy, "projection accuracy")
     if not glob.glob("data/picks/*.csv"):
         print("No picks logged yet; nothing to report."); return
     d = picks_with_close(*load())
