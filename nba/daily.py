@@ -241,7 +241,20 @@ def save_projections(m, pr, day):
     pr[keep].round(2).to_csv(f"data/nba/{day}_projections.csv", index=False)
 
 
-def write_report(m, pr, games, day, have_inj):
+def projected_score_line(gp):
+    """'**DEN 58%** · PHI 113–116 DEN · total 229' from the simulated game, like the NFL week report. '' if none."""
+    if not gp:
+        return ""
+    mv, mc = gp["margin"]
+    p_home = sum(c for v, c in zip(mv, mc) if v > 0) / sum(mc)
+    win, pw = (gp["home"], p_home) if p_home >= 0.5 else (gp["away"], 1 - p_home)
+    home_pts = (gp["proj_total"] + gp["proj_margin"]) / 2
+    away_pts = gp["proj_total"] - home_pts
+    return (f"**{win} {pw:.0%}** · {gp['away']} {away_pts:.0f}–{home_pts:.0f} {gp['home']} · total {gp['proj_total']:.0f} "
+            f"_(team model: tracking only)_")
+
+
+def write_report(m, pr, games, day, have_inj, game_proj=None):
     def med(r, s): return m.quantiles([getattr(r, f"mu_{s}")], s, qs=(0.5,))[0][0]
     def rng(r, s):
         lo, mid, hi = (x[0] for x in m.quantiles([getattr(r, f"mu_{s}")], s, qs=(0.1, 0.5, 0.9)))
@@ -259,6 +272,9 @@ def write_report(m, pr, games, day, have_inj):
         gp = pr[pr.game_id == g.game_id]
         tired = [t for t in (g.away, g.home) if "rest" in gp and (gp[gp.team == t].rest == 1).any()]
         md.append(f"## {g.away} @ {g.home} · {g.t:%-I:%M%p} MT".replace(":00", "") + (f" · 😴 B2B: {', '.join(tired)}" if tired else ""))
+        score = projected_score_line((game_proj or {}).get(str(g.game_id)))
+        if score:
+            md.append(score + "  ")
         for team in (g.away, g.home):
             tp = gp[gp.team == team].sort_values("mu_pra", ascending=False)
             tp = tp[tp.proj_min >= REPORT_MIN_MIN]
@@ -297,9 +313,10 @@ def main(day=None, replay=False):
     if not replay and inj is not None:
         news_alert(day)
     pr = project(m, games, pool)
-    save_dist(simulate(m, pr, games, day), day)
+    dist = simulate(m, pr, games, day)
+    save_dist(dist, day)
     save_projections(m, pr, day)
-    write_report(m, pr, games, day, inj is not None)
+    write_report(m, pr, games, day, inj is not None, dist.get("games", {}))
 
 
 if __name__ == "__main__":

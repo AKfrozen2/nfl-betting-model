@@ -86,3 +86,23 @@ def test_recheck_best_ev_handles_american_odds():
     side, ev = recheck.best_ev(0.6, 0.4, "o+120/u-150")
     assert side == "over" and ev == pytest.approx(0.6 * 1.2 - 0.4)
     assert recheck.best_ev(0.6, 0.4, "1.8x") is None          # one price only: no best side
+
+
+# ---------- NBA report: projected score line
+
+def test_projected_score_line():
+    import daily
+    gp = dict(home="DEN", away="PHI", margin=[[-5, 3, 8], [20, 30, 50]], proj_margin=3.0, proj_total=229.0)
+    line = daily.projected_score_line(gp)
+    assert line.startswith("**DEN 80%**") and "PHI 113–116 DEN" in line and "total 229" in line
+    assert daily.projected_score_line(None) == ""
+
+
+def test_relay_check_rules():
+    import relay_check as rc
+    mine = {"user": {"login": "me"}, "body": "Tatum pts 26.5"}
+    assert rc.should_handle(mine, "me")
+    assert not rc.should_handle({**mine, "body": "<!-- no-bot --> note"}, "me")
+    assert rc.should_handle({**mine, "body": "<!-- no-bot --><!-- relay -->\nlines"}, "me")
+    assert not rc.should_handle({**mine, "user": {"login": "github-actions[bot]"}}, "me")
+    assert rc.delivered({"reactions": {"rocket": 1}}) and not rc.delivered({"reactions": {"rocket": 0}})

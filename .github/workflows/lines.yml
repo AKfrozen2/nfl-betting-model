@@ -1,15 +1,23 @@
 name: Prop line checker
 
-# Reply to the Saturday "props" issue with lines like `Chase rec yds 84.5`.
-# The bot answers with the model's Over/Under % and logs the line for Tuesday grading.
+# Reply to the Saturday "props" issue (or the daily "nba" issue) with lines like `Chase rec yds 84.5`.
+# The bot answers with the model's Over/Under % and logs the line for grading.
+# Every handled comment gets a 🚀 reaction once it has reached Discord; relay_check.py (run by the NBA job)
+# re-runs any recent comment without one, by dispatching this workflow with its comment_id: GitHub
+# occasionally never starts a run for a comment event at all.
 on:
   issue_comment:
     types: [created]
+  workflow_dispatch:
+    inputs:
+      comment_id:
+        description: "Issue comment to (re)handle"
+        required: true
 
 # No shared queue: GitHub keeps only ONE pending run per group and silently cancels the rest,
 # which dropped back-to-back comments. Each comment runs on its own; the save step handles collisions.
 concurrency:
-  group: lines-${{ github.event.comment.id }}
+  group: lines-${{ github.event.comment.id || inputs.comment_id }}
   cancel-in-progress: false
 
 permissions:
@@ -19,51 +27,84 @@ permissions:
 jobs:
   check:
     if: >-
+      github.event_name == 'workflow_dispatch' || (
       (contains(github.event.issue.labels.*.name, 'props') || contains(github.event.issue.labels.*.name, 'picks') ||
        contains(github.event.issue.labels.*.name, 'nba')) &&
       github.event.comment.user.login == github.repository_owner &&
-      (!contains(github.event.comment.body, '<!-- no-bot -->') || contains(github.event.comment.body, '<!-- relay -->'))
+      (!contains(github.event.comment.body, '<!-- no-bot -->') || contains(github.event.comment.body, '<!-- relay -->')))
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
-      - name: Price the lines
-        if: ${{ !contains(github.event.comment.body, '<!-- relay -->') }}
-        env:
-          COMMENT_BODY: ${{ github.event.comment.body }}
-          COMMENT_ID: ${{ github.event.comment.id }}
-          SPORT: ${{ contains(github.event.issue.labels.*.name, 'nba') && 'nba' || 'nfl' }}
-        run: python3 line_bot.py
-
-      - name: Reply
-        if: ${{ !contains(github.event.comment.body, '<!-- relay -->') }}
+      - name: Load the comment
+        id: c
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh issue comment ${{ github.event.issue.number }} --body-file /tmp/reply.md
+          EVENT_COMMENT_ID: ${{ github.event.comment.id || inputs.comment_id }}
+        run: |
+          gh api "repos/${{ github.repository }}/issues/comments/$EVENT_COMMENT_ID" > /tmp/comment.json
+          issue_url=$(jq -r .issue_url /tmp/comment.json)
+          gh api "$issue_url" > /tmp/issue.json
+          jq -r .body /tmp/comment.json > /tmp/comment_body.md
+          labels=$(jq -r '[.labels[].name] | join(",")' /tmp/issue.json)
+          body=$(cat /tmp/comment_body.md)
+          sport=nfl; case ",$labels," in *,nba,*) sport=nba;; esac
+          relay=false; case "$body" in *"<!-- relay -->"*) relay=true;; esac
+          ok=false
+          if [ "$(jq -r .user.login /tmp/comment.json)" = "${{ github.repository_owner }}" ] \
+             && printf ',%s,' "$labels" | grep -qE ',(props|picks|nba),' \
+             && { [ "$relay" = true ] || ! grep -q '<!-- no-bot -->' /tmp/comment_body.md; }; then ok=true; fi
+          {
+            echo "id=$EVENT_COMMENT_ID"; echo "issue=$(jq -r .number /tmp/issue.json)"
+            echo "sport=$sport"; echo "relay=$relay"; echo "ok=$ok"
+          } >> "$GITHUB_OUTPUT"
+          jq -r .title /tmp/issue.json > /tmp/issue_title.txt
+          echo "comment $EVENT_COMMENT_ID · issue $(jq -r .number /tmp/issue.json) · $sport · relay=$relay · ok=$ok"
+
+      - name: Price the lines
+        if: steps.c.outputs.ok == 'true' && steps.c.outputs.relay != 'true'
+        env:
+          COMMENT_ID: ${{ steps.c.outputs.id }}
+          SPORT: ${{ steps.c.outputs.sport }}
+        run: COMMENT_BODY="$(cat /tmp/comment_body.md)" python3 line_bot.py
+
+      - name: Reply
+        if: steps.c.outputs.ok == 'true' && steps.c.outputs.relay != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh issue comment ${{ steps.c.outputs.issue }} --body-file /tmp/reply.md
 
       - name: Send to Discord
+        id: discord
+        if: steps.c.outputs.ok == 'true'
+        continue-on-error: true      # a failed post leaves no 🚀, so relay_check retries it; the lines still get saved
         env:
-          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL_LINES || (contains(github.event.issue.labels.*.name, 'nba') && secrets.DISCORD_WEBHOOK_URL_NBA) || secrets.DISCORD_WEBHOOK_URL }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL_LINES || (steps.c.outputs.sport == 'nba' && secrets.DISCORD_WEBHOOK_URL_NBA) || secrets.DISCORD_WEBHOOK_URL }}
           DISCORD_KIND: lines
-          ISSUE_TITLE: ${{ github.event.issue.title }}
-          COMMENT_BODY: ${{ github.event.comment.body }}
-          RELAY: ${{ contains(github.event.comment.body, '<!-- relay -->') }}
+          RELAY: ${{ steps.c.outputs.relay }}
         run: |
+          title="$(cat /tmp/issue_title.txt)"
           if [ "$RELAY" = "true" ]; then
-            body="$(printf '%s' "$COMMENT_BODY" | sed 's/<!-- [a-z-]* -->//g')"
-            printf '# 🎯 Lines priced · %s\n\n%s\n' "$ISSUE_TITLE" "$body" > /tmp/lines_post.md
+            body="$(sed 's/<!-- [a-z-]* -->//g' /tmp/comment_body.md)"
+            printf '# 🎯 Lines priced · %s\n\n%s\n' "$title" "$body" > /tmp/lines_post.md
           else
-            printf '# 🎯 Lines priced · %s\n\n## Your lines\n\n%s\n' "$ISSUE_TITLE" "$(cat /tmp/reply.md)" > /tmp/lines_post.md
+            printf '# 🎯 Lines priced · %s\n\n## Your lines\n\n%s\n' "$title" "$(cat /tmp/reply.md)" > /tmp/lines_post.md
           fi
-          python3 discord_post.py /tmp/lines_post.md || echo "::warning::Discord post failed"
+          python3 discord_post.py /tmp/lines_post.md
+
+      - name: Mark as delivered
+        if: steps.discord.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/issues/comments/${{ steps.c.outputs.id }}/reactions" -f content=rocket > /dev/null
 
       - name: Save logged lines
-        if: ${{ !contains(github.event.comment.body, '<!-- relay -->') }}
+        if: steps.c.outputs.ok == 'true' && steps.c.outputs.relay != 'true'
         env:
-          COMMENT_BODY: ${{ github.event.comment.body }}
-          COMMENT_ID: ${{ github.event.comment.id }}
-          SPORT: ${{ contains(github.event.issue.labels.*.name, 'nba') && 'nba' || 'nfl' }}
+          COMMENT_ID: ${{ steps.c.outputs.id }}
+          SPORT: ${{ steps.c.outputs.sport }}
         run: |
+          export COMMENT_BODY="$(cat /tmp/comment_body.md)"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for i in 1 2 3 4 5; do

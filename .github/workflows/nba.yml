@@ -16,6 +16,7 @@ concurrency:
 permissions:
   contents: write
   issues: write
+  actions: write     # relay_check re-dispatches lines.yml for comments that never reached Discord
 
 jobs:
   run:
@@ -110,3 +111,7 @@ jobs:
           [ -f /tmp/nba_recheck.md ] || exit 0
           n=$(gh issue list --label nba --state open --json number -q '.[0].number')
           [ -n "$n" ] && { printf '<!-- no-bot -->\n'; cat /tmp/nba_recheck.md; } > /tmp/rc.md && gh issue comment "$n" --body-file /tmp/rc.md || true
+      - name: Re-send line posts that never reached Discord
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 relay_check.py || echo "::warning::relay check failed"
