@@ -91,8 +91,8 @@ _572 graded · 42 void (didn't play) · pushes excluded · units = 1 unit on the
 ✅ Scottie Barnes 3PM 0.5: model over 63% → 2  
 ✅ Nickeil Alexander-Walker AST 2.5: model over 63% → 3  
 ✅ Buddy Hield PRA 19.5: model under 62% → 7  
-✅ Obi Toppin 3PM 1.5: model under 62% → 0  
 ✅ Buddy Hield PTS 13.5: model under 62% → 6  
+✅ Obi Toppin 3PM 1.5: model under 62% → 0  
 ✅ Terrence Shannon Jr. AST 3.5: model under 62% → 2  
 ✅ Kris Dunn PRA 11.5: model under 62% → 10  
 ❌ Alperen Sengun REB 8.5: model under 62% → 10  
@@ -125,8 +125,8 @@ _572 graded · 42 void (didn't play) · pushes excluded · units = 1 unit on the
 ✅ Terrence Shannon Jr. PRA 22.5: model under 60% → 20  
 ✅ VJ Edgecombe REB 5.5: model over 60% → 6  
 ✅ Scottie Barnes R+A 11.5: model over 60% → 13  
-❌ Jalen Brunson REB 3.5: model under 60% → 4  
 ✅ Devin Booker 3PM 1.5: model over 60% → 2  
+❌ Jalen Brunson REB 3.5: model under 60% → 4  
 ✅ LeBron James PTS 18.5: model over 60% → 20  
 ❌ Brandon Ingram R+A 8.5: model under 60% → 15  
 ❌ Jaylon Tyson 3PM 1.5: model under 60% → 2  
@@ -134,8 +134,8 @@ _572 graded · 42 void (didn't play) · pushes excluded · units = 1 unit on the
 ✅ Jabari Smith Jr. 3PM 1.5: model over 60% → 2  
 ✅ Giannis Antetokounmpo PTS 29.5: model under 60% → 27  
 ❌ Max Strus 3PM 1.5: model over 60% → 1  
-✅ Giannis Antetokounmpo REB 12.5: model under 60% → 9  
 ✅ Dillon Brooks 3PM 1.5: model over 60% → 3  
+✅ Giannis Antetokounmpo REB 12.5: model under 60% → 9  
 ❌ Kevin Durant PTS 21.5: model under 60% → 23  
 ❌ Donovan Clingan AST 2.5: model under 60% → 3  
 ❌ Allen Graves REB 4.5: model under 60% → 7  
@@ -230,8 +230,8 @@ _572 graded · 42 void (didn't play) · pushes excluded · units = 1 unit on the
 ✅ VJ Edgecombe AST 4.5: model over 55% → 6  
 ✅ Bam Adebayo PRA 33.5: model under 55% → 23  
 ✅ Kentavious Caldwell-Pope 3PM 1.5: model under 55% → 1  
-✅ Jarrett Allen PRA 24.5: model under 55% → 24  
 ❌ Andrew Nembhard PRA 23.5: model over 55% → 12  
+✅ Jarrett Allen PRA 24.5: model under 55% → 24  
 ❌ Max Strus PRA 14.5: model over 54% → 12  
 ❌ Bam Adebayo REB 9.5: model under 54% → 10  
 ❌ Darryn Peterson PTS 17.5: model under 54% → 19  
@@ -257,19 +257,19 @@ _572 graded · 42 void (didn't play) · pushes excluded · units = 1 unit on the
 ❌ Jaden McDaniels PTS 17.5: model over 54% → 17  
 ❌ Klay Thompson PRA 17.5: model under 54% → 31  
 ✅ Tyrese Maxey PTS 24.5: model over 54% → 29  
-✅ Derrick Jones Jr. PRA 13.5: model over 54% → 14  
 ✅ Isaac Okoro REB 2.5: model over 54% → 5  
+✅ Derrick Jones Jr. PRA 13.5: model over 54% → 14  
 ❌ Collin Gillespie AST 3.5: model over 53% → 0  
 ❌ Dyson Daniels PRA 24.5: model over 53% → 15  
-✅ Jalen Johnson AST 6.5: model over 53% → 7  
 ✅ Jaden McDaniels REB 5.5: model over 53% → 7  
+✅ Jalen Johnson AST 6.5: model over 53% → 7  
 ❌ Deni Avdija REB 6.5: model under 53% → 15  
 ✅ Oso Ighodaro PRA 16.5: model under 53% → 14  
 ✅ Brandin Podziemski AST 3.5: model over 53% → 5  
 ✅ Ja'Kobe Walter 3PM 2.5: model under 53% → 1  
 ✅ Josh Giddey R+A 14.5: model over 53% → 16  
-✅ Onyeka Okongwu REB 7.5: model over 53% → 10  
 ✅ Draymond Green REB 4.5: model under 53% → 0  
+✅ Onyeka Okongwu REB 7.5: model over 53% → 10  
 ❌ Davion Mitchell REB 2.5: model over 53% → 2  
 ❌ Ty Jerome PRA 29.5: model over 53% → 20  
 ✅ Matas Buzelis PRA 23.5: model over 53% → 34  
@@ -281,11 +281,11 @@ _572 graded · 42 void (didn't play) · pushes excluded · units = 1 unit on the
 ❌ Cedric Coward PRA 28.5: model under 53% → 31  
 ✅ Jalen Johnson REB 9.5: model under 53% → 9  
 ❌ Ty Jerome REB 3.5: model under 53% → 4  
-❌ Ayo Dosunmu AST 4.5: model over 52% → 0  
 ❌ Ja Morant PTS 18.5: model over 52% → 12  
+❌ Ayo Dosunmu AST 4.5: model over 52% → 0  
 ✅ Trey Lyles REB 4.5: model over 52% → 9  
-✅ Jalen Smith PTS 12.5: model over 52% → 26  
 ❌ Darius Garland 3PM 2.5: model under 52% → 5  
+✅ Jalen Smith PTS 12.5: model over 52% → 26  
 ❌ Brandin Podziemski PRA 25.5: model under 52% → 29  
 ❌ Ace Bailey REB 5.5: model under 52% → 6  
 ✅ Ty Jerome AST 5.5: model under 52% → 4  
@@ -293,15 +293,15 @@ _572 graded · 42 void (didn't play) · pushes excluded · units = 1 unit on the
 ❌ Derrick Jones Jr. REB 3.5: model over 52% → 3  
 ❌ Ty Jerome 3PM 2.5: model over 52% → 0  
 ✅ Nickeil Alexander-Walker 3PM 3.5: model under 52% → 2  
-❌ Jabari Smith Jr. PTS 13.5: model under 52% → 14  
 ✅ Ace Bailey PTS 14.5: model over 52% → 26  
+❌ Jabari Smith Jr. PTS 13.5: model under 52% → 14  
 ❌ Jalen Green 3PM 1.5: model over 52% → 0  
 ❌ Kevin Durant AST 3.5: model under 52% → 9  
 ✅ Devin Booker AST 5.5: model over 52% → 6  
 ❌ Miles Bridges 3PM 1.5: model under 52% → 2  
 ❌ Nickeil Alexander-Walker PRA 26.5: model over 52% → 22  
-❌ Oso Ighodaro R+A 8.5: model over 52% → 8  
 ❌ Draymond Green PRA 15.5: model over 52% → 8  
+❌ Oso Ighodaro R+A 8.5: model over 52% → 8  
 ❌ Peyton Watson PRA 18.5: model under 52% → 22  
 ❌ Bam Adebayo AST 3.5: model under 52% → 5  
 ❌ Ja'Kobe Walter REB 3.5: model over 52% → 2  
@@ -324,8 +324,8 @@ _572 graded · 42 void (didn't play) · pushes excluded · units = 1 unit on the
 ✅ Dyson Daniels REB 7.5: model over 51% → 10  
 ✅ Jalen Johnson PTS 20.5: model over 51% → 29  
 ✅ Immanuel Quickley AST 6.5: model over 51% → 9  
-✅ Tyrese Maxey 3PM 2.5: model under 51% → 2  
 ❌ Pascal Siakam 3PM 1.5: model under 51% → 3  
+✅ Tyrese Maxey 3PM 2.5: model under 51% → 2  
 ❌ Jakob Poeltl PRA 20.5: model under 51% → 21  
 ✅ De'Anthony Melton REB 3.5: model under 51% → 1  
 ✅ Jalen Green REB 3.5: model over 51% → 5  
@@ -355,8 +355,8 @@ _572 graded · 42 void (didn't play) · pushes excluded · units = 1 unit on the
 ❌ Collin Gillespie PRA 17.5: model over 51% → 6  
 ✅ Tyrese Maxey REB 3.5: model under 50% → 2  
 ❌ Oso Ighodaro REB 5.5: model under 50% → 7  
-✅ Nickeil Alexander-Walker PTS 20.5: model under 50% → 17  
 ✅ Cam Spencer PTS 12.5: model over 50% → 21  
+✅ Nickeil Alexander-Walker PTS 20.5: model under 50% → 17  
 ✅ Jarrett Allen PTS 13.5: model under 50% → 9  
 ❌ Josh Giddey AST 8.5: model under 50% → 12  
 ❌ Matas Buzelis PTS 16.5: model under 50% → 26  
