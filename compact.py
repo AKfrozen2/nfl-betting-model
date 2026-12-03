@@ -120,12 +120,27 @@ def game_info(D, G, sport):
     return info
 
 
+def projected_score(g):
+    """'**LA 53%** · KC 22–23 LA · total 45' from the simulated game (works for both sports), or ''."""
+    if not g or "margin" not in g or "total" not in g:
+        return ""
+    mv, mc = g["margin"]; tv, tc = g["total"]
+    n, nt = sum(mc), sum(tc)
+    p_home = (sum(c for v, c in zip(mv, mc) if v > 0) + sum(c for v, c in zip(mv, mc) if v == 0) / 2) / n
+    margin = sum(v * c for v, c in zip(mv, mc)) / n
+    total = sum(v * c for v, c in zip(tv, tc)) / nt
+    home_pts, away_pts = (total + margin) / 2, (total - margin) / 2
+    win, pw = (g["home"], p_home) if p_home >= 0.5 else (g["away"], 1 - p_home)
+    return f"**{win} {pw:.0%}** · {g['away']} {away_pts:.0f}–{home_pts:.0f} {g['home']} · total {total:.0f}"
+
+
 # ---------- the post
 
 def render(prop_rows, game_rows, D, G, sport, title=""):
     nba = sport == "nba"
     info = game_info(D, G, sport)
     players = D.get("players", {})
+    games = {f"{g['away']} @ {g['home']}": g for g in ((G or {}).get("games") or {}).values()}
     groups, edges = {}, 0
     for r in game_rows:
         show, text = game_line(r, nba)
@@ -144,6 +159,9 @@ def render(prop_rows, game_rows, D, G, sport, title=""):
     for game in order:
         _, when, wx = info.get(game, ("", "", ""))
         md.append(f"## {game}" + (f" · {when}" if when else ""))
+        score = projected_score(games.get(game))
+        if score:
+            md.append(score)
         if wx:
             md.append(f"_{wx}_")
         md += [t for _, _, t in sorted(groups[game], key=lambda x: (x[0], x[1]))]
