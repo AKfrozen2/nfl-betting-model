@@ -1,0 +1,44 @@
+logged_at,season,week,player_id,player,team,stat,line,pick,p_over,p_under,median,comment_id,odds
+2026-12-03T17:47:02+00:00,2026,13,00-0039738,Blake Corum,LA,rush_yds,69.5,,0.4977,0.5023,69,nfl_kclar,o1.86x/u1.9x
+2026-12-03T17:47:02+00:00,2026,13,00-0038134,Kenneth Walker III,KC,rush_yds,59.5,,0.4214,0.5786,54,nfl_kclar,o1.79x/u1.97x
+2026-12-03T17:47:02+00:00,2026,13,00-0037840,Kyren Williams,LA,rush_yds,38.5,,0.466,0.534,36,nfl_kclar,o1.83x/u1.76x
+2026-12-03T17:47:02+00:00,2026,13,00-0041013,Emmett Johnson,KC,rush_yds,21.5,,0.8174,0.1827,44,nfl_kclar,o1.83x/u1.76x
+2026-12-03T17:47:02+00:00,2026,13,00-0033873,Patrick Mahomes,KC,rush_yds,10.5,,0.2524,0.7477,3,nfl_kclar,o1.83x/u1.76x
+2026-12-03T17:47:02+00:00,2026,13,00-0026498,Matthew Stafford,LA,rush_yds,0.5,,0.4348,0.5652,0,nfl_kclar,o2.34x/u1.46x
+2026-12-03T17:47:02+00:00,2026,13,00-0030506,Travis Kelce,KC,receptions,4.5,,0.2824,0.7176,3,nfl_kclar,o2.29x/u1.6x
+2026-12-03T17:47:02+00:00,2026,13,00-0037840,Kyren Williams,LA,receptions,3.5,,0.5883,0.4118,4,nfl_kclar,o1.93x/u1.83x
+2026-12-03T17:47:02+00:00,2026,13,00-0039067,Rashee Rice,KC,receptions,3.5,,0.5029,0.4971,4,nfl_kclar,o1.65x/u2.18x
+2026-12-03T17:47:02+00:00,2026,13,00-0038997,Josh Downs,KC,receptions,3.5,,0.3081,0.6918,3,nfl_kclar,o2.01x/u1.76x
+2026-12-03T17:47:02+00:00,2026,13,00-0033110,Tyler Higbee,LA,receptions,3.5,,0.4022,0.5978,3,nfl_kclar,o2.14x/u1.67x
+2026-12-03T17:47:02+00:00,2026,13,00-0040590,Konata Mumpfield,LA,receptions,3.5,,0.2063,0.7937,2,nfl_kclar,o1.97x/u1.76x
+2026-12-03T17:47:02+00:00,2026,13,00-0038134,Kenneth Walker III,KC,receptions,2.5,,0.5055,0.4945,3,nfl_kclar,o1.73x/u2.05x
+2026-12-03T17:47:02+00:00,2026,13,00-0039738,Blake Corum,LA,receptions,2.5,,0.3266,0.6734,2,nfl_kclar,o2.05x/u1.72x
+2026-12-03T17:47:02+00:00,2026,13,00-0041013,Emmett Johnson,KC,receptions,2.5,,0.4194,0.5806,2,nfl_kclar,o2.34x/u1.56x
+2026-12-03T17:47:02+00:00,2026,13,00-0036244,Colby Parkinson,LA,receptions,2.5,,0.6061,0.3938,3,nfl_kclar,o1.7x/u2.09x
+2026-12-03T17:47:02+00:00,2026,13,00-0039894,Xavier Worthy,KC,receptions,1.5,,0.6774,0.3226,2,nfl_kclar,o1.57x/u2.3x
+2026-12-03T17:47:02+00:00,2026,13,00-0030506,Travis Kelce,KC,rec_yds,49.5,,0.3539,0.6461,38,nfl_kclar,o1.97x/u1.79x
+2026-12-03T17:47:02+00:00,2026,13,00-0040590,Konata Mumpfield,LA,rec_yds,44.5,,0.2547,0.7453,25,nfl_kclar,o1.83x/u1.76x
+2026-12-03T17:47:02+00:00,2026,13,00-0039067,Rashee Rice,KC,rec_yds,43.5,,0.4232,0.5768,37,nfl_kclar,o1.83x/u1.76x
+2026-12-03T17:47:02+00:00,2026,13,00-0038997,Josh Downs,KC,rec_yds,36.5,,0.3806,0.6193,28,nfl_kclar,o1.79x/u1.79x
+2026-12-03T17:47:02+00:00,2026,13,00-0033110,Tyler Higbee,LA,rec_yds,29.5,,0.4667,0.5333,28,nfl_kclar,o1.9x/u1.86x
+2026-12-03T17:47:02+00:00,2026,13,00-0036244,Colby Parkinson,LA,rec_yds,22.5,,0.501,0.499,23,nfl_kclar,o1.83x/u1.76x
+2026-12-03T17:47:02+00:00,2026,13,00-0037840,Kyren Williams,LA,rec_yds,19.5,,0.581,0.4189,24,nfl_kclar,o1.83x/u1.93x
+2026-12-03T17:47:02+00:00,2026,13,00-0039894,Xavier Worthy,KC,rec_yds,18.5,,0.553,0.4471,22,nfl_kclar,o1.79x/u1.79x
+2026-12-03T17:47:02+00:00,2026,13,00-0039738,Blake Corum,LA,rec_yds,17.5,,0.3392,0.6607,11,nfl_kclar,o1.86x/u1.76x
+2026-12-03T17:47:02+00:00,2026,13,00-0041013,Emmett Johnson,KC,rec_yds,15.5,,0.5341,0.4659,17,nfl_kclar,o1.83x/u1.76x
+2026-12-03T17:47:02+00:00,2026,13,00-0038134,Kenneth Walker III,KC,rec_yds,14.5,,0.5245,0.4755,16,nfl_kclar,o1.73x/u1.98x
+2026-12-03T17:47:02+00:00,2026,13,00-0033873,Patrick Mahomes,KC,pass_yds,249.5,,0.3765,0.6236,222,nfl_kclar,o2.01x/u1.76x
+2026-12-03T17:47:02+00:00,2026,13,00-0026498,Matthew Stafford,LA,pass_yds,214.5,,0.4585,0.5415,205,nfl_kclar,o1.83x/u1.76x
+2026-12-03T17:47:02+00:00,2026,13,00-0033873,Patrick Mahomes,KC,pass_tds,1.5,,0.4258,0.5742,1,nfl_kclar,o2.05x/u1.73x
+2026-12-03T17:47:02+00:00,2026,13,00-0026498,Matthew Stafford,LA,pass_tds,1.5,,0.3052,0.6948,1,nfl_kclar,o2.59x/u1.48x
+2026-12-03T17:47:02+00:00,2026,13,00-0038134,Kenneth Walker III,KC,tds,0.5,,0.4494,0.5506,0,nfl_kclar,o1.79x/u1.93x
+2026-12-03T17:47:02+00:00,2026,13,00-0039738,Blake Corum,LA,tds,0.5,,0.4942,0.5058,0,nfl_kclar,o1.79x/u1.93x
+2026-12-03T17:47:02+00:00,2026,13,00-0037840,Kyren Williams,LA,tds,0.5,,0.4021,0.5979,0,nfl_kclar,o2.34x/u1.55x
+2026-12-03T17:47:02+00:00,2026,13,00-0030506,Travis Kelce,KC,tds,0.5,,0.2482,0.7518,0,nfl_kclar,o3.17x/u1.33x
+2026-12-03T17:47:02+00:00,2026,13,00-0039067,Rashee Rice,KC,tds,0.5,,0.2049,0.7952,0,nfl_kclar,o3.38x/u1.29x
+2026-12-03T17:47:02+00:00,2026,13,00-0041013,Emmett Johnson,KC,tds,0.5,,0.391,0.609,0,nfl_kclar,o3.66x/u1.26x
+2026-12-03T17:47:02+00:00,2026,13,00-0038997,Josh Downs,KC,tds,0.5,,0.1877,0.8123,0,nfl_kclar,o3.8x/u1.25x
+2026-12-03T17:47:02+00:00,2026,13,00-0040590,Konata Mumpfield,LA,tds,0.5,,0.1431,0.8569,0,nfl_kclar,o3.96x/u1.23x
+2026-12-03T17:47:02+00:00,2026,13,00-0033110,Tyler Higbee,LA,tds,0.5,,0.226,0.774,0,nfl_kclar,o4.13x/u1.22x
+2026-12-03T17:47:02+00:00,2026,13,00-0036244,Colby Parkinson,LA,tds,0.5,,0.2075,0.7925,0,nfl_kclar,o4.51x/u1.19x
+2026-12-03T17:47:02+00:00,2026,13,00-0039894,Xavier Worthy,KC,tds,0.5,,0.1641,0.8359,0,nfl_kclar,o5.25x/u1.15x
