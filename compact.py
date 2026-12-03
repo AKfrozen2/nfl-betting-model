@@ -1,4 +1,4 @@
-"""Short Discord version of a priced batch: grouped by game (time order), then name; only lines worth a look.
+"""Short Discord version of a priced batch: grouped by game (time order), then name; every line, one row each.
 
 Built from the rows line_bot logs, so it shows exactly what was logged. The full detail stays on the GitHub post.
 Standard library only (line_bot must start fast).
@@ -16,7 +16,8 @@ SHORT = dict(points="PTS", rebounds="REB", assists="AST", threes="3PM", pra="PRA
              pass_yds="Pass yds", pass_tds="Pass TDs", pass_att="Pass att", completions="Comp", ints="INTs",
              rec_yds="Rec yds", receptions="Rec", rush_yds="Rush yds", carries="Carries", targets="Targets",
              rush_rec_yds="Rush+Rec", tds="TDs")
-KEY = ("_🟢 60%+ · 🟡 55–60% · ✅ edge at the price · ⚠️ edge over +30% (usually missing news, skip) · "
+KEY = ("_✅ edge at the price · ⚠️ edge over +30% (usually missing news, skip) · ➖ no edge · ❌ price too short · "
+       "🟢 60%+ / 🟡 55–60% / ⚪ under 55% when unpriced · "
        "O/U = over/under · % = model's chance · EV = profit per $1_")
 NBA_GAME_KEY = "_📋 NBA game lines are tracking only, not a betting signal._"
 
@@ -125,24 +126,19 @@ def render(prop_rows, game_rows, D, G, sport, title=""):
     nba = sport == "nba"
     info = game_info(D, G, sport)
     players = D.get("players", {})
-    groups, hidden = {}, 0
+    groups, edges = {}, 0
     for r in game_rows:
         show, text = game_line(r, nba)
-        if show:
-            groups.setdefault(f"{r['away']} @ {r['home']}", []).append((0, "", text))
-        else:
-            hidden += 1
+        edges += show
+        groups.setdefault(f"{r['away']} @ {r['home']}", []).append((0, "", text))
     for r in prop_rows:
         show, text = prop_line(r)
-        if show:
-            game = (players.get(str(r["player_id"])) or {}).get("game", r["team"])
-            groups.setdefault(game, []).append((1, r["player"], text))
-        else:
-            hidden += 1
+        edges += show
+        game = (players.get(str(r["player_id"])) or {}).get("game", r["team"])
+        groups.setdefault(game, []).append((1, r["player"], text))
     n_props, n_games = len(prop_rows), len(game_rows)
-    shown = sum(len(v) for v in groups.values())
     head = [title] if title else []
-    counts = [f"{n_props} props"] + ([f"{n_games} game lines"] if n_games else []) + [f"{shown} worth a look"]
+    counts = [f"{n_props} props"] + ([f"{n_games} game lines"] if n_games else []) + [f"{edges} with an edge"]
     md = head + [f"**{' · '.join(counts)}**", KEY] + ([NBA_GAME_KEY] if nba and n_games else []) + [""]
     order = sorted(groups, key=lambda k: (info.get(k, ("~",))[0], k))
     for game in order:
@@ -152,6 +148,5 @@ def render(prop_rows, game_rows, D, G, sport, title=""):
             md.append(f"_{wx}_")
         md += [t for _, _, t in sorted(groups[game], key=lambda x: (x[0], x[1]))]
         md.append("")
-    if hidden:
-        md.append(f"_+{hidden} more logged, no edge · full detail on the GitHub post_")
+    md.append("_Full detail (over/under split, median) on the GitHub post._")
     return "\n".join(md).rstrip() + "\n"

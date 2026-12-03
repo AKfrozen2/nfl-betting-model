@@ -117,4 +117,4 @@ def test_compact_render_groups_and_filters():
             dict(player_id="1", player="Abe", team="KC", stat="rec_yds", line="49.5", pick="", p_over="0.5", p_under="0.5", odds="o1.8x/u1.8x")]
     md = compact.render(rows, [], D, None, "nfl")
     assert "## KC @ LA" in md and "Zed Rec 4.5 · U 72% @1.6x · EV +15%" in md
-    assert "Abe" not in md and "+1 more logged" in md
+    assert "❌ Abe Rec yds 49.5" in md and md.index("Abe") < md.index("Zed") and "1 with an edge" in md
