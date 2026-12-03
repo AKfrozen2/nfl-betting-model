@@ -9,6 +9,7 @@ The bot answers with the model's Over/Under % and logs the line to data/prop_lin
 import difflib, gzip, json, os, re
 from datetime import datetime, timezone
 
+import compact
 from pricing import (american_profit, append_csv_rows, big_ev_note, break_even, confidence_mark, ev_mark,
                      expected_value, price_distribution)
 
@@ -112,6 +113,7 @@ ODDS_RE = re.compile(r"(?<![\w.])([+-]\d{3,4})(?!\.?\d)|(?<![\w.])(\d+(?:\.\d+)?
 MAX_SPREAD = 40            # a signed number this big is odds or a total, not a point spread
 ANYTIME_TD_LINE = 0.5      # a TD prop with no number is "anytime TD"
 SKIP_MARKER = "<!-- no-bot -->"
+DISCORD_MD = "/tmp/discord.md"
 BOT_ARROW = "→"            # lines containing it are the bot's own replies pasted back
 NBA_GAME_NOTE = "  \n  _NBA game lines are tracking only for now: logged and graded, not a betting signal._"
 NBA_PROPS_NOTE = "_NBA: the model hasn't beaten Underdog's lines yet (−11% on its first 107 +EV picks). Treat these as projections, not bets._"
@@ -448,6 +450,8 @@ def main(body, comment_id="", author=""):
         out_lines.append(f"\n_Logged {len(prop_rows)} line(s) for {when} grading. 🟢 60%+ · 🟡 55–60% · ⚪ <55% · ⚠️ EV over +30%: usually missing news_")
         if SPORT == "nba":
             out_lines.append(NBA_PROPS_NOTE)
+    if prop_rows or game_rows:          # short version for Discord; the full reply goes to GitHub
+        open(DISCORD_MD, "w").write(compact.render(prop_rows, game_rows, D, G, SPORT))
     return "\n".join(out_lines) if out_lines else "Nothing to check. Format: `Chase rec yds 84.5`"
 
 

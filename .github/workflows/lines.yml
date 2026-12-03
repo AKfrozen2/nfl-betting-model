@@ -84,12 +84,17 @@ jobs:
           RELAY: ${{ steps.c.outputs.relay }}
         run: |
           title="$(cat /tmp/issue_title.txt)"
-          if [ "$RELAY" = "true" ]; then
+          if [ "$RELAY" = "true" ] && grep -q '<!-- discord' /tmp/comment_body.md; then
+            # relayed batch carries its short Discord version in a hidden block
+            body="$(sed -n '/<!-- discord/,/^-->/p' /tmp/comment_body.md | sed '1d;$d')"
+          elif [ "$RELAY" = "true" ]; then
             body="$(sed 's/<!-- [a-z-]* -->//g' /tmp/comment_body.md)"
-            printf '# 🎯 Lines priced · %s\n\n%s\n' "$title" "$body" > /tmp/lines_post.md
+          elif [ -s /tmp/discord.md ]; then
+            body="$(cat /tmp/discord.md)"
           else
-            printf '# 🎯 Lines priced · %s\n\n## Your lines\n\n%s\n' "$title" "$(cat /tmp/reply.md)" > /tmp/lines_post.md
+            body="$(cat /tmp/reply.md)"
           fi
+          printf '# 🎯 Lines priced · %s\n\n%s\n' "$title" "$body" > /tmp/lines_post.md
           python3 discord_post.py /tmp/lines_post.md
 
       - name: Mark as delivered

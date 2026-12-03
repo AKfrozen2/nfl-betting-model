@@ -106,3 +106,15 @@ def test_relay_check_rules():
     assert rc.should_handle({**mine, "body": "<!-- no-bot --><!-- relay -->\nlines"}, "me")
     assert not rc.should_handle({**mine, "user": {"login": "github-actions[bot]"}}, "me")
     assert rc.delivered({"reactions": {"rocket": 1}}) and not rc.delivered({"reactions": {"rocket": 0}})
+
+
+# ---------- compact Discord post
+
+def test_compact_render_groups_and_filters():
+    import compact
+    D = {"players": {"1": {"game": "KC @ LA"}, "2": {"game": "KC @ LA"}}}
+    rows = [dict(player_id="2", player="Zed", team="KC", stat="receptions", line="4.5", pick="", p_over="0.28", p_under="0.72", odds="o2.29x/u1.6x"),
+            dict(player_id="1", player="Abe", team="KC", stat="rec_yds", line="49.5", pick="", p_over="0.5", p_under="0.5", odds="o1.8x/u1.8x")]
+    md = compact.render(rows, [], D, None, "nfl")
+    assert "## KC @ LA" in md and "Zed Rec 4.5 · U 72% @1.6x · EV +15%" in md
+    assert "Abe" not in md and "+1 more logged" in md

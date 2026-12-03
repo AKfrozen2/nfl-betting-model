@@ -210,7 +210,7 @@ def game_dists(pr, games, rng, n=N_SIMS):
         mar[mar == 0] = rng.choice([-1, 1], (mar == 0).sum())          # games can't end tied
         tot = np.round(rng.normal(mu_t, GAME["t_sd"], n))
         out[str(g.game_id)] = dict(home=g.home, away=g.away, margin=_histogram(mar), total=_histogram(tot),
-                                   proj_margin=round(mu_m, 1), proj_total=round(mu_t, 1))
+                                   proj_margin=round(mu_m, 1), proj_total=round(mu_t, 1), tip=g.t.isoformat())
     return out
 
 
