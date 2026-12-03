@@ -235,12 +235,33 @@ def grade_logged_lines(line_files, box):
 
 # ---------- 3. game lines
 
+def espn_final_scores(dates):
+    """Final scores from ESPN's scoreboard (same team abbreviations); empty when unreachable."""
+    rows = []
+    for d in dates:
+        try:
+            events = _espn_json(ESPN_SCOREBOARD.format(d.replace("-", "")))["events"]
+        except Exception as e:
+            print("ESPN scoreboard unavailable:", e); break
+        for ev in events:
+            if not ev.get("status", {}).get("type", {}).get("completed"):
+                continue
+            side = {c["homeAway"]: c for c in ev["competitions"][0]["competitors"]}
+            rows.append(dict(date=d, home=side["home"]["team"]["abbreviation"], away=side["away"]["team"]["abbreviation"],
+                             home_score=float(side["home"]["score"]), away_score=float(side["away"]["score"])))
+    return pd.DataFrame(rows, columns=["date", "home", "away", "home_score", "away_score"])
+
+
 def final_scores(dates):
     import sportsdataverse.nba as nba
     sch = retry(nba.load_nba_schedule, seasons=sorted({season_of(d) for d in dates}), return_as_pandas=True)
     sch["date"] = pd.to_datetime(sch.game_date_time, utc=True).dt.tz_convert(MT).dt.date.astype(str)
     sch = sch[pd.to_numeric(sch.home_score, errors="coerce").fillna(0) > 0]
-    return sch.rename(columns={"home_abbreviation": "home", "away_abbreviation": "away"})[["date", "home", "away", "home_score", "away_score"]]
+    out = sch.rename(columns={"home_abbreviation": "home", "away_abbreviation": "away"})[["date", "home", "away", "home_score", "away_score"]]
+    missing = sorted(set(map(str, dates)) - set(out.date))
+    if missing:                      # same lag as the box scores: fill from ESPN
+        out = pd.concat([out, espn_final_scores(missing)], ignore_index=True)
+    return out
 
 
 def grade_game_lines(today):
