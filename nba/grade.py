@@ -42,6 +42,58 @@ def file_date(path):
     return os.path.basename(path)[:10]
 
 
+ESPN_SCOREBOARD = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates={}"
+ESPN_SUMMARY = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event={}"
+ESPN_LABELS = dict(MIN="minutes", PTS="points", REB="rebounds", AST="assists", STL="steals", BLK="blocks", TO="turnovers")
+
+
+def _espn_json(url):
+    import json, urllib.request
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    with urllib.request.urlopen(req, timeout=20) as r:
+        return json.loads(r.read())
+
+
+def _espn_stat(label, val):
+    if label == "3PT":
+        return "threes", pd.to_numeric(str(val).split("-")[0], errors="coerce")
+    return ESPN_LABELS.get(label), pd.to_numeric(val, errors="coerce")
+
+
+def espn_box_scores(dates):
+    """Box scores straight from ESPN for finished games. The usual data source can lag a day or more; ESPN has them
+    within minutes. Only reachable from GitHub Actions; returns an empty frame when it can't be reached."""
+    rows = []
+    for d in dates:
+        try:
+            events = _espn_json(ESPN_SCOREBOARD.format(d.replace("-", "")))["events"]
+        except Exception as e:      # unreachable (e.g. local runs): grade what we have, call the rest pending
+            print("ESPN scoreboard unavailable:", e); return pd.DataFrame()
+        for ev in events:
+            if not ev.get("status", {}).get("type", {}).get("completed"):
+                continue
+            try:
+                box = _espn_json(ESPN_SUMMARY.format(ev["id"]))["boxscore"]["players"]
+            except Exception as e:
+                print("ESPN box score unavailable for", ev["id"], e); continue
+            for team in box:
+                st = team["statistics"][0]
+                for a in st.get("athletes", []):
+                    if a.get("didNotPlay") or not a.get("stats"):
+                        continue
+                    r = dict(pid=str(a["athlete"]["id"]), date=d, game_id=str(ev["id"]))
+                    for lab, val in zip(st["labels"], a["stats"]):
+                        k, v = _espn_stat(lab, val)
+                        if k: r[k] = v
+                    rows.append(r)
+    if not rows:
+        return pd.DataFrame()
+    pb = pd.DataFrame(rows)
+    for c, parts in COMBOS.items(): pb[c] = sum(pb[p] for p in parts)
+    print(f"ESPN box scores: {len(pb)} player rows for {sorted(pb.date.unique())}")
+    return pb[pb.minutes > 0]
+
+
 def box_scores(dates):
     import sportsdataverse.nba as nba
     pb = retry(nba.load_nba_player_boxscore, seasons=sorted({season_of(d) for d in dates}), return_as_pandas=True)
@@ -50,7 +102,13 @@ def box_scores(dates):
     pb = pb.rename(columns={"three_point_field_goals_made": "threes", "athlete_id": "pid"})
     pb["date"] = pd.to_datetime(pb.game_date_time, utc=True).dt.tz_convert(MT).dt.date.astype(str)
     for c, parts in COMBOS.items(): pb[c] = sum(pb[p] for p in parts)
-    return pb[pb.minutes > 0][["pid", "date", "game_id", "minutes"] + BOX + list(COMBOS)]
+    pb = pb[pb.minutes > 0][["pid", "date", "game_id", "minutes"] + BOX + list(COMBOS)]
+    missing = sorted(set(map(str, dates)) - set(pb.date))
+    if missing:                      # slates the usual source hasn't published yet
+        espn = espn_box_scores(missing)
+        if len(espn):
+            pb = pd.concat([pb, espn[[c for c in pb.columns if c in espn]]], ignore_index=True)
+    return pb
 
 
 def odds_profit(txt, side):
@@ -157,12 +215,16 @@ def is_last_night(day):
 
 def grade_logged_lines(line_files, box):
     """-> (report markdown, 'last night' markdown)."""
-    d, void = attach_results(load_logged_lines(line_files), box)
+    L = load_logged_lines(line_files)
+    have = set(box.date)
+    pending = L[~L.date.isin(have)]          # slate's box scores not out yet: not void, just not graded
+    d, void = attach_results(L[L.date.isin(have)], box)
     if not len(d):
         return [], []
     g = decided(d)
+    wait = f" · {len(pending)} pending ({', '.join(sorted(pending.date.unique()))}: box scores not out yet)" if len(pending) else ""
     md = ["### Your logged lines (model's side)",
-          f"_{len(d)} graded · {void} void (didn't play) · pushes excluded · units = 1 unit on the model's side at your multipliers_",
+          f"_{len(d)} graded · {void} void (didn't play){wait} · pushes excluded · units = 1 unit on the model's side at your multipliers_",
           "", bucket_table(g).to_markdown(), ""]
     md += your_picks_line(g)
     last = d.date.max()
