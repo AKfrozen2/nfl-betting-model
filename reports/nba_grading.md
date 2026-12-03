@@ -478,11 +478,11 @@ _1027 graded · 79 void (didn't play) · pushes excluded · units = 1 unit on th
 ❌ Mikel Brown Jr. AST 3.5: model over 50% → 3  
 
 ### NBA game lines (tracking only)
-_24 graded · the team model isn't a betting signal yet_
+_57 graded · the team model isn't a betting signal yet_
 
 | kind   |   lines | model_side_won   |
 |:-------|--------:|:-----------------|
-| ml     |       8 | 38%              |
-| spread |       8 | 50%              |
-| total  |       8 | 62%              |
+| ml     |      19 | 47%              |
+| spread |      19 | 68%              |
+| total  |      19 | 42%              |
 
