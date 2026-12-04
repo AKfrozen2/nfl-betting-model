@@ -10,7 +10,7 @@ import gzip, json, os, sys, urllib.request
 import numpy as np, pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from nba_model import NBA, STATS, COMBOS
+from nba_model import NBA, STATS, COMBOS, ATTEMPTS
 
 MT = "America/Denver"
 SHOW = ["points", "rebounds", "assists", "threes", "pra"]
@@ -237,7 +237,7 @@ def save_dist(dist, day):
 def save_projections(m, pr, day):
     for s in QUANTILE_STATS:
         pr[f"q10_{s}"], pr[f"q50_{s}"], pr[f"q90_{s}"] = m.quantiles(pr[f"mu_{s}"], s)
-    keep = PROJ_COLUMNS + [f"mu_{s}" for s in STATS + list(COMBOS)] + [c for c in pr.columns if c[:4] in ("q10_", "q50_", "q90_")]
+    keep = PROJ_COLUMNS + [f"mu_{s}" for s in STATS + list(COMBOS) + list(ATTEMPTS)] + [c for c in pr.columns if c[:4] in ("q10_", "q50_", "q90_")]
     pr[keep].round(2).to_csv(f"data/nba/{day}_projections.csv", index=False)
 
 
@@ -281,7 +281,8 @@ def write_report(m, pr, games, day, have_inj, game_proj=None):
             for r in tp.itertuples():
                 flag = " (DTD)" if isinstance(r.status, str) and r.status and r.status.lower() != "active" else ""
                 md.append(f"**{r.name}**{flag} {team} · {r.proj_min:.0f} min · PTS {rng(r, 'points')} · REB {med(r, 'rebounds'):.0f} · "
-                          f"AST {med(r, 'assists'):.0f} · 3PM {med(r, 'threes'):.0f} · PRA {rng(r, 'pra')}  ")
+                          f"AST {med(r, 'assists'):.0f} · 3PM {med(r, 'threes'):.0f} · PRA {rng(r, 'pra')}  "
+                          + (f"\n  _shots: FGA {r.mu_fga:.0f} · 3PA {r.mu_fg3a:.0f} · FTA {r.mu_fta:.0f}_  " if hasattr(r, "mu_fga") else ""))
         md.append("")
     md.append("**Check & log your lines:** reply to this post, e.g. `Tatum pts 27.5`, `Jokic pra 52.5 1.83x 1.76x`, "
               "or send screenshots. Stats: pts, reb, ast, 3pm, pra, pr, pa, ra, stl, blk, stocks, to.")

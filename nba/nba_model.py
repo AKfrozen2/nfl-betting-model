@@ -14,6 +14,11 @@ import warnings; warnings.filterwarnings("ignore")
 import numpy as np, pandas as pd
 
 STATS = ["points", "rebounds", "assists", "threes", "steals", "blocks", "turnovers"]
+# Shot volume, projected for the report only (no distributions, not priced): each is tied to a scoring stat, so it
+# picks up the same minutes, pace, opponent, usage and rest adjustments. ratio = attempts per point (or per made three).
+ATTEMPTS = {"fga": ("field_goals_attempted", "points"), "fg3a": ("three_point_field_goals_attempted", "threes"),
+            "fta": ("free_throws_attempted", "points")}
+ATTEMPT_PRIOR = {"points": 40.0, "threes": 8.0}     # shrink a player's ratio toward his position's (light history = noisy)
 COMBOS = {"pra": ["points", "rebounds", "assists"], "pr": ["points", "rebounds"], "pa": ["points", "assists"],
           "ra": ["rebounds", "assists"], "stocks": ["steals", "blocks"]}
 STAT_LABELS = dict(points="PTS", rebounds="REB", assists="AST", threes="3PM", pra="PRA", pr="P+R", pa="P+A", ra="R+A",
@@ -61,8 +66,9 @@ class NBA:
         sch = retry(nba.load_nba_schedule, seasons=[self.season], return_as_pandas=True)
         pb = pb[pb.season_type.isin([2, 3])].copy()
         num = ["minutes", "points", "rebounds", "assists", "three_point_field_goals_made", "steals", "blocks", "turnovers",
-               "field_goals_attempted", "free_throws_attempted"]
+               "field_goals_attempted", "free_throws_attempted", "three_point_field_goals_attempted"]
         for c in num: pb[c] = pd.to_numeric(pb[c], errors="coerce")
+        for a, (col, _) in ATTEMPTS.items(): pb[a] = pb[col]
         pb = pb.rename(columns={"three_point_field_goals_made": "threes", "athlete_id": "pid", "athlete_display_name": "name",
                                 "team_abbreviation": "team", "athlete_position_abbreviation": "pos"})
         pb["game_date"] = pd.to_datetime(pb.game_date)
@@ -120,7 +126,7 @@ class NBA:
     def features(self, query=None):
         """Pre-game player features for every played player-game, plus optional query rows (upcoming games)."""
         p = self.pb[["game_id", "game_date", "season", "pid", "name", "team", "pos", "starter", "minutes"] + STATS[:3]
-                    + ["threes", "steals", "blocks", "turnovers"]].copy()
+                    + ["threes", "steals", "blocks", "turnovers"] + list(ATTEMPTS)].copy()
         p["starter"] = p.starter.astype(float)
         if query is not None: p = pd.concat([p, query], ignore_index=True)
         p = p.sort_values("game_date").reset_index(drop=True)
@@ -139,6 +145,13 @@ class NBA:
         for s in STATS:
             pr = p.pos.map(prior[s]).fillna(glob[s])
             p[f"rate_{s}"] = (p[f"r_{s}"] + pr * P) / (p.r_minutes + P)
+        ra = dsum(p, "pid", list(ATTEMPTS), self.c["HL_RATE"]).add_prefix("r_")
+        p = pd.concat([p, ra], axis=1)
+        for a, (_, base) in ATTEMPTS.items():
+            by_pos = h.groupby("pos")[a].sum() / h.groupby("pos")[base].sum()
+            pos_ratio = p.pos.map(by_pos).fillna(h[a].sum() / h[base].sum())
+            K = ATTEMPT_PRIOR[base]
+            p[f"att_ratio_{a}"] = (p[f"r_{a}"] + pos_ratio * K) / (p[f"r_{base}"] + K)
         for s in STATS:                                                     # naive baseline: recent per-game average
             p[f"naive_{s}"] = p[f"r_{s}"] / (p.r_minutes / p.exp_min.replace(0, np.nan))
         # attach team / opponent pre-game state for this game
@@ -230,6 +243,9 @@ class NBA:
             f["b2b"] = b2b
         for c, parts in COMBOS.items():
             f[f"mu_{c}"] = sum(f[f"mu_{s}"] for s in parts)
+        for a, (_, base) in ATTEMPTS.items():
+            if f"att_ratio_{a}" in f:
+                f[f"mu_{a}"] = f[f"mu_{base}"] * f[f"att_ratio_{a}"]     # not simulated: a projection only
         return f
 
     # ------------------------------------------------------------- dispersion
