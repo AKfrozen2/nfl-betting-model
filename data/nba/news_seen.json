@@ -1,23 +1,4 @@
 {
- "2026-11-30": [
-  "dtd|Zach LaVine (SAC) \u2014 Day-To-Day \u00b7 33 min/g",
-  "out|Dejounte Murray (NO) \u2014 Out \u00b7 31 min/g",
-  "dtd|Zion Williamson (NO) \u2014 Day-To-Day \u00b7 33 min/g",
-  "dtd|Daniel Gafford (DAL) \u2014 Day-To-Day \u00b7 22 min/g",
-  "dtd|Caleb Martin (DAL) \u2014 Day-To-Day \u00b7 22 min/g",
-  "out|Mitchell Robinson (BOS) \u2014 Out \u00b7 18 min/g",
-  "out|Myles Turner (MIL) \u2014 Out \u00b7 26 min/g",
-  "out|Nolan Traore (BKN) \u2014 Out \u00b7 22 min/g",
-  "out|Moritz Wagner (BKN) \u2014 Out \u00b7 17 min/g",
-  "out|Jalen Williams (OKC) \u2014 Out \u00b7 32 min/g",
-  "out|Chet Holmgren (OKC) \u2014 Out \u00b7 30 min/g",
-  "out|Aday Mara (OKC) \u2014 Out \u00b7 22 min/g",
-  "out|Steven Adams (HOU) \u2014 Out \u00b7 13 min/g",
-  "out|Dennis Schroder (CHA) \u2014 Out \u00b7 30 min/g",
-  "out|Duncan Robinson (DET) \u2014 Out \u00b7 31 min/g",
-  "out|Cade Cunningham (DET) \u2014 Out \u00b7 35 min/g",
-  "dtd|Spencer Jones (DEN) \u2014 Day-To-Day \u00b7 18 min/g"
- ],
  "2026-12-01": [
   "out|Damian Lillard (POR) \u2014 Out \u00b7 30 min/g",
   "dtd|Robert Williams III (POR) \u2014 Day-To-Day \u00b7 17 min/g",
@@ -126,5 +107,11 @@
   "out|Norchad Omier (CLE) \u2014 Out \u00b7 12 min/g",
   "dtd|James Harden (CLE) \u2014 Day-To-Day \u00b7 34 min/g",
   "out|Robert Williams III (POR) \u2014 Out \u00b7 17 min/g"
+ ],
+ "2026-12-04": [
+  "dtd|Caleb Martin (DAL) \u2014 Day-To-Day \u00b7 22 min/g",
+  "out|CJ McCollum (ATL) \u2014 Out \u00b7 26 min/g",
+  "out|Dean Wade (PHI) \u2014 Out \u00b7 27 min/g",
+  "out|Jaylen Brown (PHI) \u2014 Out \u00b7 33 min/g"
  ]
 }

@@ -1,1 +1,1 @@
-**Wed Dec 2 results:** model 246–209 · 🟢 63–53 · -27.08 units
+**Thu Dec 3 results:** model 70–68 · 🟢 12–26 · -14.04 units
