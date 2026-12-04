@@ -30,7 +30,7 @@ _Median (80% range) · minutes projected from recent games · injuries applied (
 ## CLE @ CHI · 6PM MT
 **CHI 51%** · CLE 117–117 CHI · total 234 _(team model: tracking only)_  
 **Donovan Mitchell** CLE · 36 min · PTS 25 (13–43) · REB 4 · AST 5 · 3PM 2 · PRA 35 (20–55)  
-**James Harden** (DTD) CLE · 37 min · PTS 20 (10–34) · REB 4 · AST 6 · 3PM 2 · PRA 31 (18–49)  
+**James Harden** CLE · 37 min · PTS 20 (10–34) · REB 4 · AST 6 · 3PM 2 · PRA 31 (18–49)  
 **Jarrett Allen** CLE · 31 min · PTS 14 (7–25) · REB 8 · AST 2 · 3PM 0 · PRA 25 (14–39)  
 **Peyton Watson** CLE · 29 min · PTS 12 (6–22) · REB 4 · AST 2 · 3PM 1 · PRA 19 (10–31)  
 **Meleek Thomas** CLE · 25 min · PTS 12 (6–22) · REB 2 · AST 2 · 3PM 2 · PRA 17 (9–28)  
