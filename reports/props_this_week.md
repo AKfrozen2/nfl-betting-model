@@ -1,5 +1,5 @@
 # NFL Week 13 player projections
-_Updated Sat 10:13AM MT · median (80% range) · TD = chance of any rush/rec TD · (Q) = questionable_
+_Updated Sat 10:19AM MT · median (80% range) · TD = chance of any rush/rec TD · (Q) = questionable_
 
 ## 📰 News applied (ESPN)
 **Out** _(removed from projections; teammates' shares adjusted)_
