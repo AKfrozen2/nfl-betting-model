@@ -300,3 +300,7 @@ logged_at,season,week,player_id,player,team,stat,line,pick,p_over,p_under,median
 2026-12-05T22:53:51+00:00,2026,13,00-0033699,Austin Ekeler,WAS,rush_yds,23.5,,0.4921,0.5079,23,nfl_wk13_sun4,o1.8x/u1.74x
 2026-12-05T22:53:51+00:00,2026,13,00-0040676,Cam Ward,TEN,rush_yds,14.5,,0.6056,0.3944,19,nfl_wk13_sun4,o1.77x/u1.91x
 2026-12-05T22:53:51+00:00,2026,13,00-0037256,Rachaad White,WAS,rush_yds,7.5,,0.747,0.253,17,nfl_wk13_sun4,o1.8x/u1.74x
+2026-12-05T23:15:32+00:00,2026,13,00-0036355,Justin Herbert,LAC,tds,0.5,,0.2115,0.7885,0,nfl_wk13_herbert,o4.63x/u1.09x
+2026-12-05T23:15:32+00:00,2026,13,00-0036355,Justin Herbert,LAC,pass_yds,179.5,,0.6188,0.3812,205,nfl_wk13_herbert,o1.68x/u1.83x
+2026-12-05T23:15:32+00:00,2026,13,00-0036355,Justin Herbert,LAC,pass_tds,0.5,,0.6145,0.3856,1,nfl_wk13_herbert,o1.41x/u2.3x
+2026-12-05T23:15:32+00:00,2026,13,00-0036355,Justin Herbert,LAC,rush_yds,24.5,,0.5217,0.4783,26,nfl_wk13_herbert,o1.77x/u1.77x
