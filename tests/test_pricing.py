@@ -88,6 +88,48 @@ def test_recheck_best_ev_handles_american_odds():
     assert recheck.best_ev(0.6, 0.4, "1.8x") is None          # one price only: no best side
 
 
+def _logged(rows):
+    import pandas as pd
+    cols = ["player_id", "player", "team", "stat", "line", "p_over", "p_under", "odds"]
+    return pd.DataFrame(rows, columns=cols)
+
+
+def test_reprice_flags_ruled_out_player_once_and_big_moves():
+    from recheck_core import GONE, reprice
+    lines = _logged([("a", "Jacobs", "GB", "rush_yds", 49.5, 0.20, 0.80, "o2.11x/u1.51x"),
+                     ("b", "Watson", "GB", "rec_yds", 73.5, 0.34, 0.66, "o1.8x/u1.74x"),
+                     ("c", "Golden", "GB", "rec_yds", 69.5, 0.41, 0.59, None)])
+    players = {"b": {"stats": {"rec_yds": [[60, 90], [40, 60]]}},      # Watson now 60% over: +26 pts
+               "c": {"stats": {"rec_yds": [[60, 80], [58, 42]]}}}      # Golden 42%: noise
+    label = lambda r: f"{r.stat} {r.line:g}"
+    rows, gone, moved = reprice(lines, players, {}, label)
+    assert gone == {("Jacobs", "GB"): ["rush_yds 49.5"]}
+    assert len(moved) == 1 and "Watson" in moved[0][1] and "over 60%" in moved[0][1]
+    assert rows[0]["status"] == GONE
+    prev = {(r["player_id"], r["stat"], r["line"]): r["p_over_now"] for r in rows}
+    _, gone2, moved2 = reprice(lines, players, prev, label)            # next hourly run: nothing new to say
+    assert gone2 == {} and moved2 == []
+
+
+def test_nfl_recheck_skips_games_already_kicked_off():
+    import pandas as pd
+    import nfl_recheck
+    lines = _logged([("a", "Mahomes", "KC", "pass_yds", 250.5, .5, .5, None),
+                     ("b", "Goff", "DET", "pass_yds", 259.5, .5, .5, None),
+                     ("c", "Someone", "XXX", "rec_yds", 9.5, .5, .5, None)])
+    ET = "America/New_York"
+    kicks = {"KC": pd.Timestamp("2026-12-03 20:15", tz=ET), "DET": pd.Timestamp("2026-12-06 13:00", tz=ET)}
+    left = nfl_recheck.not_started(lines, kicks, pd.Timestamp("2026-12-06 11:00", tz=ET))
+    assert list(left.player) == ["Goff", "Someone"]                  # unknown team kept: better a false alert
+
+
+def test_nfl_recheck_labels_anytime_td():
+    import nfl_recheck
+    row = lambda stat, line: type("R", (), dict(stat=stat, line=line))()
+    assert nfl_recheck.label(row("tds", 0.5)) == "Anytime TD"
+    assert nfl_recheck.label(row("rec_yds", 73.5)) == "Rec yds 73.5"
+
+
 # ---------- NBA report: projected score line
 
 def test_projected_score_line():

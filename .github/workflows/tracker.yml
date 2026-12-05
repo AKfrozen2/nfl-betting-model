@@ -71,6 +71,11 @@ jobs:
                     python props_report.py || echo "::warning::props news refresh failed" ;;
           esac
 
+      - name: Re-check logged lines with the latest news
+        # after every projection refresh: re-price this week's logged props (alert file only when something moved)
+        if: steps.mode.outputs.mode == 'props' || steps.mode.outputs.mode == 'close' || (steps.mode.outputs.mode == 'gate' && steps.gate.outputs.run == 'true')
+        run: python nfl_recheck.py || echo "::warning::re-check failed"
+
       - name: Commit results
         if: steps.mode.outputs.mode != 'gate' || steps.gate.outputs.run == 'true'
         run: |
@@ -158,3 +163,15 @@ jobs:
         run: |
           [ -f /tmp/news_alert.md ] || { echo "no new news"; exit 0; }
           python3 discord_post.py /tmp/news_alert.md || echo "::warning::news alert post failed"
+
+      - name: Send line re-check to Discord and the props issue
+        if: steps.mode.outputs.mode == 'props' || steps.mode.outputs.mode == 'close' || (steps.mode.outputs.mode == 'gate' && steps.gate.outputs.run == 'true')
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL_NFL_NEWS || secrets.DISCORD_WEBHOOK_URL }}
+          DISCORD_KIND: props
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -f /tmp/nfl_recheck.md ] || { echo "nothing moved"; exit 0; }
+          python3 discord_post.py /tmp/nfl_recheck.md || echo "::warning::re-check post failed"
+          n=$(gh issue list --label props --state open --json number -q '.[0].number')
+          [ -n "$n" ] && { printf '<!-- no-bot -->\n'; cat /tmp/nfl_recheck.md; } > /tmp/rc.md && gh issue comment "$n" --body-file /tmp/rc.md || true
