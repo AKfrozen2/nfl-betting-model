@@ -118,3 +118,12 @@ def test_compact_render_groups_and_filters():
     md = compact.render(rows, [], D, None, "nfl")
     assert "## KC @ LA" in md and "Zed Rec 4.5 · U 72% @1.6x · EV +15%" in md
     assert "❌ Abe Rec yds 49.5" in md and md.index("Abe") < md.index("Zed") and "1 with an edge" in md
+
+
+def test_injury_text():
+    from injury_text import describe, with_injury
+    assert describe({"details": {"type": "Hamstring", "detail": "Strain", "side": "Left"}}) == "left hamstring strain"
+    assert describe({"details": {"type": "Ankle", "detail": "Sprain", "side": "Not Specified"}}) == "ankle sprain"
+    assert describe({"details": {"type": "Rest"}}) == "rest"
+    assert describe({"status": "Out"}) == "" and describe({"details": {"type": "Not Specified"}}) == ""
+    assert with_injury("Out", "ankle sprain") == "ankle sprain · Out" and with_injury("Out", "") == "Out"

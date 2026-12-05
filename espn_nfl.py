@@ -10,6 +10,8 @@ news(rw, teams) -> dict with
 """
 import json, urllib.request
 
+from injury_text import describe, with_injury
+
 UA = {"User-Agent": "Mozilla/5.0"}
 ESPN_ABBR = {"LA": "lar", "WAS": "wsh"}                     # nflverse -> ESPN where they differ
 OUT_WORDS = ("out", "doubtful", "injured reserve", "ir", "suspension", "suspended", "physically unable",
@@ -31,14 +33,19 @@ def _athlete_id(ath):
     return aid
 
 
+INJURY = {}     # {espn_id: 'hamstring strain'}, filled by injuries()
+
+
 def injuries():
-    """{espn_id: status} from ESPN's league-wide injury list."""
+    """{espn_id: status} from ESPN's league-wide injury list (injury descriptions go to INJURY)."""
     out = {}
+    INJURY.clear()
     for team in _get("https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries").get("injuries", []):
         for inj in team.get("injuries", []):
             aid = _athlete_id(inj.get("athlete"))
             if aid:
                 out[aid] = (inj.get("status") or "").strip()
+                INJURY[aid] = describe(inj)
     return out
 
 
@@ -71,11 +78,13 @@ def news(rw, teams, ids=None, positions=("QB", "RB", "WR", "TE", "FB")):
     for r in sk.itertuples():
         st = inj.get(r.espn_id, "")
         low = st.lower()
+        hurt = INJURY.get(r.espn_id, "")
         if low.startswith("question"):
             res["quest"].add(r.gsis_id)
+            res["lines"].append(f"{r.full_name} ({r.team}) — {with_injury(st, hurt)} (still projected)")
         elif low and any(low == w or low.startswith(w) for w in OUT_WORDS):
             res["out"][r.gsis_id] = st
-            res["lines"].append(f"{r.full_name} ({r.team}) — {st}")
+            res["lines"].append(f"{r.full_name} ({r.team}) — {with_injury(st, hurt)}")
     # cuts / trades: on nflverse's roster for this team but not on ESPN's current roster
     for team in teams:
         try:

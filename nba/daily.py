@@ -9,7 +9,8 @@ still works but flags that injuries weren't applied.
 import gzip, json, os, sys, urllib.request
 import numpy as np, pandas as pd
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.path.dirname(os.path.dirname(os.path.abspath(__file__)))]
+from injury_text import describe, with_injury
 from nba_model import NBA, STATS, COMBOS, ATTEMPTS
 
 MT = "America/Denver"
@@ -40,7 +41,7 @@ REPORT_MIN_MIN = 18             # the phone report lists rotation players only
 DISPERSION_SEASONS = 2          # spread is fitted on this many past seasons plus the current one
 DISPERSION_MIN_GAMES = 3        # player-games used for the fit need this much history
 
-PROJ_COLUMNS = ["game_id", "pid", "name", "team", "opp", "pos", "status", "rest", "opp_rest", "proj_min"]
+PROJ_COLUMNS = ["game_id", "pid", "name", "team", "opp", "pos", "status", "injury", "rest", "opp_rest", "proj_min"]
 QUANTILE_STATS = SHOW + ["pr", "pa", "ra"]   # saved so tomorrow's grading can check ranges/medians
 
 
@@ -58,6 +59,9 @@ def _athlete_id(ath):
     return aid
 
 
+INJURY = {}     # {espn_athlete_id: 'hamstring strain'}, filled with the injury list
+
+
 def espn_injuries():
     """{espn_athlete_id: status} with status like 'Out' / 'Day-To-Day'. Returns None if unreachable."""
     try:
@@ -67,10 +71,13 @@ def espn_injuries():
     except Exception as e:      # any network/parse failure: run without injuries rather than not at all
         print("injury list unavailable:", e); return None
     out = {}
+    INJURY.clear()
     for team in data.get("injuries", []):
         for inj in team.get("injuries", []):
             aid = _athlete_id(inj.get("athlete", {}) or {})
-            if aid: out[aid] = inj.get("status", "")
+            if aid:
+                out[aid] = inj.get("status", "")
+                INJURY[aid] = describe(inj)
     print(f"injury list: {len(out)} players")
     return out
 
@@ -135,15 +142,16 @@ def player_pool(m, games, inj):
             last, games_played, season_min, recent = team_rotation(pb[pb.team == team])
             for r in recent.itertuples():
                 status = (inj or {}).get(str(r.pid), "")
+                hurt = INJURY.get(str(r.pid), "")
                 mpg = season_min.get(r.pid, 0)
                 out = status.lower() in OUT_STATUSES
                 if out:
-                    NEWS.append(("out", f"{r.name} ({team}) — {status} · {mpg:.0f} min/g"))
+                    NEWS.append(("out", f"{r.name} ({team}) — {with_injury(status, hurt)} · {mpg:.0f} min/g"))
                 elif status and mpg >= NEWS_MIN_MPG:
-                    NEWS.append(("dtd", f"{r.name} ({team}) — {status} · {mpg:.0f} min/g"))
+                    NEWS.append(("dtd", f"{r.name} ({team}) — {with_injury(status, hurt)} · {mpg:.0f} min/g"))
                 p_play = min(games_played.get(r.pid, 0) / max(len(last), 1), 1.0) if r.pid in games_played else P_PLAY_RETURNING
                 rows.append(dict(game_id=g.game_id, game_date=pd.Timestamp(g.game_date), season=m.season, pid=r.pid, name=r.name,
-                                 team=team, pos=r.pos, status=status, tip=g.t, p_play=p_play, out=out))
+                                 team=team, pos=r.pos, status=status, injury=hurt, tip=g.t, p_play=p_play, out=out))
     return pd.DataFrame(rows)
 
 
@@ -157,12 +165,12 @@ def _with_combos(df):
 
 def project(m, games, pool):
     """Mean projections for today's available players; the stat spreads are refitted on recent seasons first."""
-    q = pool.drop(columns=["status", "tip", "p_play", "out"]).assign(starter=np.nan, minutes=np.nan)
+    q = pool.drop(columns=["status", "injury", "tip", "p_play", "out"]).assign(starter=np.nan, minutes=np.nan)
     f = m.features(q)
     hist = f[f.minutes.notna() & f.exp_min.notna() & (f.m_one >= DISPERSION_MIN_GAMES)]
     m.fit_dispersion(_with_combos(m.project(hist[hist.season >= m.season - DISPERSION_SEASONS])))
     f = f[f.minutes.isna() & f.game_id.isin(games.game_id)]
-    f = f.merge(pool[["game_id", "pid", "status", "tip", "p_play", "out"]], on=["game_id", "pid"], how="left")
+    f = f.merge(pool[["game_id", "pid", "status", "injury", "tip", "p_play", "out"]], on=["game_id", "pid"], how="left")
     pr = absorb_absences(m, f)
     # each player's random draws follow row order, so fix the order (it would otherwise shift with who's out)
     pr = pr.sort_values(["game_id", "team", "pid"], kind="stable")
@@ -260,7 +268,7 @@ def write_report(m, pr, games, day, have_inj, game_proj=None):
         lo, mid, hi = (x[0] for x in m.quantiles([getattr(r, f"mu_{s}")], s, qs=(0.1, 0.5, 0.9)))
         return f"{mid:.0f} ({lo:.0f}–{hi:.0f})"
     md = [f"# NBA {day:%a %b %-d} projections",
-          f"_Median (80% range) · minutes projected from recent games · {'injuries applied (ESPN)' if have_inj else '⚠️ injury list unavailable, check before using'} · (DTD) = day-to-day · 😴 B2B = 2nd night of a back-to-back (starters trimmed, bench bumped)_", ""]
+          f"_Median (80% range) · minutes projected from recent games · {'injuries applied (ESPN)' if have_inj else '⚠️ injury list unavailable, check before using'} · (ankle sprain · DTD) = day-to-day, with the injury · 😴 B2B = 2nd night of a back-to-back (starters trimmed, bench bumped)_", ""]
     yday = open("reports/nba_yesterday.md").read().strip() if os.path.exists("reports/nba_yesterday.md") else ""
     if yday: md += ["## Last night", yday, ""]
     md.append("## Top plays at a glance")
@@ -279,7 +287,8 @@ def write_report(m, pr, games, day, have_inj, game_proj=None):
             tp = gp[gp.team == team].sort_values("mu_pra", ascending=False)
             tp = tp[tp.proj_min >= REPORT_MIN_MIN]
             for r in tp.itertuples():
-                flag = " (DTD)" if isinstance(r.status, str) and r.status and r.status.lower() != "active" else ""
+                hurt = r.injury if isinstance(getattr(r, "injury", ""), str) and r.injury else ""
+                flag = f" ({hurt + ' · ' if hurt else ''}DTD)" if isinstance(r.status, str) and r.status and r.status.lower() != "active" else ""
                 md.append(f"**{r.name}**{flag} {team} · {r.proj_min:.0f} min · PTS {rng(r, 'points')} · REB {med(r, 'rebounds'):.0f} · "
                           f"AST {med(r, 'assists'):.0f} · 3PM {med(r, 'threes'):.0f} · PRA {rng(r, 'pra')}  "
                           + (f"\n  _shots: FGA {r.mu_fga:.0f} · 3PA {r.mu_fg3a:.0f} · FTA {r.mu_fta:.0f}_  " if hasattr(r, "mu_fga") else ""))
