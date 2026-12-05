@@ -149,8 +149,9 @@ jobs:
           else echo "::warning::Discord results post failed"; fi
 
       - name: Send injury/news alert to Discord
-        # pre-kickoff refreshes only (the props post already lists news in its own section)
-        if: steps.mode.outputs.mode == 'close' || (steps.mode.outputs.mode == 'gate' && steps.gate.outputs.run == 'true')
+        # Saturday's props run marks this week's news as seen, so it must post it too; otherwise the
+        # game-day refreshes find nothing new and #nfl-news stays empty. After that, only changes post.
+        if: steps.mode.outputs.mode == 'props' || steps.mode.outputs.mode == 'close' || (steps.mode.outputs.mode == 'gate' && steps.gate.outputs.run == 'true')
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL_NFL_NEWS || secrets.DISCORD_WEBHOOK_URL }}
           DISCORD_KIND: props
