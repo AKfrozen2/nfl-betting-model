@@ -42,3 +42,39 @@ logged_at,season,week,player_id,player,team,stat,line,pick,p_over,p_under,median
 2026-12-03T17:47:02+00:00,2026,13,00-0033110,Tyler Higbee,LA,tds,0.5,,0.226,0.774,0,nfl_kclar,o4.13x/u1.22x
 2026-12-03T17:47:02+00:00,2026,13,00-0036244,Colby Parkinson,LA,tds,0.5,,0.2075,0.7925,0,nfl_kclar,o4.51x/u1.19x
 2026-12-03T17:47:02+00:00,2026,13,00-0039894,Xavier Worthy,KC,tds,0.5,,0.1641,0.8359,0,nfl_kclar,o5.25x/u1.15x
+2026-12-05T22:32:29+00:00,2026,13,00-0038542,Bijan Robinson,ATL,tds,0.5,,0.5713,0.4287,1,nfl_wk13_detatl,o1.37x/u2.55x
+2026-12-05T22:32:29+00:00,2026,13,00-0036963,Amon-Ra St. Brown,DET,tds,0.5,,0.4344,0.5656,0,nfl_wk13_detatl,o1.63x/u2.02x
+2026-12-05T22:32:29+00:00,2026,13,00-0039139,Jahmyr Gibbs,DET,tds,1.5,,0.4256,0.5744,1,nfl_wk13_detatl,o2.13x/u1.6x
+2026-12-05T22:32:29+00:00,2026,13,00-0037238,Drake London,ATL,tds,0.5,,0.3394,0.6606,0,nfl_wk13_detatl,o2.22x/u1.54x
+2026-12-05T22:32:29+00:00,2026,13,00-0037240,Jameson Williams,DET,tds,0.5,,0.3454,0.6545,0,nfl_wk13_detatl,o2.28x/u1.53x
+2026-12-05T22:32:29+00:00,2026,13,00-0039065,Sam LaPorta,DET,tds,0.5,,0.3049,0.6952,0,nfl_wk13_detatl,o2.63x/u1.41x
+2026-12-05T22:32:29+00:00,2026,13,00-0036970,Kyle Pitts,ATL,tds,0.5,,0.3169,0.6831,0,nfl_wk13_detatl,o3.01x/u1.32x
+2026-12-05T22:32:29+00:00,2026,13,00-0040669,Isaac TeSlaa,DET,tds,0.5,,0.144,0.856,0,nfl_wk13_detatl,o4.41x/u1.18x
+2026-12-05T22:32:29+00:00,2026,13,00-0035208,Olamide Zaccheaus,ATL,tds,0.5,,0.1262,0.8738,0,nfl_wk13_detatl,o5.43x/u1.12x
+2026-12-05T22:32:29+00:00,2026,13,00-0039364,Sione Vaki,DET,tds,0.5,,0.1342,0.8658,0,nfl_wk13_detatl,o5.43x/u1.13x
+2026-12-05T22:32:29+00:00,2026,13,00-0041044,Zachariah Branch,ATL,tds,0.5,,0.0948,0.9052,0,nfl_wk13_detatl,o5.48x/u1.12x
+2026-12-05T22:32:29+00:00,2026,13,00-0033106,Jared Goff,DET,pass_yds,259.5,,0.5709,0.429,276,nfl_wk13_detatl,o1.83x/u1.71x
+2026-12-05T22:32:29+00:00,2026,13,00-0033106,Jared Goff,DET,pass_tds,2.5,,0.2988,0.7013,2,nfl_wk13_detatl,o2.3x/u1.53x
+2026-12-05T22:32:29+00:00,2026,13,00-0033106,Jared Goff,DET,completions,21.5,,0.6026,0.3974,23,nfl_wk13_detatl,o1.86x/u1.83x
+2026-12-05T22:32:29+00:00,2026,13,00-0039917,Michael Penix Jr.,ATL,completions,20.5,,0.497,0.503,20,nfl_wk13_detatl,o1.56x/u1.92x
+2026-12-05T22:32:29+00:00,2026,13,00-0039917,Michael Penix Jr.,ATL,pass_att,31.5,,0.5988,0.4012,33,nfl_wk13_detatl,o1.76x/u1.94x
+2026-12-05T22:32:29+00:00,2026,13,00-0033106,Jared Goff,DET,pass_att,31.5,,0.671,0.329,35,nfl_wk13_detatl,o1.83x/u1.87x
+2026-12-05T22:32:29+00:00,2026,13,00-0037238,Drake London,ATL,rec_yds,79.5,,0.5434,0.4566,85,nfl_wk13_detatl,o1.94x/u1.77x
+2026-12-05T22:32:29+00:00,2026,13,00-0036963,Amon-Ra St. Brown,DET,rec_yds,75.5,,0.5688,0.4312,83,nfl_wk13_detatl,o1.8x/u1.74x
+2026-12-05T22:32:29+00:00,2026,13,00-0037240,Jameson Williams,DET,rec_yds,54.5,,0.5187,0.4813,56,nfl_wk13_detatl,o1.83x/u1.76x
+2026-12-05T22:32:29+00:00,2026,13,00-0039065,Sam LaPorta,DET,rec_yds,39.5,,0.5376,0.4623,43,nfl_wk13_detatl,o1.71x/u1.95x
+2026-12-05T22:32:29+00:00,2026,13,00-0036970,Kyle Pitts,ATL,rec_yds,32.5,,0.5782,0.4218,38,nfl_wk13_detatl,o1.8x/u1.74x
+2026-12-05T22:32:29+00:00,2026,13,00-0039139,Jahmyr Gibbs,DET,rec_yds,31.5,,0.5423,0.4577,34,nfl_wk13_detatl,o1.83x/u1.76x
+2026-12-05T22:32:29+00:00,2026,13,00-0038542,Bijan Robinson,ATL,rec_yds,29.5,,0.4455,0.5545,26,nfl_wk13_detatl,o1.65x/u2.11x
+2026-12-05T22:32:29+00:00,2026,13,00-0040669,Isaac TeSlaa,DET,rec_yds,14.5,,0.5023,0.4976,15,nfl_wk13_detatl,o1.92x/u1.73x
+2026-12-05T22:32:29+00:00,2026,13,00-0036963,Amon-Ra St. Brown,DET,receptions,6.5,,0.4928,0.5072,6,nfl_wk13_detatl,o1.9x/u1.78x
+2026-12-05T22:32:29+00:00,2026,13,00-0037238,Drake London,ATL,receptions,5.5,,0.5818,0.4182,6,nfl_wk13_detatl,o1.9x/u1.8x
+2026-12-05T22:32:29+00:00,2026,13,00-0039139,Jahmyr Gibbs,DET,receptions,4.5,,0.4693,0.5307,4,nfl_wk13_detatl,o2.16x/u1.6x
+2026-12-05T22:32:29+00:00,2026,13,00-0038542,Bijan Robinson,ATL,receptions,3.5,,0.5579,0.442,4,nfl_wk13_detatl,o1.71x/u2.02x
+2026-12-05T22:32:29+00:00,2026,13,00-0037240,Jameson Williams,DET,receptions,3.5,,0.592,0.4079,4,nfl_wk13_detatl,o1.8x/u1.88x
+2026-12-05T22:32:29+00:00,2026,13,00-0039065,Sam LaPorta,DET,receptions,3.5,,0.5532,0.4468,4,nfl_wk13_detatl,o1.74x/u1.95x
+2026-12-05T22:32:29+00:00,2026,13,00-0036970,Kyle Pitts,ATL,receptions,3.5,,0.6027,0.3973,4,nfl_wk13_detatl,o1.8x/u1.87x
+2026-12-05T22:32:29+00:00,2026,13,00-0040669,Isaac TeSlaa,DET,receptions,1.5,,0.4369,0.5631,1,nfl_wk13_detatl,o2.25x/u1.55x
+2026-12-05T22:32:29+00:00,2026,13,00-0039139,Jahmyr Gibbs,DET,rush_yds,109.5,,0.4762,0.5239,107,nfl_wk13_detatl,o1.95x/u1.74x
+2026-12-05T22:32:29+00:00,2026,13,00-0038542,Bijan Robinson,ATL,rush_yds,86.5,,0.5353,0.4647,90,nfl_wk13_detatl,o1.8x/u1.74x
+2026-12-05T22:32:29+00:00,2026,13,00-0033106,Jared Goff,DET,rush_yds,1.5,,0.7341,0.2659,10,nfl_wk13_detatl,o1.77x/u1.77x

@@ -2,3 +2,7 @@ logged_at,season,week,kind,team,home,away,line,pick,p_win,p_lose,odds,odds_other
 2026-12-03T17:47:02+00:00,2026,13,spread,KC,LA,KC,-1.5,,0.544,0.456,1.9x,1.9x,nfl_kclar
 2026-12-03T17:47:02+00:00,2026,13,total,KC,LA,KC,43.5,,0.536,0.4641,1.9x,1.89x,nfl_kclar
 2026-12-03T17:47:02+00:00,2026,13,ml,LA,LA,KC,,,0.4042,0.5958,2.01x,,nfl_kclar
+2026-12-05T22:32:29+00:00,2026,13,spread,DET,ATL,DET,-6.5,,0.486,0.514,1.8x,1.94x,nfl_wk13_detatl
+2026-12-05T22:32:29+00:00,2026,13,total,DET,ATL,DET,53.5,,0.4242,0.5758,1.8x,1.94x,nfl_wk13_detatl
+2026-12-05T22:32:29+00:00,2026,13,ml,DET,ATL,DET,,,0.7027,0.2973,1.28x,,nfl_wk13_detatl
+2026-12-05T22:32:29+00:00,2026,13,ml,ATL,ATL,DET,,,0.2973,0.7027,3.58x,,nfl_wk13_detatl
