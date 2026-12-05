@@ -1,17 +1,17 @@
 # NBA Sat Dec 5 projections
-_Median (80% range) · minutes projected from recent games · injuries applied (ESPN) · (DTD) = day-to-day · 😴 B2B = 2nd night of a back-to-back (starters trimmed, bench bumped)_
+_Median (80% range) · minutes projected from recent games · injuries applied (ESPN) · (ankle sprain · DTD) = day-to-day, with the injury · 😴 B2B = 2nd night of a back-to-back (starters trimmed, bench bumped)_
 
 ## Last night
 **Fri Dec 4 results:** model 65–43 · 🟢 30–24 · -5.99 units
 
 ## Top plays at a glance
-**Points:** Deni Avdija 24 · Jayson Tatum 22 · Ja Morant 20 · Ty Jerome 19 · Jrue Holiday 15
-**Rebounds:** Donovan Clingan 13 · Jayson Tatum 7 · Ausar Thompson 7 · Deni Avdija 7 · Neemias Queta 7
-**Assists:** Ja Morant 7 · Deni Avdija 6 · Cam Spencer 6 · Jayson Tatum 5 · Jrue Holiday 5
-**PRA:** Deni Avdija 38 · Jayson Tatum 35 · Ja Morant 31 · Donovan Clingan 29 · Ty Jerome 27
+**Points:** Deni Avdija 27 · Ja Morant 23 · Jayson Tatum 22 · Ty Jerome 19 · Scoot Henderson 16
+**Rebounds:** Donovan Clingan 14 · Deni Avdija 8 · Robert Williams III 8 · Jayson Tatum 7 · Ausar Thompson 7
+**Assists:** Ja Morant 8 · Deni Avdija 7 · Cam Spencer 6 · Jayson Tatum 5 · Daniss Jenkins 5
+**PRA:** Deni Avdija 42 · Jayson Tatum 35 · Ja Morant 35 · Donovan Clingan 32 · Ty Jerome 27
 
 ## BOS @ DET · 5:30PM MT
-**DET 56%** · BOS 108–110 DET · total 218 _(team model: tracking only)_  
+**DET 57%** · BOS 108–110 DET · total 218 _(team model: tracking only)_  
 **Jayson Tatum** BOS · 35 min · PTS 22 (11–37) · REB 7 · AST 5 · 3PM 2 · PRA 35 (20–55)  
   _shots: FGA 17 · 3PA 8 · FTA 6_  
 **Paul George** BOS · 31 min · PTS 15 (7–26) · REB 4 · AST 3 · 3PM 2 · PRA 23 (13–36)  
@@ -44,7 +44,7 @@ _Median (80% range) · minutes projected from recent games · injuries applied (
   _shots: FGA 5 · 3PA 3 · FTA 2_  
 
 ## MEM @ POR · 8PM MT
-**POR 61%** · MEM 111–115 POR · total 226 _(team model: tracking only)_  
+**POR 60%** · MEM 111–115 POR · total 226 _(team model: tracking only)_  
 **Ty Jerome** MEM · 29 min · PTS 19 (9–33) · REB 3 · AST 5 · 3PM 2 · PRA 27 (15–43)  
   _shots: FGA 15 · 3PA 6 · FTA 3_  
 **Cedric Coward** MEM · 30 min · PTS 15 (7–26) · REB 7 · AST 3 · 3PM 2 · PRA 25 (14–40)  
@@ -63,19 +63,19 @@ _Median (80% range) · minutes projected from recent games · injuries applied (
   _shots: FGA 6 · 3PA 2 · FTA 2_  
 **Kris Murray** MEM · 23 min · PTS 5 (2–10) · REB 3 · AST 1 · 3PM 0 · PRA 10 (5–17)  
   _shots: FGA 5 · 3PA 2 · FTA 1_  
-**Deni Avdija** POR · 37 min · PTS 24 (12–41) · REB 7 · AST 6 · 3PM 2 · PRA 38 (22–59)  
-  _shots: FGA 16 · 3PA 5 · FTA 9_  
-**Ja Morant** POR · 31 min · PTS 20 (10–34) · REB 3 · AST 7 · 3PM 1 · PRA 31 (17–48)  
-  _shots: FGA 17 · 3PA 5 · FTA 5_  
-**Donovan Clingan** POR · 34 min · PTS 13 (6–23) · REB 13 · AST 2 · 3PM 1 · PRA 29 (16–46)  
-  _shots: FGA 10 · 3PA 3 · FTA 3_  
-**Jrue Holiday** (DTD) POR · 34 min · PTS 15 (7–27) · REB 4 · AST 5 · 3PM 2 · PRA 25 (14–40)  
-  _shots: FGA 13 · 3PA 6 · FTA 2_  
-**Toumani Camara** POR · 37 min · PTS 14 (6–24) · REB 5 · AST 2 · 3PM 3 · PRA 21 (11–33)  
-  _shots: FGA 11 · 3PA 7 · FTA 2_  
-**Scoot Henderson** POR · 31 min · PTS 14 (7–25) · REB 3 · AST 3 · 3PM 2 · PRA 21 (11–33)  
-  _shots: FGA 12 · 3PA 6 · FTA 3_  
-**Sidy Cissoko** POR · 31 min · PTS 8 (4–15) · REB 4 · AST 2 · 3PM 1 · PRA 14 (8–24)  
-  _shots: FGA 7 · 3PA 4 · FTA 2_  
+**Deni Avdija** POR · 41 min · PTS 27 (14–46) · REB 8 · AST 7 · 3PM 2 · PRA 42 (25–66)  
+  _shots: FGA 18 · 3PA 6 · FTA 10_  
+**Ja Morant** POR · 36 min · PTS 23 (11–39) · REB 4 · AST 8 · 3PM 2 · PRA 35 (20–54)  
+  _shots: FGA 19 · 3PA 5 · FTA 6_  
+**Donovan Clingan** POR · 38 min · PTS 15 (7–26) · REB 14 · AST 3 · 3PM 1 · PRA 32 (19–51)  
+  _shots: FGA 11 · 3PA 4 · FTA 3_  
+**Toumani Camara** POR · 42 min · PTS 15 (7–27) · REB 6 · AST 2 · 3PM 3 · PRA 23 (13–38)  
+  _shots: FGA 13 · 3PA 8 · FTA 2_  
+**Scoot Henderson** POR · 36 min · PTS 16 (8–28) · REB 3 · AST 3 · 3PM 2 · PRA 23 (13–37)  
+  _shots: FGA 14 · 3PA 7 · FTA 4_  
+**Robert Williams III** POR · 23 min · PTS 8 (3–15) · REB 8 · AST 1 · 3PM 0 · PRA 18 (9–29)  
+  _shots: FGA 5 · 3PA 0 · FTA 1_  
+**Sidy Cissoko** POR · 35 min · PTS 9 (4–17) · REB 4 · AST 2 · 3PM 1 · PRA 16 (9–27)  
+  _shots: FGA 8 · 3PA 5 · FTA 2_  
 
 **Check & log your lines:** reply to this post, e.g. `Tatum pts 27.5`, `Jokic pra 52.5 1.83x 1.76x`, or send screenshots. Stats: pts, reb, ast, 3pm, pra, pr, pa, ra, stl, blk, stocks, to.
