@@ -1,15 +1,21 @@
 name: Probe projection feeds
 # Manual one-off: samples outside projection feeds (ESPN, Sleeper) so parsers match the real responses.
+# Samples go to the throwaway 'probe' branch (never main).
 on:
   workflow_dispatch:
     inputs:
       season: {default: "2026"}
       week: {default: "13"}
+permissions:
+  contents: write
 jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - run: python3 tools/probe_projections.py ${{ inputs.season }} ${{ inputs.week }}
-      - uses: actions/upload-artifact@v4
-        with: {name: probe, path: /tmp/probe}
+      - name: Push samples to the probe branch
+        run: |
+          git config user.name github-actions; git config user.email actions@github.com
+          git checkout --orphan probe && git rm -rfq . && cp /tmp/probe/*.json . && git add *.json
+          git commit -qm "probe samples" && git push -fq origin probe
