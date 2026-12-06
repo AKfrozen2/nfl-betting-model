@@ -77,6 +77,18 @@ def two_sided_profits(txt):
     return profit_from_text(over[1:]), profit_from_text(under[1:])
 
 
+def dist_quantile(dist, q):
+    """q-quantile of a simulated distribution [[values], [counts]] (smallest value with cumulative share >= q)."""
+    values, counts = dist
+    pairs = sorted(zip(values, counts))
+    total, run = sum(c for _, c in pairs), 0
+    for v, c in pairs:
+        run += c
+        if run >= q * total:
+            return v
+    return pairs[-1][0]
+
+
 def append_csv_rows(path, rows):
     """Append rows to a CSV log, widening the header if new columns appeared (old rows get blanks)."""
     os.makedirs(os.path.dirname(path), exist_ok=True)

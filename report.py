@@ -99,6 +99,12 @@ ACCURACY_STATS = [("pass_yds", "Pass yds"), ("completions", "Completions"), ("ta
                   ("rec_yds", "Rec yds"), ("carries", "Carries"), ("rush_yds", "Rush yds"), ("rush_rec_yds", "Rush+Rec yds")]
 
 
+def inside(x, y, lo, hi):
+    """Share of results inside [lo, hi], over the rows that have that range; '–' if none do."""
+    has = x[lo].notna() & x[hi].notna()
+    return f"{((y >= x[lo]) & (y <= x[hi]))[has].mean():.0%} ({has.sum()})" if has.any() else "–"
+
+
 def grade_projection_accuracy():
     """Weekly props projections vs. what happened -> reports/projection_accuracy.md
     Same three checks as the NBA report: avg miss of the median, % over the median (target 50%), % inside the 80% range
@@ -114,6 +120,9 @@ def grade_projection_accuracy():
     if "team" not in ps and "recent_team" in ps: ps = ps.rename(columns={"recent_team": "team"})
     ps["team"] = ps.team.replace(TEAM_FIX)
     keep = ["player", "team", "season", "week"] + [s for s, _ in ACCURACY_STATS]
+    for s, _ in ACCURACY_STATS:                  # 90% ranges are saved from Week 13 on; older weeks show "–"
+        for c in (f"{s}_lo90", f"{s}_hi90"):
+            if c not in P: P[c] = float("nan")
     d = P.merge(ps[keep], on=["player", "team", "season", "week"], how="inner", suffixes=("", "_act"))
     if d.empty: return
     rows = []
@@ -125,10 +134,12 @@ def grade_projection_accuracy():
         rows.append(dict(stat=lab, players=len(x),
                          over_median=f"{((y > med) & nonpush).sum() / max(nonpush.sum(), 1):.0%}",
                          inside_80=f"{((y >= x[f'{s}_lo']) & (y <= x[f'{s}_hi'])).mean():.0%}",
+                         inside_90=inside(x, y, f"{s}_lo90", f"{s}_hi90"),
                          avg_miss=round((med - y).abs().mean(), 1)))
     weeks = sorted(d.week.unique().tolist())
     md = ["## Projections vs. box scores",
-          f"_Weeks {weeks[0]}–{weeks[-1]} · players who played · targets: over median ≈ 50%, inside 80% range ≈ 80%_", "",
+          f"_Weeks {weeks[0]}–{weeks[-1]} · players who played · targets: over median ≈ 50%, inside 80% range ≈ 80%, "
+          "inside 90% range ≈ 90% (85% at least) · avg miss: lower is better_", "",
           pd.DataFrame(rows).to_markdown(index=False)] + source_comparison(d)
     open("reports/projection_accuracy.md", "w").write("\n".join(md) + "\n")
     print("\n".join(md))

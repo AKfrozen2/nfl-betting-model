@@ -5,13 +5,13 @@
 3. NBA game lines (tracking only): did the team model's side win?
 Players who didn't play are voided.
 """
-import glob, os, sys
+import glob, gzip, json, os, sys
 import numpy as np, pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.dirname(HERE)]          # nba/ modules + the repo-root pricing helpers
 from nba_model import COMBOS, STAT_LABELS, STATS
-from pricing import LEAN_PCT, STRONG_LEAN_PCT, profit_from_text, two_sided_profits
+from pricing import LEAN_PCT, STRONG_LEAN_PCT, dist_quantile, profit_from_text, two_sided_profits
 from retry import retry
 
 MT = "America/Denver"
@@ -125,12 +125,36 @@ def pct(series):
 
 # ---------- 1. projections
 
+def add_90_ranges(P):
+    """q05_/q95_ columns: saved in projections from Dec 6 on; older slates rebuilt from that day's simulated
+    distributions (same model, sampled instead of exact, so within a point of the saved version)."""
+    for s in RANGE_STATS:
+        for c in (f"q05_{s}", f"q95_{s}"):
+            if c not in P: P[c] = np.nan
+    for date in P.loc[P[f"q05_{RANGE_STATS[0]}"].isna(), "date"].unique():
+        path = f"data/nba/{date}_dist.json.gz"
+        if not os.path.exists(path): continue
+        with gzip.open(path, "rt") as f: players = json.load(f)["players"]
+        rows = P.index[(P.date == date) & P[f"q05_{RANGE_STATS[0]}"].isna()]
+        for i in rows:
+            dists = players.get(str(P.at[i, "pid"]), {}).get("stats", {})
+            for s in RANGE_STATS:
+                if s in dists:
+                    P.at[i, f"q05_{s}"], P.at[i, f"q95_{s}"] = dist_quantile(dists[s], 0.05), dist_quantile(dists[s], 0.95)
+    return P
+
+
+def inside_90(d, y, s):
+    has = d[f"q05_{s}"].notna()
+    return f"{((y >= d[f'q05_{s}']) & (y <= d[f'q95_{s}']))[has].mean():.0%}" if has.any() else "–"
+
+
 def grade_projections(proj_files, box):
     P = pd.concat([pd.read_csv(f).assign(date=file_date(f)) for f in proj_files], ignore_index=True)
     if "q50_points" not in P:          # files from before ranges were saved
         return []
     P = P.merge(box, on=["pid", "date"], how="inner", suffixes=("", "_act"))
-    P = P[P.proj_min >= RANGE_MIN_MIN]
+    P = add_90_ranges(P[P.proj_min >= RANGE_MIN_MIN].reset_index(drop=True))
     rows = []
     for s in RANGE_STATS:
         if f"q50_{s}" not in P: continue
@@ -139,11 +163,12 @@ def grade_projections(proj_files, box):
         rows.append(dict(stat=LAB[s], players=len(d),
                          over_median=f"{((y > d[f'q50_{s}']) & nonpush).sum() / max(nonpush.sum(), 1):.0%}",
                          inside_80=f"{((y >= d[f'q10_{s}']) & (y <= d[f'q90_{s}'])).mean():.0%}",
+                         inside_90=inside_90(d, y, s),
                          avg_miss=round((d[f"mu_{s}"] - y).abs().mean(), 1)))
     if not rows:
         return []
     return ["### Projections vs. box scores (players projected 18+ min)",
-            "_Targets: over median ≈ 50%, inside 80% range ≈ 80%._", "", pd.DataFrame(rows).to_markdown(index=False), ""]
+            "_Targets: over median ≈ 50%, inside 80% range ≈ 80%, inside 90% range ≈ 90% (85% at least) · avg miss: lower is better._", "", pd.DataFrame(rows).to_markdown(index=False), ""]
 
 
 # ---------- 2. logged lines

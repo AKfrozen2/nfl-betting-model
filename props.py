@@ -408,7 +408,7 @@ class Props:
         return trow
 
     def _summary_row(self, r, t, s, q_ids):
-        """Medians and 80% ranges for the report and the weekly CSV (anytime TD is a probability)."""
+        """Medians, 80% and 90% ranges for the report and the weekly CSV (anytime TD is a probability)."""
         row = dict(player_id=r.player_id, player=r.name, pos=r.position, team=t.team, opp=t.opp,
                    game_id=t.game_id, gametime=t.gametime,
                    game=f"{t.opp} @ {t.team}" if t.is_home else f"{t.team} @ {t.opp}",
@@ -418,6 +418,7 @@ class Props:
             row[k] = v.mean() if k == "anytime_td" else np.median(v)
             if k != "anytime_td":
                 row[k + "_lo"], row[k + "_hi"] = np.percentile(v, 10), np.percentile(v, 90)
+                row[k + "_lo90"], row[k + "_hi90"] = np.percentile(v, 5), np.percentile(v, 95)
         return row
 
     def check(self, player, stat, line):

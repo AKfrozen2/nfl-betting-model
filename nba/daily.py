@@ -245,7 +245,8 @@ def save_dist(dist, day):
 def save_projections(m, pr, day):
     for s in QUANTILE_STATS:
         pr[f"q10_{s}"], pr[f"q50_{s}"], pr[f"q90_{s}"] = m.quantiles(pr[f"mu_{s}"], s)
-    keep = PROJ_COLUMNS + [f"mu_{s}" for s in STATS + list(COMBOS) + list(ATTEMPTS)] + [c for c in pr.columns if c[:4] in ("q10_", "q50_", "q90_")]
+        pr[f"q05_{s}"], pr[f"q95_{s}"] = m.quantiles(pr[f"mu_{s}"], s, (0.05, 0.95))
+    keep = PROJ_COLUMNS + [f"mu_{s}" for s in STATS + list(COMBOS) + list(ATTEMPTS)] + [c for c in pr.columns if c[:4] in ("q05_", "q10_", "q50_", "q90_", "q95_")]
     pr[keep].round(2).to_csv(f"data/nba/{day}_projections.csv", index=False)
 
 
