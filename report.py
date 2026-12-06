@@ -129,9 +129,41 @@ def grade_projection_accuracy():
     weeks = sorted(d.week.unique().tolist())
     md = ["## Projections vs. box scores",
           f"_Weeks {weeks[0]}–{weeks[-1]} · players who played · targets: over median ≈ 50%, inside 80% range ≈ 80%_", "",
-          pd.DataFrame(rows).to_markdown(index=False)]
+          pd.DataFrame(rows).to_markdown(index=False)] + source_comparison(d)
     open("reports/projection_accuracy.md", "w").write("\n".join(md) + "\n")
     print("\n".join(md))
+
+
+def source_comparison(d):
+    """Model vs. other sites (data/external/nfl) on the SAME player-stats, so the comparison is fair.
+    d: model projections merged with actuals (columns stat and stat_act). -> markdown lines ([] if nothing to compare)."""
+    files = sorted(glob.glob("data/external/nfl/*_wk*.csv"))
+    if not files:
+        return []
+    ext = pd.concat([pd.read_csv(f).assign(season=int(os.path.basename(f)[:4]), week=int(f.split("_wk")[1][:2]))
+                     for f in files], ignore_index=True)
+    stats = [s for s, _ in ACCURACY_STATS]
+    keys = ["player", "team", "season", "week"]
+    model = d.melt(id_vars=keys, value_vars=stats, var_name="stat", value_name="proj").assign(source="Model")
+    act = d.melt(id_vars=keys, value_vars=[f"{s}_act" for s in stats], var_name="stat", value_name="actual")
+    act["stat"] = act.stat.str.removesuffix("_act")
+    allp = pd.concat([model, ext[keys + ["stat", "proj", "source"]]], ignore_index=True).merge(act, on=keys + ["stat"])
+    allp = allp[allp.proj.notna() & (allp.proj > 0) & allp.actual.notna()]
+    n_src = allp.groupby(keys + ["stat"]).source.nunique()
+    shared = n_src[n_src == n_src.max()].index                     # only player-stats every source projected
+    allp = allp.set_index(keys + ["stat"]).loc[lambda x: x.index.isin(shared)].reset_index()
+    if allp.empty or n_src.max() < 2:
+        return []
+    labels = dict(ACCURACY_STATS)
+    rows = []
+    for (stat, src), g in allp.groupby(["stat", "source"]):
+        nonpush = g.actual != g.proj
+        rows.append(dict(stat=labels[stat], source=src, players=len(g), avg_miss=round((g.proj - g.actual).abs().mean(), 1),
+                         over_proj=f"{((g.actual > g.proj) & nonpush).sum() / max(nonpush.sum(), 1):.0%}"))
+    table = pd.DataFrame(rows).sort_values(["stat", "avg_miss"])
+    return ["", "## Model vs. other sites",
+            "_Same players for every source · lower avg miss is better · over_proj near 50% means no lean_", "",
+            table.to_markdown(index=False)]
 
 
 def grade_prop_lines():

@@ -71,6 +71,11 @@ jobs:
                     python props_report.py || echo "::warning::props news refresh failed" ;;
           esac
 
+      - name: Outside projections (ESPN, Sleeper)
+        # saved next to ours for the consensus column and the model-vs-sites grading; a failure never blocks the run
+        if: steps.mode.outputs.mode == 'props' || steps.mode.outputs.mode == 'close' || (steps.mode.outputs.mode == 'gate' && steps.gate.outputs.run == 'true')
+        run: python external_proj.py || echo "::warning::outside projections failed"
+
       - name: Re-check logged lines with the latest news
         # after every projection refresh: re-price this week's logged props (alert file only when something moved)
         if: steps.mode.outputs.mode == 'props' || steps.mode.outputs.mode == 'close' || (steps.mode.outputs.mode == 'gate' && steps.gate.outputs.run == 'true')

@@ -19,6 +19,7 @@ SHORT = dict(points="PTS", rebounds="REB", assists="AST", threes="3PM", pra="PRA
 KEY = ("_✅ edge at the price · ⚠️ edge over +30% (usually missing news, skip) · ➖ no edge · ❌ price too short · "
        "🟢 60%+ / 🟡 55–60% / ⚪ under 55% when unpriced · "
        "O/U = over/under · % = model's chance · EV = profit per $1_")
+OTHERS_KEY = "_others = average of ESPN + Sleeper projections · 🆚 they're on the other side of the line from the model_"
 NBA_GAME_KEY = "_📋 NBA game lines are tracking only, not a betting signal._"
 
 
@@ -68,7 +69,19 @@ def prop_line(r):
     else:
         what = f"{SHORT.get(r['stat'], r['stat'])} {float(r['line']):g} · {'O' if side == 'a' else 'U'}"
     mark = ev_mark(ev) if ev is not None else confidence_mark(p)
-    return _worth_showing(p, ev), f"{mark} {r['player']} {what} {_tail(p, odds_shown, ev)}"
+    return _worth_showing(p, ev), f"{mark} {r['player']} {what} {_tail(p, odds_shown, ev)}{_others(r, side == 'a', atd)}"
+
+
+def _others(r, model_over, atd):
+    """' · others 64' (+ 🆚 when that average sits on the other side of the line from the model's pick)."""
+    cons = r.get("consensus")
+    if cons in (None, ""):
+        return ""
+    cons = float(cons)
+    if atd:
+        return f" · others {cons:.0%}"
+    disagree = (cons < float(r["line"])) if model_over else (cons > float(r["line"]))
+    return f" · others {cons:g}" + (" 🆚" if disagree else "")
 
 
 def game_line(r, nba):
@@ -154,7 +167,9 @@ def render(prop_rows, game_rows, D, G, sport, title=""):
     n_props, n_games = len(prop_rows), len(game_rows)
     head = [title] if title else []
     counts = [f"{n_props} props"] + ([f"{n_games} game lines"] if n_games else []) + [f"{edges} with an edge"]
-    md = head + [f"**{' · '.join(counts)}**", KEY] + ([NBA_GAME_KEY] if nba and n_games else []) + [""]
+    has_others = any(r.get("consensus") not in (None, "") for r in prop_rows)
+    md = (head + [f"**{' · '.join(counts)}**", KEY] + ([OTHERS_KEY] if has_others else [])
+          + ([NBA_GAME_KEY] if nba and n_games else []) + [""])
     order = sorted(groups, key=lambda k: (info.get(k, ("~",))[0], k))
     for game in order:
         _, when, wx = info.get(game, ("", "", ""))

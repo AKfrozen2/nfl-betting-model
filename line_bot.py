@@ -6,10 +6,11 @@ Reply to the Saturday props issue with one line per prop, e.g.
     Gibbs rush+rec 99.5 higher
 The bot answers with the model's Over/Under % and logs the line to data/prop_lines/ for Tuesday grading.
 """
-import difflib, gzip, json, os, re
+import difflib, gzip, json, math, os, re
 from datetime import datetime, timezone
 
 import compact
+import external_proj
 from pricing import (american_profit, append_csv_rows, big_ev_note, break_even, confidence_mark, ev_mark,
                      expected_value, price_distribution)
 
@@ -355,7 +356,20 @@ def prop_price_text(p, o, u, is_atd):
     return "", p["odds"]
 
 
-def check_prop_line(line, p, D, comment_id):
+def outside_text(cons, pid, stat, is_atd):
+    """-> (reply text, consensus value or '') from other sites' projections (NFL only for now)."""
+    hit = cons.get((pid, stat))
+    if not hit:
+        return "", ""
+    avg, by_source = hit
+    if is_atd:                                   # sources give expected TDs; P(1+) for a Poisson count
+        p_score = 1 - math.exp(-avg)
+        return f"\n  ↳ others: scores {p_score:.0%} ({', '.join(f'{k} {v:.2f} TDs' for k, v in by_source.items())})", round(p_score, 3)
+    parts = ", ".join(f"{k} {v:.1f}" for k, v in by_source.items())
+    return f"\n  ↳ others: avg **{avg:.1f}** ({parts})", round(avg, 1)
+
+
+def check_prop_line(line, p, D, comment_id, cons=None):
     """-> (reply line, log row or None)."""
     players = D["players"]
     hits = find_player(p["player_text"], players)
@@ -372,10 +386,11 @@ def check_prop_line(line, p, D, comment_id):
     mine = f" · your pick: {shown_pick}" if p["pick"] else ""
     label = "Anytime TD" if is_atd else f"{LABEL[p['stat']]} {p['line']:g}"
     price_txt, odds_logged = prop_price_text(p, o, u, is_atd)
-    reply = f"{confidence_mark(max(o, u))} **{pl['name']}** ({pl['team']}) {label} → {prop_headline(o, u, med, is_atd)}{mine}{price_txt}"
+    others, cons_val = outside_text(cons or {}, pid, p["stat"], is_atd)
+    reply = f"{confidence_mark(max(o, u))} **{pl['name']}** ({pl['team']}) {label} → {prop_headline(o, u, med, is_atd)}{mine}{price_txt}{others}"
     row = dict(logged_at=now_utc(), season=D["season"], week=D["week"], player_id=pid, player=pl["name"], team=pl["team"],
                stat=p["stat"], line=p["line"], pick=p["pick"] or "", p_over=round(o, 4), p_under=round(u, 4), median=med,
-               comment_id=comment_id, odds=odds_logged or "")
+               comment_id=comment_id, odds=odds_logged or "", consensus=cons_val)
     return reply, row
 
 
@@ -420,6 +435,7 @@ def prop_log_path(D):
 def main(body, comment_id="", author=""):
     if SKIP_MARKER in body: return ""
     D, G = load_dists()
+    cons = external_proj.consensus("nfl", D["season"], D["week"]) if SPORT != "nba" else {}
     out_lines, prop_rows, game_rows, bad = [], [], [], []
     heading, ctx = None, {}
     for line in [l.strip() for l in body.splitlines() if l.strip() and BOT_ARROW not in l]:
@@ -435,7 +451,7 @@ def main(body, comment_id="", author=""):
             p = read_prop(line, heading)
             if not p:
                 bad.append(line); continue
-            reply, row = check_prop_line(line, p, D, comment_id)
+            reply, row = check_prop_line(line, p, D, comment_id, cons)
             rows = prop_rows
         out_lines.append(reply)
         if row: rows.append(row)

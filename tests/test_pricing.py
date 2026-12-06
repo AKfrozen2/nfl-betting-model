@@ -169,3 +169,38 @@ def test_injury_text():
     assert describe({"details": {"type": "Rest"}}) == "rest"
     assert describe({"status": "Out"}) == "" and describe({"details": {"type": "Not Specified"}}) == ""
     assert with_injury("Out", "ankle sprain") == "ankle sprain · Out" and with_injury("Out", "") == "Out"
+
+
+# ---------- outside projections
+
+def test_norm_name_matches_across_sites():
+    import external_proj as x
+    assert x.norm_name("Marvin Harrison Jr.") == x.norm_name("Marvin Harrison") == "marvin harrison"
+    assert x.norm_name("Ja'Marr Chase") == "jamarr chase"
+    assert x.norm_name("Amon-Ra St. Brown") == "amon ra st brown"
+
+
+def test_outside_text_and_others_flag():
+    import compact
+    import line_bot
+    cons = {("p1", "rec_yds"): (64.0, {"ESPN": 66.0, "Sleeper": 62.0}), ("p1", "tds"): (0.5, {"ESPN": 0.5})}
+    text, val = line_bot.outside_text(cons, "p1", "rec_yds", False)
+    assert val == 64.0 and "ESPN 66.0" in text
+    _, p_score = line_bot.outside_text(cons, "p1", "tds", True)
+    assert p_score == round(1 - 2.718281828 ** -0.5, 3)
+    r = dict(consensus=64.0, line=73.5)
+    assert compact._others(r, True, False).endswith("🆚")          # model over 73.5, others at 64: disagree
+    assert "🆚" not in compact._others(r, False, False)
+    assert compact._others(dict(consensus="", line=1), True, False) == ""
+
+
+def test_external_save_keeps_rows_for_games_already_started(tmp_path):
+    import pandas as pd
+    import external_proj as x
+    path = tmp_path / "wk.csv"
+    first = pd.DataFrame(dict(source="ESPN", player_id=["early", "late"], player=["E", "L"], team="X", stat="rec_yds", proj=[50.0, 60.0]))
+    x.save(first, str(path))
+    later = pd.DataFrame(dict(source="ESPN", player_id=["late"], player=["L"], team="X", stat="rec_yds", proj=[65.0]))
+    x.save(later, str(path))                                  # early game kicked off: not in this pull
+    got = pd.read_csv(path, dtype={"player_id": str}).set_index("player_id").proj.to_dict()
+    assert got == {"early": 50.0, "late": 65.0}
