@@ -1,0 +1,15 @@
+name: Probe projection feeds
+# Manual one-off: samples outside projection feeds (ESPN, Sleeper) so parsers match the real responses.
+on:
+  workflow_dispatch:
+    inputs:
+      season: {default: "2026"}
+      week: {default: "13"}
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/probe_projections.py ${{ inputs.season }} ${{ inputs.week }}
+      - uses: actions/upload-artifact@v4
+        with: {name: probe, path: /tmp/probe}
