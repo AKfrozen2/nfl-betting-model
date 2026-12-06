@@ -6,6 +6,7 @@ on:
     inputs:
       season: {default: "2026"}
       week: {default: "13"}
+      nba_day: {default: "50"}
 permissions:
   contents: write
 jobs:
@@ -13,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 tools/probe_projections.py ${{ inputs.season }} ${{ inputs.week }}
+      - run: python3 tools/probe_projections.py ${{ inputs.season }} ${{ inputs.week }} ${{ inputs.nba_day }}
       - name: Push samples to the probe branch
         run: |
           git config user.name github-actions; git config user.email actions@github.com
