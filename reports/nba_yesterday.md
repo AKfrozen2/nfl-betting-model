@@ -1,1 +1,1 @@
-**Fri Dec 4 results:** model 65–43 · 🟢 30–24 · -5.99 units
+**Sat Dec 5 results:** model 43–40 · 🟢 15–10 · -10.44 units
