@@ -1,5 +1,5 @@
 # Line moves: Week 13
-_Updated Sun 5:10PM MT · picks lines from Tue 9:46AM → latest snapshot (closing line once a game kicks off)_
+_Updated Sun 6:10PM MT · picks lines from Tue 9:46AM → latest snapshot (closing line once a game kicks off)_
 
 ## Your bets vs. the market
 **KC @ LA: Over 43.5 (-108)** → now 43 (-110) · closed  
