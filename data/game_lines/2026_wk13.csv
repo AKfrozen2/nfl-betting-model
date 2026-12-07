@@ -46,3 +46,7 @@ logged_at,season,week,kind,team,home,away,line,pick,p_win,p_lose,odds,odds_other
 2026-12-05T23:21:09+00:00,2026,13,ml,DEN,DEN,MIA,,,0.8998,0.1002,1.07x,,nfl_wk13_aft
 2026-12-05T23:21:09+00:00,2026,13,spread,DEN,DEN,MIA,-17.5,,0.4225,0.5775,1.94x,1.8x,nfl_wk13_aft
 2026-12-05T23:21:09+00:00,2026,13,total,MIA,DEN,MIA,36.5,,0.4704,0.5295,1.86x,1.87x,nfl_wk13_aft
+2026-12-07T14:46:26+00:00,2026,13,ml,DAL,SEA,DAL,,,0.2811,0.7189,3.02x,,nfl_wk13_mnf
+2026-12-07T14:46:26+00:00,2026,13,ml,SEA,SEA,DAL,,,0.7189,0.2811,1.37x,,nfl_wk13_mnf
+2026-12-07T14:46:26+00:00,2026,13,spread,SEA,SEA,DAL,-6.5,,0.4969,0.5031,1.86x,1.87x,nfl_wk13_mnf
+2026-12-07T14:46:26+00:00,2026,13,total,DAL,SEA,DAL,51.5,,0.4783,0.5216,1.87x,1.83x,nfl_wk13_mnf
