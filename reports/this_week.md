@@ -1,77 +1,83 @@
-# NFL Week 13 picks
-_Lines as of Tue 9:46AM MT · best price at regulated books_
+# NFL Week 14 picks
+_Lines as of Tue 9AM MT · best price at regulated books_
 
 ## Bets (3)
-**WAS @ TEN: Under 48.5** (-114, BetRivers)  
-Sun 11AM · model 57% to win · edge +6%
+**NO @ CAR: Under 45.5** (+100, DraftKings)  
+Sun 11AM · model 55% to win · edge +9%
 
-**DET @ ATL: Under 52.5** (-108, DraftKings)  
-Sun 11AM · model 54% to win · edge +5%
+**DEN @ NYJ: Under 42.5** (+100, FanDuel)  
+Sun 11AM · model 52% to win · edge +4%
 
-**KC @ LA: Over 43.5** (-108, FanDuel)  
-Thu 6:15PM · model 54% to win · edge +3%
+**CHI @ MIA: Under 43** (-108, BetMGM)  
+Sun 11AM · model 52% to win · edge +4%
 
 
 _Edge = expected profit per $1 if the model is right. Backtest says treat as small stakes / paper until CLV proves an edge._
 
 ## Watching (tracked, not bet)
-**BUF @ NE: NE ML** (+430, FanDuel)  
-Sun 2:25PM · model 20% to win · edge +6%
+**CHI @ MIA: MIA ML** (+1200, FanDuel)  
+Sun 11AM · model 9% to win · edge +13%
 
-**KC @ LA: KC ML** (-130, DraftKings)  
-Thu 6:15PM · model 60% to win · edge +5%
+**KC @ CIN: KC ML** (-142, DraftKings)  
+Sun 11AM · model 62% to win · edge +6%
 
-**HOU @ PIT: HOU ML** (-145, BetMGM)  
-Sun 6:20PM · model 62% to win · edge +5%
+**TB @ BAL: BAL ML** (-130, FanDuel)  
+Sun 11AM · model 59% to win · edge +4%
 
-**DET @ ATL: DET -5** (-112, BetRivers)  
-Sun 11AM · model 53% to win · edge +4%
+**TEN @ DET: TEN ML** (+385, FanDuel)  
+Sun 11AM · model 22% to win · edge +4%
 
-**LAC @ TB: LAC ML** (+293, DraftKings)  
-Sun 11AM · model 26% to win · edge +3%
+**BUF @ GB: BUF ML** (-138, FanDuel)  
+Sun 6:20PM · model 60% to win · edge +4%
+
+**CHI @ MIA: CHI -16.5** (-117, DraftKings)  
+Sun 11AM · model 56% to win · edge +4%
 
 
 ## Every game: projected winner
 _Winner & win % · projected score · market spread & total · where the model differs by 1+ pt_
 
-**KC @ LA** Thu 6:15PM  
-**KC 60%** · KC 24–22 LA · LA +2.5 · O/U 43.5 · _Over by 2.1_
+**MIN @ NE** Thu 6:15PM  
+**MIN 69%** · MIN 23–17 NE · NE +5.5 · O/U 39.5
 
-**JAX @ CHI** Sun 11AM  
-**CHI 62%** · JAX 22–26 CHI · CHI -3.5 · O/U 47
+**KC @ CIN** Sun 11AM  
+**KC 62%** · KC 26–23 CIN · CIN +3 · O/U 48
 
-**GB @ NO** Sun 11AM  
-**GB 74%** · GB 26–19 NO · NO +7 · O/U 44 · _Over by 1.3_
+**CHI @ MIA** Sun 11AM  
+**CHI 91%** · CHI 30–13 MIA · MIA +17 · O/U 43
 
-**MIA @ DEN** Sun 11AM  
-**DEN 90%** · MIA 10–26 DEN · DEN -15 · O/U 36
+**IND @ PHI** Sun 11AM  
+**PHI 61%** · IND 19–22 PHI · PHI -3 · O/U 41
 
-**SF @ NYG** Sun 11AM  
-**SF 72%** · SF 26–20 NYG · NYG +6.5 · O/U 46
+**DEN @ NYJ** Sun 11AM  
+**DEN 62%** · DEN 23–20 NYJ · NYJ +3 · O/U 42.5
 
-**WAS @ TEN** Sun 11AM  
-**WAS 70%** · WAS 26–21 TEN · TEN +5.5 · O/U 47.5
+**HOU @ WAS** Sun 11AM  
+**HOU 61%** · HOU 24–21 WAS · WAS +2.5 · O/U 45
 
-**CIN @ CLE** Sun 11AM  
-**CIN 74%** · CIN 25–18 CLE · CLE +7 · O/U 43
+**TEN @ DET** Sun 11AM  
+**DET 78%** · TEN 23–32 DET · DET -9 · O/U 55
 
-**DET @ ATL** Sun 11AM  
-**DET 70%** · DET 29–23 ATL · ATL +5.5 · O/U 52.5
+**TB @ BAL** Sun 11AM  
+**BAL 59%** · TB 20–23 BAL · BAL -2.5 · O/U 43.5
 
-**LAC @ TB** Sun 11AM  
-**TB 74%** · LAC 16–24 TB · TB -7 · O/U 40.5
+**NO @ CAR** Sun 11AM  
+**CAR 69%** · NO 20–25 CAR · CAR -5.5 · O/U 45.5
 
-**PHI @ ARI** Sun 2:05PM  
-**PHI 67%** · PHI 22–17 ARI · ARI +4.5 · O/U 38
+**ATL @ CLE** Sun 11AM  
+**CLE 66%** · ATL 16–21 CLE · CLE -4.5 · O/U 36.5
 
-**BUF @ NE** Sun 2:25PM  
-**BUF 80%** · BUF 27–17 NE · NE +9.5 · O/U 43
+**LAC @ LV** Sun 2:05PM  
+**LV 63%** · LAC 21–25 LV · LV -3.5 · O/U 44 · _Over by 1.2_
 
-**CAR @ MIN** Sun 2:25PM  
-**MIN 72%** · CAR 19–25 MIN · MIN -6.5 · O/U 43 · _Over by 1.0_
+**LA @ SF** Sun 2:25PM  
+**SF 72%** · LA 21–27 SF · SF -6.5 · O/U 46.5 · _Over by 1.5_
 
-**HOU @ PIT** Sun 6:20PM  
-**HOU 62%** · HOU 22–19 PIT · PIT +3 · O/U 40
+**NYG @ SEA** Sun 2:25PM  
+**SEA 74%** · NYG 17–24 SEA · SEA -7 · O/U 40.5
 
-**DAL @ SEA** Mon 6:15PM  
-**SEA 72%** · DAL 23–29 SEA · SEA -6.5 · O/U 51.5
+**BUF @ GB** Sun 6:20PM  
+**BUF 60%** · BUF 26–24 GB · GB +2.5 · O/U 49.5
+
+**PIT @ JAX** Mon 6:15PM  
+**JAX 72%** · PIT 17–24 JAX · JAX -6.5 · O/U 40.5

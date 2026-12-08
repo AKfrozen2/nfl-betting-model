@@ -1,12 +1,12 @@
 ## Projected winners (straight up)
-**Season: 20–9 (69%)** · Week 12: 11–5
+**Season: 29–14 (67%)** · Week 13: 9–5
 _History 2015–26: 66% straight up (same as picking the favorite). Win % should match "won" in each row._
 
 | Model win %   |   games | predicted   | won   |
 |:--------------|--------:|:------------|:------|
-| 50–60%        |       4 | 57%         | 75%   |
-| 60–70%        |       9 | 62%         | 44%   |
-| 70–80%        |       9 | 74%         | 67%   |
-| 80%+          |       7 | 86%         | 100%  |
+| 50–60%        |       5 | 58%         | 80%   |
+| 60–70%        |      13 | 63%         | 38%   |
+| 70–80%        |      17 | 74%         | 71%   |
+| 80%+          |       8 | 87%         | 100%  |
 
-**Week 12:** ✅ JAX 89% · ✅ CIN 81% · ❌ DAL 78% · ✅ WAS 75% · ✅ MIN 73% · ✅ HOU 73% · ✅ NYG 73% · ❌ CLE 67% · ✅ NYJ 64% · ❌ TB 61% · ❌ DEN 61% · ✅ SF 61% · ✅ LA 60% · ✅ CHI 60% · ✅ BUF 59% · ❌ LAC 51%
+**Week 13:** ✅ DEN 90% · ❌ BUF 80% · ❌ CIN 74% · ✅ GB 74% · ✅ TB 74% · ✅ SF 72% · ✅ MIN 72% · ✅ SEA 72% · ✅ DET 70% · ❌ WAS 70% · ❌ PHI 67% · ❌ HOU 62% · ✅ CHI 62% · ✅ KC 60%
