@@ -17,6 +17,10 @@ CFG = dict(FIRST_SEASON=2019, HL_PLAYER=4, HL_TEAM=6,
            HL_CARRY=1.5,                     # carry share reacts faster: backtest 2019-26, role shifts miss 20% less (targets stay at 4)
            N_SIMS=20_000, SEED=11,
            OPP_DAMP=0.5,                     # how much of the opponent's over/under-performance we believe
+           CARRY_SHARE_K=20,                 # game-to-game spread of a non-QB's carry share (Beta concentration); walk-forward:
+                                             #   RB carries inside 80% range 70% -> 79% (2025-26), 69% -> 79% (2023-24, untuned)
+           PASS_YDS_SPREAD=0.83,             # QB pass-yard draws pulled toward their median; walk-forward:
+                                             #   inside 80% range 88% -> 80% (2025-26), 87% -> 79% (2023-24, untuned)
            PRIOR=dict(catch=30, ypt=40, ypc=60, rec_td=80, rush_td=80, ypa=150, int=300))
 
 # simulation guardrails
@@ -225,9 +229,19 @@ class Props:
             s = starter.iloc[0]
             cov = max(P.ts.sum(), 1e-6)
             comp = rng.binomial(A.astype(int), float(np.clip(s.qb_comp * w["cmp"], *COMP_RANGE)))
-            out.setdefault(s.player_id, {}).update(pass_att=A, completions=comp, pass_yds=np.round(team_rec_yds / cov),
+            out.setdefault(s.player_id, {}).update(pass_att=A, completions=comp, pass_yds=self._pass_yds(team_rec_yds / cov),
                                                    pass_tds=np.round(team_rec_td / cov), ints=rng.poisson(A * s.qb_int))
         return out
+
+    def _pass_yds(self, raw):
+        """QB yards = team receiving yards / covered target share. That sum treats volume and per-catch yards as
+        independent, but in real games they offset (trailing teams throw more, shorter), so its spread ran wide
+        (walk-forward 2025-26: 88% inside the 80% range). Pull draws toward the median; the median itself is unchanged."""
+        k = self.c.get("PASS_YDS_SPREAD", 1.0)
+        if k == 1.0:
+            return np.round(raw)
+        mid = np.median(raw)
+        return np.round(mid + k * (raw - mid))
 
     def _team_volume(self, trow, rng, n):
         """Simulated team pass attempts, carries and targets (with weather), plus the weather factors."""
@@ -272,6 +286,15 @@ class Props:
         team_td = self.vtd.predict([[trow.imp_total]])[0] if pd.notna(trow.imp_total) else raw_td
         return team_td / raw_td if raw_td > 0 else 1
 
+    def _carry_share(self, r, rng, n):
+        """A back's share of team carries isn't fixed game to game (hot hand, game flow, goal-line packages, a nagging
+        injury); a fixed share made RB carry ranges too narrow (walk-forward 2025-26: 70% inside the 80% range).
+        QBs keep a fixed share: their ranges were already on target."""
+        cs, k = min(r.cs, 1.0), self.c.get("CARRY_SHARE_K")
+        if not k or r.position == "QB" or not 0 < cs < 1:
+            return cs
+        return rng.beta(cs * k, (1 - cs) * k, n)
+
     def _simulate_player(self, r, TT, R, rng, n, adj):
         """-> (stat arrays, unrounded receiving yards, receiving TDs) for one player.
         Multipliers are applied one at a time, in this order, so results match earlier runs to the last digit."""
@@ -280,7 +303,7 @@ class Props:
         ypr = r.ypt / r.catch * adj["pass_"] * adj["qb"] * adj["w_ypc"]
         k = (ypr / self.sd_catch.get(r.position, DEFAULT_SD_CATCH)) ** 2       # gamma shape per catch
         ry = np.where(rec > 0, rng.gamma(np.maximum(rec * k, 1e-9), ypr / k), 0.0)
-        car = rng.binomial(R.astype(int), min(r.cs, 1.0))
+        car = rng.binomial(R.astype(int), self._carry_share(r, rng, n))
         rush_mu = car * r.ypc * adj["rush"]
         uy = np.round(rush_mu + rng.standard_normal(n) * np.sqrt(car) * self.sd_carry.get(r.position, DEFAULT_SD_CARRY))
         rtd = rng.poisson(tg * r.rec_td * adj["td"] * adj["td_scale"])
