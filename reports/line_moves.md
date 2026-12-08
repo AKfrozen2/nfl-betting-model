@@ -1,5 +1,5 @@
 # Line moves: Week 13
-_Updated Sun 6:10PM MT · picks lines from Tue 9:46AM → latest snapshot (closing line once a game kicks off)_
+_Updated Mon 5:10PM MT · picks lines from Tue 9:46AM → latest snapshot (closing line once a game kicks off)_
 
 ## Your bets vs. the market
 **KC @ LA: Over 43.5 (-108)** → now 43 (-110) · closed  
@@ -24,6 +24,7 @@ _Updated Sun 6:10PM MT · picks lines from Tue 9:46AM → latest snapshot (closi
 ❌ BUF -9.5 → now BUF -8.5  
 ❌ PHI -4.5 → now PHI -4  
 ❌ DEN -17.5 → now DEN -17  
+❌ SEA -6.5 → now SEA -6  
 
 ## Every game (biggest moves first)
 _Home spread · total. ⚡ = moved 1.5+ points, often injury or QB news_
@@ -32,7 +33,7 @@ _Home spread · total. ⚡ = moved 1.5+ points, often injury or QB news_
 ⚡ **JAX @ CHI** Sun 11AM · closed · CHI -3.5 → -3 · O/U 47 → 42.5  
 ⚡ **KC @ LA** Thu 6:15PM · closed · LA +2.5 → -1 · O/U 43.5 → 43  
 ⚡ **CIN @ CLE** Sun 11AM · closed · CLE +7 · O/U 43 → 39.5  
-⚡ **HOU @ PIT** Sun 6:20PM · PIT +3 → +2 · O/U 40 → 36.5  
+⚡ **HOU @ PIT** Sun 6:20PM · closed · PIT +3 → +2 · O/U 40 → 36.5  
 ⚡ **MIA @ DEN** Sun 11AM · closed · DEN -15 → -17 · O/U 36 → 37  
 ⚡ **DET @ ATL** Sun 11AM · closed · ATL +5.5 → +6.5 · O/U 52.5 → 54.5  
 ⚡ **SF @ NYG** Sun 11AM · closed · NYG +6.5 → +7 · O/U 46 → 47.5  
@@ -41,4 +42,4 @@ _Home spread · total. ⚡ = moved 1.5+ points, often injury or QB news_
 **LAC @ TB** Sun 11AM · closed · TB -7 → -6 · O/U 40.5 → 41.5  
 **GB @ NO** Sun 11AM · closed · NO +7 → +6.5 · O/U 44 → 44.5  
 **PHI @ ARI** Sun 2:05PM · closed · ARI +4.5 → +4 · O/U 38 → 38.5  
-**DAL @ SEA** Mon 6:15PM · SEA -6.5 → -7 · O/U 51.5  
+**DAL @ SEA** Mon 6:15PM · SEA -6.5 → -6 · O/U 51.5 → 51  
