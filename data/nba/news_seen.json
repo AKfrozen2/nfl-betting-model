@@ -1,10 +1,4 @@
 {
- "2026-12-04": [
-  "dtd|Caleb Martin (DAL) \u2014 Day-To-Day \u00b7 22 min/g",
-  "out|CJ McCollum (ATL) \u2014 Out \u00b7 26 min/g",
-  "out|Dean Wade (PHI) \u2014 Out \u00b7 27 min/g",
-  "out|Jaylen Brown (PHI) \u2014 Out \u00b7 33 min/g"
- ],
  "2026-12-05": [
   "out|Damian Lillard (POR) \u2014 Out \u00b7 30 min/g",
   "out|Robert Williams III (POR) \u2014 Out \u00b7 17 min/g",
@@ -63,5 +57,12 @@
   "out|Josh Giddey (CHI) \u2014 hamstring \u00b7 Out \u00b7 29 min/g",
   "out|RJ Barrett (TOR) \u2014 hamstring \u00b7 Out \u00b7 34 min/g",
   "out|Giannis Antetokounmpo (MIA) \u2014 left toe soreness \u00b7 Out \u00b7 32 min/g"
+ ],
+ "2026-12-08": [
+  "out|Cameron Boozer (MEM) \u2014 right ankle sprain \u00b7 Out \u00b7 31 min/g",
+  "dtd|Cedric Coward (MEM) \u2014 right calf soreness \u00b7 Day-To-Day \u00b7 29 min/g",
+  "dtd|Ty Jerome (MEM) \u2014 hamstring \u00b7 Day-To-Day \u00b7 29 min/g",
+  "out|CJ McCollum (ATL) \u2014 left calf strain \u00b7 Out \u00b7 26 min/g",
+  "out|Luguentz Dort (ATL) \u2014 left shoulder sprain \u00b7 Out \u00b7 24 min/g"
  ]
 }
