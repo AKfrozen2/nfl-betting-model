@@ -19,6 +19,8 @@ CFG = dict(FIRST_SEASON=2019, HL_PLAYER=4, HL_TEAM=6,
            OPP_DAMP=0.5,                     # how much of the opponent's over/under-performance we believe
            TGT_SHARE_K=55,                 # game-to-game spread of target shares (Dirichlet concentration); None = fixed shares
            CARRY_SHARE_K=8,                  # same for non-QB carry shares
+           RUSH_REAL_SHAPE=True,             # walk-forward: RB rush yds centered 45.7% -> 47.6%, 90% range 93.5% -> 91.8%
+           RB_YPC_CAL=0.965,                 # RB yards/carry ran ~3% high (walk-forward); centers RB rush yds at 50%            # RB rush yards drawn with the real (lopsided) shape instead of a normal curve
            EARLY_EXIT_P=0.04,                 # chance a non-QB leaves a game early (in-game injury, benching), keeping a random
                                              #   part of his volume; props still settle on what he finished with
            PASS_YDS_SPREAD=0.83,             # QB pass-yard draws pulled toward their median; walk-forward:
@@ -29,7 +31,8 @@ CFG = dict(FIRST_SEASON=2019, HL_PLAYER=4, HL_TEAM=6,
 MIN_TEAM_PASS_ATT, MIN_TEAM_CARRIES = 12, 8         # floors on simulated team volume (blowout/weather tails)
 TPA_DEFAULT, TPA_RANGE = .95, (.85, 1.0)            # targets per pass attempt (sacks/throwaways/spikes aren't targets)
 CATCH_RANGE, COMP_RANGE = (.2, .95), (.45, .75)     # keep weather-adjusted catch / completion rates realistic
-DEFAULT_SD_CATCH, DEFAULT_SD_CARRY = 9, 5.5         # yards spread per catch / per carry when a position has no history
+DEFAULT_SD_CATCH, DEFAULT_SD_CARRY = 9, 5.5
+RUSH_SHAPE_MIN_CAR, RUSH_SHAPE_BUCKETS = 3, [9, 16]   # real rush-yard shapes for 3-8, 9-15 and 16+ carries         # yards spread per catch / per carry when a position has no history
 SHARE_BOOST_CAP = 1.25                              # an injured teammate's share is only partly absorbed by the rest
 QB_FULL_HISTORY_GAMES = 4.0                         # games before a QB's own carry share fully replaces the prior
 USUAL_PASSER_SHARE = 0.6                            # starter with fewer of the team's recent attempts = a backup
@@ -190,7 +193,21 @@ class Props:
         cc = h[h.carries > 0]
         self.sd_carry = {p: np.sqrt(((d.rushing_yards - d.carries * d.rushing_yards.sum() / d.carries.sum()) ** 2).sum() / d.carries.sum())
                          for p, d in cc.groupby("position")}
+        self.rush_z = self._rush_shape(cc, out)
         return out
+
+    def _rush_shape(self, cc, priors):
+        """Real RB rush-yard misses, standardized, by carry bucket: {bucket: array}. Rushing is lopsided (many short
+        gains, a few long runs), so the typical game sits below the average; a symmetric (normal) draw put RB medians
+        too high (walk-forward: actual over the model's middle only ~45% of the time, even with yards/carry right).
+        Fewer carries = more lopsided, hence the buckets."""
+        rb = cc[(cc.position == "RB") & (cc.carries >= RUSH_SHAPE_MIN_CAR)]
+        if rb.empty or "RB" not in self.sd_carry:
+            return {}
+        z = (rb.rushing_yards - rb.carries * priors["RB"]["ypc"]) / (np.sqrt(rb.carries) * self.sd_carry["RB"])
+        z = (z - z.mean()) / z.std()                     # keep the old mean and spread; borrow only the shape
+        b = np.digitize(rb.carries, RUSH_SHAPE_BUCKETS)
+        return {k: z[b == k].to_numpy() for k in np.unique(b) if (b == k).sum() >= 200}
 
     # --------------------------------------------------------- team volume
     def fit_volume(self, before_season):
@@ -295,6 +312,18 @@ class Props:
         team_td = self.vtd.predict([[trow.imp_total]])[0] if pd.notna(trow.imp_total) else raw_td
         return team_td / raw_td if raw_td > 0 else 1
 
+    def _rush_noise(self, pos, car, rng, n):
+        """Standardized rush-yard noise: real RB shapes (by carry bucket) when enabled, otherwise normal."""
+        if pos != "RB" or not self.c.get("RUSH_REAL_SHAPE") or not getattr(self, "rush_z", None):
+            return rng.standard_normal(n)
+        b = np.digitize(car, RUSH_SHAPE_BUCKETS)
+        z = rng.standard_normal(n)
+        for k, pool in self.rush_z.items():
+            m = b == k
+            if m.any():
+                z[m] = pool[rng.integers(len(pool), size=m.sum())]
+        return z
+
     def _simulate_player(self, r, TT, R, rng, n, adj, ts, cs):
         """-> (stat arrays, unrounded receiving yards, receiving TDs) for one player.
         Multipliers are applied one at a time, in this order, so results match earlier runs to the last digit."""
@@ -304,8 +333,8 @@ class Props:
         k = (ypr / self.sd_catch.get(r.position, DEFAULT_SD_CATCH)) ** 2       # gamma shape per catch
         ry = np.where(rec > 0, rng.gamma(np.maximum(rec * k, 1e-9), ypr / k), 0.0)
         car = rng.binomial(R.astype(int), np.minimum(cs, 1.0))
-        rush_mu = car * r.ypc * adj["rush"]
-        uy = np.round(rush_mu + rng.standard_normal(n) * np.sqrt(car) * self.sd_carry.get(r.position, DEFAULT_SD_CARRY))
+        rush_mu = car * r.ypc * adj["rush"] * (self.c.get("RB_YPC_CAL", 1.0) if r.position == "RB" else 1.0)
+        uy = np.round(rush_mu + self._rush_noise(r.position, car, rng, n) * np.sqrt(car) * self.sd_carry.get(r.position, DEFAULT_SD_CARRY))
         rtd = rng.poisson(tg * r.rec_td * adj["td"] * adj["td_scale"])
         utd = rng.poisson(car * r.rush_td * adj["td"] * adj["td_scale"])
         sims = dict(targets=tg, receptions=rec, rec_yds=np.round(ry), carries=car, rush_yds=uy,
