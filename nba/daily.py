@@ -34,6 +34,10 @@ NEWS_KEEP_DAYS = 3
 # game of 2024-25 (fit) and 2025-26 (check), teammates' PRA error was lowest with 1.25x the model's bump, for fresh
 # and ongoing absences alike (e.g. 40+ min out, 2025-26: bias -3.2 -> -2.2 PRA, MAE 7.87 -> 7.79).
 OUT_ABSORB = 1.25
+# Live minutes check (13 slates, Nov 24 - Dec 7): rotation players (18+ projected min) played ~6% fewer minutes than
+# projected (starters 35.7 -> 33.1) while per-minute production matched, so medians ran high (PTS/PRA actuals over the
+# median only 43-45%). Fit on Nov 24-Dec 1, checked on Dec 2-7: x0.95 re-centers PRA 44% -> 51%, PTS 43% -> 47%.
+LIVE_MIN_CAL, LIVE_MIN_CAL_FROM = 0.95, 18
 
 MAX_MIN = 42                    # same cap the minutes model uses
 MIN_PROJ_MIN = 8                # below this, a player's line is mostly noise (and rarely offered)
@@ -171,10 +175,18 @@ def project(m, games, pool):
     m.fit_dispersion(_with_combos(m.project(hist[hist.season >= m.season - DISPERSION_SEASONS])))
     f = f[f.minutes.isna() & f.game_id.isin(games.game_id)]
     f = f.merge(pool[["game_id", "pid", "status", "injury", "tip", "p_play", "out"]], on=["game_id", "pid"], how="left")
-    pr = absorb_absences(m, f)
+    pr = live_minutes_cal(absorb_absences(m, f))
     # each player's random draws follow row order, so fix the order (it would otherwise shift with who's out)
     pr = pr.sort_values(["game_id", "team", "pid"], kind="stable")
     return pr[pr.proj_min >= MIN_PROJ_MIN].copy()
+
+
+def live_minutes_cal(pr):
+    """Trim rotation players' minutes (and everything they produce) by LIVE_MIN_CAL."""
+    rot = pr.proj_min >= LIVE_MIN_CAL_FROM
+    cols = ["proj_min"] + [c for c in pr.columns if c.startswith("mu_")]
+    pr.loc[rot, cols] = pr.loc[rot, cols] * LIVE_MIN_CAL
+    return pr
 
 
 def absorb_absences(m, f):
