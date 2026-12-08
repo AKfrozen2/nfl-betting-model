@@ -20,7 +20,7 @@ CFG = dict(FIRST_SEASON=2019, HL_PLAYER=4, HL_TEAM=6,
            TGT_SHARE_K=55,                 # game-to-game spread of target shares (Dirichlet concentration); None = fixed shares
            CARRY_SHARE_K=8,                  # same for non-QB carry shares
            RUSH_REAL_SHAPE=True,             # walk-forward: RB rush yds centered 45.7% -> 47.6%, 90% range 93.5% -> 91.8%
-           RB_YPC_CAL=0.965,                 # RB yards/carry ran ~3% high (walk-forward); centers RB rush yds at 50%            # RB rush yards drawn with the real (lopsided) shape instead of a normal curve
+           RB_YPC_CAL=0.965,                 # RB yards/carry ran ~3% high (walk-forward); centers RB rush yds at 50%
            EARLY_EXIT_P=0.04,                 # chance a non-QB leaves a game early (in-game injury, benching), keeping a random
                                              #   part of his volume; props still settle on what he finished with
            PASS_YDS_SPREAD=0.83,             # QB pass-yard draws pulled toward their median; walk-forward:
