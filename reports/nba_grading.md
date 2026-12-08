@@ -17,10 +17,29 @@ _1539 graded · 92 void (didn't play) · pushes excluded · units = 1 unit on th
 |:---------|--------:|:------------|--------:|---------:|
 | ⚪ <55%   |     597 | 53%         |  -31.63 |      597 |
 | 🟡 55–60% |     456 | 55%         |  -21.15 |      456 |
-| 🟢 60%+   |     486 | 58%         |  -12.3  |      486 |
+| 🟢 60%+   |     486 | 58%         |  -47.46 |      476 |
+
+#### Model alone vs. market-adjusted (what the line bot shows now)
+_Market-adjusted = half model, half Underdog's no-vig price. NBA props stay tracking only until one of these makes money over a few weeks._
+
+**Model alone**
+
+| flag      |   bets | hit   |   units | per_bet   |
+|:----------|-------:|:------|--------:|:----------|
+| EV > 0    |    679 | 53%   |  -34.28 | -5.0%     |
+| EV > +5%  |    410 | 53%   |  -13.09 | -3.2%     |
+| EV > +10% |    226 | 50%   |  -17.44 | -7.7%     |
+
+**Market-adjusted**
+
+| flag      |   bets | hit   |   units | per_bet   |
+|:----------|-------:|:------|--------:|:----------|
+| EV > 0    |    241 | 53%   |  -13.47 | -5.6%     |
+| EV > +5%  |     77 | 52%   |   -3.27 | -4.2%     |
+| EV > +10% |     24 | 54%   |   -1.09 | -4.5%     |
 
 
-**Mon Dec 7 results:** model 104–79 · 🟢 39–23 · +24.14 units
+**Mon Dec 7 results:** model 104–79 · 🟢 39–23 · -11.02 units
 ✅ Noah Clowney AST 3.5: model under 92% → 1  
 ✅ Kelly Oubre Jr. AST 2.5: model under 85% → 1  
 ✅ Isaac Okoro AST 3.5: model under 85% → 2  
