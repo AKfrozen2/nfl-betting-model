@@ -13,7 +13,7 @@ ACT = dict(targets="targets", receptions="receptions", rec_yds="receiving_yards"
 
 def run(m, seasons, n=1000, stats=None):
     feats = m.player_features()
-    rng = np.random.default_rng(1); rows = []
+    rng, u = np.random.default_rng(1), np.random.default_rng(5); rows = []
     for season in seasons:
         m.fit_volume(season)
         tg = m.tg[(m.tg.season == season) & (m.tg.played == 1)]
@@ -26,9 +26,12 @@ def run(m, seasons, n=1000, stats=None):
             for r in P.itertuples():
                 for stat, arr in sims.get(r.player_id, {}).items():
                     if stat not in ACT or (stats and stat not in stats): continue
-                    rows.append(dict(season=season, week=wk, pos=r.position, stat=stat, actual=getattr(r, ACT[stat]),
-                                     mean=arr.mean(), med=np.median(arr), p05=np.percentile(arr, 5), p10=np.percentile(arr, 10),
-                                     p90=np.percentile(arr, 90), p95=np.percentile(arr, 95)))
+                    y = getattr(r, ACT[stat])
+                    # randomized PIT: where the result falls in the simulated distribution, ties split at random.
+                    # Unlike "inside [p10, p90]", it isn't inflated for whole-number stats where many draws sit ON p10/p90
+                    pit = (arr < y).mean() + u.random() * (arr == y).mean()
+                    rows.append(dict(season=season, week=wk, pos=r.position, stat=stat, actual=y,
+                                     mean=arr.mean(), med=np.median(arr), pit=pit))
     return pd.DataFrame(rows)
 
 
@@ -37,10 +40,8 @@ def summarize(v, min_mean=None):
     for (stat, pos), d in v.groupby(["stat", "pos"]):
         if min_mean and stat in min_mean: d = d[d["mean"] >= min_mean[stat]]
         if len(d) < 150: continue
-        y = d.actual
-        out.append(dict(stat=stat, pos=pos, n=len(d), mae=(d["mean"] - y).abs().mean(),
-                        over_med=((y > d.med).sum() / max((y != d.med).sum(), 1)),
-                        in80=((y >= d.p10) & (y <= d.p90)).mean(), in90=((y >= d.p05) & (y <= d.p95)).mean()))
+        out.append(dict(stat=stat, pos=pos, n=len(d), mae=(d["mean"] - d.actual).abs().mean(),
+                        over_mid=(d.pit > .5).mean(), in80=d.pit.between(.1, .9).mean(), in90=d.pit.between(.05, .95).mean()))
     return pd.DataFrame(out).round(3)
 
 
@@ -50,7 +51,7 @@ if __name__ == "__main__":
     n = int(sys.argv[3]) if len(sys.argv) > 3 else 1000
     m = Props(max(seasons)); m.load()
     v = run(m, seasons, n, stats)
-    print(summarize(v, dict(carries=3)).to_string(index=False))
+    print(summarize(v, dict(carries=3, targets=2, receptions=1.5, rec_yds=15, rush_yds=15)).to_string(index=False))
 
 
 def grid(seasons, stats, n, settings):
@@ -58,4 +59,4 @@ def grid(seasons, stats, n, settings):
     m = Props(max(seasons)); m.load()
     for cfg in settings:
         m.c.update(cfg)
-        print("==", cfg); print(summarize(run(m, seasons, n, stats), dict(carries=3)).to_string(index=False))
+        print("==", cfg); print(summarize(run(m, seasons, n, stats), dict(carries=3, targets=2, receptions=1.5, rec_yds=15, rush_yds=15)).to_string(index=False))

@@ -17,8 +17,10 @@ CFG = dict(FIRST_SEASON=2019, HL_PLAYER=4, HL_TEAM=6,
            HL_CARRY=1.5,                     # carry share reacts faster: backtest 2019-26, role shifts miss 20% less (targets stay at 4)
            N_SIMS=20_000, SEED=11,
            OPP_DAMP=0.5,                     # how much of the opponent's over/under-performance we believe
-           CARRY_SHARE_K=20,                 # game-to-game spread of a non-QB's carry share (Beta concentration); walk-forward:
-                                             #   RB carries inside 80% range 70% -> 79% (2025-26), 69% -> 79% (2023-24, untuned)
+           TGT_SHARE_K=55,                 # game-to-game spread of target shares (Dirichlet concentration); None = fixed shares
+           CARRY_SHARE_K=8,                  # same for non-QB carry shares
+           EARLY_EXIT_P=0.04,                 # chance a non-QB leaves a game early (in-game injury, benching), keeping a random
+                                             #   part of his volume; props still settle on what he finished with
            PASS_YDS_SPREAD=0.83,             # QB pass-yard draws pulled toward their median; walk-forward:
                                              #   inside 80% range 88% -> 80% (2025-26), 87% -> 79% (2023-24, untuned)
            PRIOR=dict(catch=30, ypt=40, ypc=60, rec_td=80, rush_td=80, ypa=150, int=300))
@@ -219,15 +221,22 @@ class Props:
 
         out = {}
         team_rec_yds, team_rec_td = np.zeros(n), np.zeros(n)
-        for r in P.itertuples():
+        is_qb = (P.position == "QB").to_numpy()
+        TS = _share_draws(P.ts, self.c.get("TGT_SHARE_K"), np.zeros(len(P), bool), rng, n)
+        CS = _share_draws(P.cs, self.c.get("CARRY_SHARE_K"), is_qb, rng, n)
+        played = _early_exit(self.c.get("EARLY_EXIT_P"), ~is_qb, rng, n)
+        TS, CS = TS * played, CS * played
+        for i, r in enumerate(P.itertuples()):
             adj = dict(pass_=adj_pass, qb=adj_qb, rush=adj_rush, td=adj_td, td_scale=td_scale, w_ypc=w["ypc"], w_cmp=w["cmp"])
-            sims, rec_yds, rec_td = self._simulate_player(r, TT, R, rng, n, adj)
+            sims, rec_yds, rec_td = self._simulate_player(r, TT, R, rng, n, adj, TS[i], CS[i])
             team_rec_yds += rec_yds; team_rec_td += rec_td
             out[r.player_id] = sims
         if starter is not None:
             # passing yards/TDs are the team's receiving totals (keeps QB and receivers consistent)
             s = starter.iloc[0]
-            cov = max(P.ts.sum(), 1e-6)
+            # realized share of targets our players got in each draw: a receiver's lost targets (early exit, cold game)
+            # went to someone, so the QB's yards shouldn't drop with them
+            cov = np.maximum(TS.sum(axis=0), 1e-6)
             comp = rng.binomial(A.astype(int), float(np.clip(s.qb_comp * w["cmp"], *COMP_RANGE)))
             out.setdefault(s.player_id, {}).update(pass_att=A, completions=comp, pass_yds=self._pass_yds(team_rec_yds / cov),
                                                    pass_tds=np.round(team_rec_td / cov), ints=rng.poisson(A * s.qb_int))
@@ -286,24 +295,15 @@ class Props:
         team_td = self.vtd.predict([[trow.imp_total]])[0] if pd.notna(trow.imp_total) else raw_td
         return team_td / raw_td if raw_td > 0 else 1
 
-    def _carry_share(self, r, rng, n):
-        """A back's share of team carries isn't fixed game to game (hot hand, game flow, goal-line packages, a nagging
-        injury); a fixed share made RB carry ranges too narrow (walk-forward 2025-26: 70% inside the 80% range).
-        QBs keep a fixed share: their ranges were already on target."""
-        cs, k = min(r.cs, 1.0), self.c.get("CARRY_SHARE_K")
-        if not k or r.position == "QB" or not 0 < cs < 1:
-            return cs
-        return rng.beta(cs * k, (1 - cs) * k, n)
-
-    def _simulate_player(self, r, TT, R, rng, n, adj):
+    def _simulate_player(self, r, TT, R, rng, n, adj, ts, cs):
         """-> (stat arrays, unrounded receiving yards, receiving TDs) for one player.
         Multipliers are applied one at a time, in this order, so results match earlier runs to the last digit."""
-        tg = rng.binomial(TT.astype(int), min(r.ts, 1.0))
+        tg = rng.binomial(TT.astype(int), np.minimum(ts, 1.0))
         rec = rng.binomial(tg, float(np.clip(r.catch * adj["w_cmp"], *CATCH_RANGE)))
         ypr = r.ypt / r.catch * adj["pass_"] * adj["qb"] * adj["w_ypc"]
         k = (ypr / self.sd_catch.get(r.position, DEFAULT_SD_CATCH)) ** 2       # gamma shape per catch
         ry = np.where(rec > 0, rng.gamma(np.maximum(rec * k, 1e-9), ypr / k), 0.0)
-        car = rng.binomial(R.astype(int), self._carry_share(r, rng, n))
+        car = rng.binomial(R.astype(int), np.minimum(cs, 1.0))
         rush_mu = car * r.ypc * adj["rush"]
         uy = np.round(rush_mu + rng.standard_normal(n) * np.sqrt(car) * self.sd_carry.get(r.position, DEFAULT_SD_CARRY))
         rtd = rng.poisson(tg * r.rec_td * adj["td"] * adj["td_scale"])
@@ -464,6 +464,34 @@ def _weather_factors(trow):
     """Weather (see weather.py): wind trims attempts, completion rate and yards per catch; strong wind adds carries."""
     wx = lambda k: float(trow[k]) if k in trow and pd.notna(trow[k]) else 1.0
     return dict(att=wx("wx_att"), cmp=wx("wx_cmp"), ypc=wx("wx_ypc"), car=wx("wx_car"))
+
+
+def _share_draws(shares, k, fixed, rng, n):
+    """-> (players, n) per-game shares. A player's share isn't fixed game to game (game flow, hot hand, packages,
+    nagging injuries); fixed shares made target, catch and carry ranges too narrow in the walk-forward check.
+    Drawn jointly (Dirichlet, with the unassigned remainder as one more slot) so a team's shares still add up:
+    one player's big game comes out of his teammates'. `fixed` rows (the QB's carries) keep their share."""
+    s = shares.to_numpy(float)
+    out = np.repeat(s[:, None], n, axis=1)
+    free = (s > 0) & ~fixed
+    if not k or not free.any():
+        return out
+    budget = 1 - s[~free].sum()
+    rem = budget - s[free].sum()
+    alpha = (np.r_[s[free], rem] if rem > 1e-6 else s[free]) / budget * k
+    out[free] = rng.dirichlet(alpha, n).T[:free.sum()] * budget
+    return out
+
+
+def _early_exit(p, who, rng, n):
+    """-> (players, n) share of the game played: 1, or with chance p a uniform part of it (in-game injury, benching).
+    Every projection assumed a full game, which ran ~2-4% high on RB volume in the walk-forward check (ESPN and Sleeper
+    showed the same lean). QBs excluded: an injured starter's volume goes to his backup, not to nobody."""
+    out = np.ones((len(who), n))
+    if not p:
+        return out
+    hit = (rng.random((len(who), n)) < p) & who[:, None]
+    return np.where(hit, rng.random((len(who), n)), out)
 
 
 def _renormalize_shares(P):
