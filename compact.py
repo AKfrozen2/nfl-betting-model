@@ -21,6 +21,7 @@ KEY = ("_✅ edge at the price · ⚠️ edge over +30% (usually missing news, s
        "O/U = over/under · % = model's chance · EV = profit per $1_")
 OTHERS_KEY = "_others = average of ESPN + Sleeper projections · 🆚 they're on the other side of the line from the model_"
 NBA_GAME_KEY = "_📋 NBA game lines are tracking only, not a betting signal._"
+NBA_PROPS_KEY = "_📋 NBA props are tracking only: % = market-adjusted (half model, half Underdog's price)._"
 
 
 # ---------- choosing what to show for one line
@@ -56,7 +57,8 @@ def _tail(p, odds, ev):
 
 def prop_line(r):
     """-> (show?, text). r = a logged prop row."""
-    p_o, p_u = float(r["p_over"]), float(r["p_under"])
+    adj = r.get("p_over_adj") not in (None, "")       # NBA: market-adjusted chances when both sides were priced
+    p_o, p_u = (float(r["p_over_adj"]), float(r["p_under_adj"])) if adj else (float(r["p_over"]), float(r["p_under"]))
     odds = r.get("odds") or ""
     if odds and "/" not in odds and r.get("pick") == "under":       # one price, for the under
         side, p, odds_shown, ev = _best(p_u, p_o, odds)
@@ -169,7 +171,7 @@ def render(prop_rows, game_rows, D, G, sport, title=""):
     counts = [f"{n_props} props"] + ([f"{n_games} game lines"] if n_games else []) + [f"{edges} with an edge"]
     has_others = any(r.get("consensus") not in (None, "") for r in prop_rows)
     md = (head + [f"**{' · '.join(counts)}**", KEY] + ([OTHERS_KEY] if has_others else [])
-          + ([NBA_GAME_KEY] if nba and n_games else []) + [""])
+          + ([NBA_GAME_KEY] if nba and n_games else []) + ([NBA_PROPS_KEY] if nba and n_props else []) + [""])
     order = sorted(groups, key=lambda k: (info.get(k, ("~",))[0], k))
     for game in order:
         _, when, wx = info.get(game, ("", "", ""))

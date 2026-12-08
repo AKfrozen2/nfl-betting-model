@@ -215,3 +215,15 @@ def test_live_minutes_cal_trims_rotation_only():
     assert out.mu_points.tolist() == [20.0 * LIVE_MIN_CAL, 5.0]
     assert out.proj_min.tolist() == [30.0 * LIVE_MIN_CAL, 10.0]
     assert out.team_mu_points.tolist() == [110.0, 110.0]
+
+
+def test_market_blend():
+    from pricing import market_blend
+    o, u, mkt = market_blend(0.70, 0.30, 0.8, 0.8)          # even prices: market 50%, mix sits between
+    assert abs(mkt - 0.5) < 1e-9 and 0.5 < o < 0.70 and abs(o + u - 1.0) < 1e-9
+    o, u, mkt = market_blend(0.5, 0.5, 0.8, 0.8)
+    assert abs(o - 0.5) < 1e-9
+    o, u, mkt = market_blend(0.60, 0.40, 1.25)               # one price 2.25x: 44% less the margin
+    assert abs(mkt - (1 / 2.25) / 1.10) < 1e-9 and o < 0.60
+    o, u, mkt = market_blend(0.55, 0.40, 0.8, 0.8)           # push chance is kept
+    assert abs(o + u - 0.95) < 1e-9

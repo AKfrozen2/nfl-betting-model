@@ -11,7 +11,7 @@ import numpy as np, pandas as pd
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.dirname(HERE)]          # nba/ modules + the repo-root pricing helpers
 from nba_model import COMBOS, STAT_LABELS, STATS
-from pricing import LEAN_PCT, STRONG_LEAN_PCT, dist_quantile, profit_from_text, two_sided_profits
+from pricing import LEAN_PCT, STRONG_LEAN_PCT, dist_quantile, market_blend, profit_from_text, two_sided_profits
 from retry import retry
 
 MT = "America/Denver"
@@ -111,10 +111,13 @@ def box_scores(dates):
     return pb
 
 
-def odds_profit(txt, side):
-    """Profit per $1 on the side bet, from the logged odds ('o1.83x/u1.76x', or one price: '1.83x' / '+150'). NaN if unpriced."""
+def odds_profit(txt, side, priced_side="over"):
+    """Profit per $1 on the side bet, from the logged odds ('o1.83x/u1.76x', or one price: '1.83x' / '+150'). NaN if unpriced.
+    One price belongs to one side only (the logged pick, else the over, as line_bot reads it): the other side had no
+    price, so it can't be graded for units."""
     if not isinstance(txt, str) or not txt: return np.nan
     both = two_sided_profits(txt)
+    if not both and side != priced_side: return np.nan
     profit = (both[0] if side == "over" else both[1]) if both else profit_from_text(txt)
     return np.nan if profit is None else profit
 
@@ -199,9 +202,43 @@ def decided(d):
     g = d[d.result != "push"].copy()
     g["hit"] = g.model_side == g.result
     g["bucket"] = pd.cut(g.conf, right=False, **BUCKETS)
-    g["prof"] = [odds_profit(o, s) for o, s in zip(g.get("odds", pd.Series([""] * len(g))).fillna(""), g.model_side)]
+    picks = g.get("pick", pd.Series([""] * len(g), index=g.index)).fillna("")
+    g["prof"] = [odds_profit(o, s, "under" if pk == "under" else "over")
+                 for o, s, pk in zip(g.get("odds", pd.Series([""] * len(g), index=g.index)).fillna(""), g.model_side, picks)]
     g["units"] = np.where(g.prof.notna(), np.where(g.hit, g.prof, -1.0), np.nan)
     return g
+
+
+def market_adjusted(d):
+    """Same lines with p_over/p_under swapped for the market-adjusted chances (line_bot's NBA mix), worked out from
+    the logged prices so lines logged before the switch are graded the same way. Lines with no price keep the model's."""
+    d = d.copy()
+    for i, r in d.iterrows():
+        txt = r.get("odds") if isinstance(r.get("odds"), str) else ""
+        both = two_sided_profits(txt) if txt else None
+        if both and None not in both:
+            d.at[i, "p_over"], d.at[i, "p_under"], _ = market_blend(r.p_over, r.p_under, both[0], both[1])
+        elif txt:
+            one = profit_from_text(txt)
+            if one is None: continue
+            if r.get("pick") == "under":
+                d.at[i, "p_under"], d.at[i, "p_over"], _ = market_blend(r.p_under, r.p_over, one)
+            else:
+                d.at[i, "p_over"], d.at[i, "p_under"], _ = market_blend(r.p_over, r.p_under, one)
+    d["model_side"] = np.where(d.p_over >= d.p_under, "over", "under")
+    d["conf"] = d[["p_over", "p_under"]].max(axis=1)
+    return d
+
+
+def ev_table(g):
+    """Bets the line bot would flag (EV over +5% at the logged price): count, hit rate, units."""
+    pw = g.conf; ev = pw * (1 + g.prof) - 1
+    rows = []
+    for lab, m in [("EV > 0", ev > 0), ("EV > +5%", ev > 0.05), ("EV > +10%", ev > 0.10)]:
+        m = m & g.prof.notna()
+        rows.append(dict(flag=lab, bets=int(m.sum()), hit=f"{g.hit[m].mean():.0%}" if m.any() else "–",
+                         units=round(g.units[m].sum(), 2), per_bet=f"{g.units[m].mean():+.1%}" if m.any() else "–"))
+    return pd.DataFrame(rows)
 
 
 def bucket_table(g):
@@ -251,6 +288,12 @@ def grade_logged_lines(line_files, box):
     md = ["### Your logged lines (model's side)",
           f"_{len(d)} graded · {void} void (didn't play){wait} · pushes excluded · units = 1 unit on the model's side at your multipliers_",
           "", bucket_table(g).to_markdown(), ""]
+    ga = decided(market_adjusted(d))
+    md += ["#### Model alone vs. market-adjusted (what the line bot shows now)",
+           "_Market-adjusted = half model, half Underdog's no-vig price. NBA props stay tracking only until one of these "
+           "makes money over a few weeks._", "",
+           "**Model alone**", "", ev_table(g).to_markdown(index=False), "",
+           "**Market-adjusted**", "", ev_table(ga).to_markdown(index=False), ""]
     md += your_picks_line(g)
     last = d.date.max()
     head, lines = slate_summary(d, g, last)

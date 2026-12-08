@@ -11,7 +11,7 @@ from datetime import datetime, timezone
 
 import compact
 import external_proj
-from pricing import (american_profit, append_csv_rows, big_ev_note, break_even, confidence_mark, ev_mark,
+from pricing import (market_blend, american_profit, append_csv_rows, big_ev_note, break_even, confidence_mark, ev_mark,
                      expected_value, price_distribution)
 
 STAT_ALIASES = [  # longest phrases first
@@ -117,7 +117,8 @@ SKIP_MARKER = "<!-- no-bot -->"
 DISCORD_MD = "/tmp/discord.md"
 BOT_ARROW = "→"            # lines containing it are the bot's own replies pasted back
 NBA_GAME_NOTE = "  \n  _NBA game lines are tracking only for now: logged and graded, not a betting signal._"
-NBA_PROPS_NOTE = "_NBA: the model hasn't beaten Underdog's lines yet (−11% on its first 107 +EV picks). Treat these as projections, not bets._"
+NBA_PROPS_NOTE = ("_📋 NBA props are tracking only: over 1,500 graded lines the model alone didn't beat Underdog's prices, so % and EV "
+                  "are **market-adjusted** (half model, half Underdog's no-vig price). Logged and graded both ways until an edge shows._")
 
 
 def _profit(m):
@@ -385,12 +386,24 @@ def check_prop_line(line, p, D, comment_id, cons=None):
     shown_pick = {"over": "yes", "under": "no"}.get(p["pick"], p["pick"]) if is_atd else p["pick"]
     mine = f" · your pick: {shown_pick}" if p["pick"] else ""
     label = "Anytime TD" if is_atd else f"{LABEL[p['stat']]} {p['line']:g}"
+    adj = ""
+    o_raw, u_raw = o, u
+    if SPORT == "nba" and (p.get("over_px") or p["profit"]):     # lean on the market (NBA_PROPS_NOTE)
+        if p.get("over_px"):
+            o, u, mkt = market_blend(o, u, p["over_px"][1], p["under_px"][1])
+        elif (p["pick"] or "over") == "over":
+            o, u, mkt = market_blend(o, u, p["profit"])
+        else:                                          # one price, for the under
+            u, o, mkt_u = market_blend(u, o, p["profit"]); mkt = 1 - mkt_u
+        adj = f"  \n  ↳ model over {o_raw / max(o_raw + u_raw, 1e-9):.0%} · Underdog {mkt:.0%} → adjusted over {o / max(o + u, 1e-9):.0%}"
     price_txt, odds_logged = prop_price_text(p, o, u, is_atd)
     others, cons_val = outside_text(cons or {}, pid, p["stat"], is_atd)
-    reply = f"{confidence_mark(max(o, u))} **{pl['name']}** ({pl['team']}) {label} → {prop_headline(o, u, med, is_atd)}{mine}{price_txt}{others}"
+    reply = f"{confidence_mark(max(o, u))} **{pl['name']}** ({pl['team']}) {label} → {prop_headline(o, u, med, is_atd)}{mine}{adj}{price_txt}{others}"
     row = dict(logged_at=now_utc(), season=D["season"], week=D["week"], player_id=pid, player=pl["name"], team=pl["team"],
-               stat=p["stat"], line=p["line"], pick=p["pick"] or "", p_over=round(o, 4), p_under=round(u, 4), median=med,
+               stat=p["stat"], line=p["line"], pick=p["pick"] or "", p_over=round(o_raw, 4), p_under=round(u_raw, 4), median=med,
                comment_id=comment_id, odds=odds_logged or "", consensus=cons_val)
+    if SPORT == "nba":                                 # p_over/p_under stay the model's own, so both can be graded
+        row.update(p_over_adj=round(o, 4) if adj else "", p_under_adj=round(u, 4) if adj else "")
     return reply, row
 
 

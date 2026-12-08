@@ -1,3 +1,4 @@
+import math
 """Shared pricing helpers: simulated distributions -> probabilities, payout text -> profit, EV and its labels.
 
 Standard library only, because line_bot.py must start in seconds on GitHub Actions (no pandas import).
@@ -75,6 +76,31 @@ def two_sided_profits(txt):
         return None
     over, under = txt.split("/", 1)
     return profit_from_text(over[1:]), profit_from_text(under[1:])
+
+
+MARKET_WEIGHT = 0.5   # NBA props: share of the market's price in the adjusted % (live grading, Nov 24-Dec 7: the price
+                      # alone predicted results better than the model alone; a 50/50 mix beat the model on both halves)
+
+
+UD_OVERROUND = 1.10   # Underdog NBA props: both sides' 1/payout add to ~110% (1,728 two-sided lines logged through Dec 8)
+
+
+def market_blend(p_over, p_under, over_profit, under_profit=None, w=MARKET_WEIGHT):
+    """Model chances + both sides' payouts -> (adjusted over, adjusted under, market's over %).
+    The market's chance is its no-vig price (each side's 1/payout, rescaled to 100%); the mix is in log-odds.
+    Push chance stays the model's."""
+    io = 1 / (1 + over_profit)
+    if under_profit is None:            # one side offered: strip Underdog's usual margin
+        mkt = min(io / UD_OVERROUND, 0.99)
+    else:
+        iu = 1 / (1 + under_profit)
+        mkt = io / (io + iu)
+    decided = p_over + p_under
+    if decided <= 0:
+        return p_over, p_under, mkt
+    lo = lambda x: math.log(min(max(x, 1e-4), 1 - 1e-4) / (1 - min(max(x, 1e-4), 1 - 1e-4)))
+    mix = 1 / (1 + math.exp(-((1 - w) * lo(p_over / decided) + w * lo(mkt))))
+    return mix * decided, (1 - mix) * decided, mkt
 
 
 def dist_quantile(dist, q):
