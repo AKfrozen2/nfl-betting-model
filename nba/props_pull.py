@@ -105,6 +105,9 @@ def main(pull):
         print(f"{path} already saved; skipping (no credits spent)."); return 0
     events, left = remaining_credits()
     games = todays_games(events, now)
+    if os.environ.get("SMOKE") and not games:   # test on the next game, whatever day it is
+        games = sorted((e for e in events if e["commence_time"] > now.astimezone(timezone.utc).isoformat()),
+                       key=lambda e: e["commence_time"])[:1]
     if left is None:
         print("::warning::couldn't read remaining credits; not spending any."); return 0
     spare = left - CREDIT_FLOOR
