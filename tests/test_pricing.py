@@ -227,3 +227,29 @@ def test_market_blend():
     assert abs(mkt - (1 / 2.25) / 1.10) < 1e-9 and o < 0.60
     o, u, mkt = market_blend(0.55, 0.40, 0.8, 0.8)           # push chance is kept
     assert abs(o + u - 0.95) < 1e-9
+
+
+def test_nba_props_pull(tmp_path, monkeypatch):
+    import sys, csv; sys.path.insert(0, "nba")
+    import props_pull as pp
+    from datetime import datetime
+    assert pp.is_last_day(datetime(2026, 12, 31)) and not pp.is_last_day(datetime(2026, 12, 30))
+    assert pp.plan(10, 100) == (list(pp.MARKETS), 10)                 # 5 markets x 2 regions x 10 games
+    mk, n = pp.plan(10, 60)
+    assert len(mk) == 3 and n == 10
+    mk, n = pp.plan(10, 30)
+    assert len(mk) == 3 and n == 5
+    assert pp.plan(5, 0) == ([], 0)
+    monkeypatch.setenv("ODDS_FIXTURE_DIR", "tests/fixtures")
+    monkeypatch.setenv("NOW", "2026-12-31T16:00:00+00:00")          # 9am MT on the last day
+    monkeypatch.setattr(pp, "OUT_DIR", str(tmp_path))
+    pp.main("early")
+    rows = list(csv.DictReader(open(tmp_path / "2026-12-31_early.csv")))
+    assert {r["book"] for r in rows} == {"underdog", "draftkings"}
+    assert {r["region"] for r in rows} == {"us", "us_dfs"}
+    assert rows[0]["stat"] == "points" and rows[0]["side"] == "over"
+    assert {r["event_id"] for r in rows} == {"e1", "e2"}            # e2 tips at 8pm MT the same day; e0 already started
+    monkeypatch.setenv("FIXTURE_REMAINING", "40")                     # below the floor: nothing spent
+    monkeypatch.setattr(pp, "OUT_DIR", str(tmp_path / "x"))
+    pp.main("late")
+    assert not (tmp_path / "x").exists()

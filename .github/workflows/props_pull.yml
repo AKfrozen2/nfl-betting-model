@@ -1,0 +1,58 @@
+name: NBA month-end book props
+
+# Last day of each month (Mountain time): spend leftover Odds API credits on NBA player props from Underdog,
+# PrizePicks, DraftKings, FanDuel, etc. The script exits on any other day and never spends below its credit floor.
+on:
+  schedule:
+    - cron: "30 16 28-31 * *"     # ~9:30 MT: early prices
+    - cron: "15 23 28-31 * *"     # ~4:15 MT: near tip-off
+  workflow_dispatch:
+    inputs:
+      pull:
+        description: "early or late"
+        required: false
+        default: "early"
+      force:
+        description: "Run even if it isn't the last day of the month (spends credits)"
+        type: boolean
+        default: false
+      smoke:
+        description: "Live test: 1 game, points only (~2 credits)"
+        type: boolean
+        default: false
+
+concurrency:
+  group: nfl-tracker
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Pull prop prices
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          FORCE: ${{ inputs.force && '1' || '' }}
+          SMOKE: ${{ inputs.smoke && '1' || '' }}
+        run: |
+          PULL="${{ inputs.pull }}"
+          if [ -z "$PULL" ]; then
+            [ "$(date -u +%H)" -ge 20 ] && PULL=late || PULL=early
+          fi
+          python nba/props_pull.py "$PULL"
+      - name: Save
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/nba_book_props 2>/dev/null || true
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git commit -m "nba book props $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3; do git pull --rebase -X theirs && git push && exit 0; sleep 5; done
+          exit 1
