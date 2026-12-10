@@ -3,24 +3,22 @@ _Median (80% range) · minutes projected from recent games · injuries applied (
 
 ## Top plays at a glance
 **Points:** Shai Gilgeous-Alexander 27 · Austin Reaves 26 · Deni Avdija 26 · Giannis Antetokounmpo 25 · Donovan Mitchell 25
-**Rebounds:** Donovan Clingan 13 · Walker Kessler 13 · Nikola Jokic 11 · Domantas Sabonis 10 · Giannis Antetokounmpo 10
+**Rebounds:** Donovan Clingan 13 · Walker Kessler 13 · Karl-Anthony Towns 11 · Nikola Jokic 11 · Rudy Gobert 11
 **Assists:** Nikola Jokic 9 · Trae Young 8 · Ja Morant 8 · Josh Giddey 8 · Davion Mitchell 8
 **PRA:** Nikola Jokic 42 · Deni Avdija 41 · Giannis Antetokounmpo 41 · Scottie Barnes 38 · Shai Gilgeous-Alexander 37
 
 ## NY @ CHA · 5PM MT
-**NY 56%** · NY 111–109 CHA · total 220 _(team model: tracking only)_  
-**Karl-Anthony Towns** NY · 31 min · PTS 17 (8–29) · REB 10 · AST 4 · 3PM 1 · PRA 31 (18–49)  
-  _shots: FGA 12 · 3PA 4 · FTA 4_  
-**Jalen Brunson** NY · 34 min · PTS 22 (11–37) · REB 2 · AST 5 · 3PM 2 · PRA 30 (17–47)  
-  _shots: FGA 18 · 3PA 6 · FTA 5_  
-**OG Anunoby** (right hamstring soreness · DTD) NY · 33 min · PTS 15 (7–26) · REB 4 · AST 2 · 3PM 2 · PRA 21 (12–34)  
-  _shots: FGA 10 · 3PA 5 · FTA 4_  
-**Josh Hart** NY · 31 min · PTS 8 (4–16) · REB 6 · AST 4 · 3PM 1 · PRA 19 (10–30)  
-  _shots: FGA 8 · 3PA 4 · FTA 1_  
-**Mikal Bridges** NY · 30 min · PTS 10 (4–18) · REB 3 · AST 3 · 3PM 1 · PRA 16 (8–26)  
-  _shots: FGA 9 · 3PA 4 · FTA 1_  
-**Landry Shamet** NY · 28 min · PTS 10 (4–18) · REB 2 · AST 2 · 3PM 2 · PRA 13 (7–22)  
-  _shots: FGA 7 · 3PA 5 · FTA 1_  
+**NY 57%** · NY 111–109 CHA · total 220 _(team model: tracking only)_  
+**Karl-Anthony Towns** NY · 34 min · PTS 19 (9–33) · REB 11 · AST 4 · 3PM 2 · PRA 34 (20–54)  
+  _shots: FGA 13 · 3PA 4 · FTA 5_  
+**Jalen Brunson** NY · 37 min · PTS 24 (12–42) · REB 3 · AST 6 · 3PM 2 · PRA 33 (19–53)  
+  _shots: FGA 20 · 3PA 7 · FTA 6_  
+**Josh Hart** NY · 34 min · PTS 10 (4–17) · REB 7 · AST 4 · 3PM 1 · PRA 21 (11–33)  
+  _shots: FGA 8 · 3PA 4 · FTA 2_  
+**Mikal Bridges** NY · 32 min · PTS 11 (5–20) · REB 3 · AST 3 · 3PM 1 · PRA 18 (9–28)  
+  _shots: FGA 10 · 3PA 4 · FTA 1_  
+**Landry Shamet** NY · 31 min · PTS 11 (5–20) · REB 2 · AST 2 · 3PM 2 · PRA 15 (8–24)  
+  _shots: FGA 8 · 3PA 6 · FTA 2_  
 **Naz Reid** CHA · 32 min · PTS 14 (7–25) · REB 7 · AST 2 · 3PM 2 · PRA 24 (13–38)  
   _shots: FGA 13 · 3PA 6 · FTA 3_  
 **Brandon Miller** CHA · 30 min · PTS 16 (8–28) · REB 4 · AST 2 · 3PM 2 · PRA 23 (12–36)  
@@ -39,8 +37,8 @@ _Median (80% range) · minutes projected from recent games · injuries applied (
   _shots: FGA 4 · 3PA 3 · FTA 1_  
 
 ## CHI @ ORL · 5PM MT
-**ORL 61%** · CHI 110–115 ORL · total 225 _(team model: tracking only)_  
-**Josh Giddey** (hamstring · DTD) CHI · 28 min · PTS 11 (5–19) · REB 6 · AST 8 · 3PM 1 · PRA 24 (13–39)  
+**ORL 62%** · CHI 110–115 ORL · total 225 _(team model: tracking only)_  
+**Josh Giddey** CHI · 28 min · PTS 11 (5–19) · REB 6 · AST 8 · 3PM 1 · PRA 24 (13–39)  
   _shots: FGA 9 · 3PA 4 · FTA 2_  
 **Norman Powell** CHI · 28 min · PTS 17 (8–29) · REB 2 · AST 2 · 3PM 2 · PRA 22 (12–35)  
   _shots: FGA 13 · 3PA 6 · FTA 5_  
@@ -72,7 +70,7 @@ _Median (80% range) · minutes projected from recent games · injuries applied (
   _shots: FGA 9 · 3PA 6 · FTA 1_  
 
 ## IND @ WSH · 5PM MT
-**IND 57%** · IND 116–113 WSH · total 229 _(team model: tracking only)_  
+**IND 58%** · IND 116–113 WSH · total 229 _(team model: tracking only)_  
 **Pascal Siakam** IND · 29 min · PTS 19 (10–33) · REB 5 · AST 3 · 3PM 1 · PRA 28 (16–44)  
   _shots: FGA 15 · 3PA 4 · FTA 5_  
 **Tyrese Haliburton** IND · 27 min · PTS 14 (7–25) · REB 3 · AST 7 · 3PM 2 · PRA 25 (14–40)  
@@ -91,7 +89,7 @@ _Median (80% range) · minutes projected from recent games · injuries applied (
   _shots: FGA 17 · 3PA 2 · FTA 5_  
 **Trae Young** WSH · 31 min · PTS 16 (8–29) · REB 2 · AST 8 · 3PM 2 · PRA 27 (15–42)  
   _shots: FGA 12 · 3PA 6 · FTA 5_  
-**AJ Dybantsa** WSH · 33 min · PTS 15 (7–27) · REB 7 · AST 3 · 3PM 1 · PRA 25 (14–40)  
+**AJ Dybantsa** (illness · DTD) WSH · 33 min · PTS 15 (7–27) · REB 7 · AST 3 · 3PM 1 · PRA 25 (14–40)  
   _shots: FGA 13 · 3PA 4 · FTA 4_  
 **Kyshawn George** WSH · 32 min · PTS 15 (7–26) · REB 4 · AST 4 · 3PM 2 · PRA 24 (13–38)  
   _shots: FGA 12 · 3PA 6 · FTA 3_  
@@ -132,7 +130,7 @@ _Median (80% range) · minutes projected from recent games · injuries applied (
   _shots: FGA 4 · 3PA 1 · FTA 1_  
 
 ## NO @ BKN · 5:30PM MT
-**BKN 52%** · NO 113–114 BKN · total 228 _(team model: tracking only)_  
+**BKN 53%** · NO 113–114 BKN · total 228 _(team model: tracking only)_  
 **Zion Williamson** NO · 32 min · PTS 20 (10–35) · REB 5 · AST 3 · 3PM 0 · PRA 29 (16–46)  
   _shots: FGA 13 · 3PA 1 · FTA 7_  
 **Jeremiah Fears** NO · 31 min · PTS 15 (7–27) · REB 4 · AST 5 · 3PM 1 · PRA 25 (14–39)  
@@ -188,7 +186,7 @@ _Median (80% range) · minutes projected from recent games · injuries applied (
   _shots: FGA 13 · 3PA 4 · FTA 6_  
 **Davion Mitchell** MIA · 34 min · PTS 13 (6–23) · REB 2 · AST 8 · 3PM 2 · PRA 23 (13–37)  
   _shots: FGA 10 · 3PA 5 · FTA 2_  
-**Klay Thompson** (left ankle · DTD) MIA · 24 min · PTS 12 (6–22) · REB 2 · AST 2 · 3PM 3 · PRA 16 (9–26)  
+**Klay Thompson** MIA · 24 min · PTS 12 (6–22) · REB 2 · AST 2 · 3PM 3 · PRA 16 (9–26)  
   _shots: FGA 11 · 3PA 8 · FTA 1_  
 **Pelle Larsson** MIA · 26 min · PTS 10 (4–18) · REB 3 · AST 3 · 3PM 1 · PRA 16 (8–26)  
   _shots: FGA 7 · 3PA 3 · FTA 3_  
@@ -297,7 +295,7 @@ _Median (80% range) · minutes projected from recent games · injuries applied (
   _shots: FGA 4 · 3PA 0 · FTA 2_  
 
 ## DEN @ GS · 8PM MT
-**DEN 53%** · DEN 114–113 GS · total 227 _(team model: tracking only)_  
+**DEN 54%** · DEN 114–113 GS · total 227 _(team model: tracking only)_  
 **Nikola Jokic** DEN · 36 min · PTS 22 (11–38) · REB 11 · AST 9 · 3PM 1 · PRA 42 (25–66)  
   _shots: FGA 16 · 3PA 4 · FTA 5_  
 **Jamal Murray** DEN · 35 min · PTS 22 (11–37) · REB 4 · AST 5 · 3PM 3 · PRA 31 (18–49)  
@@ -322,7 +320,7 @@ _Median (80% range) · minutes projected from recent games · injuries applied (
   _shots: FGA 5 · 3PA 3 · FTA 1_  
 
 ## UTAH @ LAL · 8PM MT
-**LAL 70%** · UTAH 109–117 LAL · total 226 _(team model: tracking only)_  
+**LAL 71%** · UTAH 109–117 LAL · total 226 _(team model: tracking only)_  
 **Keyonte George** UTAH · 40 min · PTS 24 (12–40) · REB 4 · AST 7 · 3PM 3 · PRA 35 (20–54)  
   _shots: FGA 17 · 3PA 8 · FTA 7_  
 **Darryn Peterson** UTAH · 37 min · PTS 18 (9–31) · REB 4 · AST 4 · 3PM 2 · PRA 27 (15–43)  
@@ -358,22 +356,20 @@ _Median (80% range) · minutes projected from recent games · injuries applied (
 
 ## MIN @ SAC · 8PM MT
 **MIN 70%** · MIN 115–107 SAC · total 223 _(team model: tracking only)_  
-**Ayo Dosunmu** MIN · 33 min · PTS 17 (8–30) · REB 4 · AST 4 · 3PM 2 · PRA 26 (14–41)  
-  _shots: FGA 14 · 3PA 6 · FTA 2_  
-**Jaden McDaniels** MIN · 33 min · PTS 16 (8–29) · REB 5 · AST 3 · 3PM 2 · PRA 25 (14–40)  
-  _shots: FGA 13 · 3PA 4 · FTA 2_  
-**Jonathan Kuminga** MIN · 33 min · PTS 16 (8–27) · REB 5 · AST 3 · 3PM 1 · PRA 24 (14–39)  
-  _shots: FGA 13 · 3PA 5 · FTA 4_  
-**Rudy Gobert** MIN · 29 min · PTS 9 (4–16) · REB 9 · AST 2 · 3PM 0 · PRA 20 (11–33)  
-  _shots: FGA 6 · 3PA 0 · FTA 4_  
-**Bones Hyland** MIN · 23 min · PTS 14 (6–24) · REB 2 · AST 4 · 3PM 3 · PRA 20 (11–32)  
-  _shots: FGA 11 · 3PA 7 · FTA 2_  
-**Terrence Shannon Jr.** (left knee bruise · DTD) MIN · 27 min · PTS 14 (7–25) · REB 3 · AST 3 · 3PM 2 · PRA 20 (11–32)  
-  _shots: FGA 10 · 3PA 4 · FTA 4_  
-**Trey Lyles** MIN · 25 min · PTS 9 (4–16) · REB 5 · AST 1 · 3PM 2 · PRA 16 (8–26)  
-  _shots: FGA 7 · 3PA 5 · FTA 2_  
-**Joan Beringer** (left knee soreness · DTD) MIN · 21 min · PTS 7 (3–14) · REB 6 · AST 1 · 3PM 0 · PRA 15 (8–25)  
-  _shots: FGA 5 · 3PA 0 · FTA 3_  
+**Ayo Dosunmu** MIN · 37 min · PTS 19 (9–33) · REB 4 · AST 4 · 3PM 2 · PRA 28 (16–45)  
+  _shots: FGA 15 · 3PA 6 · FTA 3_  
+**Jaden McDaniels** MIN · 37 min · PTS 18 (9–31) · REB 6 · AST 3 · 3PM 2 · PRA 28 (16–45)  
+  _shots: FGA 14 · 3PA 5 · FTA 3_  
+**Jonathan Kuminga** MIN · 37 min · PTS 17 (8–30) · REB 6 · AST 3 · 3PM 2 · PRA 27 (15–43)  
+  _shots: FGA 14 · 3PA 5 · FTA 5_  
+**Rudy Gobert** MIN · 33 min · PTS 10 (4–18) · REB 11 · AST 2 · 3PM 0 · PRA 23 (13–37)  
+  _shots: FGA 7 · 3PA 0 · FTA 4_  
+**Terrence Shannon Jr.** MIN · 30 min · PTS 15 (7–27) · REB 3 · AST 3 · 3PM 2 · PRA 22 (12–36)  
+  _shots: FGA 11 · 3PA 5 · FTA 4_  
+**Bones Hyland** MIN · 25 min · PTS 15 (7–26) · REB 3 · AST 4 · 3PM 3 · PRA 22 (12–35)  
+  _shots: FGA 12 · 3PA 8 · FTA 2_  
+**Trey Lyles** MIN · 28 min · PTS 9 (4–17) · REB 6 · AST 2 · 3PM 2 · PRA 18 (9–28)  
+  _shots: FGA 8 · 3PA 5 · FTA 2_  
 **Darius Acuff Jr.** SAC · 35 min · PTS 22 (11–37) · REB 3 · AST 6 · 3PM 2 · PRA 31 (18–49)  
   _shots: FGA 20 · 3PA 7 · FTA 4_  
 **Domantas Sabonis** SAC · 29 min · PTS 13 (6–23) · REB 10 · AST 4 · 3PM 0 · PRA 28 (16–45)  
@@ -386,7 +382,7 @@ _Median (80% range) · minutes projected from recent games · injuries applied (
   _shots: FGA 7 · 3PA 1 · FTA 2_  
 
 ## HOU @ LAC · 8:30PM MT
-**HOU 65%** · HOU 116–110 LAC · total 227 _(team model: tracking only)_  
+**HOU 66%** · HOU 116–110 LAC · total 227 _(team model: tracking only)_  
 **Alperen Sengun** HOU · 32 min · PTS 19 (9–32) · REB 8 · AST 6 · 3PM 0 · PRA 33 (19–52)  
   _shots: FGA 14 · 3PA 2 · FTA 5_  
 **Kevin Durant** HOU · 31 min · PTS 19 (9–33) · REB 4 · AST 4 · 3PM 2 · PRA 27 (15–43)  
