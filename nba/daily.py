@@ -37,7 +37,12 @@ OUT_ABSORB = 1.25
 # Live minutes check (13 slates, Nov 24 - Dec 7): rotation players (18+ projected min) played ~6% fewer minutes than
 # projected (starters 35.7 -> 33.1) while per-minute production matched, so medians ran high (PTS/PRA actuals over the
 # median only 43-45%). Fit on Nov 24-Dec 1, checked on Dec 2-7: x0.95 re-centers PRA 44% -> 51%, PTS 43% -> 47%.
-LIVE_MIN_CAL, LIVE_MIN_CAL_FROM = 0.95, 18
+LIVE_MIN_CAL, LIVE_MIN_CAL_FROM = 0.96, 18
+# Blowouts: starters on big favorites sit late. History 2024-27 (walk-forward) and the live slates both show favorites'
+# rotation players losing ~0.25% of minutes per point of projected margin (margin = team's summed projected points minus
+# the opponent's). Live check (fit Nov 24-Dec 3, test Dec 4-7): big-favorite players over the median 41% -> 44%, overall
+# 48.6% -> 49.1%, 90% range 88.4% -> 88.9%, vs the flat 0.95 cut.
+LIVE_MIN_FAV_PER_PT = 0.0025
 
 MAX_MIN = 42                    # same cap the minutes model uses
 MIN_PROJ_MIN = 8                # below this, a player's line is mostly noise (and rarely offered)
@@ -182,11 +187,21 @@ def project(m, games, pool):
 
 
 def live_minutes_cal(pr):
-    """Trim rotation players' minutes (and everything they produce) by LIVE_MIN_CAL."""
-    rot = pr.proj_min >= LIVE_MIN_CAL_FROM
+    """Trim rotation players' minutes (and everything they produce): LIVE_MIN_CAL, plus more on big favorites."""
+    rot = (pr.proj_min >= LIVE_MIN_CAL_FROM).to_numpy()
+    fav = projected_margin(pr).clip(lower=0).fillna(0).to_numpy()
+    fac = np.where(rot, LIVE_MIN_CAL - LIVE_MIN_FAV_PER_PT * fav, 1.0)
     cols = ["proj_min"] + [c for c in pr.columns if c.startswith("mu_")]
-    pr.loc[rot, cols] = pr.loc[rot, cols] * LIVE_MIN_CAL
+    pr[cols] = pr[cols].mul(fac, axis=0)
     return pr
+
+
+def projected_margin(pr):
+    """Each player's team's projected margin: summed player points for his team minus the opponent's."""
+    if "opp" not in pr or "mu_points" not in pr:
+        return pd.Series(0.0, index=pr.index)
+    tot = pr.groupby("team").mu_points.sum()
+    return pr.team.map(tot) - pr.opp.map(tot)
 
 
 def absorb_absences(m, f):

@@ -209,12 +209,15 @@ def test_external_save_keeps_rows_for_games_already_started(tmp_path):
 def test_live_minutes_cal_trims_rotation_only():
     import sys; sys.path.insert(0, "nba")
     import pandas as pd
-    from daily import live_minutes_cal, LIVE_MIN_CAL
-    pr = pd.DataFrame(dict(proj_min=[30.0, 10.0], mu_points=[20.0, 5.0], team_mu_points=[110.0, 110.0]))
+    from daily import live_minutes_cal, LIVE_MIN_CAL, LIVE_MIN_FAV_PER_PT
+    pr = pd.DataFrame(dict(team=["A", "A", "B"], opp=["B", "B", "A"], proj_min=[30.0, 10.0, 30.0],
+                           mu_points=[20.0, 5.0, 15.0], team_mu_points=[110.0, 110.0, 100.0]))
     out = live_minutes_cal(pr.copy())
-    assert out.mu_points.tolist() == [20.0 * LIVE_MIN_CAL, 5.0]
-    assert out.proj_min.tolist() == [30.0 * LIVE_MIN_CAL, 10.0]
-    assert out.team_mu_points.tolist() == [110.0, 110.0]
+    fac_fav = LIVE_MIN_CAL - LIVE_MIN_FAV_PER_PT * 10        # A projected +10 (25 vs 15)
+    assert abs(out.mu_points[0] - 20.0 * fac_fav) < 1e-9
+    assert out.mu_points[1] == 5.0                            # bench untouched
+    assert abs(out.proj_min[2] - 30.0 * LIVE_MIN_CAL) < 1e-9  # underdog: base cut only
+    assert out.team_mu_points.tolist() == [110.0, 110.0, 100.0]
 
 
 def test_market_blend():
