@@ -5,6 +5,7 @@ on:
     inputs:
       day_from: {default: "2026-12-07"}
       day_to: {default: "2026-12-08"}
+      script: {default: "probe_oddspapi.py"}
 permissions:
   contents: write
 jobs:
@@ -12,11 +13,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 tools/probe_oddspapi.py ${{ inputs.day_from }} ${{ inputs.day_to }}
+      - run: python3 tools/${{ inputs.script }} ${{ inputs.day_from }} ${{ inputs.day_to }}
         env:
           ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
       - name: Push samples to the probe branch
         run: |
           git config user.name github-actions; git config user.email actions@github.com
-          gzip -9 /tmp/probe/oddspapi_historical-odds.json; ls -la /tmp/probe; git checkout --orphan probe && git rm -rfq . && cp /tmp/probe/* . && git add -A
+          gzip -9 /tmp/probe/oddspapi_historical-odds.json 2>/dev/null; ls -la /tmp/probe; git checkout --orphan probe && git rm -rfq . && cp /tmp/probe/* . && git add -A
           git commit -qm "oddspapi probe" && git push -fq origin probe
