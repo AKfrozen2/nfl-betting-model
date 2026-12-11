@@ -103,6 +103,19 @@ def market_blend(p_over, p_under, over_profit, under_profit=None, w=MARKET_WEIGH
     return mix * decided, (1 - mix) * decided, mkt
 
 
+KELLY_FRACTION, KELLY_CAP = 0.25, 0.02   # quarter Kelly, never more than 2% of bankroll on one bet
+
+
+def kelly_stake(p_win, p_lose, profit, frac=KELLY_FRACTION, cap=KELLY_CAP):
+    """Suggested stake as a share of bankroll: fractional Kelly on the (market-adjusted) chances, capped.
+    Pushes return the stake, so only win vs. lose enter. 0 when there's no edge."""
+    if not profit or profit <= 0 or p_win + p_lose <= 0:
+        return 0.0
+    q = p_win / (p_win + p_lose)
+    f = (q * profit - (1 - q)) / profit
+    return max(0.0, min(cap, f * frac))
+
+
 def dist_quantile(dist, q):
     """q-quantile of a simulated distribution [[values], [counts]] (smallest value with cumulative share >= q)."""
     values, counts = dist

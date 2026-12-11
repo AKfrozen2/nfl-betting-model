@@ -276,3 +276,23 @@ def test_market_weights_learns_side():
     assert w["points"]["market_share"] > 0.7
     assert mw.share_for("points", w) == w["points"]["market_share"]
     assert mw.share_for("blocks", w) == w["_all"]["market_share"]
+
+
+def test_kelly_stake():
+    from pricing import kelly_stake, KELLY_CAP
+    assert kelly_stake(0.5, 0.5, 0.8) == 0.0                      # no edge
+    s = kelly_stake(0.60, 0.40, 0.8)                              # full Kelly (.6*.8-.4)/.8 = 0.10 -> quarter 0.025 -> cap
+    assert s == KELLY_CAP
+    s = kelly_stake(0.58, 0.42, 0.8)                              # full 0.055 -> quarter 0.01375
+    assert abs(s - 0.01375) < 1e-9
+    assert abs(kelly_stake(0.55, 0.40, 0.8) - kelly_stake(0.55 / 0.95, 0.40 / 0.95, 0.8)) < 1e-12   # pushes drop out
+
+
+def test_stake_only_nfl_believable_edge(monkeypatch):
+    import line_bot
+    monkeypatch.setattr(line_bot, "SPORT", "nfl")
+    assert line_bot.stake_for(0.10, 0.6, 0.4, 0.8) > 0
+    assert line_bot.stake_for(0.02, 0.6, 0.4, 0.8) == 0           # coin flip at the price
+    assert line_bot.stake_for(0.40, 0.8, 0.2, 0.8) == 0           # too big to trust
+    monkeypatch.setattr(line_bot, "SPORT", "nba")
+    assert line_bot.stake_for(0.10, 0.6, 0.4, 0.8) == 0           # NBA tracking only

@@ -11,7 +11,7 @@ from datetime import datetime, timezone
 
 import compact
 import external_proj
-from pricing import (MARKET_WEIGHT, market_blend, american_profit, append_csv_rows, big_ev_note, break_even, confidence_mark, ev_mark,
+from pricing import (MARKET_WEIGHT, BIG_EV, CLEAR_EV, kelly_stake, market_blend, american_profit, append_csv_rows, big_ev_note, break_even, confidence_mark, ev_mark,
                      expected_value, price_distribution)
 
 STAT_ALIASES = [  # longest phrases first
@@ -264,19 +264,35 @@ def find_player(text, players):
 
 # ---------- pricing text (shared by game lines and props)
 
-def best_of_two(side_a, side_b):
-    """Both sides priced: show the better one. Each side is (label, odds_text, p_win, p_lose, profit); ties go to side_a."""
+def stake_for(ev, p_win, p_lose, profit):
+    """Suggested stake (share of bankroll) for NFL props with a believable edge; 0 otherwise. NBA props are tracking only."""
+    if SPORT != "nfl" or not (CLEAR_EV < ev <= BIG_EV):
+        return 0.0
+    return kelly_stake(p_win, p_lose, profit)
+
+
+def stake_text(st):
+    return f" · **stake {st:.1%} of bankroll**" if st > 0 else ""
+
+
+def best_of_two(side_a, side_b, stake=False):
+    """Both sides priced: show the better one. Each side is (label, odds_text, p_win, p_lose, profit); ties go to side_a.
+    -> (text, suggested stake)."""
     ev_a, ev_b = (expected_value(p_win, p_lose, profit) for _, _, p_win, p_lose, profit in (side_a, side_b))
-    (label, odds_txt, p_win, _, profit), ev, other_ev = (side_a, ev_a, ev_b) if ev_a >= ev_b else (side_b, ev_b, ev_a)
-    return (f"  \n  ↳ {ev_mark(ev)} best side: **{label} at {odds_txt}** (needs {break_even(profit):.0%}, model {p_win:.0%}) "
-            f"→ EV {ev:+.0%} per $1 · other side EV {other_ev:+.0%}{big_ev_note(ev)}")
+    (label, odds_txt, p_win, p_lose, profit), ev, other_ev = (side_a, ev_a, ev_b) if ev_a >= ev_b else (side_b, ev_b, ev_a)
+    st = stake_for(ev, p_win, p_lose, profit) if stake else 0.0
+    text = (f"  \n  ↳ {ev_mark(ev)} best side: **{label} at {odds_txt}** (needs {break_even(profit):.0%}, model {p_win:.0%}) "
+            f"→ EV {ev:+.0%} per $1 · other side EV {other_ev:+.0%}{big_ev_note(ev)}{stake_text(st)}")
+    return (text, st) if stake else text
 
 
-def one_price_text(odds_txt, profit, p_win, p_lose, side_txt=""):
-    """One price given: EV for the side it applies to."""
+def one_price_text(odds_txt, profit, p_win, p_lose, side_txt="", stake=False):
+    """One price given: EV for the side it applies to. stake=True -> (text, suggested stake)."""
     ev = expected_value(p_win, p_lose, profit)
-    return (f"  \n  ↳ {ev_mark(ev)} at {odds_txt}{side_txt}: needs {break_even(profit):.0%}, model {p_win:.0%} "
-            f"→ EV {ev:+.0%} per $1{big_ev_note(ev)}")
+    st = stake_for(ev, p_win, p_lose, profit) if stake else 0.0
+    text = (f"  \n  ↳ {ev_mark(ev)} at {odds_txt}{side_txt}: needs {break_even(profit):.0%}, model {p_win:.0%} "
+            f"→ EV {ev:+.0%} per $1{big_ev_note(ev)}{stake_text(st)}")
+    return (text, st) if stake else text
 
 
 # ---------- game lines
@@ -346,16 +362,19 @@ def prop_headline(o, u, med, is_atd):
 
 
 def prop_price_text(p, o, u, is_atd):
-    """-> (text, odds as logged)."""
+    """-> (text, odds as logged, suggested stake). Stakes only for NFL props (market-adjusted chances)."""
     yes, no = ("yes", "no") if is_atd else ("over", "under")
+    stake = True
     if p.get("over_px"):
         (ot, op), (ut, up) = p["over_px"], p["under_px"]
-        return best_of_two((yes, ot, o, u, op), (no, ut, u, o, up)), f"o{ot}/u{ut}"
+        text, st = best_of_two((yes, ot, o, u, op), (no, ut, u, o, up), stake=True)
+        return text, f"o{ot}/u{ut}", (st if stake else 0.0)
     if p["profit"]:
         side = p["pick"] or "over"                      # odds apply to the side you'd play (default: over / yes)
         p_win, p_lose = (o, u) if side == "over" else (u, o)
-        return one_price_text(p["odds"], p["profit"], p_win, p_lose, f" on {yes if side == 'over' else no}"), p["odds"]
-    return "", p["odds"]
+        text, st = one_price_text(p["odds"], p["profit"], p_win, p_lose, f" on {yes if side == 'over' else no}", stake=True)
+        return text, p["odds"], (st if stake else 0.0)
+    return "", p["odds"], 0.0
 
 
 def outside_text(cons, pid, stat, is_atd):
@@ -372,10 +391,11 @@ def outside_text(cons, pid, stat, is_atd):
 
 
 def nba_market_share(stat):
+    """Learned market share for this stat. NBA and NFL each have their own file; NFL falls back to its all-stat share."""
     try:
         sys.path.insert(0, "nba")
-        from market_weights import share_for
-        return share_for(stat)
+        from market_weights import share_for, NFL_WEIGHTS_FILE
+        return share_for(stat, path=NFL_WEIGHTS_FILE) if SPORT == "nfl" else share_for(stat)
     except Exception:
         return MARKET_WEIGHT
 
@@ -398,8 +418,8 @@ def check_prop_line(line, p, D, comment_id, cons=None):
     label = "Anytime TD" if is_atd else f"{LABEL[p['stat']]} {p['line']:g}"
     adj = ""
     o_raw, u_raw = o, u
-    if SPORT == "nba" and (p.get("over_px") or p["profit"]):     # lean on the market (NBA_PROPS_NOTE)
-        w = nba_market_share(p["stat"])                # learned per stat (nba/market_weights.py)
+    if p.get("over_px") or p["profit"]:                          # lean on the market (learned per stat)
+        w = nba_market_share(p["stat"])                # nba/market_weights.py (NFL: data/nfl_market_weights.json)
         if p.get("over_px"):
             o, u, mkt = market_blend(o, u, p["over_px"][1], p["under_px"][1], w=w)
         elif (p["pick"] or "over") == "over":
@@ -408,14 +428,14 @@ def check_prop_line(line, p, D, comment_id, cons=None):
             u, o, mkt_u = market_blend(u, o, p["profit"], w=w); mkt = 1 - mkt_u
         adj = (f"  \n  ↳ model over {o_raw / max(o_raw + u_raw, 1e-9):.0%} · Underdog {mkt:.0%} → adjusted over "
                f"{o / max(o + u, 1e-9):.0%} ({w:.0%} market)")
-    price_txt, odds_logged = prop_price_text(p, o, u, is_atd)
+    price_txt, odds_logged, stake = prop_price_text(p, o, u, is_atd)
     others, cons_val = outside_text(cons or {}, pid, p["stat"], is_atd)
     reply = f"{confidence_mark(max(o, u))} **{pl['name']}** ({pl['team']}) {label} → {prop_headline(o, u, med, is_atd)}{mine}{adj}{price_txt}{others}"
     row = dict(logged_at=now_utc(), season=D["season"], week=D["week"], player_id=pid, player=pl["name"], team=pl["team"],
                stat=p["stat"], line=p["line"], pick=p["pick"] or "", p_over=round(o_raw, 4), p_under=round(u_raw, 4), median=med,
                comment_id=comment_id, odds=odds_logged or "", consensus=cons_val)
-    if SPORT == "nba":                                 # p_over/p_under stay the model's own, so both can be graded
-        row.update(p_over_adj=round(o, 4) if adj else "", p_under_adj=round(u, 4) if adj else "")
+    row.update(p_over_adj=round(o, 4) if adj else "", p_under_adj=round(u, 4) if adj else "",   # model's own stay in p_over/p_under
+               stake=round(stake, 4) if stake else "")
     return reply, row
 
 

@@ -25,6 +25,7 @@ sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.path.dirname(os.p
 from pricing import MARKET_WEIGHT, UD_OVERROUND, profit_from_text, two_sided_profits
 
 WEIGHTS_FILE = "data/nba/market_weights.json"
+NFL_WEIGHTS_FILE = "data/nfl_market_weights.json"      # NFL props, refit weekly from data/prop_lines_graded.csv
 GRID = [round(i / 10, 1) for i in range(11)]    # market share candidates
 HALF_LIFE_DAYS = 30
 PRIOR_LINES = 100
@@ -59,6 +60,8 @@ def prepare(d):
     d["p_mkt"] = [market_over(o, pk) for o, pk in zip(d.get("odds"), d.get("pick", pd.Series([""] * len(d), index=d.index)).fillna(""))]
     d = d.dropna(subset=["p_mkt"])
     d["y"] = (d.result == "over").astype(float)
+    if "date" not in d:                          # NFL graded rows: no slate date, use when the line was logged
+        d["date"] = d.logged_at.astype(str).str[:10]
     newest = pd.to_datetime(d.date).max()
     d["age_days"] = (newest - pd.to_datetime(d.date)).dt.days
     return d
@@ -100,15 +103,15 @@ def fit(d):
     return out
 
 
-def load():
+def load(path=None):
     try:
-        return json.load(open(WEIGHTS_FILE)).get("weights", {})
+        return json.load(open(path or WEIGHTS_FILE)).get("weights", {})
     except (OSError, ValueError):
         return {}
 
 
-def share_for(stat, weights=None):
-    w = load() if weights is None else weights
+def share_for(stat, weights=None, path=None):
+    w = load(path) if weights is None else weights
     return float(w.get(stat, w.get("_all", {})).get("market_share", MARKET_WEIGHT))
 
 
@@ -123,21 +126,22 @@ def report_md(weights):
             pd.DataFrame(rows).to_markdown(index=False) if rows else "_not enough graded lines yet_", ""]
 
 
-def save(weights, today=None):
-    os.makedirs(os.path.dirname(WEIGHTS_FILE), exist_ok=True)
+def save(weights, today=None, path=None):
+    path = path or WEIGHTS_FILE
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
     hist = []
     try:
-        hist = json.load(open(WEIGHTS_FILE)).get("history", [])
+        hist = json.load(open(path)).get("history", [])
     except (OSError, ValueError):
         pass
     day = str(today or date.today())
     hist = [h for h in hist if h.get("date") != day][-120:] + [dict(date=day, **{k: v["market_share"] for k, v in weights.items()})]
-    json.dump(dict(updated=day, weights=weights, history=hist), open(WEIGHTS_FILE, "w"), indent=1)
+    json.dump(dict(updated=day, weights=weights, history=hist), open(path, "w"), indent=1)
 
 
-def update(d, today=None):
+def update(d, today=None, path=None):
     w = fit(d)
-    save(w, today)
+    save(w, today, path)
     return w
 
 

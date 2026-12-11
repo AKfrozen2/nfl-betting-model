@@ -71,7 +71,9 @@ def prop_line(r):
     else:
         what = f"{SHORT.get(r['stat'], r['stat'])} {float(r['line']):g} · {'O' if side == 'a' else 'U'}"
     mark = ev_mark(ev) if ev is not None else confidence_mark(p)
-    return _worth_showing(p, ev), f"{mark} {r['player']} {what} {_tail(p, odds_shown, ev)}{_others(r, side == 'a', atd)}"
+    st = float(r["stake"]) if r.get("stake") not in (None, "") else 0.0
+    stake = f" · **stake {st:.1%}**" if st > 0 else ""
+    return _worth_showing(p, ev), f"{mark} {r['player']} {what} {_tail(p, odds_shown, ev)}{stake}{_others(r, side == 'a', atd)}"
 
 
 def _others(r, model_over, atd):

@@ -1,3 +1,4 @@
+import sys
 """Closing-line value (CLV) + results report.  python report.py  ->  reports/clv_report.md, data/graded.csv
 
 CLV = how good your Tuesday price was compared with the closing line.
@@ -205,6 +206,7 @@ def grade_prop_lines():
     md = ["## Your logged prop lines", f"_{len(d)} graded lines ({(d.result == 'push').sum()} pushes) · weeks {sorted(d.week.unique().tolist())}_", "",
           "**Model's side hit rate by confidence** (Underdog break-even is roughly 55–58% per pick, depending on entry type):", "",
           t.to_markdown()]
+    md += at_price_table(d)
     mine = g[g.pick.fillna("").isin(["over", "under"])]
     if len(mine):
         md += ["", f"**Your picks:** {(mine.pick == mine.result).mean():.0%} hit ({len(mine)} picks) · "
@@ -215,7 +217,51 @@ def grade_prop_lines():
            f"model {r.model_side} {r.model_conf:.0%} → actual {r.actual:g}" for r in last.itertuples()]
     open("reports/prop_lines_report.md", "w").write("\n".join(md) + "\n")
     d.to_csv("data/prop_lines_graded.csv", index=False)
+    try:                                            # learned model-vs-Underdog weight per stat (nba/market_weights.py)
+        sys.path.insert(0, "nba")
+        import market_weights
+        market_weights.update(d, path=market_weights.NFL_WEIGHTS_FILE)
+    except Exception as e:
+        print(f"::warning::NFL market weights not updated: {e}")
     print("\n".join(md))
+
+
+def at_price_table(d):
+    """Hit rates flatter short-priced favorites; this is the money test at your logged multipliers."""
+    try:
+        sys.path.insert(0, "nba")
+        import market_weights as mw
+        from pricing import two_sided_profits, profit_from_text
+    except Exception:
+        return []
+    q = d[d.result.isin(["over", "under"])].copy()
+    q["po"] = q.p_over / (q.p_over + q.p_under)
+    q["pm"] = [mw.market_over(o, pk if isinstance(pk, str) else "") for o, pk in zip(q.odds, q.pick)]
+    q = q.dropna(subset=["pm"])
+    if not len(q):
+        return []
+    def prof(o, side, pk):
+        t = two_sided_profits(o)
+        if t and None not in t: return t[0] if side == "over" else t[1]
+        return profit_from_text(o) if side == ("under" if pk == "under" else "over") else None
+    W = mw.load(mw.NFL_WEIGHTS_FILE)
+    rows = []
+    for label, p in [("Model alone", q.po.to_numpy()),
+                     ("Market-adjusted (learned)", np.array([1 / (1 + np.exp(-((1 - mw.share_for(s, W)) * mw._logit(a) + mw.share_for(s, W) * mw._logit(b))))
+                                                             for s, a, b in zip(q.stat, q.po, q.pm)]))]:
+        n = win = 0; units = 0.0
+        for pr, o, pk, res in zip(p, q.odds, q.pick.fillna(""), q.result):
+            best = None
+            for side, pw in (("over", pr), ("under", 1 - pr)):
+                pf = prof(o, side, pk)
+                if pf is not None and (best is None or pw * (1 + pf) - 1 > best[0]):
+                    best = (pw * (1 + pf) - 1, side, pf)
+            if best and best[0] > 0.05:
+                n += 1; w = best[1] == res; win += w; units += best[2] if w else -1
+        rows.append(dict(version=label, bets=n, hit=f"{win / n:.0%}" if n else "–", units=round(units, 1),
+                         per_bet=f"{units / n:+.1%}" if n else "–"))
+    return ["", "**Money test at your multipliers** (bets the version would flag, EV over +5%; this is what matters, not hit rate):", "",
+            pd.DataFrame(rows).to_markdown(index=False)]
 
 
 def grade_winners():
