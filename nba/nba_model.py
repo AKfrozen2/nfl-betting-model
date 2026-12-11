@@ -18,6 +18,11 @@ STATS = ["points", "rebounds", "assists", "threes", "steals", "blocks", "turnove
 # picks up the same minutes, pace, opponent, usage and rest adjustments. ratio = attempts per point (or per made three).
 ATTEMPTS = {"fga": ("field_goals_attempted", "points"), "fg3a": ("three_point_field_goals_attempted", "threes"),
             "fta": ("free_throws_attempted", "points")}
+# Per-minute rate priors (minutes of position average), per stat. Grid-tested Dec 2026 (prior 0-2000 min x memory
+# half-life 10-80 games; tuned 2023-24, checked 2025-27): points/rebounds/assists/threes are best at the light 30-minute
+# prior already in use -- these counting stats settle fast (unlike shooting %); steals/blocks/turnovers gain ~0.2%
+# from a heavier prior, on both periods.
+PRIOR_MIN_BY_STAT = {"steals": 200.0, "blocks": 100.0, "turnovers": 100.0}
 ATTEMPT_PRIOR = {"points": 40.0, "threes": 8.0}     # shrink a player's ratio toward his position's (light history = noisy)
 COMBOS = {"pra": ["points", "rebounds", "assists"], "pr": ["points", "rebounds"], "pa": ["points", "assists"],
           "ra": ["rebounds", "assists"], "stocks": ["steals", "blocks"]}
@@ -141,8 +146,8 @@ class NBA:
         pos = h.groupby("pos")[STATS + ["minutes"]].sum()
         prior = pos[STATS].div(pos.minutes, axis=0)
         glob = h[STATS].sum() / h.minutes.sum()
-        P = self.c["PRIOR_MIN"]
         for s in STATS:
+            P = PRIOR_MIN_BY_STAT.get(s, self.c["PRIOR_MIN"])
             pr = p.pos.map(prior[s]).fillna(glob[s])
             p[f"rate_{s}"] = (p[f"r_{s}"] + pr * P) / (p.r_minutes + P)
         ra = dsum(p, "pid", list(ATTEMPTS), self.c["HL_RATE"]).add_prefix("r_")
