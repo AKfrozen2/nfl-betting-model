@@ -1,4 +1,4 @@
-name: OddsPapi backfill (NBA props)
+name: OddsPapi backfill (props)
 # Manual: sportsbook prop prices (FanDuel, DraftKings, Pinnacle) for games we logged Underdog lines on.
 # Free tier 250 requests/month: ~2 + 1 per 4 days + 1 per game; games already saved cost nothing.
 on:
@@ -7,6 +7,7 @@ on:
       day_from: {default: "2026-11-24"}
       day_to: {default: "2026-12-10"}
       max_games: {default: "3"}
+      sport: {default: "nba"}
 concurrency:
   group: nfl-tracker
   cancel-in-progress: false
@@ -17,14 +18,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 tools/oddspapi_backfill.py ${{ inputs.day_from }} ${{ inputs.day_to }} ${{ inputs.max_games }}
+      - run: python3 tools/oddspapi_backfill.py ${{ inputs.day_from }} ${{ inputs.day_to }} ${{ inputs.max_games }} ${{ inputs.sport }}
         env:
           ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
       - name: Save
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/nba_book_hist
+          git add data/nba_book_hist data/nfl_book_hist 2>/dev/null || true
           git diff --cached --quiet && exit 0
           git commit -m "oddspapi backfill ${{ inputs.day_from }}..${{ inputs.day_to }}"
           for i in 1 2 3; do git pull --rebase -X theirs && git push && exit 0; sleep 5; done; exit 1

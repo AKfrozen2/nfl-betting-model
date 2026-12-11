@@ -4,9 +4,9 @@ for the games we logged Underdog lines on, so we can test whether Underdog's lin
 Free tier: 250 requests/month. Cost per run: 2 (market + player catalogs) + 1 per day range of fixtures + 1 per game.
 Games already saved are skipped (no request). MAX_GAMES caps a run.
 
-    ODDSPAPI_KEY=... python tools/oddspapi_backfill.py 2026-11-24 2026-12-10 [max_games]
+    ODDSPAPI_KEY=... python tools/oddspapi_backfill.py 2026-11-24 2026-12-10 [max_games] [nba|nfl]
 
-Writes data/nba_book_hist/{date}_{away}_{home}.csv: book, player, stat, line, side, open/close price and time
+Writes data/{nba|nfl}_book_hist/{date}_{away}_{home}.csv: book, player, stat, line, side, open/close price and time
 (close = last price before tip-off).
 """
 import csv, glob, gzip, json, os, sys, time, urllib.parse, urllib.request
@@ -15,8 +15,11 @@ from zoneinfo import ZoneInfo
 
 BASE = "https://api.oddspapi.io/v4"
 BOOKS = "fanduel,draftkings,pinnacle"
+SPORT = "nba"
 OUT = "data/nba_book_hist"
+SPORT_ID = {"nba": 11}                 # NFL's id is looked up from /sports (1 request) on first use
 MT = ZoneInfo("America/Denver")
+ALIAS_NFL = {"JAC": "JAX", "LA": "LAR", "WSH": "WAS", "LV": "LV"}
 ALIAS = {"GSW": "GS", "NOP": "NO", "NYK": "NY", "SAS": "SA", "UTA": "UTAH", "WAS": "WSH", "PHO": "PHX", "BRK": "BKN"}
 FIELDS = ["date", "fixture", "home", "away", "book", "market_id", "market", "stat_type", "player_id", "player", "line",
           "side", "open_price", "open_time", "close_price", "close_time", "n_moves"]
@@ -43,12 +46,24 @@ def get(path, **params):
 
 
 def team(abbr):
-    return ALIAS.get(abbr, abbr)
+    return (ALIAS_NFL if SPORT == "nfl" else ALIAS).get(abbr, abbr)
 
 
 def logged_games():
-    """{date: set of teams} from our Underdog line logs."""
+    """{date: set of teams} from our Underdog line logs. NFL logs are by week: each team counts for the 7 days
+    starting the day before its first logged line that week."""
     out = {}
+    if SPORT == "nfl":
+        for f in glob.glob("data/prop_lines/*.csv") + glob.glob("data/game_lines/*.csv"):
+            with open(f) as fh:
+                rows = list(csv.DictReader(fh))
+            dates = sorted(r["logged_at"][:10] for r in rows if r.get("logged_at"))
+            if not dates: continue
+            start = datetime.fromisoformat(dates[0]) - timedelta(days=1)
+            teams = {r.get("team") for r in rows} | {r.get("home") for r in rows} | {r.get("away") for r in rows}
+            for i in range(8):
+                out.setdefault((start + timedelta(days=i)).date().isoformat(), set()).update(t for t in teams if t)
+        return out
     for f in glob.glob("data/nba_lines/*.csv"):
         d = os.path.basename(f)[:10]
         with open(f) as fh:
@@ -64,12 +79,27 @@ def name_of(raw):
     return raw
 
 
+def keep_market(name):
+    """Main full-game player over/unders (and anytime TD scorer for NFL)."""
+    if SPORT == "nfl" and "anytime" in name.lower() and "touchdown" in name.lower():
+        return True
+    return name.startswith("Over Under Player") and "(incl. overtime)" in name
+
+
 def main(day_from, day_to, max_games=999):
     os.makedirs(OUT, exist_ok=True)
     want = logged_games()
-    markets = {m["marketId"]: m for m in (get("markets", sportId=11) or []) if m.get("playerProp")}
+    if SPORT not in SPORT_ID:
+        sports = get("sports") or []
+        hit = [x for x in sports if "american football" in str(x.get("sportName", "")).lower()]
+        print("sports:", [(x.get("sportId"), x.get("sportName")) for x in sports][:40])
+        if not hit:
+            print("::error::no American football sport id found"); return
+        SPORT_ID[SPORT] = hit[0]["sportId"]
+    sid = SPORT_ID[SPORT]
+    markets = {m["marketId"]: m for m in (get("markets", sportId=sid) or []) if m.get("playerProp")}
     outcome_name = {o["outcomeId"]: o.get("outcomeName", "") for m in markets.values() for o in m.get("outcomes", [])}
-    pj = get("players", sportId=11) or {}
+    pj = get("players", sportId=sid) or {}
     players = {str(p["playerId"]): name_of(p["playerName"]) for t in (pj.get("participants") or {}).values() for p in t.get("players", [])}
     print(f"catalog: {len(markets)} prop markets, {len(players)} players")
     json.dump({str(k): {x: v.get(x) for x in ("marketName", "handicap", "statType", "period", "marketType")} for k, v in markets.items()},
@@ -78,8 +108,9 @@ def main(day_from, day_to, max_games=999):
     fixtures, d0, d1 = [], datetime.fromisoformat(day_from), datetime.fromisoformat(day_to)
     while d0 <= d1:                                  # fixtures in 4-day chunks
         e = min(d0 + timedelta(days=3), d1 + timedelta(days=1))
-        fx = get("fixtures", sportId=11, **{"from": d0.date().isoformat(), "to": e.date().isoformat()}) or []
-        fixtures += [f for f in fx if f.get("tournamentSlug") == "nba" and f.get("statusName") == "Finished"]
+        fx = get("fixtures", sportId=sid, **{"from": d0.date().isoformat(), "to": e.date().isoformat()}) or []
+        fixtures += [f for f in fx if f.get("tournamentSlug") == SPORT and f.get("statusName") == "Finished"]
+        time.sleep(1.5)
         d0 = e + timedelta(days=1) if e > d0 else d0 + timedelta(days=1)
     games = 0
     for f in sorted({f["fixtureId"]: f for f in fixtures}.values(), key=lambda x: x["startTime"]):
@@ -100,7 +131,7 @@ def main(day_from, day_to, max_games=999):
             for mid, m in (bd.get("markets") or {}).items():
                 meta = markets.get(int(mid))
                 name = (meta or {}).get("marketName") or ""
-                if not (name.startswith("Over Under Player") and "(incl. overtime)" in name):
+                if not keep_market(name):
                     continue                            # main full-game O/U props only (skip milestones, quarters)
                 for oid, o in (m.get("outcomes") or {}).items():
                     for pid, moves in (o.get("players") or {}).items():
@@ -121,4 +152,6 @@ def main(day_from, day_to, max_games=999):
 
 
 if __name__ == "__main__":
+    if len(sys.argv) > 4 and sys.argv[4] == "nfl":
+        SPORT, OUT = "nfl", "data/nfl_book_hist"
     main(sys.argv[1], sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 999)
