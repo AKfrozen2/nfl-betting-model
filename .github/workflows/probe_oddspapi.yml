@@ -1,0 +1,22 @@
+name: Probe OddsPapi
+# Manual one-off: a few OddsPapi calls (~4 of 250 free/month); raw responses go to the throwaway 'probe' branch.
+on:
+  workflow_dispatch:
+    inputs:
+      day_from: {default: "2026-12-07"}
+      day_to: {default: "2026-12-08"}
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/probe_oddspapi.py ${{ inputs.day_from }} ${{ inputs.day_to }}
+        env:
+          ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
+      - name: Push samples to the probe branch
+        run: |
+          git config user.name github-actions; git config user.email actions@github.com
+          git checkout --orphan probe && git rm -rfq . && cp /tmp/probe/* . && git add -A
+          git commit -qm "oddspapi probe" && git push -fq origin probe
