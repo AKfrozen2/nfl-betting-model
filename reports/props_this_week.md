@@ -1,5 +1,5 @@
 # NFL Week 14 player projections
-_Updated Thu 5:11PM MT · median (80% range) · TD = chance of any rush/rec TD · (Q) = questionable_
+_Updated Thu 6:11PM MT · median (80% range) · TD = chance of any rush/rec TD · (Q) = questionable_
 
 ## 📰 News applied (ESPN)
 **Out** _(removed from projections; teammates' shares adjusted)_
@@ -105,7 +105,7 @@ TE **T.J. Hockenson** · 3 rec, 34 (5–81) yds · TD 23%
 WR **Jordan Addison** · 3 rec, 30 (1–81) yds · TD 18%  
 
 ## ATL @ CLE · Sun 11AM
-_🌬️ 14 mph wind (gusts 34) → passing -4%, total -1.5_  
+_🌬️ 14 mph wind (gusts 30) → passing -4%, total -1.5_  
 QB **Shedeur Sanders** · 197 (119–299) pass yds · 1 TD, 1 INT · 29 rush yds · TD 19%  
 RB **Quinshon Judkins** (Q) · 45 (14–97) rush yds · 1 rec, 8 (0–36) yds · TD 31%  
 TE **Harold Fannin Jr.** (Q) · 4 rec, 37 (8–87) yds · TD 22%  
@@ -269,7 +269,7 @@ WR **Konata Mumpfield** · 2 rec, 28 (0–78) yds · TD 15%
 TE **Colby Parkinson** · 3 rec, 24 (2–65) yds · TD 20%  
 
 ## NYG @ SEA · Sun 2:25PM
-_🌬️ 10 mph wind (gusts 26) → passing -1%, total -1.5_  
+_🌬️ 10 mph wind (gusts 28) → passing -1%, total -1.5_  
 QB **Sam Darnold** · 204 (124–309) pass yds · 1 TD, 1 INT · TD 5%  
 WR **Jaxon Smith-Njigba** · 6 rec, 85 (29–164) yds · TD 41%  
 RB **Zach Charbonnet** · 55 (17–116) rush yds · 1 rec, 6 (0–32) yds · TD 41%  

@@ -1,5 +1,5 @@
 # Line moves: Week 14
-_Updated Thu 5:10PM MT · picks lines from Tue 9AM → latest snapshot (closing line once a game kicks off)_
+_Updated Thu 6:10PM MT · picks lines from Tue 9AM → latest snapshot (closing line once a game kicks off)_
 
 ## Your bets vs. the market
 **CHI @ MIA: Under 43 (-108)** → now 40.5 (-110)  
@@ -12,7 +12,7 @@ _Updated Thu 5:10PM MT · picks lines from Tue 9AM → latest snapshot (closing 
 ✅ beating the market by 0.5 pts
 
 ## Your logged spreads vs. the market
-✅ MIN -4.5 → now MIN -5  
+➖ MIN -4.5 → now MIN -4.5  
 
 ## Every game (biggest moves first)
 _Home spread · total. ⚡ = moved 1.5+ points, often injury or QB news_
@@ -22,8 +22,8 @@ _Home spread · total. ⚡ = moved 1.5+ points, often injury or QB news_
 ⚡ **IND @ PHI** Sun 11AM · PHI -3 · O/U 41 → 42.5  
 ⚡ **TEN @ DET** Sun 11AM · DET -9 → -9.5 · O/U 55 → 53.5  
 ⚡ **ATL @ CLE** Sun 11AM · CLE -4.5 → -3 · O/U 36.5 → 36  
+**MIN @ NE** Thu 6:15PM · NE +5.5 → +4.5 · O/U 39.5  
 **BUF @ GB** Sun 6:20PM · GB +2.5 · O/U 49.5 → 50.5  
-**MIN @ NE** Thu 6:15PM · NE +5.5 → +5 · O/U 39.5  
 **KC @ CIN** Sun 11AM · CIN +3 → +2.5 · O/U 48 → 47.5  
 **DEN @ NYJ** Sun 11AM · NYJ +3 → +2.5 · O/U 42.5  
 **HOU @ WAS** Sun 11AM · WAS +2.5 → +3 · O/U 45  
