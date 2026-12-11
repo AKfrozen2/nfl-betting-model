@@ -6,12 +6,12 @@ Reply to the Saturday props issue with one line per prop, e.g.
     Gibbs rush+rec 99.5 higher
 The bot answers with the model's Over/Under % and logs the line to data/prop_lines/ for Tuesday grading.
 """
-import difflib, gzip, json, math, os, re
+import difflib, gzip, json, math, os, re, sys
 from datetime import datetime, timezone
 
 import compact
 import external_proj
-from pricing import (market_blend, american_profit, append_csv_rows, big_ev_note, break_even, confidence_mark, ev_mark,
+from pricing import (MARKET_WEIGHT, market_blend, american_profit, append_csv_rows, big_ev_note, break_even, confidence_mark, ev_mark,
                      expected_value, price_distribution)
 
 STAT_ALIASES = [  # longest phrases first
@@ -117,8 +117,9 @@ SKIP_MARKER = "<!-- no-bot -->"
 DISCORD_MD = "/tmp/discord.md"
 BOT_ARROW = "→"            # lines containing it are the bot's own replies pasted back
 NBA_GAME_NOTE = "  \n  _NBA game lines are tracking only for now: logged and graded, not a betting signal._"
-NBA_PROPS_NOTE = ("_📋 NBA props are tracking only: over 1,500 graded lines the model alone didn't beat Underdog's prices, so % and EV "
-                  "are **market-adjusted** (half model, half Underdog's no-vig price). Logged and graded both ways until an edge shows._")
+NBA_PROPS_NOTE = ("_📋 NBA props are tracking only: the model alone hasn't beaten Underdog's prices, so % and EV are **market-adjusted**: "
+                  "a mix of the model and Underdog's no-vig price, weighted per stat by which has forecast better lately. "
+                  "Logged and graded both ways until an edge shows._")
 
 
 def _profit(m):
@@ -370,6 +371,15 @@ def outside_text(cons, pid, stat, is_atd):
     return f"\n  ↳ others: avg **{avg:.1f}** ({parts})", round(avg, 1)
 
 
+def nba_market_share(stat):
+    try:
+        sys.path.insert(0, "nba")
+        from market_weights import share_for
+        return share_for(stat)
+    except Exception:
+        return MARKET_WEIGHT
+
+
 def check_prop_line(line, p, D, comment_id, cons=None):
     """-> (reply line, log row or None)."""
     players = D["players"]
@@ -389,13 +399,15 @@ def check_prop_line(line, p, D, comment_id, cons=None):
     adj = ""
     o_raw, u_raw = o, u
     if SPORT == "nba" and (p.get("over_px") or p["profit"]):     # lean on the market (NBA_PROPS_NOTE)
+        w = nba_market_share(p["stat"])                # learned per stat (nba/market_weights.py)
         if p.get("over_px"):
-            o, u, mkt = market_blend(o, u, p["over_px"][1], p["under_px"][1])
+            o, u, mkt = market_blend(o, u, p["over_px"][1], p["under_px"][1], w=w)
         elif (p["pick"] or "over") == "over":
-            o, u, mkt = market_blend(o, u, p["profit"])
+            o, u, mkt = market_blend(o, u, p["profit"], w=w)
         else:                                          # one price, for the under
-            u, o, mkt_u = market_blend(u, o, p["profit"]); mkt = 1 - mkt_u
-        adj = f"  \n  ↳ model over {o_raw / max(o_raw + u_raw, 1e-9):.0%} · Underdog {mkt:.0%} → adjusted over {o / max(o + u, 1e-9):.0%}"
+            u, o, mkt_u = market_blend(u, o, p["profit"], w=w); mkt = 1 - mkt_u
+        adj = (f"  \n  ↳ model over {o_raw / max(o_raw + u_raw, 1e-9):.0%} · Underdog {mkt:.0%} → adjusted over "
+               f"{o / max(o + u, 1e-9):.0%} ({w:.0%} market)")
     price_txt, odds_logged = prop_price_text(p, o, u, is_atd)
     others, cons_val = outside_text(cons or {}, pid, p["stat"], is_atd)
     reply = f"{confidence_mark(max(o, u))} **{pl['name']}** ({pl['team']}) {label} → {prop_headline(o, u, med, is_atd)}{mine}{adj}{price_txt}{others}"

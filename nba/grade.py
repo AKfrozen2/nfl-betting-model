@@ -289,11 +289,16 @@ def grade_logged_lines(line_files, box):
           f"_{len(d)} graded · {void} void (didn't play){wait} · pushes excluded · units = 1 unit on the model's side at your multipliers_",
           "", bucket_table(g).to_markdown(), ""]
     ga = decided(market_adjusted(d))
-    md += ["#### Model alone vs. market-adjusted (what the line bot shows now)",
-           "_Market-adjusted = half model, half Underdog's no-vig price. NBA props stay tracking only until one of these "
+    md += ["#### Model alone vs. market-adjusted (50/50 mix)",
+           "_Market-adjusted = half model, half Underdog's no-vig price, as a fixed yardstick (the line bot now uses the learned mix below). NBA props stay tracking only until one of these "
            "makes money over a few weeks._", "",
            "**Model alone**", "", ev_table(g).to_markdown(index=False), "",
            "**Market-adjusted**", "", ev_table(ga).to_markdown(index=False), ""]
+    try:
+        import market_weights
+        md += market_weights.report_md(market_weights.update(d))
+    except Exception as e:
+        print(f"::warning::market weights not updated: {e}")
     md += your_picks_line(g)
     last = d.date.max()
     head, lines = slate_summary(d, g, last)

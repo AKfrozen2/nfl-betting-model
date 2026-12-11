@@ -253,3 +253,23 @@ def test_nba_props_pull(tmp_path, monkeypatch):
     monkeypatch.setattr(pp, "OUT_DIR", str(tmp_path / "x"))
     pp.main("late")
     assert not (tmp_path / "x").exists()
+
+
+def test_market_weights_learns_side():
+    import sys; sys.path.insert(0, "nba")
+    import numpy as np, pandas as pd
+    import market_weights as mw
+    rng = np.random.default_rng(0)
+    n = 600
+    truth = rng.uniform(0.3, 0.7, n)
+    y = rng.random(n) < truth
+    mk = truth                                       # market knows the truth, model is noise
+    model = np.clip(truth + rng.normal(0, 0.2, n), 0.05, 0.95)
+    io, iu = mk, 1 - mk
+    odds = [f"o{1/a:.3f}x/u{1/b:.3f}x" for a, b in zip(io, iu)]
+    d = pd.DataFrame(dict(date="2026-12-01", stat="points", p_over=model, p_under=1 - model, odds=odds, pick="",
+                          result=np.where(y, "over", "under")))
+    w = mw.fit(d)
+    assert w["points"]["market_share"] > 0.7
+    assert mw.share_for("points", w) == w["points"]["market_share"]
+    assert mw.share_for("blocks", w) == w["_all"]["market_share"]
