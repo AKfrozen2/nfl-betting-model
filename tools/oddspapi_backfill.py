@@ -99,8 +99,9 @@ def main(day_from, day_to, max_games=999):
         for book, bd in ((h or {}).get("bookmakers") or {}).items():
             for mid, m in (bd.get("markets") or {}).items():
                 meta = markets.get(int(mid))
-                if not meta:
-                    continue
+                name = (meta or {}).get("marketName") or ""
+                if not (name.startswith("Over Under Player") and "(incl. overtime)" in name):
+                    continue                            # main full-game O/U props only (skip milestones, quarters)
                 for oid, o in (m.get("outcomes") or {}).items():
                     for pid, moves in (o.get("players") or {}).items():
                         pre = [x for x in moves if x.get("price") and x.get("active", True)
