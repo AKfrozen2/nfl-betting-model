@@ -2,13 +2,13 @@
 _Median (80% range) · minutes projected from recent games · injuries applied (ESPN) · (ankle sprain · DTD) = day-to-day, with the injury · 😴 B2B = 2nd night of a back-to-back (starters trimmed, bench bumped)_
 
 ## Top plays at a glance
-**Points:** Jalen Brunson 24 · Giannis Antetokounmpo 24 · Deni Avdija 24 · Devin Booker 22 · Keyonte George 22
-**Rebounds:** Donovan Clingan 12 · Karl-Anthony Towns 11 · Nikola Jokic 11 · Anthony Davis 10 · Giannis Antetokounmpo 10
-**Assists:** Nikola Jokic 8 · Trae Young 8 · Cam Spencer 7 · Davion Mitchell 7 · Ja Morant 7
-**PRA:** Nikola Jokic 42 · Giannis Antetokounmpo 39 · Jalen Johnson 38 · Deni Avdija 37 · Karl-Anthony Towns 35
+**Points:** Giannis Antetokounmpo 27 · Jalen Brunson 24 · Deni Avdija 24 · Devin Booker 22 · Keyonte George 22
+**Rebounds:** Donovan Clingan 12 · Karl-Anthony Towns 11 · Giannis Antetokounmpo 11 · Nikola Jokic 11 · Anthony Davis 10
+**Assists:** Nikola Jokic 8 · Trae Young 8 · Davion Mitchell 8 · Cam Spencer 7 · Ja Morant 7
+**PRA:** Giannis Antetokounmpo 44 · Nikola Jokic 42 · Jalen Johnson 38 · Deni Avdija 37 · Karl-Anthony Towns 35
 
 ## MIL @ MEM · 3PM MT
-**MEM 64%** · MIL 110–116 MEM · total 226 _(team model: tracking only)_  
+**MEM 63%** · MIL 110–116 MEM · total 226 _(team model: tracking only)_  
 **Tyler Herro** MIL · 37 min · PTS 22 (11–37) · REB 4 · AST 5 · 3PM 3 · PRA 31 (18–49)  
   _shots: FGA 17 · 3PA 7 · FTA 4_  
 **Jaime Jaquez Jr.** MIL · 31 min · PTS 14 (7–25) · REB 5 · AST 4 · 3PM 1 · PRA 23 (13–37)  
@@ -106,68 +106,70 @@ _Median (80% range) · minutes projected from recent games · injuries applied (
 
 ## GS @ CLE · 6PM MT
 **CLE 51%** · GS 114–114 CLE · total 228 _(team model: tracking only)_  
-**Stephen Curry** GS · 26 min · PTS 21 (10–36) · REB 3 · AST 4 · 3PM 4 · PRA 27 (16–44)  
-  _shots: FGA 14 · 3PA 9 · FTA 5_  
-**Yaxel Lendeborg** GS · 31 min · PTS 16 (8–29) · REB 6 · AST 3 · 3PM 1 · PRA 27 (15–42)  
-  _shots: FGA 13 · 3PA 4 · FTA 4_  
-**Brandin Podziemski** GS · 32 min · PTS 15 (7–26) · REB 4 · AST 4 · 3PM 2 · PRA 23 (13–37)  
-  _shots: FGA 11 · 3PA 6 · FTA 3_  
-**De'Anthony Melton** (back spasms · DTD) GS · 23 min · PTS 10 (4–17) · REB 3 · AST 3 · 3PM 2 · PRA 16 (8–26)  
+**Stephen Curry** GS · 27 min · PTS 22 (11–37) · REB 3 · AST 4 · 3PM 4 · PRA 29 (17–46)  
+  _shots: FGA 15 · 3PA 9 · FTA 5_  
+**Yaxel Lendeborg** GS · 32 min · PTS 17 (8–30) · REB 7 · AST 4 · 3PM 1 · PRA 28 (16–45)  
+  _shots: FGA 14 · 3PA 5 · FTA 5_  
+**Brandin Podziemski** GS · 34 min · PTS 16 (8–28) · REB 5 · AST 4 · 3PM 2 · PRA 25 (14–40)  
+  _shots: FGA 12 · 3PA 7 · FTA 4_  
+**Charles Bassey** (quadriceps · DTD) GS · 20 min · PTS 10 (4–17) · REB 7 · AST 1 · 3PM 0 · PRA 18 (10–29)  
+  _shots: FGA 7 · 3PA 0 · FTA 2_  
+**De'Anthony Melton** (back spasms · DTD) GS · 24 min · PTS 10 (4–18) · REB 3 · AST 3 · 3PM 2 · PRA 17 (9–27)  
   _shots: FGA 9 · 3PA 5 · FTA 2_  
-**Draymond Green** (neck · DTD) GS · 25 min · PTS 5 (2–10) · REB 4 · AST 5 · 3PM 1 · PRA 15 (8–24)  
-  _shots: FGA 5 · 3PA 3 · FTA 1_  
-**Gui Santos** GS · 18 min · PTS 8 (3–14) · REB 3 · AST 2 · 3PM 1 · PRA 13 (7–21)  
-  _shots: FGA 6 · 3PA 3 · FTA 2_  
-**Donovan Mitchell** CLE · 32 min · PTS 22 (11–37) · REB 4 · AST 4 · 3PM 2 · PRA 30 (17–47)  
+**Gui Santos** GS · 21 min · PTS 9 (4–16) · REB 4 · AST 2 · 3PM 1 · PRA 15 (8–25)  
+  _shots: FGA 7 · 3PA 3 · FTA 2_  
+**Georges Niang** GS · 19 min · PTS 7 (3–14) · REB 2 · AST 1 · 3PM 1 · PRA 11 (6–19)  
+  _shots: FGA 7 · 3PA 4 · FTA 1_  
+**Donovan Mitchell** CLE · 33 min · PTS 22 (11–38) · REB 4 · AST 4 · 3PM 2 · PRA 30 (17–48)  
   _shots: FGA 17 · 3PA 7 · FTA 5_  
-**James Harden** CLE · 32 min · PTS 16 (8–28) · REB 4 · AST 6 · 3PM 2 · PRA 26 (15–41)  
+**James Harden** CLE · 32 min · PTS 16 (8–29) · REB 4 · AST 6 · 3PM 2 · PRA 26 (15–42)  
   _shots: FGA 12 · 3PA 6 · FTA 5_  
-**Evan Mobley** CLE · 30 min · PTS 14 (6–24) · REB 6 · AST 3 · 3PM 1 · PRA 24 (13–38)  
+**Evan Mobley** CLE · 30 min · PTS 14 (7–24) · REB 7 · AST 3 · 3PM 1 · PRA 24 (13–38)  
   _shots: FGA 10 · 3PA 3 · FTA 3_  
-**Jarrett Allen** CLE · 28 min · PTS 12 (6–21) · REB 7 · AST 1 · 3PM 0 · PRA 21 (12–34)  
+**Jarrett Allen** CLE · 28 min · PTS 12 (6–22) · REB 7 · AST 1 · 3PM 0 · PRA 21 (12–34)  
   _shots: FGA 8 · 3PA 0 · FTA 4_  
-**Peyton Watson** CLE · 26 min · PTS 11 (5–19) · REB 4 · AST 2 · 3PM 1 · PRA 16 (9–27)  
+**Peyton Watson** CLE · 26 min · PTS 11 (5–19) · REB 4 · AST 2 · 3PM 1 · PRA 17 (9–27)  
   _shots: FGA 9 · 3PA 4 · FTA 2_  
 **Meleek Thomas** (illness · DTD) CLE · 21 min · PTS 10 (4–18) · REB 2 · AST 2 · 3PM 2 · PRA 14 (7–23)  
   _shots: FGA 8 · 3PA 5 · FTA 1_  
 **Jaylon Tyson** CLE · 23 min · PTS 8 (3–14) · REB 3 · AST 2 · 3PM 1 · PRA 13 (7–22)  
   _shots: FGA 7 · 3PA 4 · FTA 1_  
-**Tyrese Proctor** CLE · 20 min · PTS 8 (3–14) · REB 2 · AST 2 · 3PM 1 · PRA 12 (6–20)  
+**Tyrese Proctor** CLE · 20 min · PTS 8 (3–14) · REB 2 · AST 2 · 3PM 1 · PRA 12 (6–21)  
   _shots: FGA 7 · 3PA 3 · FTA 1_  
 **Sam Merrill** CLE · 22 min · PTS 8 (3–14) · REB 2 · AST 2 · 3PM 2 · PRA 11 (6–19)  
   _shots: FGA 6 · 3PA 5 · FTA 1_  
 
 ## NY @ MIA · 6:30PM MT
 **MIA 59%** · NY 113–117 MIA · total 230 _(team model: tracking only)_  
-**Karl-Anthony Towns** NY · 34 min · PTS 19 (9–33) · REB 11 · AST 4 · 3PM 2 · PRA 35 (20–55)  
+**Karl-Anthony Towns** NY · 34 min · PTS 19 (10–33) · REB 11 · AST 4 · 3PM 2 · PRA 35 (21–56)  
   _shots: FGA 13 · 3PA 4 · FTA 5_  
-**Jalen Brunson** NY · 36 min · PTS 24 (12–41) · REB 3 · AST 6 · 3PM 2 · PRA 33 (19–52)  
+**Jalen Brunson** NY · 37 min · PTS 24 (12–41) · REB 3 · AST 6 · 3PM 2 · PRA 33 (19–52)  
   _shots: FGA 20 · 3PA 7 · FTA 5_  
-**OG Anunoby** (hamstring · DTD) NY · 35 min · PTS 16 (8–28) · REB 5 · AST 2 · 3PM 2 · PRA 23 (13–37)  
-  _shots: FGA 11 · 3PA 6 · FTA 4_  
-**Josh Hart** NY · 32 min · PTS 9 (4–17) · REB 6 · AST 4 · 3PM 1 · PRA 20 (11–33)  
-  _shots: FGA 8 · 3PA 4 · FTA 1_  
+**OG Anunoby** (hamstring · DTD) NY · 36 min · PTS 16 (8–28) · REB 5 · AST 2 · 3PM 2 · PRA 24 (13–38)  
+  _shots: FGA 11 · 3PA 6 · FTA 5_  
+**Josh Hart** NY · 33 min · PTS 9 (4–17) · REB 7 · AST 4 · 3PM 1 · PRA 21 (11–33)  
+  _shots: FGA 8 · 3PA 4 · FTA 2_  
 **Mikal Bridges** NY · 32 min · PTS 11 (5–20) · REB 3 · AST 3 · 3PM 1 · PRA 18 (10–29)  
   _shots: FGA 10 · 3PA 4 · FTA 1_  
 **Landry Shamet** NY · 31 min · PTS 11 (5–20) · REB 2 · AST 2 · 3PM 2 · PRA 15 (8–25)  
   _shots: FGA 8 · 3PA 6 · FTA 2_  
-**Giannis Antetokounmpo** MIA · 30 min · PTS 24 (12–41) · REB 10 · AST 5 · 3PM 0 · PRA 39 (23–61)  
-  _shots: FGA 15 · 3PA 1 · FTA 8_  
-**Bam Adebayo** MIA · 32 min · PTS 17 (8–29) · REB 8 · AST 3 · 3PM 1 · PRA 28 (16–45)  
-  _shots: FGA 12 · 3PA 4 · FTA 6_  
-**Davion Mitchell** MIA · 33 min · PTS 12 (5–21) · REB 2 · AST 7 · 3PM 2 · PRA 21 (12–34)  
-  _shots: FGA 9 · 3PA 4 · FTA 2_  
-**Klay Thompson** MIA · 24 min · PTS 12 (5–21) · REB 2 · AST 2 · 3PM 3 · PRA 16 (8–26)  
-  _shots: FGA 10 · 3PA 8 · FTA 1_  
-**Pelle Larsson** (ankle · DTD) MIA · 26 min · PTS 9 (4–17) · REB 3 · AST 3 · 3PM 1 · PRA 15 (8–25)  
-  _shots: FGA 7 · 3PA 3 · FTA 3_  
-**Andrew Wiggins** MIA · 22 min · PTS 8 (4–16) · REB 3 · AST 1 · 3PM 1 · PRA 13 (7–22)  
-  _shots: FGA 7 · 3PA 3 · FTA 2_  
-**Ryan Conwell** MIA · 21 min · PTS 8 (3–14) · REB 2 · AST 1 · 3PM 2 · PRA 11 (6–19)  
-  _shots: FGA 6 · 3PA 5 · FTA 2_  
+**Giannis Antetokounmpo** MIA · 34 min · PTS 27 (14–46) · REB 11 · AST 5 · 3PM 0 · PRA 44 (26–68)  
+  _shots: FGA 17 · 3PA 2 · FTA 9_  
+**Bam Adebayo** MIA · 36 min · PTS 19 (9–33) · REB 9 · AST 4 · 3PM 1 · PRA 32 (18–50)  
+  _shots: FGA 14 · 3PA 4 · FTA 6_  
+**Davion Mitchell** MIA · 37 min · PTS 13 (6–24) · REB 3 · AST 8 · 3PM 2 · PRA 24 (14–39)  
+  _shots: FGA 10 · 3PA 5 · FTA 2_  
+**Klay Thompson** MIA · 27 min · PTS 13 (6–24) · REB 2 · AST 2 · 3PM 3 · PRA 18 (10–29)  
+  _shots: FGA 12 · 3PA 9 · FTA 1_  
+**Andrew Wiggins** MIA · 26 min · PTS 10 (4–18) · REB 3 · AST 2 · 3PM 1 · PRA 15 (8–25)  
+  _shots: FGA 8 · 3PA 4 · FTA 2_  
+**Bobby Portis** MIA · 20 min · PTS 9 (4–16) · REB 5 · AST 1 · 3PM 1 · PRA 15 (8–24)  
+  _shots: FGA 8 · 3PA 4 · FTA 1_  
+**Ryan Conwell** MIA · 24 min · PTS 9 (4–16) · REB 2 · AST 2 · 3PM 2 · PRA 13 (7–22)  
+  _shots: FGA 7 · 3PA 5 · FTA 2_  
 
 ## MIN @ PHX · 7PM MT
-**MIN 52%** · MIN 112–111 PHX · total 224 _(team model: tracking only)_  
+**MIN 53%** · MIN 112–111 PHX · total 224 _(team model: tracking only)_  
 **Ayo Dosunmu** MIN · 33 min · PTS 17 (8–30) · REB 4 · AST 4 · 3PM 2 · PRA 25 (14–40)  
   _shots: FGA 14 · 3PA 5 · FTA 2_  
 **Jaden McDaniels** MIN · 34 min · PTS 16 (8–28) · REB 5 · AST 3 · 3PM 1 · PRA 25 (14–40)  
@@ -178,7 +180,7 @@ _Median (80% range) · minutes projected from recent games · injuries applied (
   _shots: FGA 6 · 3PA 0 · FTA 4_  
 **Bones Hyland** MIN · 23 min · PTS 14 (7–24) · REB 2 · AST 4 · 3PM 3 · PRA 20 (11–33)  
   _shots: FGA 11 · 3PA 7 · FTA 2_  
-**Terrence Shannon Jr.** MIN · 26 min · PTS 14 (6–24) · REB 3 · AST 3 · 3PM 1 · PRA 19 (11–31)  
+**Terrence Shannon Jr.** (left wrist bruise · DTD) MIN · 26 min · PTS 14 (6–24) · REB 3 · AST 3 · 3PM 1 · PRA 19 (11–31)  
   _shots: FGA 10 · 3PA 4 · FTA 4_  
 **Trey Lyles** MIN · 25 min · PTS 8 (4–16) · REB 5 · AST 1 · 3PM 1 · PRA 16 (8–26)  
   _shots: FGA 7 · 3PA 4 · FTA 2_  
@@ -231,7 +233,7 @@ _Median (80% range) · minutes projected from recent games · injuries applied (
   _shots: FGA 5 · 3PA 1 · FTA 1_  
 
 ## ATL @ POR · 8PM MT
-**POR 54%** · ATL 111–112 POR · total 223 _(team model: tracking only)_  
+**POR 53%** · ATL 111–112 POR · total 223 _(team model: tracking only)_  
 **Jalen Johnson** ATL · 37 min · PTS 22 (11–37) · REB 9 · AST 6 · 3PM 1 · PRA 38 (22–59)  
   _shots: FGA 17 · 3PA 5 · FTA 5_  
 **Nickeil Alexander-Walker** ATL · 35 min · PTS 20 (10–35) · REB 3 · AST 3 · 3PM 3 · PRA 27 (15–43)  
