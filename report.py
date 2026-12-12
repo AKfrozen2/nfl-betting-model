@@ -245,12 +245,21 @@ def at_price_table(d):
         if t and None not in t: return t[0] if side == "over" else t[1]
         return profit_from_text(o) if side == ("under" if pk == "under" else "over") else None
     W = mw.load(mw.NFL_WEIGHTS_FILE)
-    rows = []
-    for label, p in [("Model alone", q.po.to_numpy()),
-                     ("Market-adjusted (learned)", np.array([1 / (1 + np.exp(-((1 - mw.share_for(s, W)) * mw._logit(a) + mw.share_for(s, W) * mw._logit(b))))
-                                                             for s, a, b in zip(q.stat, q.po, q.pm)]))]:
+    learned = np.array([1 / (1 + np.exp(-((1 - mw.share_for(s, W)) * mw._logit(a) + mw.share_for(s, W) * mw._logit(b))))
+                        for s, a, b in zip(q.stat, q.po, q.pm)])
+    # what the line bot actually showed: the logged market-adjusted % where there is one (Week 14 on), else the learned mix now
+    if "p_over_adj" in q:
+        adj = pd.to_numeric(q.p_over_adj, errors="coerce") / (pd.to_numeric(q.p_over_adj, errors="coerce")
+                                                               + pd.to_numeric(q.p_under_adj, errors="coerce"))
+        shown = np.where(adj.notna(), adj, learned)
+    else:
+        shown = learned
+    attd = ((q.stat == "tds") & (pd.to_numeric(q.line, errors="coerce") == 0.5)).to_numpy()
+    last_wk = (q.week == q.week.max()).to_numpy()
+
+    def money(label, p, keep):
         n = win = 0; units = 0.0
-        for pr, o, pk, res in zip(p, q.odds, q.pick.fillna(""), q.result):
+        for pr, o, pk, res in zip(p[keep], q.odds[keep], q.pick.fillna("")[keep], q.result[keep]):
             best = None
             for side, pw in (("over", pr), ("under", 1 - pr)):
                 pf = prof(o, side, pk)
@@ -258,10 +267,16 @@ def at_price_table(d):
                     best = (pw * (1 + pf) - 1, side, pf)
             if best and best[0] > 0.05:
                 n += 1; w = best[1] == res; win += w; units += best[2] if w else -1
-        rows.append(dict(version=label, bets=n, hit=f"{win / n:.0%}" if n else "–", units=round(units, 1),
-                         per_bet=f"{units / n:+.1%}" if n else "–"))
+        return dict(version=label, bets=n, hit=f"{win / n:.0%}" if n else "–", units=round(units, 1),
+                    per_bet=f"{units / n:+.1%}" if n else "–")
+
+    every = np.ones(len(q), bool)
+    rows = [money("Model alone", q.po.to_numpy(), every), money("Market-adjusted (learned)", learned, every)]
+    real = [money(f"Week {int(q.week.max())}", shown, attd & last_wk), money("Season", shown, attd)]
     return ["", "**Money test at your multipliers** (bets the version would flag, EV over +5%; this is what matters, not hit rate):", "",
-            pd.DataFrame(rows).to_markdown(index=False)]
+            pd.DataFrame(rows).to_markdown(index=False),
+            "", "**💵 Real money: anytime TD edges only** (the % the line bot showed you; 1 unit per bet):", "",
+            pd.DataFrame(real).rename(columns={"version": "period"}).to_markdown(index=False)]
 
 
 def grade_winners():
