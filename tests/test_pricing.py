@@ -296,3 +296,12 @@ def test_stake_only_nfl_believable_edge(monkeypatch):
     assert line_bot.stake_for(0.40, 0.8, 0.2, 0.8) == 0           # too big to trust
     monkeypatch.setattr(line_bot, "SPORT", "nba")
     assert line_bot.stake_for(0.10, 0.6, 0.4, 0.8) == 0           # NBA tracking only
+
+
+def test_find_player_initial_does_not_match_inside_another_name():
+    import line_bot
+    players = {"a": {"name": "Emmett Johnson"}, "b": {"name": "Ty Johnson"},
+               "c": {"name": "Shedeur Sanders"}, "d": {"name": "Raheim Sanders"}}
+    assert line_bot.find_player("T. Johnson", players) == ["b"]
+    assert line_bot.find_player("R. Sanders", players) == ["d"]
+    assert line_bot.find_player("Johnson", players) == ["a", "b"]

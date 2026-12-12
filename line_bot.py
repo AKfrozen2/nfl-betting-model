@@ -250,7 +250,8 @@ def find_player(text, players):
     if len(words) == 1:   # a single name means a last name first ("Chase" -> Ja'Marr Chase, not Chase Brown)
         last = [pid for pid, n in names.items() if n.split()[-1] == t]
         if last: return last
-    contains = [pid for pid, n in names.items() if t in n]
+    # whole words only: "t johnson" must not match "emmet(t johnson)", "r sanders" not "shedeu(r sanders)"
+    contains = [pid for pid, n in names.items() if re.search(r"(?:^|\s)" + re.escape(t) + r"(?:\s|$)", n)]
     if contains: return contains
     # last name matches only count if the first name agrees too ("Mike Evans" must not become "Mitchell Evans")
     last = [pid for pid, n in names.items() if n.split()[-1] == words[-1]
