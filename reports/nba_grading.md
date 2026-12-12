@@ -4,11 +4,11 @@ _Targets: over median ≈ 50%, inside 80% range ≈ 80%, inside 90% range ≈ 90
 
 | stat   |   players | over_median   | inside_80   | inside_90   |   avg_miss |
 |:-------|----------:|:--------------|:------------|:------------|-----------:|
-| PTS    |      1397 | 44%           | 82%         | 89%         |        5   |
-| REB    |      1397 | 50%           | 88%         | 95%         |        1.9 |
-| AST    |      1397 | 46%           | 90%         | 96%         |        1.5 |
-| 3PM    |      1397 | 47%           | 94%         | 98%         |        1   |
-| PRA    |      1397 | 45%           | 82%         | 91%         |        6.3 |
+| PTS    |      1409 | 44%           | 82%         | 89%         |        5   |
+| REB    |      1409 | 50%           | 88%         | 95%         |        1.9 |
+| AST    |      1409 | 46%           | 90%         | 96%         |        1.5 |
+| 3PM    |      1409 | 47%           | 94%         | 98%         |        1   |
+| PRA    |      1409 | 45%           | 82%         | 91%         |        6.3 |
 
 ### Your logged lines (model's side)
 _2279 graded · 105 void (didn't play) · pushes excluded · units = 1 unit on the model's side at your multipliers_
@@ -611,7 +611,7 @@ _Exponential weights over 2279 graded priced lines, recent lines count more; ove
 ❌ Brandon Miller 3PM 2.5: model under 51% → 3  
 ❌ Scottie Barnes REB 6.5: model over 51% → 6  
 ❌ Austin Reaves 3PM 2.5: model over 51% → 0  
-✅ Andrew Nembhard PRA 22.5: model under 51% → 11  
+✅ Andrew Nembhard PRA 22.5: model under 51% → 12  
 ✅ Immanuel Quickley REB 3.5: model over 51% → 7  
 ❌ Tyler Herro PTS 20.5: model under 51% → 25  
 ✅ Amen Thompson AST 3.5: model under 51% → 1  
