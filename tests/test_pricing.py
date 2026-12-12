@@ -305,3 +305,16 @@ def test_find_player_initial_does_not_match_inside_another_name():
     assert line_bot.find_player("T. Johnson", players) == ["b"]
     assert line_bot.find_player("R. Sanders", players) == ["d"]
     assert line_bot.find_player("Johnson", players) == ["a", "b"]
+
+
+def test_edge_rundown_picks_best_side_and_skips_coin_flips():
+    import importlib.util, os
+    spec = importlib.util.spec_from_file_location("edge_rundown", os.path.join("tools", "edge_rundown.py"))
+    er = importlib.util.module_from_spec(spec); spec.loader.exec_module(er)
+    assert er.prices("o1.8x/u1.74x") == {"over": 0.8, "under": 0.74}
+    assert er.prices("7.13x") == {"over": 6.13}
+    base = dict(player="A", team="X", stat="receptions", line="1.5", p_over="0.4", p_under="0.6")
+    edge = er.prop_edges([dict(base, odds="o1.8x/u1.9x", p_over_adj="0.4", p_under_adj="0.6")], "nfl")
+    assert len(edge) == 1 and "**U**" in edge[0]["text"] and edge[0]["stake"] > 0     # 0.6*0.9-0.4 = +14%
+    flat = er.prop_edges([dict(base, odds="o1.8x/u1.74x", p_over_adj="0.45", p_under_adj="0.55")], "nfl")
+    assert flat == []                                                                  # best side +2%: not an edge

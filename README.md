@@ -19,6 +19,10 @@ Tuesday picks and Saturday props are posted as **GitHub issues assigned to you**
 
 **Discord (optional):** add a channel webhook URL as the repo secret `DISCORD_WEBHOOK_URL` and the same reports post there, one card per game.
 
+**Edge rundown:** after the last Underdog batch of a slate (NFL or NBA), post one summary of every edge across all games:
+`python3 tools/edge_rundown.py nfl 2026 14 --since 2026-12-12` or `python3 tools/edge_rundown.py nba 2026-12-10`.
+Same edge rule and stakes as the line bot; game lines listed separately as tracking only. Post it to the slate's issue like a line batch.
+
 ## Outputs
 - `reports/this_week.md`: this week's picks (best regulated-book price), shadow picks, model vs. consensus for every game
 - `reports/line_moves.md`: how lines moved since the Tuesday picks, and where your bets stand (updates after every snapshot)
