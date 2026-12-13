@@ -1,5 +1,5 @@
 # Line moves: Week 14
-_Updated Sun 1:10PM MT · picks lines from Tue 9AM → latest snapshot (closing line once a game kicks off)_
+_Updated Sun 2:10PM MT · picks lines from Tue 9AM → latest snapshot (closing line once a game kicks off)_
 
 ## Your bets vs. the market
 **CHI @ MIA: Under 43 (-108)** → now 39.5 (-108) · closed  
@@ -43,5 +43,5 @@ _Home spread · total. ⚡ = moved 1.5+ points, often injury or QB news_
 **IND @ PHI** Sun 11AM · closed · PHI -3 · O/U 41 → 41.5  
 **HOU @ WAS** Sun 11AM · closed · WAS +2.5 → +3 · O/U 45  
 **NO @ CAR** Sun 11AM · closed · CAR -5.5 → -6 · O/U 45.5 → 45  
-**LAC @ LV** Sun 2:05PM · LV -3.5 → -3 · O/U 44 → 43.5  
+**LAC @ LV** Sun 2:05PM · closed · LV -3.5 → -3 · O/U 44 → 43.5  
 **TB @ BAL** Sun 11AM · closed · BAL -2.5 · O/U 43.5  
