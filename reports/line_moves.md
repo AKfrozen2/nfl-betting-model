@@ -1,5 +1,5 @@
 # Line moves: Week 14
-_Updated Sun 5:10PM MT · picks lines from Tue 9AM → latest snapshot (closing line once a game kicks off)_
+_Updated Sun 6:10PM MT · picks lines from Tue 9AM → latest snapshot (closing line once a game kicks off)_
 
 ## Your bets vs. the market
 **CHI @ MIA: Under 43 (-108)** → now 39.5 (-108) · closed  
