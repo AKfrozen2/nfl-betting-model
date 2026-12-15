@@ -23,7 +23,7 @@ from pricing import BIG_EV, CLEAR_EV, expected_value, kelly_stake  # noqa: E402
 STAT = {"tds": "TD", "pass_yds": "Pass yds", "pass_tds": "Pass TDs", "completions": "Completions",
         "rec_yds": "Rec yds", "receptions": "Rec", "rush_yds": "Rush yds", "points": "Pts",
         "rebounds": "Reb", "assists": "Ast", "threes": "3PM", "pra": "PRA", "steals": "Stl",
-        "blocks": "Blk", "turnovers": "TO"}
+        "blocks": "Blk", "turnovers": "TO", "sog": "SOG", "goals": "Goals", "saves": "Saves"}
 
 
 def prices(odds):
@@ -73,13 +73,13 @@ def prop_edges(rows, sport):
         if po is None or pu is None:
             continue
         px = prices(r.get("odds"))
-        anytime = r["stat"] == "tds" and num(r["line"]) == 0.5
+        anytime = r["stat"] in ("tds", "goals") and num(r["line"]) == 0.5
         lab_o, lab_u = ("yes", "no") if anytime else ("O", "U")
         b = best_side([(lab_o, po, pu, px.get("over")), (lab_u, pu, po, px.get("under"))])
         if not b or b[0] <= CLEAR_EV:
             continue
         ev, side, w, l_, pr = b
-        what = "Anytime TD" if anytime else f"{STAT.get(r['stat'], r['stat'])} {num(r['line']):g}"
+        what = ("Anytime goal" if r["stat"] == "goals" else "Anytime TD") if anytime else f"{STAT.get(r['stat'], r['stat'])} {num(r['line']):g}"
         stake = kelly_stake(w, l_, pr) if sport == "nfl" and ev <= BIG_EV else 0.0
         out.append(dict(ev=ev, stake=stake, text=f"**{r['player']}** ({r['team']}) {what} · **{side}** @{pr + 1:g}x · "
                                                    f"{w / (w + l_):.0%} · EV {ev:+.0%}"))
@@ -136,7 +136,7 @@ def render(title, props, games, sport, n_lines):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("sport", choices=["nfl", "nba"])
+    ap.add_argument("sport", choices=["nfl", "nba", "nhl"])
     ap.add_argument("key", nargs="+", help="nfl: season week · nba: date")
     ap.add_argument("--since")
     ap.add_argument("--title")
@@ -146,8 +146,8 @@ def main():
         props_p, games_p = f"data/prop_lines/{season}_wk{week}.csv", f"data/game_lines/{season}_wk{week}.csv"
         title = a.title or f"NFL Week {week}"
     else:
-        props_p, games_p = f"data/nba_lines/{a.key[0]}.csv", f"data/nba_game_lines/{a.key[0]}.csv"
-        title = a.title or f"NBA {a.key[0]}"
+        props_p, games_p = f"data/{a.sport}_lines/{a.key[0]}.csv", f"data/{a.sport}_game_lines/{a.key[0]}.csv"
+        title = a.title or f"{a.sport.upper()} {a.key[0]}"
     since = a.since or newest_day(props_p, games_p)
     prows, grows = read(props_p, since), read(games_p, since)
     md = render(title, prop_edges(prows, a.sport), game_edges(grows), a.sport, len(prows) + len(grows))

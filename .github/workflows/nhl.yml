@@ -12,6 +12,7 @@ concurrency:
   cancel-in-progress: false
 permissions:
   contents: write
+  issues: write
 jobs:
   run:
     runs-on: ubuntu-latest
@@ -32,3 +33,26 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -m "nhl daily $(date -u +%Y-%m-%dT%H:%MZ)"
           for i in 1 2 3; do git pull --rebase -X theirs && git push && exit 0; sleep 5; done; exit 1
+      - name: Post to GitHub (reply here with Underdog lines)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          f=reports/nhl_today.md
+          [ -f "$f" ] && [ "$(head -c 5 "$f")" = "# NHL" ] || { echo "no games today"; exit 0; }
+          gh label create nhl --color 0EA5E9 --force >/dev/null 2>&1 || true
+          title="$(head -1 "$f" | sed 's/^# //')"
+          same=$(gh issue list --label nhl --state open --json number,title -q ".[] | select(.title == \"$title\") | .number" | head -1)
+          if [ -n "$same" ]; then
+            gh issue edit "$same" --body-file "$f"
+          else
+            for n in $(gh issue list --label nhl --state open --json number -q '.[].number'); do gh issue close "$n" --reason completed; done
+            gh issue create --title "$title" --body-file "$f" --label nhl --assignee "${{ github.repository_owner }}"
+            echo new > /tmp/nhl_new_issue
+          fi
+      - name: Post projections to Discord (once a day)
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL_NHL }}
+        run: |
+          [ -f /tmp/nhl_new_issue ] || { echo "already posted today"; exit 0; }
+          [ -n "$DISCORD_WEBHOOK_URL" ] || { echo "::warning::DISCORD_WEBHOOK_URL_NHL not set"; exit 0; }
+          python3 discord_post.py reports/nhl_today.md || echo "::warning::Discord post failed"

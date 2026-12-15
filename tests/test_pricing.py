@@ -353,3 +353,15 @@ def test_shadow_nfl_props():
     o, u = shadow.nfl_consensus_veto(yds)
     assert abs(o - 0.5) < 1e-3                                        # vetoed to the market (no edge)
     assert shadow.nfl_consensus_veto(dict(yds, consensus=58)) == (0.56, 0.44)   # sites agree: live stands
+
+
+def test_line_bot_reads_nhl_lines(monkeypatch):
+    import importlib, sys
+    monkeypatch.setenv("SPORT", "nhl")
+    sys.modules.pop("line_bot", None)
+    lb = importlib.import_module("line_bot")
+    p = lb.read_prop("Sam Reinhart 2.9x", "goals")
+    assert p["stat"] == "goals" and p["line"] == 0.5                 # anytime goal: no number needed
+    assert lb.read_prop("Brady Tkachuk sog 3.5", None)["stat"] == "sog"
+    assert lb.teams_in("FLA BOS total 6.5") == ["FLA", "BOS"]
+    sys.modules.pop("line_bot", None)

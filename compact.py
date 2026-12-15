@@ -15,13 +15,13 @@ SHORT = dict(points="PTS", rebounds="REB", assists="AST", threes="3PM", pra="PRA
              steals="STL", blocks="BLK", stocks="STL+BLK", turnovers="TO",
              pass_yds="Pass yds", pass_tds="Pass TDs", pass_att="Pass att", completions="Comp", ints="INTs",
              rec_yds="Rec yds", receptions="Rec", rush_yds="Rush yds", carries="Carries", targets="Targets",
-             rush_rec_yds="Rush+Rec", tds="TDs")
+             rush_rec_yds="Rush+Rec", tds="TDs", sog="SOG", goals="Goals", saves="Saves")
 KEY = ("_✅ edge at the price · ⚠️ edge over +30% (usually missing news, skip) · ➖ no edge · ❌ price too short · "
        "🟢 60%+ / 🟡 55–60% / ⚪ under 55% when unpriced · "
        "O/U = over/under · % = model's chance · EV = profit per $1_")
 OTHERS_KEY = "_others = average of ESPN + Sleeper projections · 🆚 they're on the other side of the line from the model_"
-NBA_GAME_KEY = "_📋 NBA game lines are tracking only, not a betting signal._"
-NBA_PROPS_KEY = "_📋 NBA props are tracking only: % = market-adjusted (model + Underdog's price, weighted by track record)._"
+NBA_GAME_KEY = "_📋 {S} game lines are tracking only, not a betting signal._"
+NBA_PROPS_KEY = "_📋 {S} props are tracking only: % = market-adjusted (model + Underdog's price, weighted by track record)._"
 
 
 # ---------- choosing what to show for one line
@@ -65,9 +65,9 @@ def prop_line(r):
         side = "b" if side == "a" else "a"
     else:
         side, p, odds_shown, ev = _best(p_o, p_u, odds)
-    atd = r["stat"] == "tds" and float(r["line"]) == 0.5
+    atd = r["stat"] in ("tds", "goals") and float(r["line"]) == 0.5
     if atd:
-        what = f"Anytime TD · {'yes' if side == 'a' else 'no'}"
+        what = f"Anytime {'goal' if r['stat'] == 'goals' else 'TD'} · {'yes' if side == 'a' else 'no'}"
     else:
         what = f"{SHORT.get(r['stat'], r['stat'])} {float(r['line']):g} · {'O' if side == 'a' else 'U'}"
     mark = ev_mark(ev) if ev is not None else confidence_mark(p)
@@ -118,7 +118,7 @@ def game_info(D, G, sport):
     info = {}
     for g in ((G or {}).get("games") or {}).values():
         key = f"{g['away']} @ {g['home']}"
-        when = g.get("tip") or g.get("kickoff")
+        when = g.get("tip") or g.get("kickoff") or g.get("start")
         if when:
             dt = datetime.fromisoformat(str(when).replace(" ", "T"))
             dt = dt if dt.tzinfo else dt.replace(tzinfo=MT)
@@ -148,13 +148,14 @@ def projected_score(g):
     total = sum(v * c for v, c in zip(tv, tc)) / nt
     home_pts, away_pts = (total + margin) / 2, (total - margin) / 2
     win, pw = (g["home"], p_home) if p_home >= 0.5 else (g["away"], 1 - p_home)
-    return f"**{win} {pw:.0%}** · {g['away']} {away_pts:.0f}–{home_pts:.0f} {g['home']} · total {total:.0f}"
+    f = ".1f" if total < 20 else ".0f"            # hockey: 3.3–2.9 reads better than 3–3
+    return f"**{win} {pw:.0%}** · {g['away']} {away_pts:{f}}–{home_pts:{f}} {g['home']} · total {total:{f}}"
 
 
 # ---------- the post
 
 def render(prop_rows, game_rows, D, G, sport, title=""):
-    nba = sport == "nba"
+    nba = sport in ("nba", "nhl")
     info = game_info(D, G, sport)
     players = D.get("players", {})
     games = {f"{g['away']} @ {g['home']}": g for g in ((G or {}).get("games") or {}).values()}
@@ -173,7 +174,8 @@ def render(prop_rows, game_rows, D, G, sport, title=""):
     counts = [f"{n_props} props"] + ([f"{n_games} game lines"] if n_games else []) + [f"{edges} with an edge"]
     has_others = any(r.get("consensus") not in (None, "") for r in prop_rows)
     md = (head + [f"**{' · '.join(counts)}**", KEY] + ([OTHERS_KEY] if has_others else [])
-          + ([NBA_GAME_KEY] if nba and n_games else []) + ([NBA_PROPS_KEY] if nba and n_props else []) + [""])
+          + ([NBA_GAME_KEY.format(S=sport.upper())] if nba and n_games else [])
+          + ([NBA_PROPS_KEY.format(S=sport.upper())] if nba and n_props else []) + [""])
     order = sorted(groups, key=lambda k: (info.get(k, ("~",))[0], k))
     for game in order:
         _, when, wx = info.get(game, ("", "", ""))

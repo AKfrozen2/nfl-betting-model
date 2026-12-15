@@ -29,7 +29,7 @@ jobs:
     if: >-
       github.event_name == 'workflow_dispatch' || (
       (contains(github.event.issue.labels.*.name, 'props') || contains(github.event.issue.labels.*.name, 'picks') ||
-       contains(github.event.issue.labels.*.name, 'nba')) &&
+       contains(github.event.issue.labels.*.name, 'nba') || contains(github.event.issue.labels.*.name, 'nhl')) &&
       github.event.comment.user.login == github.repository_owner &&
       (!contains(github.event.comment.body, '<!-- no-bot -->') || contains(github.event.comment.body, '<!-- relay -->')))
     runs-on: ubuntu-latest
@@ -48,11 +48,11 @@ jobs:
           jq -r .body /tmp/comment.json > /tmp/comment_body.md
           labels=$(jq -r '[.labels[].name] | join(",")' /tmp/issue.json)
           body=$(cat /tmp/comment_body.md)
-          sport=nfl; case ",$labels," in *,nba,*) sport=nba;; esac
+          sport=nfl; case ",$labels," in *,nba,*) sport=nba;; *,nhl,*) sport=nhl;; esac
           relay=false; case "$body" in *"<!-- relay -->"*) relay=true;; esac
           ok=false
           if [ "$(jq -r .user.login /tmp/comment.json)" = "${{ github.repository_owner }}" ] \
-             && printf ',%s,' "$labels" | grep -qE ',(props|picks|nba),' \
+             && printf ',%s,' "$labels" | grep -qE ',(props|picks|nba|nhl),' \
              && { [ "$relay" = true ] || ! grep -q '<!-- no-bot -->' /tmp/comment_body.md; }; then ok=true; fi
           {
             echo "id=$EVENT_COMMENT_ID"; echo "issue=$(jq -r .number /tmp/issue.json)"
@@ -80,7 +80,7 @@ jobs:
         continue-on-error: true      # a failed post leaves no 🚀, so relay_check retries it; the lines still get saved
         env:
           # each league's own lines channel if set up; otherwise the shared lines channel
-          DISCORD_WEBHOOK_URL: ${{ (steps.c.outputs.sport == 'nba' && secrets.DISCORD_WEBHOOK_URL_NBA_LINES) || (steps.c.outputs.sport != 'nba' && secrets.DISCORD_WEBHOOK_URL_NFL_LINES) || secrets.DISCORD_WEBHOOK_URL_LINES || (steps.c.outputs.sport == 'nba' && secrets.DISCORD_WEBHOOK_URL_NBA) || secrets.DISCORD_WEBHOOK_URL }}
+          DISCORD_WEBHOOK_URL: ${{ (steps.c.outputs.sport == 'nhl' && (secrets.DISCORD_WEBHOOK_URL_NHL_LINES || secrets.DISCORD_WEBHOOK_URL_NHL)) || (steps.c.outputs.sport == 'nba' && secrets.DISCORD_WEBHOOK_URL_NBA_LINES) || (steps.c.outputs.sport == 'nfl' && secrets.DISCORD_WEBHOOK_URL_NFL_LINES) || secrets.DISCORD_WEBHOOK_URL_LINES || (steps.c.outputs.sport == 'nba' && secrets.DISCORD_WEBHOOK_URL_NBA) || secrets.DISCORD_WEBHOOK_URL }}
           DISCORD_KIND: lines
           RELAY: ${{ steps.c.outputs.relay }}
         run: |
@@ -114,7 +114,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for i in 1 2 3 4 5; do
-            git add data/prop_lines data/game_lines data/nba_lines data/nba_game_lines 2>/dev/null || git add data/prop_lines data/game_lines data/nba_lines
+            git add data/prop_lines data/game_lines data/nba_lines data/nba_game_lines data/nhl_lines data/nhl_game_lines 2>/dev/null || git add data/prop_lines data/game_lines data/nba_lines
             if git diff --cached --quiet; then exit 0; fi
             git commit -q -m "log prop lines $(date -u +%Y-%m-%dT%H:%MZ)"
             git push && exit 0

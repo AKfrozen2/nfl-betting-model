@@ -46,6 +46,26 @@ NBA_ALIASES = [
     ("assists", "assists"), ("asts", "assists"), ("ast", "assists"), ("steals", "steals"), ("stl", "steals"),
     ("blocks", "blocks"), ("blk", "blocks"), ("turnovers", "turnovers"), ("tos", "turnovers"), ("to", "turnovers"),
 ]
+NHL_ALIASES = [
+    ("shots on goal", "sog"), ("shots on goals", "sog"), ("sog", "sog"), ("shots", "sog"),
+    ("anytime goalscorer", "goals"), ("anytime goal scorer", "goals"), ("anytime goal", "goals"), ("goalscorer", "goals"),
+    ("goal scorer", "goals"), ("goals", "goals"),
+    ("goalie saves", "saves"), ("saves", "saves"),
+    ("points", "points"), ("pts", "points"), ("assists", "assists"), ("asts", "assists"), ("ast", "assists"),
+]
+NHL_LABEL = dict(sog="SOG", goals="Goals", saves="Saves", points="PTS", assists="AST")
+NHL_TEAMS = {  # NHL API abbreviations, as in the NHL projections
+ "ANA": "anaheim ducks", "BOS": "boston bruins", "BUF": "buffalo sabres", "CGY": "calgary flames", "CAR": "carolina hurricanes canes",
+ "CHI": "chicago blackhawks hawks", "COL": "colorado avalanche avs", "CBJ": "columbus blue jackets cbj jackets", "DAL": "dallas stars",
+ "DET": "detroit red wings wings", "EDM": "edmonton oilers", "FLA": "florida panthers", "LAK": "la kings lak", "MIN": "minnesota wild",
+ "MTL": "montreal canadiens habs mon", "NSH": "nashville predators preds nas", "NJD": "new jersey devils njd nj devils",
+ "NYI": "ny islanders nyi isles", "NYR": "ny rangers nyr", "OTT": "ottawa senators sens", "PHI": "philadelphia flyers philly",
+ "PIT": "pittsburgh penguins pens", "SJS": "san jose sharks sjs sj", "SEA": "seattle kraken", "STL": "st louis blues stl",
+ "TBL": "tampa bay lightning tbl tb bolts", "TOR": "toronto maple leafs leafs", "UTA": "utah mammoth uta utah", "VAN": "vancouver canucks",
+ "VGK": "vegas golden knights vgk knights", "WSH": "washington capitals caps wsh was", "WPG": "winnipeg jets wpg",
+}
+DAILY = SPORT in ("nba", "nhl")      # one slate per date; tracking-only sports
+ANYTIME_STAT = "goals" if SPORT == "nhl" else "tds"
 NBA_LABEL = dict(points="PTS", rebounds="REB", assists="AST", threes="3PM", pra="PRA", pr="P+R", pa="P+A", ra="R+A",
                  steals="STL", blocks="BLK", stocks="STL+BLK", turnovers="TO")
 LABEL = dict(pass_yds="Pass yds", pass_tds="Pass TDs", pass_att="Pass att", completions="Completions", ints="INTs",
@@ -76,7 +96,7 @@ AMBIG = {"los", "angeles", "la", "trail", "golden", "state", "oklahoma", "antoni
 
 def team_lookup():
     m = {}
-    for ab, names in (NBA_TEAMS if SPORT == "nba" else TEAMS).items():
+    for ab, names in {"nba": NBA_TEAMS, "nhl": NHL_TEAMS}.get(SPORT, TEAMS).items():
         m[ab.lower()] = ab
         for w in names.split():
             if w not in AMBIG: m[w] = ab
@@ -94,6 +114,8 @@ def teams_in(text):
 
 if SPORT == "nba":
     STAT_ALIASES, LABEL = NBA_ALIASES, NBA_LABEL
+elif SPORT == "nhl":
+    STAT_ALIASES, LABEL = NHL_ALIASES, NHL_LABEL
 
 OVER = {"over", "o", "higher", "more", "high", "yes", "y"}
 UNDER = {"under", "u", "lower", "less", "low", "no", "n"}
@@ -116,8 +138,8 @@ ANYTIME_TD_LINE = 0.5      # a TD prop with no number is "anytime TD"
 SKIP_MARKER = "<!-- no-bot -->"
 DISCORD_MD = "/tmp/discord.md"
 BOT_ARROW = "→"            # lines containing it are the bot's own replies pasted back
-NBA_GAME_NOTE = "  \n  _NBA game lines are tracking only for now: logged and graded, not a betting signal._"
-NBA_PROPS_NOTE = ("_📋 NBA props are tracking only: the model alone hasn't beaten Underdog's prices, so % and EV are **market-adjusted**: "
+NBA_GAME_NOTE = f"  \n  _{SPORT.upper()} game lines are tracking only for now: logged and graded, not a betting signal._"
+NBA_PROPS_NOTE = (f"_📋 {SPORT.upper()} props are tracking only: the model alone hasn't beaten Underdog's prices, so % and EV are **market-adjusted**: "
                   "a mix of the model and Underdog's no-vig price, weighted per stat by which has forecast better lately. "
                   "Logged and graded both ways until an edge shows._")
 
@@ -335,7 +357,7 @@ def check_game_line(line, g, G, comment_id):
     other = game["away"] if g["team"] == game["home"] else game["home"]
     mark = confidence_mark(max(w, l_))
     txt = describe_game(g, w, l_, game, exp, other) + game_price_text(g, w, l_, other)
-    if SPORT == "nba":       # team model not validated against the market yet
+    if DAILY:                # team model not validated against the market yet
         mark = "📋"; txt += NBA_GAME_NOTE
     row = dict(logged_at=now_utc(), season=G["season"], week=G["week"], kind=g["kind"], team=g["team"], home=game["home"],
                away=game["away"], line=g.get("line", ""), pick=g.get("pick") or "", p_win=round(w, 4), p_lose=round(l_, 4),
@@ -355,7 +377,7 @@ def read_prop(line, heading):
     p = parse(line)
     if not p["stat"] and heading:
         p["stat"] = heading
-    if p["stat"] == "tds" and p["line"] is None:
+    if p["stat"] == ANYTIME_STAT and p["line"] is None:
         p["line"] = ANYTIME_TD_LINE
     return p if p["stat"] and p["line"] is not None else None
 
@@ -397,7 +419,10 @@ def outside_text(cons, pid, stat, is_atd):
 
 
 def nba_market_share(stat):
-    """Learned market share for this stat. NBA and NFL each have their own file; NFL falls back to its all-stat share."""
+    """Learned market share for this stat. NBA and NFL each have their own file; NFL falls back to its all-stat share.
+    NHL: a flat 50/50 until it has enough graded lines to learn its own."""
+    if SPORT == "nhl":
+        return MARKET_WEIGHT
     try:
         sys.path.insert(0, "nba")
         from market_weights import share_for, NFL_WEIGHTS_FILE
@@ -418,10 +443,12 @@ def check_prop_line(line, p, D, comment_id, cons=None):
     if not dist:
         return f"❓ `{line}`: no {LABEL[p['stat']]} projection for {pl['name']}", None
     o, u, med = price_distribution(dist, p["line"])
-    is_atd = p["stat"] == "tds" and p["line"] == ANYTIME_TD_LINE
+    is_atd = p["stat"] == ANYTIME_STAT and p["line"] == ANYTIME_TD_LINE
     shown_pick = {"over": "yes", "under": "no"}.get(p["pick"], p["pick"]) if is_atd else p["pick"]
     mine = f" · your pick: {shown_pick}" if p["pick"] else ""
-    label = "Anytime TD" if is_atd else f"{LABEL[p['stat']]} {p['line']:g}"
+    label = ("Anytime goal" if SPORT == "nhl" else "Anytime TD") if is_atd else f"{LABEL[p['stat']]} {p['line']:g}"
+    if pl.get("p_start") is not None:          # NHL goalie: saves are priced as if he starts (a no-start voids the prop)
+        label += f" (if he starts · model start chance {pl['p_start']:.0%})"
     adj = ""
     o_raw, u_raw = o, u
     if p.get("over_px") or p["profit"]:                          # lean on the market (learned per stat)
@@ -459,9 +486,9 @@ def now_utc():
 
 def load_dists():
     """-> (player distributions, game distributions or None)."""
-    cur = json.load(open("data/nba/current.json" if SPORT == "nba" else "data/props/current.json"))
+    cur = json.load(open({"nba": "data/nba/current.json", "nhl": "data/nhl/current.json"}.get(SPORT, "data/props/current.json")))
     with gzip.open(cur["dist"], "rt") as f: D = json.load(f)
-    if SPORT == "nba":
+    if DAILY:
         D.setdefault("week", D.get("date"))
         G = {"games": D["games"], "season": D["season"], "week": D["date"]} if D.get("games") else None
     elif os.path.exists("data/games/current.json"):
@@ -473,20 +500,21 @@ def load_dists():
 
 
 def unreadable_help(bad):
-    example = "`Tatum pts 26.5`" if SPORT == "nba" else "`Chase rec yds 84.5`"
-    stats = ("pts, reb, ast, 3pm, pra, pr, pa, ra, stl, blk, stocks, to" if SPORT == "nba" else
-             "pass yds, pass tds, completions, pass att, ints, rec yds, receptions, targets, rush yds, carries, rush+rec, tds")
+    example = {"nba": "`Tatum pts 26.5`", "nhl": "`McDavid sog 3.5`"}.get(SPORT, "`Chase rec yds 84.5`")
+    stats = {"nba": "pts, reb, ast, 3pm, pra, pr, pa, ra, stl, blk, stocks, to",
+             "nhl": "sog, goals (no number = anytime goal), pts, ast, saves"}.get(
+             SPORT, "pass yds, pass tds, completions, pass att, ints, rec yds, receptions, targets, rush yds, carries, rush+rec, tds")
     return ("\n⚠️ Couldn't read: " + "; ".join(f"`{b}`" for b in bad) +
             f"\nFormat: `player stat line [over/under]`, e.g. {example}, or put a stat on its own line "
             f"with `player line` rows under it · odds optional (`+150`, `-130`, `2.5x`) · stats: {stats}")
 
 
 def game_log_path(G):
-    return f"data/nba_game_lines/{G['week']}.csv" if SPORT == "nba" else f"data/game_lines/{G['season']}_wk{G['week']:02d}.csv"
+    return f"data/{SPORT}_game_lines/{G['week']}.csv" if DAILY else f"data/game_lines/{G['season']}_wk{G['week']:02d}.csv"
 
 
 def prop_log_path(D):
-    return f"data/nba_lines/{D['date']}.csv" if SPORT == "nba" else f"data/prop_lines/{D['season']}_wk{D['week']:02d}.csv"
+    return f"data/{SPORT}_lines/{D['date']}.csv" if DAILY else f"data/prop_lines/{D['season']}_wk{D['week']:02d}.csv"
 
 
 def _flag_star_out(D, rows):
@@ -508,7 +536,7 @@ def _flag_star_out(D, rows):
 def main(body, comment_id="", author=""):
     if SKIP_MARKER in body: return ""
     D, G = load_dists()
-    cons = external_proj.consensus("nfl", D["season"], D["week"]) if SPORT != "nba" else {}
+    cons = external_proj.consensus("nfl", D["season"], D["week"]) if SPORT == "nfl" else {}
     out_lines, prop_rows, game_rows, bad = [], [], [], []
     heading, ctx = None, {}
     for line in [l.strip() for l in body.splitlines() if l.strip() and BOT_ARROW not in l]:
@@ -537,9 +565,9 @@ def main(body, comment_id="", author=""):
         out_lines.append(f"_Logged {len(game_rows)} game line(s)._")
     if prop_rows:
         append_csv_rows(prop_log_path(D), prop_rows)
-        when = f"{D['date']}" if SPORT == "nba" else f"Week {D['week']}"
+        when = f"{D['date']}" if DAILY else f"Week {D['week']}"
         out_lines.append(f"\n_Logged {len(prop_rows)} line(s) for {when} grading. 🟢 60%+ · 🟡 55–60% · ⚪ <55% · ⚠️ EV over +30%: usually missing news_")
-        if SPORT == "nba":
+        if DAILY:
             out_lines.append(NBA_PROPS_NOTE)
     if prop_rows or game_rows:          # short version for Discord; the full reply goes to GitHub
         open(DISCORD_MD, "w").write(compact.render(prop_rows, game_rows, D, G, SPORT))
