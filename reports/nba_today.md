@@ -28,7 +28,7 @@ _Median (80% range) · minutes projected from recent games · injuries applied (
   _shots: FGA 17 · 3PA 7 · FTA 5_  
 **James Harden** CLE · 33 min · PTS 16 (8–28) · REB 4 · AST 5 · 3PM 2 · PRA 26 (14–41)  
   _shots: FGA 12 · 3PA 6 · FTA 5_  
-**Evan Mobley** CLE · 31 min · PTS 14 (7–24) · REB 7 · AST 3 · 3PM 1 · PRA 24 (13–38)  
+**Evan Mobley** (illness · DTD) CLE · 31 min · PTS 14 (7–24) · REB 7 · AST 3 · 3PM 1 · PRA 24 (13–38)  
   _shots: FGA 10 · 3PA 3 · FTA 4_  
 **Jarrett Allen** CLE · 27 min · PTS 11 (5–20) · REB 7 · AST 1 · 3PM 0 · PRA 20 (11–32)  
   _shots: FGA 7 · 3PA 0 · FTA 4_  

@@ -57,7 +57,7 @@ _Exponential weights over 3385 graded priced lines, recent lines count more; ove
 
 | lines            | version   |   graded |   log loss |   bets |   units | per bet   |
 |:-----------------|:----------|---------:|-----------:|-------:|--------:|:----------|
-| all logged lines | live      |      313 |     0.6697 |     26 |     1.3 | +5.1%     |
+| all logged lines | live      |      313 |     0.6674 |      6 |     3.7 | +61.5%    |
 | all logged lines | shadow    |      313 |     0.668  |      0 |     0   | –         |
 _Lower log loss = more accurate. Earlier lines are re-scored from what was logged then; 'since it started' is the clean test. Promote only after a few hundred graded lines._
 
