@@ -1,16 +1,16 @@
 ## Your logged game lines
-_115 graded (0 pushes). Break-even at -110 is 52.4%._
+_175 graded (0 pushes). Break-even at -110 is 52.4%._
 
 |                      |   lines | model_hit_rate   |
 |:---------------------|--------:|:-----------------|
 | ('ml', '<55%')       |       2 | 0%               |
-| ('ml', '55–60%')     |       7 | 100%             |
-| ('ml', '60%+')       |      42 | 71%              |
-| ('spread', '<55%')   |      26 | 35%              |
-| ('spread', '55–60%') |       8 | 25%              |
+| ('ml', '55–60%')     |       9 | 78%              |
+| ('ml', '60%+')       |      70 | 71%              |
+| ('spread', '<55%')   |      36 | 44%              |
+| ('spread', '55–60%') |      13 | 23%              |
 | ('spread', '60%+')   |       3 | 67%              |
-| ('total', '<55%')    |      19 | 37%              |
-| ('total', '55–60%')  |       5 | 40%              |
+| ('total', '<55%')    |      30 | 40%              |
+| ('total', '55–60%')  |       9 | 33%              |
 | ('total', '60%+')    |       3 | 33%              |
 
-**Week 13:** ✅ KC -1.5 · ❌ KC@LA over 43.5 · ✅ LA ML · ❌ DET -6.5 · ✅ DET@ATL over 53.5 · ✅ DET ML · ✅ ATL ML · ❌ CIN ML · ❌ CLE ML · ❌ CIN -7.5 · ❌ CIN@CLE over 39.5 · ✅ JAX ML · ✅ CHI ML · ❌ CHI -3.5 · ❌ JAX@CHI over 43.5 · ✅ SF ML · ✅ NYG ML · ❌ SF -7.5 · ❌ SF@NYG over 46.5 · ✅ GB ML · ✅ NO ML · ✅ GB -6.5 · ✅ GB@NO over 43.5 · ✅ LAC ML · ✅ TB ML · ✅ TB -6.5 · ✅ LAC@TB over 41.5 · ❌ WAS ML · ❌ TEN ML · ❌ WAS -3.5 · ✅ WAS@TEN over 42.5 · ✅ CAR ML · ✅ MIN ML · ❌ MIN -7.5 · ❌ CAR@MIN over 44.5 · ❌ BUF ML · ❌ NE ML · ❌ BUF -9.5 · ❌ BUF@NE over 44.5 · ❌ PHI ML · ❌ ARI ML · ❌ PHI -4.5 · ❌ PHI@ARI over 38.5 · ✅ MIA ML · ✅ DEN ML · ❌ DEN -17.5 · ❌ MIA@DEN over 36.5 · ✅ DAL ML · ✅ SEA ML · ❌ SEA -6.5 · ✅ DAL@SEA over 51.5
+**Week 14:** ✅ MIN ML · ✅ NE ML · ❌ MIN -4.5 · ✅ MIN@NE over 39.5 · ❌ KC -1.5 · ❌ KC@CIN over 48.5 · ❌ KC ML · ❌ CIN ML · ✅ TEN +10.5 · ✅ TEN@DET over 53.5 · ✅ TEN ML · ✅ DET ML · ❌ CHI -16.5 · ✅ CHI@MIA over 40.5 · ✅ CHI ML · ✅ MIA ML · ✅ NO +5.5 · ❌ NO@CAR over 45.5 · ✅ NO ML · ✅ CAR ML · ✅ ATL +3.5 · ❌ ATL@CLE over 36.5 · ✅ ATL ML · ✅ CLE ML · ❌ DEN -2.5 · ❌ DEN@NYJ over 43.5 · ✅ DEN ML · ✅ NYJ ML · ✅ TB +2.5 · ❌ TB@BAL over 43.5 · ❌ TB ML · ❌ BAL ML · ❌ IND +2.5 · ✅ IND@PHI over 42.5 · ❌ IND ML · ❌ PHI ML · ✅ HOU -3.5 · ✅ HOU@WAS over 45.5 · ❌ HOU ML · ❌ WAS ML · ❌ LAC +3.5 · ✅ LAC@LV over 43.5 · ❌ LAC ML · ❌ LV ML · ✅ LA +5.5 · ❌ LA@SF over 46.5 · ✅ LA ML · ✅ SF ML · ❌ NYG +9.5 · ❌ NYG@SEA over 40.5 · ✅ NYG ML · ✅ SEA ML · ✅ BUF -2.5 · ❌ BUF@GB over 50.5 · ✅ BUF ML · ✅ GB ML · ✅ PIT +6.5 · ❌ PIT@JAX over 37.5 · ✅ PIT ML · ✅ JAX ML
