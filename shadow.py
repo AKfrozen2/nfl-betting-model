@@ -31,9 +31,62 @@ def game_market50(r):
     return round(w, 4), round(l_, 4)
 
 
+STAR_PTS, STAR_MIN = 15, 24      # "star": projected 15+ points in 24+ minutes
+
+
+def nba_star_out(proj, logged_players):
+    """{team: [names]} of projected stars with no Underdog line on a slate where their teammates have lines.
+    No line for a star usually means he's out (or the projections have him on the wrong team), and the model,
+    which still counts him, underrates his teammates. proj: that date's projections DataFrame."""
+    logged = set(logged_players)
+    teams = set(proj[proj.name.isin(logged)].team)
+    s = proj[proj.team.isin(teams) & (proj.mu_points >= STAR_PTS) & (proj.proj_min >= STAR_MIN) & ~proj.name.isin(logged)]
+    return s.groupby("team").name.apply(list).to_dict()
+
+
+def _prop_prices(r):
+    """-> (over profit, under profit); one-price lines give only the side they were offered for."""
+    o = str(r.get("odds") or "")
+    m = re.match(r"o(\d+(?:\.\d+)?)x/u(\d+(?:\.\d+)?)x", o)
+    if m:
+        return float(m.group(1)) - 1, float(m.group(2)) - 1
+    p = _profit(o)
+    return (None, p) if (r.get("pick") or "") == "under" else (p, None)
+
+
+def prop_live(r):
+    """The chance the line bot showed (market-adjusted when logged with a price), as (over, under)."""
+    try:
+        o, u = float(r["p_over_adj"]), float(r["p_under_adj"])
+        if o == o and u == u:
+            return o, u
+    except (KeyError, TypeError, ValueError):
+        pass
+    return float(r["p_over"]), float(r["p_under"])
+
+
+def prop_star_out_mkt90(r):
+    """NBA props on a team with a star missing from Underdog's board: lean 90% on Underdog's price
+    (it has the news; our model doesn't). Every other line: same as live."""
+    if str(r.get("star_out") or "") not in ("1", "True", "true"):
+        return prop_live(r)
+    a, b = _prop_prices(r)
+    if a is None and b is None:
+        return prop_live(r)
+    o, u = float(r["p_over"]), float(r["p_under"])
+    if a is not None:
+        o, u, _ = market_blend(o, u, a, b, w=0.9)
+    else:
+        u, o, _ = market_blend(u, o, b, w=0.9)
+    return round(o, 4), round(u, 4)
+
+
 SHADOWS = {
     "game_market50": dict(kind="game", started="2026-12-15", fn=game_market50,
                           about="Game lines mixed 50/50 with Underdog's price (live = model alone)"),
+    "nba_star_out": dict(kind="nba_prop", started="2026-12-15", fn=prop_star_out_mkt90,
+                         about="NBA props when a teammate star has no Underdog line: 90% market instead of the learned mix",
+                         only="star_out"),
 }
 
 
@@ -71,7 +124,8 @@ def _money(p_win, p_lose, a, b, won):
 
 
 def compare(rows, kind):
-    """rows: dicts with p_win, p_lose, odds, odds_other, logged_at, won (bool), push (bool).
+    """rows: dicts with p_win, p_lose, odds, odds_other, logged_at, won (bool), push (bool)
+    (kind 'nba_prop': the logged prop row; won = went over).
     -> markdown lines: live vs each shadow on the same lines (money test + log loss), all lines and since it started."""
     import pandas as pd
     md = []
@@ -80,13 +134,16 @@ def compare(rows, kind):
             continue
         recs = []
         for r in rows:
-            if r.get("push"):
+            if r.get("push") or (s.get("only") and str(r.get(s["only"]) or "") not in ("1", "True", "true")):
                 continue
             sh = _shadow_for(r, name)
             if not sh:
                 continue
-            a, b = _profit(r.get("odds")), _profit(r.get("odds_other"))
-            pw, pl = float(r["p_win"]), float(r["p_lose"])
+            if kind == "nba_prop":
+                (pw, pl), (a, b) = prop_live(r), _prop_prices(r)
+            else:
+                a, b = _profit(r.get("odds")), _profit(r.get("odds_other"))
+                pw, pl = float(r["p_win"]), float(r["p_lose"])
             for ver, (x, y) in (("live", (pw, pl)), ("shadow", sh)):
                 q = min(max(x / max(x + y, 1e-9), 1e-4), 1 - 1e-4)
                 recs.append(dict(ver=ver, new=str(r.get("logged_at", ""))[:10] >= s["started"],

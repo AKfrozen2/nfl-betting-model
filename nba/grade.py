@@ -299,6 +299,19 @@ def grade_logged_lines(line_files, box):
         md += market_weights.report_md(market_weights.update(d))
     except Exception as e:
         print(f"::warning::market weights not updated: {e}")
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        import shadow
+        flags = set()
+        for day, sub in L.groupby("date"):
+            pf = f"data/nba/{day}_projections.csv"
+            if os.path.exists(pf):
+                flags |= {(day, t) for t in shadow.nba_star_out(pd.read_csv(pf), sub.player)}
+        recs = d.astype(object).where(d.notna(), None).to_dict("records")
+        md += shadow.compare([dict(r, star_out=(r["date"], r["team"]) in flags, won=r["result"] == "over",
+                                   push=r["result"] == "push") for r in recs], "nba_prop")
+    except Exception as e:
+        print(f"::warning::shadow comparison failed: {e}")
     md += your_picks_line(g)
     last = d.date.max()
     head, lines = slate_summary(d, g, last)

@@ -483,6 +483,22 @@ def prop_log_path(D):
     return f"data/nba_lines/{D['date']}.csv" if SPORT == "nba" else f"data/prop_lines/{D['season']}_wk{D['week']:02d}.csv"
 
 
+def _flag_star_out(D, rows):
+    """Shadow model input: mark NBA prop rows whose team has a projected star with no line today (shadow.py)."""
+    try:
+        import pandas as pd
+        from shadow import nba_star_out, shadow_json
+        pf = f"data/nba/{D['date']}_projections.csv"
+        path = prop_log_path(D)
+        before = list(pd.read_csv(path).player) if os.path.exists(path) else []
+        out = nba_star_out(pd.read_csv(pf), before + [r["player"] for r in rows]) if os.path.exists(pf) else {}
+        for r in rows:
+            r["star_out"] = 1 if r["team"] in out else ""
+            r["shadow"] = shadow_json("nba_prop", r) if r["star_out"] else ""
+    except Exception as e:
+        print(f"shadow flag skipped: {e}", file=sys.stderr)
+
+
 def main(body, comment_id="", author=""):
     if SKIP_MARKER in body: return ""
     D, G = load_dists()
@@ -508,6 +524,8 @@ def main(body, comment_id="", author=""):
         if row: rows.append(row)
     if bad:
         out_lines.append(unreadable_help(bad))
+    if prop_rows and SPORT == "nba":
+        _flag_star_out(D, prop_rows)
     if game_rows:
         append_csv_rows(game_log_path(G), game_rows)
         out_lines.append(f"_Logged {len(game_rows)} game line(s)._")

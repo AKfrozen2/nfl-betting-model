@@ -329,3 +329,14 @@ def test_shadow_game_market50_and_compare():
     assert json.loads(shadow.shadow_json("game", row))["game_market50"][0] == w
     md = "\n".join(shadow.compare([dict(row, won=True, push=False), dict(row, won=False, push=False)], "game"))
     assert "since it started" in md and "| shadow" in md
+
+
+def test_shadow_nba_star_out():
+    import pandas as pd, shadow
+    proj = pd.DataFrame(dict(name=["Star", "Mate", "Bench", "Other"], team=["SA", "SA", "SA", "BOS"],
+                             mu_points=[30, 18, 16, 25], proj_min=[38, 34, 12, 36]))
+    assert shadow.nba_star_out(proj, ["Mate"]) == {"SA": ["Star"]}          # bench guy too few minutes; BOS not on the board
+    row = dict(p_over=0.40, p_under=0.60, p_over_adj=0.45, p_under_adj=0.55, odds="o1.8x/u1.8x", star_out=1)
+    o, u = shadow.prop_star_out_mkt90(row)
+    assert 0.45 < o < 0.5                                                   # 90% toward a 50/50 market
+    assert shadow.prop_star_out_mkt90(dict(row, star_out="")) == (0.45, 0.55)   # unflagged: same as live
