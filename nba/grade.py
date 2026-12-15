@@ -357,8 +357,16 @@ def grade_game_lines(today):
     k = ~push
     t = pd.DataFrame({"kind": d.kind[k], "model_won": model_won[k]}).groupby("kind").model_won.agg(["size", "mean"])
     t.columns = ["lines", "model_side_won"]; t["model_side_won"] = pct(t.model_side_won)
-    return ["", "### NBA game lines (tracking only)", f"_{int(k.sum())} graded · the team model isn't a betting signal yet_", "",
-            t.to_markdown(), ""]
+    md = ["", "### NBA game lines (tracking only)", f"_{int(k.sum())} graded · the team model isn't a betting signal yet_", "",
+          t.to_markdown()]
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        from shadow import compare
+        recs = d.astype(object).where(d.notna(), None).to_dict("records")
+        md += compare([dict(r, won=bool(wn), push=bool(ps)) for r, wn, ps in zip(recs, won, push)], "game")
+    except Exception as e:
+        print(f"::warning::shadow comparison failed: {e}")
+    return md + [""]
 
 
 # ---------- run

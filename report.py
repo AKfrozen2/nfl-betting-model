@@ -339,6 +339,12 @@ def grade_game_lines():
     lab = lambda r: (f"{r.team} {r.line:+g}" if r.kind == "spread" else (f"{r.team} ML" if r.kind == "ml" else f"{r.away}@{r.home} {pick_side[r.Index]} {r.line:g}"))
     md += ["", f"**Week {int(wk.week.max())}:** " + " · ".join(
         f"{'➖' if r.outcome == 'push' else ('✅' if (r.outcome == 'win') == r.model_likes else '❌')} {lab(r)}" for r in wk.itertuples())]
+    try:
+        from shadow import compare
+        md += compare([dict(r, won=r["outcome"] == "win", push=r["outcome"] == "push")
+                       for r in d.astype(object).where(d.notna(), None).to_dict("records")], "game")
+    except Exception as e:
+        print(f"::warning::shadow comparison failed: {e}")
     open("reports/game_lines_report.md", "w").write("\n".join(md) + "\n"); print("\n".join(md))
 
 

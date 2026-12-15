@@ -340,6 +340,11 @@ def check_game_line(line, g, G, comment_id):
     row = dict(logged_at=now_utc(), season=G["season"], week=G["week"], kind=g["kind"], team=g["team"], home=game["home"],
                away=game["away"], line=g.get("line", ""), pick=g.get("pick") or "", p_win=round(w, 4), p_lose=round(l_, 4),
                odds=g.get("odds") or "", odds_other=g.get("odds2") or "", comment_id=comment_id)
+    try:                                       # paper-only alternative models (shadow.py); never shown in the reply
+        from shadow import shadow_json
+        row["shadow"] = shadow_json("game", row)
+    except Exception:
+        row["shadow"] = ""
     return f"{mark} {txt}", row
 
 

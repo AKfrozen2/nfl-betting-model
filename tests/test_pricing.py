@@ -318,3 +318,14 @@ def test_edge_rundown_picks_best_side_and_skips_coin_flips():
     assert len(edge) == 1 and "**U**" in edge[0]["text"] and edge[0]["stake"] > 0     # 0.6*0.9-0.4 = +14%
     flat = er.prop_edges([dict(base, odds="o1.8x/u1.74x", p_over_adj="0.45", p_under_adj="0.55")], "nfl")
     assert flat == []                                                                  # best side +2%: not an edge
+
+
+def test_shadow_game_market50_and_compare():
+    import json, shadow
+    row = dict(p_win=0.65, p_lose=0.35, odds="1.83x", odds_other="1.83x", logged_at="2026-12-16T00:00:00")
+    w, l = shadow.game_market50(row)
+    assert 0.5 < w < 0.65 and abs(w + l - 1) < 1e-3            # pulled halfway (log-odds) toward a 50/50 market
+    assert shadow.game_market50(dict(row, odds_other="")) is None   # one price: no opinion
+    assert json.loads(shadow.shadow_json("game", row))["game_market50"][0] == w
+    md = "\n".join(shadow.compare([dict(row, won=True, push=False), dict(row, won=False, push=False)], "game"))
+    assert "since it started" in md and "| shadow" in md
