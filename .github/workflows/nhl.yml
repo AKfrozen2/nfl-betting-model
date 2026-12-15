@@ -1,6 +1,6 @@
 name: NHL daily projections
 # Tops up box scores, then projects tonight's games (data/nhl/{date}_*, reports/nhl_today.md).
-# Line bot + Discord hookup come next; tracking only until graded results show an edge.
+# Grades earlier nights first (results -> hockey results channel). Tracking only until graded results show an edge.
 on:
   schedule:
     - cron: "15 17 * * *"      # ~10:15 MT (GitHub can run late; cron-job.org can dispatch instead)
@@ -21,16 +21,27 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12", cache: pip}
-      - run: pip install -q pandas numpy scipy scikit-learn
+      - run: pip install -q pandas numpy scipy scikit-learn tabulate
       - name: Top up box scores
         run: python3 nhl/fetch.py 20262027
+      - name: Grade logged lines from earlier nights
+        run: python3 nhl/grade.py || echo "::warning::NHL grading failed"
+      - name: Post results to Discord (once a day)
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL_HOCKEY_RESULTS }}
+          DISCORD_KIND: nhl
+        run: |
+          today=$(TZ=America/Denver date +%F)
+          [ -f /tmp/nhl_results.md ] || { echo "nothing new graded"; exit 0; }
+          [ "$(cat data/nhl/results_posted.txt 2>/dev/null)" = "$today" ] && { echo "results already posted today"; exit 0; }
+          python3 discord_post.py /tmp/nhl_results.md && echo "$today" > data/nhl/results_posted.txt || echo "::warning::results post failed"
       - name: Project tonight
         run: python3 nhl/daily.py ${{ inputs.date }}
       - name: Save
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/nhl reports/nhl_today.md 2>/dev/null || git add data/nhl
+          git add data/nhl reports/nhl_today.md reports/nhl_grading.md 2>/dev/null || git add data/nhl
           git diff --cached --quiet && exit 0
           git commit -m "nhl daily $(date -u +%Y-%m-%dT%H:%MZ)"
           for i in 1 2 3; do git pull --rebase -X theirs && git push && exit 0; sleep 5; done; exit 1
@@ -43,11 +54,15 @@ jobs:
           gh label create nhl --color 0EA5E9 --force >/dev/null 2>&1 || true
           title="$(head -1 "$f" | sed 's/^# //')"
           same=$(gh issue list --label nhl --state open --json number,title -q ".[] | select(.title == \"$title\") | .number" | head -1)
+          cp "$f" /tmp/body.md
+          if [ -s reports/nhl_grading.md ]; then
+            printf '\n\n---\n<details><summary>Grading so far</summary>\n\n%s\n</details>\n' "$(cat reports/nhl_grading.md)" >> /tmp/body.md
+          fi
           if [ -n "$same" ]; then
-            gh issue edit "$same" --body-file "$f"
+            gh issue edit "$same" --body-file /tmp/body.md
           else
             for n in $(gh issue list --label nhl --state open --json number -q '.[].number'); do gh issue close "$n" --reason completed; done
-            gh issue create --title "$title" --body-file "$f" --label nhl --assignee "${{ github.repository_owner }}"
+            gh issue create --title "$title" --body-file /tmp/body.md --label nhl --assignee "${{ github.repository_owner }}"
             echo new > /tmp/nhl_new_issue
           fi
       - name: Which hockey webhooks exist (names only)
