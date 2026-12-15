@@ -21,6 +21,6 @@ jobs:
           cache: pip
       - name: Install
         # only what the tested modules import; the full data stack isn't needed
-        run: pip install -q pytest pandas numpy
+        run: pip install -q pytest pandas numpy tabulate
       - name: Run tests
         run: python -m pytest tests -q
