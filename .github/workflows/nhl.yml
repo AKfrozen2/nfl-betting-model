@@ -7,6 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       date: {description: "Date (YYYY-MM-DD, Mountain time). Blank = today", default: ""}
+      repost: {description: "Post projections to Discord again", type: boolean, default: false}
 concurrency:
   group: nhl-daily
   cancel-in-progress: false
@@ -49,10 +50,21 @@ jobs:
             gh issue create --title "$title" --body-file "$f" --label nhl --assignee "${{ github.repository_owner }}"
             echo new > /tmp/nhl_new_issue
           fi
+      - name: Which hockey webhooks exist (names only)
+        env:
+          A: ${{ secrets.DISCORD_WEBHOOK_URL_HOCKEY }}
+          B: ${{ secrets.DISCORD_WEBHOOK_URL_HOCKEY_LINES }}
+          C: ${{ secrets.DISCORD_WEBHOOK_URL_HOCKEY_RESULTS }}
+          D: ${{ secrets.DISCORD_WEBHOOK_URL_HOCKEY_NEWS }}
+          E: ${{ secrets.DISCORD_WEBHOOK_URL_NHL }}
+        run: |
+          for v in A:HOCKEY B:HOCKEY_LINES C:HOCKEY_RESULTS D:HOCKEY_NEWS E:NHL; do
+            k=${v%%:*}; n=${v#*:}; [ -n "${!k}" ] && echo "found DISCORD_WEBHOOK_URL_$n" || echo "missing DISCORD_WEBHOOK_URL_$n"
+          done
       - name: Post projections to Discord (once a day)
         env:
-          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL_NHL }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL_HOCKEY || secrets.DISCORD_WEBHOOK_URL_NHL }}
         run: |
-          [ -f /tmp/nhl_new_issue ] || { echo "already posted today"; exit 0; }
-          [ -n "$DISCORD_WEBHOOK_URL" ] || { echo "::warning::DISCORD_WEBHOOK_URL_NHL not set"; exit 0; }
+          [ -f /tmp/nhl_new_issue ] || [ "${{ inputs.repost }}" = "true" ] || { echo "already posted today"; exit 0; }
+          [ -n "$DISCORD_WEBHOOK_URL" ] || { echo "::warning::no hockey webhook secret found"; exit 0; }
           python3 discord_post.py reports/nhl_today.md || echo "::warning::Discord post failed"

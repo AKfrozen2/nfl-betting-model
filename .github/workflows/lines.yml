@@ -80,7 +80,7 @@ jobs:
         continue-on-error: true      # a failed post leaves no 🚀, so relay_check retries it; the lines still get saved
         env:
           # each league's own lines channel if set up; otherwise the shared lines channel
-          DISCORD_WEBHOOK_URL: ${{ (steps.c.outputs.sport == 'nhl' && (secrets.DISCORD_WEBHOOK_URL_NHL_LINES || secrets.DISCORD_WEBHOOK_URL_NHL)) || (steps.c.outputs.sport == 'nba' && secrets.DISCORD_WEBHOOK_URL_NBA_LINES) || (steps.c.outputs.sport == 'nfl' && secrets.DISCORD_WEBHOOK_URL_NFL_LINES) || secrets.DISCORD_WEBHOOK_URL_LINES || (steps.c.outputs.sport == 'nba' && secrets.DISCORD_WEBHOOK_URL_NBA) || secrets.DISCORD_WEBHOOK_URL }}
+          DISCORD_WEBHOOK_URL: ${{ (steps.c.outputs.sport == 'nhl' && (secrets.DISCORD_WEBHOOK_URL_HOCKEY_LINES || secrets.DISCORD_WEBHOOK_URL_HOCKEY || secrets.DISCORD_WEBHOOK_URL_NHL)) || (steps.c.outputs.sport == 'nba' && secrets.DISCORD_WEBHOOK_URL_NBA_LINES) || (steps.c.outputs.sport == 'nfl' && secrets.DISCORD_WEBHOOK_URL_NFL_LINES) || secrets.DISCORD_WEBHOOK_URL_LINES || (steps.c.outputs.sport == 'nba' && secrets.DISCORD_WEBHOOK_URL_NBA) || secrets.DISCORD_WEBHOOK_URL }}
           DISCORD_KIND: lines
           RELAY: ${{ steps.c.outputs.relay }}
         run: |
