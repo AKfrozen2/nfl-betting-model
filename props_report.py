@@ -4,6 +4,7 @@ import os, json, gzip
 import numpy as np, pandas as pd
 from props import Props
 from nflmodel import current_season
+from compact import projected_score
 
 def kick(r):
     t = pd.Timestamp(f"{pd.Timestamp(r.kickoff):%Y-%m-%d} {r.gametime}", tz="America/New_York").tz_convert("America/Denver")
@@ -60,12 +61,8 @@ def main():
     md = [f"# NFL Week {m.week} player projections",
           f"_Updated {now:%a %-I:%M%p} MT · median (80% range) · TD = chance of any rush/rec TD · (Q) = questionable_", ""]
     news = getattr(m, "news", None) or []
-    if news:
-        out, quest = _split_news(news)
-        md += ["## 📰 News applied (ESPN)"]
-        if out: md += ["**Out** _(removed from projections; teammates' shares adjusted)_"] + [f"- {x}" for x in out] + [""]
-        if quest: md += ["**Questionable** _(still projected, check before kickoff)_"] + [f"- {x}" for x in quest] + [""]
-    _news_alert(m.season, m.week, news)
+    _news_alert(m.season, m.week, news)       # injury news goes to the news channel only, not this post
+    games = _game_dists()
     md += ["## Top plays at a glance"]
     for stat, lab in [("rec_yds", "Receiving yds"), ("rush_yds", "Rushing yds"), ("anytime_td", "Anytime TD")]:
         t = p[p.pos != "QB"].sort_values(stat, ascending=False).head(5)
@@ -76,6 +73,9 @@ def main():
     md.append("")
     for game, g in show.sort_values(["order", "game"]).groupby("game", sort=False):
         md.append(f"## {game} · {g.kick.iloc[0]}")
+        score = projected_score(games.get(g.game_id.iloc[0]))
+        if score:
+            md.append(score + "  ")
         wl = g.weather.iloc[0] if "weather" in g and isinstance(g.weather.iloc[0], str) else ""
         if wl:
             md.append(f"_{wl}_  ")
@@ -87,6 +87,17 @@ def main():
               "The bot answers with Over/Under % in about a minute and grades them Tuesday.")
     open("reports/props_this_week.md", "w").write("\n".join(md))
     print("\n".join(md[:30]))
+
+
+def _game_dists():
+    """Simulated game scores for this week (data/games/current.json), keyed by game_id; {} if missing."""
+    import gzip, json
+    try:
+        cur = json.load(open("data/games/current.json"))
+        with gzip.open(cur["dist"], "rt") as f:
+            return json.load(f).get("games", {})
+    except (OSError, ValueError, KeyError):
+        return {}
 
 
 QUEST_TAG = " (still projected)"
