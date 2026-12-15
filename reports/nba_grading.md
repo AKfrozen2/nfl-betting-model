@@ -53,6 +53,14 @@ _Exponential weights over 3385 graded priced lines, recent lines count more; ove
 | threes   |     651 | 74%      | 26%     | 0.688 / 0.683             |
 
 
+**🧪 Shadow `nba_star_out`:** NBA props when a teammate star has no Underdog line: 90% market instead of the learned mix · started 2026-12-15
+
+| lines            | version   |   graded |   log loss |   bets |   units | per bet   |
+|:-----------------|:----------|---------:|-----------:|-------:|--------:|:----------|
+| all logged lines | live      |      313 |     0.6697 |     26 |     1.3 | +5.1%     |
+| all logged lines | shadow    |      313 |     0.668  |      0 |     0   | –         |
+_Lower log loss = more accurate. Earlier lines are re-scored from what was logged then; 'since it started' is the clean test. Promote only after a few hundred graded lines._
+
 **Mon Dec 14 results:** model 235–234 · 🟢 126–97 · -78.18 units
 ❌ Marcus Smart REB 4.5: model under 95% → 5  
 ✅ P.J. Washington AST 3.5: model under 93% → 1  
