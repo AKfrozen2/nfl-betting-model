@@ -23,6 +23,7 @@ from model import NHL, SK_STATS  # noqa: E402
 API = "https://api-web.nhle.com/v1/"
 OUT = "data/nhl"
 N_SIMS = 20000
+TOP_SKATERS = 8         # per team in the report (everyone is still projected and priceable)
 SHOTS_K = 24.0          # negative binomial size for shots faced (matches the ~7-save miss in the backtest)
 RNG = np.random.default_rng(7)
 
@@ -178,19 +179,21 @@ def _label(games, gid):
 
 
 def report(day, games, f, gf, gd):
-    md = [f"# NHL {pd.Timestamp(day):%a %b %-d} projections", "_median-ish expectations · goalie saves are *if he starts* · "
-          "start % = model's guess (the NHL doesn't name starters early; Underdog's saves line usually shows who)_", ""]
+    md = [f"# NHL {pd.Timestamp(day):%a %b %-d} projections", "_Expected per player: shots on goal · points · assists · chance to score · ice time. Top 8 skaters per team; "
+          "everyone is priceable. Goalie saves are *if he starts*; start % is the model's guess (the NHL doesn't name starters "
+          "early; Underdog's saves line usually shows who)._", ""]
     for g in sorted(games, key=lambda x: x["start_utc"]):
         G = gd[str(g["game_id"])]
         h, a = G["proj_home"], G["proj_away"]
         t = pd.Timestamp(g["start_utc"]).tz_convert("America/Denver")
         md += [f"## {g['away']} @ {g['home']} · {t:%-I:%M%p} MT", f"**{g['away']} {a:.1f} – {h:.1f} {g['home']}** · total {a + h:.1f}  "]
         for team in (g["away"], g["home"]):
+            md.append(f"**{team}**  ")
             gs = gf[(gf.game_id == g["game_id"]) & (gf.team == team)].sort_values("p_start", ascending=False)
-            gl = " / ".join(f"{r.name} {r.p_start:.0%} start · {r.mu_saves:.0f} saves" for r in gs.itertuples())
-            top = f[(f.game_id == g["game_id"]) & (f.team == team)].sort_values("mu_points", ascending=False).head(5)
-            sk = " · ".join(f"{r.name} {r.mu_sog:.1f} SOG, {r.mu_points:.2f} pts, goal {1 - np.exp(-r.mu_goals):.0%}" for r in top.itertuples())
-            md += [f"**{team}** 🥅 {gl}  ", f"{sk}  "]
+            md += [f"G **{r.name}** · {r.mu_saves:.0f} saves if he starts · {r.p_start:.0%} start chance  " for r in gs.itertuples()]
+            top = f[(f.game_id == g["game_id"]) & (f.team == team)].sort_values("mu_points", ascending=False).head(TOP_SKATERS)
+            md += [f"{r.pos} **{r.name}** · {r.mu_sog:.1f} SOG · {r.mu_points:.2f} pts · {r.mu_assists:.2f} ast · "
+                   f"goal {1 - np.exp(-r.mu_goals):.0%} · {r.exp_toi:.0f} min  " for r in top.itertuples()]
         md.append("")
     md.append("_Tracking only until graded results show an edge. Reply with Underdog lines to price and log them._")
     os.makedirs("reports", exist_ok=True)
