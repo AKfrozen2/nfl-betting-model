@@ -1,0 +1,67 @@
+{
+ "id": 2026020537,
+ "season": 20262027,
+ "gameType": 2,
+ "limitedScoring": false,
+ "gameDate": "2026-12-15",
+ "venue": {
+  "default": "KeyBank Center"
+ },
+ "venueLocation": {
+  "default": "Buffalo"
+ },
+ "startTimeUTC": "2026-12-16T00:00:00Z",
+ "easternUTCOffset": "-05:00",
+ "venueUTCOffset": "-05:00",
+ "tvBroadcasts": [
+  {
+   "id": 289,
+   "market": "A",
+   "countryCode": "CA",
+   "network": "SNW",
+   "sequenceNumber": 34
+  },
+  {
+   "id": 28,
+   "market": "H",
+   "countryCode": "US",
+   "network": "MSG-B",
+   "sequenceNumber": 405
+  }
+ ],
+ "gameState": "FUT",
+ "gameScheduleState": "OK",
+ "regPeriods": 3,
+ "awayTeam": {
+  "id": 20,
+  "commonName": {
+   "default": "Flames"
+  },
+  "abbrev": "CGY",
+  "logo": "https://assets.nhle.com/logos/nhl/svg/CGY_light.svg",
+  "darkLogo": "https://assets.nhle.com/logos/nhl/svg/CGY_dark.svg",
+  "placeName": {
+   "default": "Calgary"
+  },
+  "placeNameWithPreposition": {
+   "default": "Calgary",
+   "fr": "de Calgary"
+  }
+ },
+ "homeTeam": {
+  "id": 7,
+  "commonName": {
+   "default": "Sabres"
+  },
+  "abbrev": "BUF",
+  "logo": "https://assets.nhle.com/logos/nhl/svg/BUF_light.svg",
+  "darkLogo": "https://assets.nhle.com/logos/nhl/svg/BUF_dark.svg",
+  "placeName": {
+   "default": "Buffalo"
+  },
+  "placeNameWithPreposition": {
+   "default": "Buffalo",
+   "fr": "de Buffalo"
+  }
+ }
+}

@@ -1,0 +1,264 @@
+{
+ "seasonSeries": [
+  {
+   "id": 2026020277,
+   "season": 20262027,
+   "gameType": 2,
+   "gameDate": "2026-11-08",
+   "startTimeUTC": "2026-11-08T18:00:00Z",
+   "easternUTCOffset": "-05:00",
+   "venueUTCOffset": "-05:00",
+   "gameState": "OFF",
+   "gameScheduleState": "OK",
+   "awayTeam": {
+    "id": 13,
+    "abbrev": "FLA",
+    "logo": "https://assets.nhle.com/logos/nhl/svg/FLA_light.svg",
+    "score": 1
+   },
+   "homeTeam": {
+    "id": 6,
+    "abbrev": "BOS",
+    "logo": "https://assets.nhle.com/logos/nhl/svg/BOS_light.svg",
+    "score": 4
+   },
+   "periodDescriptor": {
+    "number": 3,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "gameCenterLink": "/gamecenter/bos-vs-fla/2026/11/08/2026020277",
+   "gameOutcome": {
+    "lastPeriodType": "REG"
+   }
+  },
+  {
+   "id": 2026020488,
+   "season": 20262027,
+   "gameType": 2,
+   "gameDate": "2026-12-08",
+   "startTimeUTC": "2026-12-09T00:00:00Z",
+   "easternUTCOffset": "-05:00",
+   "venueUTCOffset": "-05:00",
+   "gameState": "OFF",
+   "gameScheduleState": "OK",
+   "awayTeam": {
+    "id": 6,
+    "abbrev": "BOS",
+    "logo": "https://assets.nhle.com/logos/nhl/svg/BOS_light.svg",
+    "score": 3
+   },
+   "homeTeam": {
+    "id": 13,
+    "abbrev": "FLA",
+    "logo": "https://assets.nhle.com/logos/nhl/svg/FLA_light.svg",
+    "score": 7
+   },
+   "periodDescriptor": {
+    "number": 3,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "gameCenterLink": "/gamecenter/fla-vs-bos/2026/12/08/2026020488",
+   "gameOutcome": {
+    "lastPeriodType": "REG"
+   }
+  },
+  {
+   "id": 2026020536,
+   "season": 20262027,
+   "gameType": 2,
+   "gameDate": "2026-12-15",
+   "startTimeUTC": "2026-12-16T00:00:00Z",
+   "easternUTCOffset": "-05:00",
+   "venueUTCOffset": "-05:00",
+   "gameState": "FUT",
+   "gameScheduleState": "OK",
+   "awayTeam": {
+    "id": 13,
+    "abbrev": "FLA",
+    "logo": "https://assets.nhle.com/logos/nhl/svg/FLA_light.svg"
+   },
+   "homeTeam": {
+    "id": 6,
+    "abbrev": "BOS",
+    "logo": "https://assets.nhle.com/logos/nhl/svg/BOS_light.svg"
+   },
+   "gameCenterLink": "/gamecenter/bos-vs-fla/2026/12/15/2026020536",
+   "gameOutcome": {
+    "lastPeriodType": "REG"
+   }
+  },
+  {
+   "id": 2026021326,
+   "season": 20262027,
+   "gameType": 2,
+   "gameDate": "2027-04-09",
+   "startTimeUTC": "2027-04-09T23:00:00Z",
+   "easternUTCOffset": "-04:00",
+   "venueUTCOffset": "-04:00",
+   "gameState": "FUT",
+   "gameScheduleState": "OK",
+   "awayTeam": {
+    "id": 6,
+    "abbrev": "BOS",
+    "logo": "https://assets.nhle.com/logos/nhl/svg/BOS_light.svg"
+   },
+   "homeTeam": {
+    "id": 13,
+    "abbrev": "FLA",
+    "logo": "https://assets.nhle.com/logos/nhl/svg/FLA_light.svg"
+   },
+   "gameCenterLink": "/gamecenter/fla-vs-bos/2027/04/09/2026021326",
+   "gameOutcome": {
+    "lastPeriodType": "REG"
+   }
+  }
+ ],
+ "seasonSeriesWins": {
+  "awayTeamWins": 1,
+  "homeTeamWins": 1
+ },
+ "gameInfo": {
+  "referees": [],
+  "linesmen": [],
+  "awayTeam": {
+   "headCoach": {
+    "default": "Paul Maurice"
+   },
+   "scratches": []
+  },
+  "homeTeam": {
+   "headCoach": {
+    "default": "Marco Sturm"
+   },
+   "scratches": []
+  }
+ },
+ "teamSeasonStats": {
+  "contextLabel": "regular_season",
+  "contextSeason": 20262027,
+  "awayTeam": {
+   "ppPctg": 0.22314,
+   "pkPctg": 0.84,
+   "faceoffWinningPctg": 0.489437,
+   "goalsForPerGamePlayed": 3.26,
+   "goalsAgainstPerGamePlayed": 2.82,
+   "ppPctgRank": 16,
+   "pkPctgRank": 3,
+   "faceoffWinningPctgRank": 20,
+   "goalsForPerGamePlayedRank": 11,
+   "goalsAgainstPerGamePlayedRank": 9
+  },
+  "homeTeam": {
+   "ppPctg": 0.22549,
+   "pkPctg": 0.803571,
+   "faceoffWinningPctg": 0.544304,
+   "goalsForPerGamePlayed": 3.44,
+   "goalsAgainstPerGamePlayed": 3.03,
+   "ppPctgRank": 13,
+   "pkPctgRank": 12,
+   "faceoffWinningPctgRank": 3,
+   "goalsForPerGamePlayedRank": 9,
+   "goalsAgainstPerGamePlayedRank": 14
+  }
+ },
+ "last10Record": {
+  "contextLabel": "last_10_games",
+  "contextSeason": 20262027,
+  "awayTeam": {
+   "record": "7-2-1",
+   "streakType": "O",
+   "streak": 1,
+   "pastGameResults": [
+    {
+     "opponentAbbrev": "PHI",
+     "gameResult": "SOL"
+    },
+    {
+     "opponentAbbrev": "DET",
+     "gameResult": "SOW"
+    },
+    {
+     "opponentAbbrev": "PIT",
+     "gameResult": "W"
+    },
+    {
+     "opponentAbbrev": "BOS",
+     "gameResult": "W"
+    },
+    {
+     "opponentAbbrev": "MTL",
+     "gameResult": "L"
+    },
+    {
+     "opponentAbbrev": "TOR",
+     "gameResult": "W"
+    },
+    {
+     "opponentAbbrev": "NYI",
+     "gameResult": "W"
+    },
+    {
+     "opponentAbbrev": "TBL",
+     "gameResult": "L"
+    },
+    {
+     "opponentAbbrev": "WSH",
+     "gameResult": "W"
+    },
+    {
+     "opponentAbbrev": "OTT",
+     "gameResult": "W"
+    }
+   ]
+  },
+  "homeTeam": {
+   "record": "4-6-0",
+   "streakType": "L",
+   "streak": 2,
+   "pastGameResults": [
+    {
+     "opponentAbbrev": "CAR",
+     "gameResult": "L"
+    },
+    {
+     "opponentAbbrev": "NJD",
+     "gameResult": "L"
+    },
+    {
+     "opponentAbbrev": "TBL",
+     "gameResult": "W"
+    },
+    {
+     "opponentAbbrev": "FLA",
+     "gameResult": "L"
+    },
+    {
+     "opponentAbbrev": "DET",
+     "gameResult": "W"
+    },
+    {
+     "opponentAbbrev": "COL",
+     "gameResult": "L"
+    },
+    {
+     "opponentAbbrev": "VAN",
+     "gameResult": "OTW"
+    },
+    {
+     "opponentAbbrev": "TOR",
+     "gameResult": "L"
+    },
+    {
+     "opponentAbbrev": "WPG",
+     "gameResult": "L"
+    },
+    {
+     "opponentAbbrev": "WSH",
+     "gameResult": "W"
+    }
+   ]
+  }
+ }
+}

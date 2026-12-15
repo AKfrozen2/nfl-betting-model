@@ -1,0 +1,207 @@
+{
+ "seasonSeries": [
+  {
+   "id": 2026020455,
+   "season": 20262027,
+   "gameType": 2,
+   "gameDate": "2026-12-03",
+   "startTimeUTC": "2026-12-04T01:00:00Z",
+   "easternUTCOffset": "-05:00",
+   "venueUTCOffset": "-06:00",
+   "gameState": "OFF",
+   "gameScheduleState": "OK",
+   "awayTeam": {
+    "id": 7,
+    "abbrev": "BUF",
+    "logo": "https://assets.nhle.com/logos/nhl/svg/BUF_light.svg",
+    "score": 4
+   },
+   "homeTeam": {
+    "id": 20,
+    "abbrev": "CGY",
+    "logo": "https://assets.nhle.com/logos/nhl/svg/CGY_light.svg",
+    "score": 0
+   },
+   "periodDescriptor": {
+    "number": 3,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "gameCenterLink": "/gamecenter/cgy-vs-buf/2026/12/03/2026020455",
+   "gameOutcome": {
+    "lastPeriodType": "REG"
+   }
+  },
+  {
+   "id": 2026020537,
+   "season": 20262027,
+   "gameType": 2,
+   "gameDate": "2026-12-15",
+   "startTimeUTC": "2026-12-16T00:00:00Z",
+   "easternUTCOffset": "-05:00",
+   "venueUTCOffset": "-05:00",
+   "gameState": "FUT",
+   "gameScheduleState": "OK",
+   "awayTeam": {
+    "id": 20,
+    "abbrev": "CGY",
+    "logo": "https://assets.nhle.com/logos/nhl/svg/CGY_light.svg"
+   },
+   "homeTeam": {
+    "id": 7,
+    "abbrev": "BUF",
+    "logo": "https://assets.nhle.com/logos/nhl/svg/BUF_light.svg"
+   },
+   "gameCenterLink": "/gamecenter/buf-vs-cgy/2026/12/15/2026020537",
+   "gameOutcome": {
+    "lastPeriodType": "REG"
+   }
+  }
+ ],
+ "seasonSeriesWins": {
+  "awayTeamWins": 0,
+  "homeTeamWins": 1
+ },
+ "gameInfo": {
+  "referees": [],
+  "linesmen": [],
+  "awayTeam": {
+   "headCoach": {
+    "default": "Ryan Huska"
+   },
+   "scratches": []
+  },
+  "homeTeam": {
+   "headCoach": {
+    "default": "Lindy Ruff"
+   },
+   "scratches": []
+  }
+ },
+ "teamSeasonStats": {
+  "contextLabel": "regular_season",
+  "contextSeason": 20262027,
+  "awayTeam": {
+   "ppPctg": 0.202381,
+   "pkPctg": 0.807692,
+   "faceoffWinningPctg": 0.474559,
+   "goalsForPerGamePlayed": 2.5,
+   "goalsAgainstPerGamePlayed": 3.56,
+   "ppPctgRank": 22,
+   "pkPctgRank": 11,
+   "faceoffWinningPctgRank": 27,
+   "goalsForPerGamePlayedRank": 30,
+   "goalsAgainstPerGamePlayedRank": 27
+  },
+  "homeTeam": {
+   "ppPctg": 0.144231,
+   "pkPctg": 0.737864,
+   "faceoffWinningPctg": 0.468051,
+   "goalsForPerGamePlayed": 3.15,
+   "goalsAgainstPerGamePlayed": 3.27,
+   "ppPctgRank": 31,
+   "pkPctgRank": 26,
+   "faceoffWinningPctgRank": 29,
+   "goalsForPerGamePlayedRank": 17,
+   "goalsAgainstPerGamePlayedRank": 21
+  }
+ },
+ "last10Record": {
+  "contextLabel": "last_10_games",
+  "contextSeason": 20262027,
+  "awayTeam": {
+   "record": "4-6-0",
+   "streakType": "L",
+   "streak": 1,
+   "pastGameResults": [
+    {
+     "opponentAbbrev": "PHI",
+     "gameResult": "L"
+    },
+    {
+     "opponentAbbrev": "NYI",
+     "gameResult": "W"
+    },
+    {
+     "opponentAbbrev": "NSH",
+     "gameResult": "W"
+    },
+    {
+     "opponentAbbrev": "WSH",
+     "gameResult": "L"
+    },
+    {
+     "opponentAbbrev": "BUF",
+     "gameResult": "L"
+    },
+    {
+     "opponentAbbrev": "DET",
+     "gameResult": "W"
+    },
+    {
+     "opponentAbbrev": "NYR",
+     "gameResult": "L"
+    },
+    {
+     "opponentAbbrev": "NJD",
+     "gameResult": "L"
+    },
+    {
+     "opponentAbbrev": "PIT",
+     "gameResult": "W"
+    },
+    {
+     "opponentAbbrev": "OTT",
+     "gameResult": "L"
+    }
+   ]
+  },
+  "homeTeam": {
+   "record": "6-3-1",
+   "streakType": "W",
+   "streak": 2,
+   "pastGameResults": [
+    {
+     "opponentAbbrev": "OTT",
+     "gameResult": "OTW"
+    },
+    {
+     "opponentAbbrev": "ANA",
+     "gameResult": "OTW"
+    },
+    {
+     "opponentAbbrev": "EDM",
+     "gameResult": "L"
+    },
+    {
+     "opponentAbbrev": "SEA",
+     "gameResult": "L"
+    },
+    {
+     "opponentAbbrev": "VAN",
+     "gameResult": "W"
+    },
+    {
+     "opponentAbbrev": "CGY",
+     "gameResult": "W"
+    },
+    {
+     "opponentAbbrev": "EDM",
+     "gameResult": "SOL"
+    },
+    {
+     "opponentAbbrev": "PIT",
+     "gameResult": "L"
+    },
+    {
+     "opponentAbbrev": "NYR",
+     "gameResult": "W"
+    },
+    {
+     "opponentAbbrev": "TBL",
+     "gameResult": "W"
+    }
+   ]
+  }
+ }
+}
