@@ -365,3 +365,8 @@ def test_line_bot_reads_nhl_lines(monkeypatch):
     assert lb.read_prop("Brady Tkachuk sog 3.5", None)["stat"] == "sog"
     assert lb.teams_in("FLA BOS total 6.5") == ["FLA", "BOS"]
     sys.modules.pop("line_bot", None)
+
+
+def test_norm_ignores_accents():
+    import line_bot
+    assert line_bot.norm("Alexis Lafrenière") == line_bot.norm("Alexis Lafreniere")

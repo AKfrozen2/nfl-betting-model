@@ -121,7 +121,12 @@ OVER = {"over", "o", "higher", "more", "high", "yes", "y"}
 UNDER = {"under", "u", "lower", "less", "low", "no", "n"}
 
 
-def norm(s): return re.sub(r"[^a-z0-9 +&.]", "", s.lower().replace("’", "'").replace("'", "")).strip(" .")
+def _deaccent(s):
+    import unicodedata
+    return "".join(c for c in unicodedata.normalize("NFKD", s) if not unicodedata.combining(c))
+
+
+def norm(s): return re.sub(r"[^a-z0-9 +&.]", "", _deaccent(s).lower().replace("’", "'").replace("'", "")).strip(" .")
 
 
 def stat_heading(line):
