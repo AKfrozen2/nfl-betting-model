@@ -52,18 +52,18 @@ jobs:
           fi
       - name: Which hockey webhooks exist (names only)
         env:
-          A: ${{ secrets.DISCORD_WEBHOOK_URL_HOCKEY }}
+          A: ${{ secrets.DISCORD_WEBHOOK_URL_HOCKEY_PROJECTIONS }}
           B: ${{ secrets.DISCORD_WEBHOOK_URL_HOCKEY_LINES }}
           C: ${{ secrets.DISCORD_WEBHOOK_URL_HOCKEY_RESULTS }}
           D: ${{ secrets.DISCORD_WEBHOOK_URL_HOCKEY_NEWS }}
           E: ${{ secrets.DISCORD_WEBHOOK_URL_NHL }}
         run: |
-          for v in A:HOCKEY B:HOCKEY_LINES C:HOCKEY_RESULTS D:HOCKEY_NEWS E:NHL; do
+          for v in A:HOCKEY_PROJECTIONS B:HOCKEY_LINES C:HOCKEY_RESULTS D:HOCKEY_NEWS E:NHL; do
             k=${v%%:*}; n=${v#*:}; [ -n "${!k}" ] && echo "found DISCORD_WEBHOOK_URL_$n" || echo "missing DISCORD_WEBHOOK_URL_$n"
           done
       - name: Post projections to Discord (once a day)
         env:
-          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL_HOCKEY || secrets.DISCORD_WEBHOOK_URL_NHL }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL_HOCKEY_PROJECTIONS || secrets.DISCORD_WEBHOOK_URL_HOCKEY }}
         run: |
           [ -f /tmp/nhl_new_issue ] || [ "${{ inputs.repost }}" = "true" ] || { echo "already posted today"; exit 0; }
           [ -n "$DISCORD_WEBHOOK_URL" ] || { echo "::warning::no hockey webhook secret found"; exit 0; }
