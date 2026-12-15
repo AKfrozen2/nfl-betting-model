@@ -70,9 +70,15 @@ def season(s, current):
     if os.path.exists(sk_path) and not current:
         print(f"{s}: on disk, skipped"); return
     ids = [int(f"{s[:4]}02{n:04d}") for n in range(1, 1313)]
+    old_sk, old_go = [], []
+    if os.path.exists(sk_path):                          # top-up: keep finished games, fetch only the rest
+        with gzip.open(sk_path, "rt") as f: old_sk = list(csv.DictReader(f))
+        with gzip.open(go_path, "rt") as f: old_go = list(csv.DictReader(f))
+        have = {int(r["game_id"]) for r in old_go}
+        ids = [g for g in ids if g not in have]
     with ThreadPoolExecutor(8) as ex:
         res = list(ex.map(lambda g: rows(get(g)), ids))
-    sk = [r for a, _ in res for r in a]; go = [r for _, b in res for r in b]
+    sk = old_sk + [r for a, _ in res for r in a]; go = old_go + [r for _, b in res for r in b]
     games = len({r["game_id"] for r in go})
     write(sk_path, SK, sk); write(go_path, GO, go)
     print(f"{s}: {games} finished games, {len(sk)} skater rows, {len(go)} goalie rows")
