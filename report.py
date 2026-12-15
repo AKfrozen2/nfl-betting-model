@@ -280,10 +280,14 @@ def at_price_table(d):
 
     every = np.ones(len(q), bool)
     rows = [money("Model alone", q.po.to_numpy(), every), money("Market-adjusted (learned)", learned, every)]
-    real = [money(f"Week {int(q.week.max())}", shown, attd & last_wk), money("Season", shown, attd)]
+    logged = (adj.notna().to_numpy() if "p_over_adj" in q else np.zeros(len(q), bool))   # % saved when you logged it
+    real = [money(f"Week {int(q.week.max())} (as shown)", shown, attd & last_wk & logged),
+            money("Season, as shown (Week 14 on)", shown, attd & logged),
+            money("Season, re-scored at today's mix", learned, attd)]
     return ["", "**Money test at your multipliers** (bets the version would flag, EV over +5%; this is what matters, not hit rate):", "",
             pd.DataFrame(rows).to_markdown(index=False),
-            "", "**💵 Real money: anytime TD edges only** (the % the line bot showed you; 1 unit per bet):", "",
+            "", "**💵 Real money: anytime TD edges only** (1 unit per bet). _As shown_ = the % the bot showed you when you logged it. "
+                "_Re-scored_ = every TD line run through today's learned mix, including weeks before the bot showed it (a what-if, not bets you saw):", "",
             pd.DataFrame(real).rename(columns={"version": "period"}).to_markdown(index=False)]
 
 
