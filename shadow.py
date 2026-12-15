@@ -81,12 +81,77 @@ def prop_star_out_mkt90(r):
     return round(o, 4), round(u, 4)
 
 
+def _is_atd(r):
+    try:
+        return r.get("stat") == "tds" and float(r.get("line")) == 0.5
+    except (TypeError, ValueError):
+        return False
+
+
+def _reblend(r, w):
+    """Raw model chances re-mixed with Underdog's price at market share w -> (over, under), or None without a price."""
+    a, b = _prop_prices(r)
+    if a is None and b is None:
+        return None
+    o, u = float(r["p_over"]), float(r["p_under"])
+    if a is not None:
+        o, u, _ = market_blend(o, u, a, b, w=w)
+    else:
+        u, o, _ = market_blend(u, o, b, w=w)
+    return round(o, 4), round(u, 4)
+
+
+def attd_market(w):
+    """Anytime TD only, at a fixed market share (live uses the learned share; 77% after Week 14)."""
+    return lambda r: _reblend(r, w) if _is_atd(r) else None
+
+
+def fill_live(rows, share_for):
+    """Lines logged before the bot showed market-adjusted chances: fill p_over_adj/p_under_adj with the learned
+    mix (share_for(stat) -> market share), so 'live' means what the bot shows today, the same as the money test."""
+    for r in rows:
+        try:
+            ok = float(r.get("p_over_adj")) == float(r.get("p_over_adj"))
+        except (TypeError, ValueError):
+            ok = False
+        if not ok:
+            v = _reblend(r, share_for(r.get("stat")))
+            if v:
+                r["p_over_adj"], r["p_under_adj"] = v
+    return rows
+
+
+def nfl_consensus_veto(r):
+    """NFL props: keep the live chance, except drop to Underdog's own price (= no edge) when the outside
+    projection sites (ESPN/Sleeper average, logged as `consensus`) sit on the other side of Underdog's number."""
+    try:
+        cons = float(r.get("consensus"))
+    except (TypeError, ValueError):
+        return None
+    if cons != cons:
+        return None
+    mkt = _reblend(r, 1.0)
+    if not mkt:
+        return None
+    lo, lu = prop_live(r)
+    m_over = mkt[0] / max(sum(mkt), 1e-9)
+    model_over = lo / max(lo + lu, 1e-9) > m_over                      # the side the model finds value on
+    cons_over = cons > m_over if _is_atd(r) else cons > float(r["line"])
+    return mkt if model_over != cons_over else (lo, lu)
+
+
 SHADOWS = {
     "game_market50": dict(kind="game", started="2026-12-15", fn=game_market50,
                           about="Game lines mixed 50/50 with Underdog's price (live = model alone)"),
     "nba_star_out": dict(kind="nba_prop", started="2026-12-15", fn=prop_star_out_mkt90,
                          about="NBA props when a teammate star has no Underdog line: 90% market instead of the learned mix",
                          only="star_out"),
+    "nfl_attd_mkt25": dict(kind="nfl_prop", started="2026-12-15", fn=attd_market(0.25),
+                           about="NFL anytime TD trusting the model more: 25% market (live: learned, 77% after Week 14)"),
+    "nfl_attd_mkt50": dict(kind="nfl_prop", started="2026-12-15", fn=attd_market(0.50),
+                           about="NFL anytime TD at a fixed 50% market (live: learned, 77% after Week 14)"),
+    "nfl_consensus_veto": dict(kind="nfl_prop", started="2026-12-15", fn=nfl_consensus_veto,
+                               about="NFL props: no edge when ESPN/Sleeper disagree with the model's side"),
 }
 
 
@@ -125,7 +190,7 @@ def _money(p_win, p_lose, a, b, won):
 
 def compare(rows, kind):
     """rows: dicts with p_win, p_lose, odds, odds_other, logged_at, won (bool), push (bool)
-    (kind 'nba_prop': the logged prop row; won = went over).
+    (kinds 'nba_prop' / 'nfl_prop': the logged prop row; won = went over).
     -> markdown lines: live vs each shadow on the same lines (money test + log loss), all lines and since it started."""
     import pandas as pd
     md = []
@@ -139,7 +204,7 @@ def compare(rows, kind):
             sh = _shadow_for(r, name)
             if not sh:
                 continue
-            if kind == "nba_prop":
+            if kind.endswith("_prop"):
                 (pw, pl), (a, b) = prop_live(r), _prop_prices(r)
             else:
                 a, b = _profit(r.get("odds")), _profit(r.get("odds_other"))

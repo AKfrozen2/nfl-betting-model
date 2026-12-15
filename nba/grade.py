@@ -307,7 +307,8 @@ def grade_logged_lines(line_files, box):
             pf = f"data/nba/{day}_projections.csv"
             if os.path.exists(pf):
                 flags |= {(day, t) for t in shadow.nba_star_out(pd.read_csv(pf), sub.player)}
-        recs = d.astype(object).where(d.notna(), None).to_dict("records")
+        import market_weights
+        recs = shadow.fill_live(d.astype(object).where(d.notna(), None).to_dict("records"), market_weights.share_for)
         md += shadow.compare([dict(r, star_out=(r["date"], r["team"]) in flags, won=r["result"] == "over",
                                    push=r["result"] == "push") for r in recs], "nba_prop")
     except Exception as e:

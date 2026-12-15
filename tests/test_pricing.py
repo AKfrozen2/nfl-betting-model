@@ -340,3 +340,16 @@ def test_shadow_nba_star_out():
     o, u = shadow.prop_star_out_mkt90(row)
     assert 0.45 < o < 0.5                                                   # 90% toward a 50/50 market
     assert shadow.prop_star_out_mkt90(dict(row, star_out="")) == (0.45, 0.55)   # unflagged: same as live
+
+
+def test_shadow_nfl_props():
+    import shadow
+    atd = dict(stat="tds", line=0.5, p_over=0.30, p_under=0.70, odds="4.0x", pick="")
+    lo, _ = shadow.SHADOWS["nfl_attd_mkt25"]["fn"](atd); hi, _ = shadow.SHADOWS["nfl_attd_mkt50"]["fn"](atd)
+    assert lo > hi > 0.25 * 1 / 1.1                                   # more model weight -> closer to the model's 30%
+    assert shadow.SHADOWS["nfl_attd_mkt25"]["fn"](dict(atd, stat="rec_yds", line=50.5)) is None
+    yds = dict(stat="rec_yds", line=50.5, p_over=0.60, p_under=0.40, p_over_adj=0.56, p_under_adj=0.44,
+               odds="o1.8x/u1.8x", consensus=45)                      # model likes over, sites say 45 < 50.5
+    o, u = shadow.nfl_consensus_veto(yds)
+    assert abs(o - 0.5) < 1e-3                                        # vetoed to the market (no edge)
+    assert shadow.nfl_consensus_veto(dict(yds, consensus=58)) == (0.56, 0.44)   # sites agree: live stands

@@ -207,6 +207,14 @@ def grade_prop_lines():
           "**Model's side hit rate by confidence** (Underdog break-even is roughly 55–58% per pick, depending on entry type):", "",
           t.to_markdown()]
     md += at_price_table(d)
+    try:
+        from shadow import compare, fill_live
+        sys.path.insert(0, "nba"); import market_weights as mw
+        W = mw.load(mw.NFL_WEIGHTS_FILE)
+        recs = fill_live(d.astype(object).where(d.notna(), None).to_dict("records"), lambda st: mw.share_for(st, W))
+        md += compare([dict(r, won=r["result"] == "over", push=r["result"] == "push") for r in recs], "nfl_prop")
+    except Exception as e:
+        print(f"::warning::shadow comparison failed: {e}")
     mine = g[g.pick.fillna("").isin(["over", "under"])]
     if len(mine):
         md += ["", f"**Your picks:** {(mine.pick == mine.result).mean():.0%} hit ({len(mine)} picks) · "
