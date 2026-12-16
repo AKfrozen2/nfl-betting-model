@@ -1,0 +1,136 @@
+"""Paper trades: every edge the model agrees with, props AND game lines, 1 unit each at the logged price.
+
+One rule everywhere (the end-of-slate rundown and every sport's grader use these two functions):
+- a pick is the better side of a logged line when its EV beats +5% (pricing.CLEAR_EV)
+- props use the market-adjusted % when it was logged (what the bot showed), else the model's %
+- EV over +30% (pricing.BIG_EV, usually missing news) is kept as a separate "⚠️" row, not in the main total
+- game lines use the team/total model's % as logged (spreads and totals both sides; moneyline only the logged team)
+Real money stays NFL anytime-TD only; this ledger is paper for everything.
+"""
+from collections import defaultdict
+
+from pricing import BIG_EV, CLEAR_EV, expected_value, two_sided_profits, profit_from_text
+
+
+def _num(x):
+    try:
+        f = float(x)
+        return None if f != f else f
+    except (TypeError, ValueError):
+        return None
+
+
+def _prices(odds):
+    """'o1.8x/u1.74x' or '1.8x' -> (over_profit, under_profit); missing side None."""
+    both = two_sided_profits(odds) if isinstance(odds, str) else None
+    if both:
+        return both
+    one = profit_from_text(odds) if isinstance(odds, str) else None
+    return one, None
+
+
+def pick_prop(r):
+    """Row of a logged prop -> dict(side='over'|'under', profit, ev, p) or None."""
+    po = _num(r.get("p_over_adj"));  pu = _num(r.get("p_under_adj"))
+    if po is None or pu is None:
+        po, pu = _num(r.get("p_over")), _num(r.get("p_under"))
+    if po is None or pu is None or po + pu <= 0:
+        return None
+    o, u = _prices(r.get("odds"))
+    best = None
+    for side, w, l_, pr in (("over", po, pu, o), ("under", pu, po, u)):
+        if pr:
+            ev = expected_value(w, l_, pr)
+            if best is None or ev > best["ev"]:
+                best = dict(side=side, profit=pr, ev=ev, p=w / (w + l_))
+    return best if best and best["ev"] > CLEAR_EV else None
+
+
+def pick_game(r):
+    """Row of a logged game line -> dict(side='this'|'other', profit, ev, p, label) or None.
+    'this' = the row's own side (its team, or its total pick, over by default); 'other' = the opposite side."""
+    w, l_ = _num(r.get("p_win")), _num(r.get("p_lose"))
+    if w is None or l_ is None:
+        return None
+    a = _prices(r.get("odds"))[0]
+    b = _prices(r.get("odds_other"))[0] if r.get("kind") != "ml" else None
+    best = None
+    for side, pw, pl, pr in (("this", w, l_, a), ("other", l_, w, b)):
+        if pr:
+            ev = expected_value(pw, pl, pr)
+            if best is None or ev > best["ev"]:
+                best = dict(side=side, profit=pr, ev=ev, p=pw / (pw + pl))
+    return best if best and best["ev"] > CLEAR_EV else None
+
+
+def _bucket(ev):
+    return "warn" if ev > BIG_EV else "main"
+
+
+def settle_props(rows):
+    """rows: graded props with 'result' in over/under/push and 'date'. -> list of trade dicts."""
+    out = []
+    for r in rows:
+        if r.get("result") not in ("over", "under"):
+            continue
+        p = pick_prop(r)
+        if p:
+            won = p["side"] == r["result"]
+            out.append(dict(date=str(r.get("date")), kind="prop", bucket=_bucket(p["ev"]), won=won,
+                            units=p["profit"] if won else -1.0))
+    return out
+
+
+def settle_games(rows):
+    """rows: graded game lines with 'won' (the row's own side won) and 'push'. -> list of trade dicts."""
+    out = []
+    for r in rows:
+        if r.get("push"):
+            continue
+        p = pick_game(r)
+        if p:
+            won = bool(r["won"]) if p["side"] == "this" else not bool(r["won"])
+            out.append(dict(date=str(r.get("date")), kind="game", bucket=_bucket(p["ev"]), won=won,
+                            units=p["profit"] if won else -1.0))
+    return out
+
+
+def _line(name, ts):
+    n = len(ts)
+    if not n:
+        return f"| {name} | 0 | – | – | – |"
+    w = sum(t["won"] for t in ts); u = sum(t["units"] for t in ts)
+    return f"| {name} | {n} | {w}–{n - w} | {u:+.1f} | {100 * u / n:+.1f}% |"
+
+
+def report(trades, sport, since=None):
+    """Markdown ledger: last slate, all time, split props / game lines; ⚠️ picks shown apart."""
+    if not trades:
+        return [f"### 📒 {sport} paper trades", "_No edges graded yet._", ""]
+    main = [t for t in trades if t["bucket"] == "main"]
+    warn = [t for t in trades if t["bucket"] == "warn"]
+    last = max(t["date"] for t in trades)
+    md = [f"### 📒 {sport} paper trades",
+          "_Every edge the model agrees with (best side over +5% EV), props and game lines, 1 unit each at your "
+          "multiplier. Paper only._", "",
+          "| | bets | W–L | units | per bet |", "|---|---|---|---|---|",
+          _line(f"Last slate ({last})", [t for t in main if t["date"] == last]),
+          _line("  · props", [t for t in main if t["date"] == last and t["kind"] == "prop"]),
+          _line("  · game lines", [t for t in main if t["date"] == last and t["kind"] == "game"]),
+          _line("All graded" + (f" (since {since})" if since else ""), main),
+          _line("  · props", [t for t in main if t["kind"] == "prop"]),
+          _line("  · game lines", [t for t in main if t["kind"] == "game"]),
+          _line("⚠️ EV over +30% (not in totals)", warn), ""]
+    return md
+
+
+def headline(trades, sport):
+    """One line for the Discord results post: last slate's paper result."""
+    main = [t for t in trades if t["bucket"] == "main"]
+    if not main:
+        return None
+    last = max(t["date"] for t in main)
+    y = [t for t in main if t["date"] == last]
+    w = sum(t["won"] for t in y); u = sum(t["units"] for t in y)
+    allu = sum(t["units"] for t in main)
+    return f"**📒 Paper trades:** {w}–{len(y) - w}, {u:+.1f} units last slate · {allu:+.1f} units all-time ({len(main)} bets)"

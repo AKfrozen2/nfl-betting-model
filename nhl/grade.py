@@ -16,6 +16,7 @@ import pandas as pd
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 import shadow  # noqa: E402
+import paper  # noqa: E402
 
 DATA = os.path.join(ROOT, "data")
 CLEAR_EV = 0.05
@@ -80,6 +81,9 @@ def money_table(d):
     return pd.DataFrame(rows).to_markdown(index=False)
 
 
+PAPER = []
+
+
 def grade_props(today, act):
     L = _read(_files(f"{DATA}/nhl_lines/*.csv", today))
     if L.empty:
@@ -94,6 +98,7 @@ def grade_props(today, act):
     d["result"] = np.where(d.actual > d.line, "over", np.where(d.actual < d.line, "under", "push"))
     o, u = zip(*[shadow.prop_live(r) for r in d.to_dict("records")])
     d["shown_over"] = np.array(o) / (np.array(o) + np.array(u))
+    PAPER.extend(paper.settle_props(d.astype(object).where(d.notna(), None).to_dict("records")))
     g = d[d.result != "push"].copy()
     g["side"] = np.where(g.shown_over >= 0.5, "over", "under")
     g["hit"] = g.side == g.result
@@ -101,7 +106,7 @@ def grade_props(today, act):
     g["bucket"] = pd.cut(g.conf, [0, .55, .6, 1.01], labels=["<55%", "55–60%", "60%+"], right=False)
     t = g.groupby(["stat", "bucket"], observed=True).hit.agg(lines="size", hit_rate="mean")
     t["hit_rate"] = (t.hit_rate * 100).round().astype(int).astype(str) + "%"
-    md = ["### NHL props (tracking only)",
+    md = ["### NHL props",
           f"_{len(d)} graded · {void} void (didn't play) · market-adjusted side (% the bot showed) · pushes excluded_", "",
           t.to_markdown(), "", "**Money test at your multipliers**", "", money_table(g), ""]
     last = d.date.max()
@@ -137,9 +142,11 @@ def grade_games(today, go):
     k = ~push
     t = pd.DataFrame({"kind": d.kind[k], "model_won": mw[k]}).groupby("kind").model_won.agg(lines="size", model_side_won="mean")
     t["model_side_won"] = (t.model_side_won * 100).round().astype(int).astype(str) + "%"
-    md = ["### NHL game lines (tracking only)", f"_{int(k.sum())} graded_", "", t.to_markdown()]
+    md = ["### NHL game lines", f"_{int(k.sum())} graded_", "", t.to_markdown()]
     recs = d.astype(object).where(d.notna(), None).to_dict("records")
-    md += shadow.compare([dict(r, won=bool(w), push=bool(p)) for r, w, p in zip(recs, won, push)], "game")
+    graded = [dict(r, won=bool(w), push=bool(p)) for r, w, p in zip(recs, won, push)]
+    PAPER.extend(paper.settle_games(graded))
+    md += shadow.compare(graded, "game")
     return md + [""]
 
 
@@ -149,13 +156,18 @@ def main(today=None):
     md = ["## NHL grading"]
     prop_md, last_night = grade_props(today, act)
     md += prop_md + grade_games(today, go)
+    if PAPER:
+        md += paper.report(PAPER, "NHL")
+        h = paper.headline(PAPER, "NHL")
+        if h and last_night:
+            last_night = last_night + ["", h]
     if len(md) == 1:
         md.append("_Nothing logged to grade yet._")
     os.makedirs(os.path.join(ROOT, "reports"), exist_ok=True)
     open(os.path.join(ROOT, "reports/nhl_grading.md"), "w").write("\n".join(md) + "\n")
     if last_night:
         open("/tmp/nhl_results.md", "w").write("# 🏒 NHL results\n\n" + "\n".join(last_night) +
-                                               "\n\n_Tracking only. Full grading on GitHub (reports/nhl_grading.md)._\n")
+                                               "\n\n_Paper trades only. Full grading on GitHub (reports/nhl_grading.md)._\n")
     print("\n".join(md))
 
 

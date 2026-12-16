@@ -178,6 +178,9 @@ def source_comparison(d):
             table.to_markdown(index=False)]
 
 
+PAPER = []          # NFL paper trades (props + game lines), written by main()
+
+
 def grade_prop_lines():
     """Grade the prop lines logged by replying to the Saturday issue -> reports/prop_lines_report.md"""
     files = sorted(glob.glob("data/prop_lines/*.csv"))
@@ -195,6 +198,12 @@ def grade_prop_lines():
     if d.empty:
         open("reports/prop_lines_report.md", "w").write("## Your logged prop lines\n_Nothing graded yet._\n"); return
     d["result"] = np.where(d.actual > d.line, "over", np.where(d.actual < d.line, "under", "push"))
+    try:
+        import paper
+        PAPER.extend(paper.settle_props(d.assign(date="Week " + d.week.astype(int).astype(str).str.zfill(2))
+                                         .astype(object).where(d.notna(), None).to_dict("records")))
+    except Exception as e:
+        print(f"::warning::paper trades (props) failed: {e}")
     d["model_side"] = np.where(d.p_over >= d.p_under, "over", "under")
     d["model_conf"] = d[["p_over", "p_under"]].max(axis=1)
     g = d[d.result != "push"]
@@ -352,6 +361,13 @@ def grade_game_lines():
     md += ["", f"**Week {int(wk.week.max())}:** " + " · ".join(
         f"{'➖' if r.outcome == 'push' else ('✅' if (r.outcome == 'win') == r.model_likes else '❌')} {lab(r)}" for r in wk.itertuples())]
     try:
+        import paper
+        PAPER.extend(paper.settle_games([dict(r, won=r["outcome"] == "win", push=r["outcome"] == "push",
+                                              date=f"Week {int(r['week']):02d}")
+                                         for r in d.astype(object).where(d.notna(), None).to_dict("records")]))
+    except Exception as e:
+        print(f"::warning::paper trades (games) failed: {e}")
+    try:
         from shadow import compare
         md += compare([dict(r, won=r["outcome"] == "win", push=r["outcome"] == "push")
                        for r in d.astype(object).where(d.notna(), None).to_dict("records")], "game")
@@ -407,6 +423,13 @@ def main():
     run_section(grade_winners, "winner")
     run_section(grade_prop_lines, "prop line")
     run_section(grade_projection_accuracy, "projection accuracy")
+    try:
+        import paper
+        md = paper.report(PAPER, "NFL")
+        md[1] += " Real money is still anytime-TD only (see the real-money table)."
+        open("reports/paper_trades.md", "w").write("\n".join(md) + "\n")
+    except Exception as e:
+        print(f"::warning::paper report failed: {e}")
     if not glob.glob("data/picks/*.csv"):
         print("No picks logged yet; nothing to report."); return
     d = picks_with_close(*load())

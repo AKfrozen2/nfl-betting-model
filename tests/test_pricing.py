@@ -387,3 +387,19 @@ def test_find_player_ignores_name_suffix():
     import line_bot
     players = {1: {"name": "Michael Porter Jr."}, 2: {"name": "Mikel Brown Jr."}, 3: {"name": "Morez Johnson Jr."}}
     assert line_bot.find_player("M. Brown Jr.", players) == [2]
+
+
+def test_paper_trades_pick_and_settle():
+    import paper
+    prop = dict(date="d1", p_over=0.6, p_under=0.4, p_over_adj=0.58, p_under_adj=0.42, odds="o2.0x/u1.7x", result="over")
+    assert paper.pick_prop(prop)["side"] == "over"                       # 58% at 2.0x = +16% EV
+    t = paper.settle_props([prop, dict(prop, result="push")])
+    assert len(t) == 1 and t[0]["won"] and abs(t[0]["units"] - 1.0) < 1e-9
+    assert paper.pick_prop(dict(prop, p_over_adj=0.5, p_under_adj=0.5)) is None   # no edge at a coin flip
+    total = dict(date="d1", kind="total", p_win=0.37, p_lose=0.63, odds="1.9x", odds_other="1.85x", won=False, push=False)
+    g = paper.settle_games([total])                                      # under 63% at 1.85x: other side, wins when over loses
+    assert len(g) == 1 and g[0]["won"] and abs(g[0]["units"] - 0.85) < 1e-9
+    ml = dict(date="d1", kind="ml", p_win=0.3, p_lose=0.7, odds="2.0x", odds_other="", won=True, push=False)
+    assert paper.settle_games([ml]) == []                                # moneyline: only the logged team can be picked
+    rep = "\n".join(paper.report(t + g, "NBA"))
+    assert "2–0" in rep and "+1.9" in rep

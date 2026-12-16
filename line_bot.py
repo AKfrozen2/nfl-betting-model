@@ -144,8 +144,8 @@ ANYTIME_TD_LINE = 0.5      # a TD prop with no number is "anytime TD"
 SKIP_MARKER = "<!-- no-bot -->"
 DISCORD_MD = "/tmp/discord.md"
 BOT_ARROW = "→"            # lines containing it are the bot's own replies pasted back
-NBA_GAME_NOTE = f"  \n  _{SPORT.upper()} game lines are tracking only for now: logged and graded, not a betting signal._"
-NBA_PROPS_NOTE = (f"_📋 {SPORT.upper()} props are tracking only: the model alone hasn't beaten Underdog's prices, so % and EV are **market-adjusted**: "
+NBA_GAME_NOTE = f"  \n  _{SPORT.upper()} game lines: ✅ edges are paper trades (logged and graded)._"
+NBA_PROPS_NOTE = (f"_📋 {SPORT.upper()} props are paper trades: the model alone hasn't beaten Underdog's prices, so % and EV are **market-adjusted**: "
                   "a mix of the model and Underdog's no-vig price, weighted per stat by which has forecast better lately. "
                   "Logged and graded both ways until an edge shows._")
 

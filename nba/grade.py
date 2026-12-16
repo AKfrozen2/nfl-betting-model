@@ -275,6 +275,9 @@ def is_last_night(day):
     return pd.Timestamp(day).date() >= (pd.Timestamp.now(tz=MT) - pd.Timedelta(days=1)).date()
 
 
+PAPER = []          # paper trades from props + game lines, reported once at the end
+
+
 def grade_logged_lines(line_files, box):
     """-> (report markdown, 'last night' markdown)."""
     L = load_logged_lines(line_files)
@@ -284,6 +287,7 @@ def grade_logged_lines(line_files, box):
     if not len(d):
         return [], []
     g = decided(d)
+    _paper_props(d)
     wait = f" · {len(pending)} pending ({', '.join(sorted(pending.date.unique()))}: box scores not out yet)" if len(pending) else ""
     md = ["### Your logged lines (model's side)",
           f"_{len(d)} graded · {void} void (didn't play){wait} · pushes excluded · units = 1 unit on the model's side at your multipliers_",
@@ -351,6 +355,15 @@ def final_scores(dates):
     return out
 
 
+def _paper_props(d):
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        import paper
+        PAPER.extend(paper.settle_props(d.astype(object).where(d.notna(), None).to_dict("records")))
+    except Exception as e:
+        print(f"::warning::paper trades (props) failed: {e}")
+
+
 def grade_game_lines(today):
     """NBA game lines logged through the bot (tracking only): did the team model's side win?"""
     files = files_before("data/nba_game_lines/*.csv", today)
@@ -371,13 +384,16 @@ def grade_game_lines(today):
     k = ~push
     t = pd.DataFrame({"kind": d.kind[k], "model_won": model_won[k]}).groupby("kind").model_won.agg(["size", "mean"])
     t.columns = ["lines", "model_side_won"]; t["model_side_won"] = pct(t.model_side_won)
-    md = ["", "### NBA game lines (tracking only)", f"_{int(k.sum())} graded · the team model isn't a betting signal yet_", "",
+    md = ["", "### NBA game lines", f"_{int(k.sum())} graded · model's side on every line; edges are paper-traded below_", "",
           t.to_markdown()]
     try:
         sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
         from shadow import compare
         recs = d.astype(object).where(d.notna(), None).to_dict("records")
-        md += compare([dict(r, won=bool(wn), push=bool(ps)) for r, wn, ps in zip(recs, won, push)], "game")
+        graded = [dict(r, won=bool(wn), push=bool(ps)) for r, wn, ps in zip(recs, won, push)]
+        import paper
+        PAPER.extend(paper.settle_games(graded))
+        md += compare(graded, "game")
     except Exception as e:
         print(f"::warning::shadow comparison failed: {e}")
     return md + [""]
@@ -399,6 +415,14 @@ def main(today=None):
         lines_md, yday_md = grade_logged_lines(line_files, box)
         md += lines_md
     md += grade_game_lines(today)
+    try:
+        import paper
+        md += paper.report(PAPER, "NBA")
+        h = paper.headline(PAPER, "NBA")
+        if h and yday_md:
+            yday_md = yday_md + ["", h]
+    except Exception as e:
+        print(f"::warning::paper report failed: {e}")
     open(OUT_REPORT, "w").write("\n".join(md) + "\n")
     open(OUT_YESTERDAY, "w").write("\n".join(yday_md) + ("\n" if yday_md else ""))
     print("\n".join(md))

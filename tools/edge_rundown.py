@@ -3,7 +3,7 @@
 Reads the CSVs the line bot already wrote, so it adds nothing new to the model. The edge rule
 and stake are the line bot's own: best side's EV over +5% (pricing.CLEAR_EV), ⚠️ over +30%
 (BIG_EV, usually missing news), market-adjusted % when it was logged, quarter-Kelly stake for
-NFL props. Game lines are listed separately as tracking only.
+NFL props. Game lines are listed separately. Every listed edge (not ⚠️) is a 1-unit paper trade, graded by paper.py.
 
 Usage:
   python3 tools/edge_rundown.py nfl 2026 14 [--since 2026-12-12] [--title "Week 14 Sunday"]
@@ -120,7 +120,7 @@ def render(title, props, games, sport, n_lines):
     real = [p for p in props if p["ev"] <= BIG_EV]
     warn = [p for p in props if p["ev"] > BIG_EV]
     if real:
-        lines.append(f"**Props ({len(real)})**" + ("" if sport == "nfl" else " — _tracking only, market-adjusted %_"))
+        lines.append(f"**Props ({len(real)})**" + ("" if sport == "nfl" else " — _paper trades, market-adjusted %_"))
         lines += [f"✅ {p['text']}" + (f" · **stake {p['stake']:.1%}**" if p["stake"] else "") for p in real]
         if sport == "nfl":
             lines += ["", f"_Total suggested stake: {sum(p['stake'] for p in real):.1%} of bankroll._"]
@@ -128,9 +128,10 @@ def render(title, props, games, sport, n_lines):
         lines += ["", "**⚠️ EV over +30% — usually missing news, check before betting**"]
         lines += [f"⚠️ {p['text']}" for p in warn]
     if games:
-        lines += ["", "**Game lines — tracking only, not a bet signal**"]
+        lines += ["", "**Game lines — paper trades**"]
         lines += [f"✅ {g['text']}" for g in games]
-    lines += ["", f"_From {n_lines} logged lines. % = model's chance (market-adjusted for props); EV = profit per $1._"]
+    lines += ["", "_📒 Every ✅ above is a 1-unit paper trade" + (" (real money: NFL anytime TD only)" if sport == "nfl" else "") + "; graded in tomorrow's results._"]
+    lines += [f"_From {n_lines} logged lines. % = model's chance (market-adjusted for props); EV = profit per $1._"]
     return "\n".join(lines)
 
 

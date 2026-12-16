@@ -20,8 +20,8 @@ KEY = ("_✅ edge at the price · ⚠️ edge over +30% (usually missing news, s
        "🟢 60%+ / 🟡 55–60% / ⚪ under 55% when unpriced · "
        "O/U = over/under · % = model's chance · EV = profit per $1_")
 OTHERS_KEY = "_others = average of ESPN + Sleeper projections · 🆚 they're on the other side of the line from the model_"
-NBA_GAME_KEY = "_📋 {S} game lines are tracking only, not a betting signal._"
-NBA_PROPS_KEY = "_📋 {S} props are tracking only: % = market-adjusted (model + Underdog's price, weighted by track record)._"
+NBA_GAME_KEY = "_📋 {S} game lines: ✅ edges are paper trades._"
+NBA_PROPS_KEY = "_📋 {S} props are paper trades: % = market-adjusted (model + Underdog's price, weighted by track record)._"
 
 
 # ---------- choosing what to show for one line

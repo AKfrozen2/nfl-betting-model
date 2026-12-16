@@ -9,7 +9,7 @@ def read(p):
 
 def nfl():
     parts = []
-    for p in ["reports/winners_report.md", "reports/game_lines_report.md", "reports/prop_lines_report.md", "reports/projection_accuracy.md"]:
+    for p in ["reports/winners_report.md", "reports/game_lines_report.md", "reports/prop_lines_report.md", "reports/paper_trades.md", "reports/projection_accuracy.md"]:
         t = read(p)
         if t: parts.append(t)
     clv = read("reports/clv_report.md")
