@@ -151,19 +151,35 @@ def _leg_result(pick, home, away, kind, line, hs, as_):
     return None if m + line == 0 else m + line > 0
 
 
-def settle_parlays(sport, scores):
-    """scores: DataFrame date,home,away,home_score,away_score. Pushed legs drop out (multiplier kept as logged).
+def settle_parlays(sport, scores, box=None):
+    """scores: DataFrame date,home,away,home_score,away_score. box: player box scores (pid, date, stat columns) for
+    prop legs 'prop|player_id|stat|line|name' (wins when the stat beats the line; didn't play = leg voided).
+    Pushed / voided legs drop out (multiplier kept as logged).
     -> (trades, markdown lines)."""
     import csv, os
     if not os.path.exists(PARLAYS):
         return [], []
     sc = {(str(r.date), r.home, r.away): (float(r.home_score), float(r.away_score)) for r in scores.itertuples()}
+    bx = {}
+    if box is not None and len(box):
+        for r in box.astype({"pid": str}).to_dict("records"):
+            bx[(str(r["date"]), r["pid"])] = r
     trades, md = [], []
     for p in csv.DictReader(open(PARLAYS)):
         if p["sport"] != sport:
             continue
         res, waiting, rows = [], False, []
         for leg in p["legs"].split(";"):
+            if leg.startswith("prop|"):
+                _, pid, stat, line, name = leg.split("|")
+                r0 = bx.get((p["date"], pid))
+                if r0 is None:
+                    if box is None or not any(k[0] == p["date"] for k in bx):
+                        waiting = True; rows.append(f"⏳ {name} {stat} {float(line) + 0.5:g}+"); continue
+                    res.append(None); rows.append(f"➖ {name} didn't play (void)"); continue
+                act = float(r0[stat]); r = act > float(line)
+                res.append(r); rows.append(("✅" if r else "❌") + f" {name} {stat} {float(line) + 0.5:g}+ ({act:g})")
+                continue
             pick, home, away, kind, line = leg.split("|")
             # schedule codes can differ (UTA/UTAH, WAS/WSH); match on either team
             key = next((k for k in sc if k[0] == p["date"] and (home in k[1:] or away in k[1:]) and

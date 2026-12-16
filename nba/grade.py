@@ -419,7 +419,8 @@ def main(today=None):
         import paper
         md += paper.report(PAPER, "NBA")
         try:
-            pt, pmd = paper.settle_parlays("nba", final_scores(sorted({p["date"] for p in __import__("csv").DictReader(open(paper.PARLAYS))})))
+            pdates = sorted({p["date"] for p in __import__("csv").DictReader(open(paper.PARLAYS)) if p["date"] < str(today)})
+            pt, pmd = paper.settle_parlays("nba", final_scores(pdates), box_scores(pdates) if pdates else None)
             if pmd:
                 md += ["### 🎟️ Paper parlays (not in the totals above)", "", *pmd, ""]
                 if yday_md and pt:

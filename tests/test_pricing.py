@@ -430,3 +430,18 @@ def test_nhl_recheck_labels():
     r = lambda **k: pd.Series(k)
     assert lab(r(player_id="1", stat="saves", line=21.5)) == "Saves 21.5 (start 83%)"
     assert lab(r(player_id="2", stat="goals", line=0.5)) == "Anytime goal"
+
+
+def test_paper_parlay_prop_legs():
+    import pandas as pd, paper, csv, io
+    box = pd.DataFrame([dict(pid="1", date="2026-12-16", points=12, assists=3, threes=2)])
+    sc = pd.DataFrame(columns=["date", "home", "away", "home_score", "away_score"])
+    old = paper.PARLAYS
+    open("/tmp/pp.csv", "w").write('date,sport,id,multiplier,model_prob,legs,note\n'
+                                   '2026-12-16,nba,x,2.34,0.5,"prop|1|points|9.5|A;prop|1|threes|0.5|A",t\n')
+    paper.PARLAYS = "/tmp/pp.csv"
+    try:
+        t, md = paper.settle_parlays("nba", sc, box)
+    finally:
+        paper.PARLAYS = old
+    assert t and t[0]["won"] and abs(t[0]["units"] - 1.34) < 1e-9 and "10+ (12)" in md[0]
