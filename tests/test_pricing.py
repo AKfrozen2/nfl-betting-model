@@ -421,3 +421,12 @@ def test_paper_parlay_settles():
     assert paper._leg_result("DET", "DET", "PHX", "spread", 6.5, 100, 105) is True
     assert paper._leg_result("over", "NO", "NY", "total", 223.5, 110, 120) is True
     assert paper._leg_result("TOR", "TOR", "SA", "ml", 0, 99, 100) is False
+
+
+def test_nhl_recheck_labels():
+    import importlib.util, pandas as pd
+    spec = importlib.util.spec_from_file_location("nhl_recheck", "nhl/recheck.py"); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    lab = m.make_label({"1": {"p_start": 0.83}})
+    r = lambda **k: pd.Series(k)
+    assert lab(r(player_id="1", stat="saves", line=21.5)) == "Saves 21.5 (start 83%)"
+    assert lab(r(player_id="2", stat="goals", line=0.5)) == "Anytime goal"

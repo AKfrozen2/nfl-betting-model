@@ -1,0 +1,53 @@
+name: NHL pre-game re-check
+# Re-runs tonight's projections with fresh rosters and re-prices lines already logged today (nhl/recheck.py).
+# Posts to the hockey news channel only when an edge crosses the bar, a player drops out, or a goalie's start chance moves.
+on:
+  schedule:
+    - cron: "0 22 * * *"       # ~3:00 PM MT
+    - cron: "40 23 * * *"      # ~4:40 PM MT (GitHub can run late; cron-job.org can dispatch instead)
+  workflow_dispatch:
+    inputs:
+      full_recheck: {description: "Re-check against the logged price (not the last re-check)", type: boolean, default: false}
+concurrency:
+  group: nhl-daily
+  cancel-in-progress: false
+permissions:
+  contents: write
+  issues: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -q pandas numpy scipy scikit-learn tabulate
+      - name: Re-project tonight, then re-price logged lines
+        run: |
+          day=$(TZ=America/Denver date +%F)
+          [ -f "data/nhl_lines/$day.csv" ] || { echo "no NHL lines logged today"; exit 0; }
+          cp "data/nhl/${day}_projections.csv" /tmp/nhl_proj_before.csv 2>/dev/null || true
+          python3 nhl/daily.py
+          python3 nhl/recheck.py /tmp/nhl_proj_before.csv ${{ inputs.full_recheck && '--full' || '' }} || echo "::warning::NHL re-check failed"
+      - name: Save
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/nhl data/nhl_lines_recheck reports/nhl_today.md 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -m "nhl re-check $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3; do git pull --rebase -X theirs && git push && exit 0; sleep 5; done; exit 1
+      - name: Post re-check to Discord
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL_HOCKEY_NEWS || secrets.DISCORD_WEBHOOK_URL_HOCKEY }}
+          DISCORD_KIND: nhl
+        run: |
+          [ -f /tmp/nhl_recheck.md ] || { echo "nothing to re-check"; exit 0; }
+          python3 discord_post.py /tmp/nhl_recheck.md || echo "::warning::re-check post failed"
+      - name: Post re-check to the NHL issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -f /tmp/nhl_recheck.md ] || exit 0
+          n=$(gh issue list --label nhl --state open --json number -q '.[0].number')
+          [ -n "$n" ] && { printf '<!-- no-bot -->\n'; cat /tmp/nhl_recheck.md; } > /tmp/rc.md && gh issue comment "$n" --body-file /tmp/rc.md || true
