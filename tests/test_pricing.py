@@ -403,3 +403,12 @@ def test_paper_trades_pick_and_settle():
     assert paper.settle_games([ml]) == []                                # moneyline: only the logged team can be picked
     rep = "\n".join(paper.report(t + g, "NBA"))
     assert "2–0" in rep and "+1.9" in rep
+
+
+def test_paper_parlay_settles():
+    import pandas as pd, paper, os
+    sc = pd.DataFrame([dict(date="2026-12-16", home="DET", away="PHX", home_score=100, away_score=105),
+                       dict(date="2026-12-16", home="NO", away="NY", home_score=110, away_score=120)])
+    assert paper._leg_result("DET", "DET", "PHX", "spread", 6.5, 100, 105) is True
+    assert paper._leg_result("over", "NO", "NY", "total", 223.5, 110, 120) is True
+    assert paper._leg_result("TOR", "TOR", "SA", "ml", 0, 99, 100) is False

@@ -134,3 +134,54 @@ def headline(trades, sport):
     w = sum(t["won"] for t in y); u = sum(t["units"] for t in y)
     allu = sum(t["units"] for t in main)
     return f"**📒 Paper trades:** {w}–{len(y) - w}, {u:+.1f} units last slate · {allu:+.1f} units all-time ({len(main)} bets)"
+
+
+# ---------- parlays (logged by hand in data/paper_parlays.csv; 1 unit at the locked multiplier) ----------
+PARLAYS = "data/paper_parlays.csv"
+
+
+def _leg_result(pick, home, away, kind, line, hs, as_):
+    """True win / False loss / None push for one leg. pick = team code, or 'over'/'under' for totals."""
+    if kind == "total":
+        t = hs + as_
+        return None if t == line else ((t > line) if pick == "over" else (t < line))
+    m = (hs - as_) if pick == home else (as_ - hs)
+    if kind == "ml":
+        return m > 0
+    return None if m + line == 0 else m + line > 0
+
+
+def settle_parlays(sport, scores):
+    """scores: DataFrame date,home,away,home_score,away_score. Pushed legs drop out (multiplier kept as logged).
+    -> (trades, markdown lines)."""
+    import csv, os
+    if not os.path.exists(PARLAYS):
+        return [], []
+    sc = {(str(r.date), r.home, r.away): (float(r.home_score), float(r.away_score)) for r in scores.itertuples()}
+    trades, md = [], []
+    for p in csv.DictReader(open(PARLAYS)):
+        if p["sport"] != sport:
+            continue
+        res, waiting, rows = [], False, []
+        for leg in p["legs"].split(";"):
+            pick, home, away, kind, line = leg.split("|")
+            # schedule codes can differ (UTA/UTAH, WAS/WSH); match on either team
+            key = next((k for k in sc if k[0] == p["date"] and (home in k[1:] or away in k[1:]) and
+                        {home[:2], away[:2]} <= {k[1][:2], k[2][:2]}), None)
+            if key is None:
+                waiting = True; rows.append(f"⏳ {pick} {kind} {line}"); continue
+            hs, as_ = sc[key]
+            if home != key[1]:                         # stored order flipped vs schedule
+                hs, as_ = as_, hs
+            r = _leg_result(pick, home, away, kind, float(line or 0), hs, as_)
+            res.append(r)
+            rows.append(("✅" if r else "➖" if r is None else "❌") + f" {pick} {kind} {line}".rstrip())
+        name = f"{p['date']} {len(rows)}-leg @ {p['multiplier']}x"
+        if waiting:
+            md.append(f"⏳ {name}: waiting on scores"); continue
+        won = all(r is not False for r in res)
+        u = float(p["multiplier"]) - 1 if won else -1.0
+        trades.append(dict(date=p["date"], kind="parlay", bucket="parlay", won=won, units=u))
+        md.append(f"{'✅' if won else '❌'} **{name}** ({p.get('note','')}) → {u:+.1f}u · model said {float(p['model_prob']):.1%} · "
+                  + " · ".join(rows))
+    return trades, md
