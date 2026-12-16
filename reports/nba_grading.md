@@ -191,3 +191,7 @@ _Every edge the model agrees with (best side over +5% EV), props and game lines,
 |   · game lines | 101 | 50–51 | +2.6 | +2.6% |
 | ⚠️ EV over +30% (not in totals) | 42 | 22–20 | +8.3 | +19.7% |
 
+### 🎟️ Paper parlays (not in the totals above)
+
+⏳ 2026-12-16 8-leg @ 18.3x: waiting on scores
+
