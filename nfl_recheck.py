@@ -7,13 +7,23 @@ Lines for games that already kicked off are skipped: the refresh no longer proje
 
 usage: python nfl_recheck.py
 """
-import gzip, json, os
+import gzip, json, os, sys
 from datetime import datetime, timezone
 
 import pandas as pd
 
 from line_bot import ANYTIME_TD_LINE, LABEL
-from recheck_core import gone_section, load_previous_recheck, moved_section, reprice
+from recheck_core import changes_section, gone_section, has_news, load_previous_recheck, reprice
+
+
+def _share(stat):
+    try:
+        sys.path.insert(0, "nba")
+        from market_weights import share_for, NFL_WEIGHTS_FILE
+        return share_for(stat, path=NFL_WEIGHTS_FILE)
+    except Exception:
+        from pricing import MARKET_WEIGHT
+        return MARKET_WEIGHT
 
 MT, ET = "America/Denver", "America/New_York"
 RECHECK_DIR = "data/prop_lines_recheck"
@@ -65,9 +75,9 @@ def alert_markdown(gone, moved):
     now = pd.Timestamp.now(tz=MT)
     md = [f"# 🔁 Pre-kickoff re-check · {now:%a %-I:%M%p} MT", "",
           "_This week's logged lines re-priced with the latest injury/inactive news. "
-          "Grading still uses the price when you logged it._", ""]
+          "Same market-adjusted % and +5% bar as the rundown; paper trades still use the price when you logged it._", ""]
     md += gone_section(gone, "## No longer projected (ruled out / inactive: don't play these)")
-    md += moved_section(moved)
+    md += changes_section(moved)
     return "\n".join(md)
 
 
@@ -81,10 +91,10 @@ def main():
     if lines.empty:
         print("every logged game has kicked off; nothing to re-check"); return
     out_path = f"{RECHECK_DIR}/{season}_wk{week:02d}.csv"
-    rows, gone, moved = reprice(lines, players, load_previous_recheck(out_path), label)
+    rows, gone, moved = reprice(lines, players, load_previous_recheck(out_path), label, share_for=_share)
     save(rows, out_path)
-    print(f"re-priced {len(rows)} lines · {len(gone)} players gone · {len(moved)} moved")
-    if not (gone or moved):
+    print(f"re-priced {len(rows)} lines · {len(gone)} players gone · " + " · ".join(f"{k} {len(v)}" for k, v in moved.items()))
+    if not has_news(gone, moved):
         print("nothing changed enough to alert"); return
     md = alert_markdown(gone, moved)
     open(OUT_MD, "w").write(md)

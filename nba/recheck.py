@@ -2,7 +2,7 @@
 
 Writes /tmp/nba_recheck.md ONLY when something moved enough to matter:
   - a logged player is no longer projected (ruled out / dropped from the rotation)
-  - a line's probability moved 8+ points, or the model's side flipped
+  - a line crossed the +5% edge bar (market-adjusted, same rule as the rundown), plus a short list of big moves
 Saves every re-priced line to data/nba_lines_recheck/{date}.csv (the 'second column': grading stays on the logged price).
 Repeat runs only alert on changes since the last re-check.
 
@@ -17,7 +17,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.dirname(HERE)]          # nba/ modules + the repo-root pricing helpers
 from nba_model import STAT_LABELS
 from recheck_core import (GONE, best_ev, gone_section, is_big_move, lean, load_previous_recheck,  # noqa: F401 (re-exported)
-                          moved_section, reprice as _reprice)
+                          changes_section, has_news, reprice as _reprice)
 
 STATUS_MIN_MINUTES = 15    # status changes worth listing: players who'd matter to a teammate's line
 MT = "America/Denver"
@@ -43,8 +43,17 @@ def _status(df, pid, missing):
     return s if isinstance(s, str) and s else "active"
 
 
+def _share(stat):
+    try:
+        from market_weights import share_for
+        return share_for(stat)
+    except Exception:
+        from pricing import MARKET_WEIGHT
+        return MARKET_WEIGHT
+
+
 def reprice(lines, players, prev_p):
-    return _reprice(lines, players, prev_p, label)
+    return _reprice(lines, players, prev_p, label, share_for=_share)
 
 
 def status_changes(before_path, day):
@@ -65,11 +74,11 @@ def status_changes(before_path, day):
 def alert_markdown(changes, gone, moved):
     now = pd.Timestamp.now(tz=MT)
     md = [f"# 🔁 Pre-tip re-check · {now:%a %-I:%M%p} MT", "",
-          "_Today's logged lines re-priced with the latest injury news. Grading still uses the price when you logged it._", ""]
+          "_Today's logged lines re-priced with the latest injury news, same market-adjusted % and +5% bar as the rundown. Paper trades still use the price when you logged it._", ""]
     if changes:
         md += ["## Status changes"] + changes + [""]
     md += gone_section(gone, "## No longer projected (likely out: don't play these)")
-    md += moved_section(moved)
+    md += changes_section(moved)
     return "\n".join(md)
 
 
@@ -89,8 +98,8 @@ def main(before_path=None):
     pd.DataFrame(rows).assign(checked_at=datetime.now(timezone.utc).isoformat(timespec="seconds")).to_csv(out_path, index=False)
 
     changes = status_changes(before_path, day)
-    print(f"re-priced {len(rows)} lines · {len(gone)} players gone · {len(moved)} moved · {len(changes)} status changes")
-    if not (gone or moved):
+    print(f"re-priced {len(rows)} lines · {len(gone)} players gone · " + " · ".join(f"{k} {len(v)}" for k, v in moved.items()) + f" · {len(changes)} status changes")
+    if not has_news(gone, moved):
         print("nothing changed enough to alert"); return
     md = alert_markdown(changes, gone, moved)
     open(OUT_MD, "w").write(md)

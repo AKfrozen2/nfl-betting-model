@@ -102,13 +102,22 @@ def test_reprice_flags_ruled_out_player_once_and_big_moves():
     players = {"b": {"stats": {"rec_yds": [[60, 90], [40, 60]]}},      # Watson now 60% over: +26 pts
                "c": {"stats": {"rec_yds": [[60, 80], [58, 42]]}}}      # Golden 42%: noise
     label = lambda r: f"{r.stat} {r.line:g}"
-    rows, gone, moved = reprice(lines, players, {}, label)
+    rows, gone, ch = reprice(lines, players, {}, label)
     assert gone == {("Jacobs", "GB"): ["rush_yds 49.5"]}
-    assert len(moved) == 1 and "Watson" in moved[0][1] and "over 60%" in moved[0][1]
+    assert sum(len(v) for v in ch.values()) == 1 and any("Watson" in t for _, t in ch["moved"] + ch["in"])
     assert rows[0]["status"] == GONE
     prev = {(r["player_id"], r["stat"], r["line"]): r["p_over_now"] for r in rows}
-    _, gone2, moved2 = reprice(lines, players, prev, label)            # next hourly run: nothing new to say
-    assert gone2 == {} and moved2 == []
+    _, gone2, ch2 = reprice(lines, players, prev, label)               # next hourly run: nothing new to say
+    assert gone2 == {} and not any(ch2[k] for k in ("in", "out", "warn", "moved"))
+
+
+def test_recheck_edges_use_market_adjusted_bar():
+    from recheck_core import classify, edge
+    e_in = edge(0.62, 0.38, "o1.9x/u1.9x", w=0.5)                       # 50/50 market, model 62% -> adj 56% at 1.9x
+    assert e_in["side"] == "over" and e_in["tag"] == "✅"
+    e_none = edge(0.52, 0.48, "o1.9x/u1.9x", w=0.5)
+    assert e_none["tag"] == ""
+    assert classify(e_none, e_in) == "in" and classify(e_in, e_none) == "out" and classify(e_in, e_in) == "held"
 
 
 def test_nfl_recheck_skips_games_already_kicked_off():
