@@ -381,3 +381,9 @@ def test_nba_headings_with_spaces_and_hyphens(monkeypatch):
     assert lb.stat_heading("3-Pointers Made") == "threes"
     assert lb.stat_heading("Rebounds + Assists") == "ra"
     sys.modules.pop("line_bot", None)
+
+
+def test_find_player_ignores_name_suffix():
+    import line_bot
+    players = {1: {"name": "Michael Porter Jr."}, 2: {"name": "Mikel Brown Jr."}, 3: {"name": "Morez Johnson Jr."}}
+    assert line_bot.find_player("M. Brown Jr.", players) == [2]

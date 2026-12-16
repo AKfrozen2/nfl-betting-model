@@ -283,7 +283,10 @@ def find_player(text, players):
     contains = [pid for pid, n in names.items() if re.search(r"(?:^|\s)" + re.escape(t) + r"(?:\s|$)", n)]
     if contains: return contains
     # last name matches only count if the first name agrees too ("Mike Evans" must not become "Mitchell Evans")
-    last = [pid for pid, n in names.items() if n.split()[-1] == words[-1]
+    SUFFIX = {"jr", "sr", "ii", "iii", "iv"}                     # "M. Brown Jr.": the last name is Brown, not Jr.
+    core = lambda ws: [w for w in ws if w not in SUFFIX] or ws
+    words = core(words)
+    last = [pid for pid, n in names.items() if core(n.split())[-1] == words[-1]
             and (n.split()[0] == words[0] or n.split()[0].startswith(words[0]) or words[0].startswith(n.split()[0])
                  or difflib.SequenceMatcher(None, n.split()[0], words[0]).ratio() >= 0.8)]
     if last: return last
