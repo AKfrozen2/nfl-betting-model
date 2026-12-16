@@ -132,8 +132,9 @@ def norm(s): return re.sub(r"[^a-z0-9 +&.]", "", _deaccent(s).lower().replace("â
 def stat_heading(line):
     """A line that is only a stat name (e.g. 'Pass yds' or 'Receiving yards:') sets the stat for the lines below it."""
     t = " " + re.sub(r"[:\-]+$", "", norm(line)).strip() + " "
+    t = re.sub(r"\s*\+\s*", "+", t)              # "Pts + Rebs + Asts" -> "pts+rebs+asts"
     for phrase, key in STAT_ALIASES:                 # exact stat name first ("3pm" contains a digit but is a heading)
-        if t.strip() == phrase: return key
+        if t.strip() in (phrase, norm(phrase)): return key   # norm drops "-" ("3-pointers" -> "3pointers")
     return None
 
 
@@ -195,8 +196,9 @@ def parse(line):
     rest = " " + " ".join(words) + " "
     stat = None
     for phrase, key in STAT_ALIASES:
-        if f" {phrase} " in rest:
-            stat = key; rest = rest.replace(f" {phrase} ", " ", 1); break
+        hit = next((ph for ph in (phrase, norm(phrase)) if f" {ph} " in rest), None)
+        if hit:
+            stat = key; rest = rest.replace(f" {hit} ", " ", 1); break
     return dict(player_text=rest.strip(), stat=stat, line=value, pick=pick, odds=odds_txt, profit=profit,
                 over_px=over_px, under_px=under_px)
 

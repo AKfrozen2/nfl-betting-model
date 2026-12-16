@@ -370,3 +370,14 @@ def test_line_bot_reads_nhl_lines(monkeypatch):
 def test_norm_ignores_accents():
     import line_bot
     assert line_bot.norm("Alexis Lafrenière") == line_bot.norm("Alexis Lafreniere")
+
+
+def test_nba_headings_with_spaces_and_hyphens(monkeypatch):
+    import importlib, sys
+    monkeypatch.setenv("SPORT", "nba")
+    sys.modules.pop("line_bot", None)
+    lb = importlib.import_module("line_bot")
+    assert lb.stat_heading("Pts + Rebs + Asts") == "pra"
+    assert lb.stat_heading("3-Pointers Made") == "threes"
+    assert lb.stat_heading("Rebounds + Assists") == "ra"
+    sys.modules.pop("line_bot", None)
