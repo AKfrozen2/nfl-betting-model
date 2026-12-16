@@ -5,40 +5,38 @@ _Median (80% range) · minutes projected from recent games · injuries applied (
 **Mon Dec 14 results:** model 235–234 · 🟢 126–97 · -78.18 units
 
 ## Top plays at a glance
-**Points:** Victor Wembanyama 35 · Deni Avdija 24 · Donovan Mitchell 22 · Jamal Murray 21 · Stephon Castle 21
-**Rebounds:** Victor Wembanyama 14 · Donovan Clingan 12 · Nikola Jokic 10 · Jarrett Allen 7 · Deni Avdija 7
-**Assists:** Stephon Castle 9 · Nikola Jokic 8 · Ja Morant 7 · Deni Avdija 7 · James Harden 5
-**PRA:** Victor Wembanyama 53 · Nikola Jokic 39 · Deni Avdija 38 · Stephon Castle 36 · Ja Morant 31
+**Points:** Victor Wembanyama 38 · Deni Avdija 24 · Stephon Castle 23 · Donovan Mitchell 21 · Jamal Murray 21
+**Rebounds:** Victor Wembanyama 15 · Donovan Clingan 12 · Nikola Jokic 10 · Deni Avdija 7 · Jarrett Allen 7
+**Assists:** Stephon Castle 10 · Nikola Jokic 8 · Ja Morant 7 · Deni Avdija 7 · James Harden 5
+**PRA:** Victor Wembanyama 58 · Stephon Castle 40 · Nikola Jokic 39 · Deni Avdija 38 · Ja Morant 31
 
 ## SA @ CLE · 6PM MT
-**SA 63%** · SA 116–111 CLE · total 226 _(team model: tracking only)_  
-**Victor Wembanyama** SA · 40 min · PTS 35 (18–58) · REB 14 · AST 4 · 3PM 3 · PRA 53 (31–82)  
-  _shots: FGA 24 · 3PA 8 · FTA 9_  
-**Stephon Castle** SA · 40 min · PTS 21 (11–36) · REB 6 · AST 9 · 3PM 2 · PRA 36 (21–57)  
-  _shots: FGA 17 · 3PA 7 · FTA 6_  
-**Dylan Harper** (right ankle soreness · DTD) SA · 35 min · PTS 19 (9–33) · REB 5 · AST 5 · 3PM 1 · PRA 29 (17–46)  
-  _shots: FGA 15 · 3PA 4 · FTA 3_  
-**Devin Vassell** SA · 40 min · PTS 15 (7–26) · REB 5 · AST 4 · 3PM 3 · PRA 24 (13–38)  
-  _shots: FGA 12 · 3PA 7 · FTA 2_  
-**Julian Champagnie** SA · 37 min · PTS 12 (6–22) · REB 6 · AST 2 · 3PM 3 · PRA 20 (11–33)  
-  _shots: FGA 10 · 3PA 8 · FTA 1_  
-**Carter Bryant** SA · 24 min · PTS 7 (3–12) · REB 4 · AST 1 · 3PM 1 · PRA 12 (6–20)  
+**SA 64%** · SA 116–111 CLE · total 226 _(team model: tracking only)_  
+**Victor Wembanyama** SA · 40 min · PTS 38 (20–64) · REB 15 · AST 4 · 3PM 3 · PRA 58 (34–90)  
+  _shots: FGA 27 · 3PA 8 · FTA 10_  
+**Stephon Castle** SA · 40 min · PTS 23 (12–40) · REB 7 · AST 10 · 3PM 3 · PRA 40 (23–63)  
+  _shots: FGA 18 · 3PA 7 · FTA 6_  
+**Devin Vassell** SA · 40 min · PTS 16 (8–28) · REB 5 · AST 4 · 3PM 3 · PRA 26 (15–41)  
+  _shots: FGA 14 · 3PA 7 · FTA 3_  
+**Julian Champagnie** SA · 37 min · PTS 14 (6–24) · REB 6 · AST 2 · 3PM 3 · PRA 22 (12–36)  
+  _shots: FGA 11 · 3PA 8 · FTA 2_  
+**Carter Bryant** SA · 24 min · PTS 7 (3–13) · REB 4 · AST 2 · 3PM 1 · PRA 13 (7–22)  
   _shots: FGA 6 · 3PA 4 · FTA 1_  
-**Donovan Mitchell** CLE · 33 min · PTS 22 (11–37) · REB 4 · AST 4 · 3PM 2 · PRA 30 (17–48)  
+**Donovan Mitchell** CLE · 32 min · PTS 21 (11–37) · REB 4 · AST 4 · 3PM 2 · PRA 29 (17–47)  
   _shots: FGA 17 · 3PA 7 · FTA 5_  
-**James Harden** CLE · 33 min · PTS 16 (8–28) · REB 4 · AST 5 · 3PM 2 · PRA 26 (14–41)  
-  _shots: FGA 12 · 3PA 6 · FTA 5_  
-**Evan Mobley** (illness · DTD) CLE · 31 min · PTS 14 (7–24) · REB 7 · AST 3 · 3PM 1 · PRA 24 (13–38)  
-  _shots: FGA 10 · 3PA 3 · FTA 4_  
+**James Harden** CLE · 32 min · PTS 16 (8–27) · REB 4 · AST 5 · 3PM 2 · PRA 25 (14–40)  
+  _shots: FGA 11 · 3PA 6 · FTA 5_  
+**Evan Mobley** (illness · DTD) CLE · 30 min · PTS 14 (6–24) · REB 7 · AST 3 · 3PM 1 · PRA 24 (13–38)  
+  _shots: FGA 10 · 3PA 3 · FTA 3_  
 **Jarrett Allen** CLE · 27 min · PTS 11 (5–20) · REB 7 · AST 1 · 3PM 0 · PRA 20 (11–32)  
   _shots: FGA 7 · 3PA 0 · FTA 4_  
-**Peyton Watson** CLE · 27 min · PTS 10 (5–19) · REB 4 · AST 2 · 3PM 1 · PRA 16 (9–27)  
+**Peyton Watson** CLE · 26 min · PTS 10 (5–18) · REB 4 · AST 2 · 3PM 1 · PRA 16 (8–26)  
   _shots: FGA 9 · 3PA 3 · FTA 2_  
-**Jaylon Tyson** CLE · 23 min · PTS 7 (3–14) · REB 3 · AST 2 · 3PM 1 · PRA 13 (7–22)  
+**Jaylon Tyson** CLE · 23 min · PTS 7 (3–14) · REB 3 · AST 2 · 3PM 1 · PRA 13 (7–21)  
   _shots: FGA 7 · 3PA 4 · FTA 1_  
-**Meleek Thomas** CLE · 20 min · PTS 9 (4–16) · REB 2 · AST 1 · 3PM 2 · PRA 13 (6–21)  
+**Meleek Thomas** CLE · 20 min · PTS 9 (4–16) · REB 2 · AST 1 · 3PM 1 · PRA 12 (6–21)  
   _shots: FGA 8 · 3PA 4 · FTA 1_  
-**Sam Merrill** CLE · 22 min · PTS 7 (3–13) · REB 2 · AST 1 · 3PM 1 · PRA 11 (5–18)  
+**Sam Merrill** CLE · 21 min · PTS 7 (3–13) · REB 2 · AST 1 · 3PM 1 · PRA 11 (5–18)  
   _shots: FGA 6 · 3PA 4 · FTA 1_  
 
 ## DEN @ POR · 9PM MT
