@@ -159,8 +159,8 @@ _Lower log loss = more accurate. Earlier lines are re-scored from what was logge
 ❌ Aaron Gordon PRA 16.5: model under 50% → 18  
 ✅ Jamal Murray 3PM 2.5: model under 50% → 2  
 
-### NBA game lines (tracking only)
-_264 graded · the team model isn't a betting signal yet_
+### NBA game lines
+_264 graded · model's side on every line; edges are paper-traded below_
 
 | kind   |   lines | model_side_won   |
 |:-------|--------:|:-----------------|
@@ -177,4 +177,17 @@ _264 graded · the team model isn't a betting signal yet_
 | all logged lines | live      |      144 |     0.6878 |     83 |     3   | +3.7%     |
 | all logged lines | shadow    |      144 |     0.6832 |     36 |     7.3 | +20.4%    |
 _Lower log loss = more accurate. Earlier lines are re-scored from what was logged then; 'since it started' is the clean test. Promote only after a few hundred graded lines._
+
+### 📒 NBA paper trades
+_Every edge the model agrees with (best side over +5% EV), props and game lines, 1 unit each at your multiplier. Paper only._
+
+| | bets | W–L | units | per bet |
+|---|---|---|---|---|
+| Last slate (2026-12-15) | 1 | 1–0 | +0.9 | +90.0% |
+|   · props | 0 | – | – | – |
+|   · game lines | 1 | 1–0 | +0.9 | +90.0% |
+| All graded | 620 | 320–300 | -16.6 | -2.7% |
+|   · props | 519 | 270–249 | -19.2 | -3.7% |
+|   · game lines | 101 | 50–51 | +2.6 | +2.6% |
+| ⚠️ EV over +30% (not in totals) | 42 | 22–20 | +8.3 | +19.7% |
 
