@@ -92,7 +92,8 @@ def main(before_path=None):
         print("current.json isn't today's; skipping"); return
     lines = pd.read_csv(lines_path, dtype={"player_id": str}).drop_duplicates(["player_id", "stat", "line"], keep="last")
     out_path = f"{RECHECK_DIR}/{day}.csv"
-    rows, gone, moved = reprice(lines, players, load_previous_recheck(out_path))
+    prev = {} if FULL else load_previous_recheck(out_path)          # --full: compare with the logged price
+    rows, gone, moved = reprice(lines, players, prev)
 
     os.makedirs(RECHECK_DIR, exist_ok=True)
     pd.DataFrame(rows).assign(checked_at=datetime.now(timezone.utc).isoformat(timespec="seconds")).to_csv(out_path, index=False)
@@ -106,5 +107,8 @@ def main(before_path=None):
     print(md)
 
 
+FULL = "--full" in sys.argv
+
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else None)
+    args = [a for a in sys.argv[1:] if a != "--full"]
+    main(args[0] if args else None)

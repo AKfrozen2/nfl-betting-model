@@ -8,6 +8,10 @@ on:
         description: "Date (YYYY-MM-DD, Mountain time). Blank = today"
         required: false
         default: ""
+      full_recheck:
+        description: "Re-check against the logged price (not the last re-check)"
+        type: boolean
+        default: false
 
 concurrency:
   group: nfl-tracker
@@ -38,7 +42,7 @@ jobs:
           python nba/daily.py ${{ inputs.date }}
       - name: Re-price lines already logged today (later runs only; alerts only on real changes)
         if: ${{ inputs.date == '' }}
-        run: python nba/recheck.py /tmp/proj_before.csv || echo "::warning::re-check failed"
+        run: python nba/recheck.py /tmp/proj_before.csv ${{ inputs.full_recheck && '--full' || '' }} || echo "::warning::re-check failed"
       - name: Post results to Discord (once per day)
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL_NBA_RESULTS || secrets.DISCORD_WEBHOOK_URL_NBA || secrets.DISCORD_WEBHOOK_URL }}
