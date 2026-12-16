@@ -1,1 +1,1 @@
-**Mon Dec 14 results:** model 235–234 · 🟢 126–97 · -78.18 units
+**Tue Dec 15 results:** model 53–43 · 🟢 26–13 · -9.10 units
