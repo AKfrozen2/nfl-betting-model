@@ -1,26 +1,26 @@
 day,date,kind,bucket,label,game,p,mult,won,units,sport
 2026-12-15,2026-12-15,prop,main,Jacob Markstrom saves O21.5,FLA,0.581,1.87,True,0.8700000000000001,nhl
-2026-12-15,2026-12-15,prop,main,Jet Greaves saves U28.5,CBJ,0.6372,1.9,True,0.8999999999999999,nhl
 2026-12-15,2026-12-15,prop,main,Pyotr Kochetkov saves O20.5,CAR,0.6131,1.81,False,-1.0,nhl
+2026-12-15,2026-12-15,prop,main,Jet Greaves saves U28.5,CBJ,0.6372,1.9,True,0.8999999999999999,nhl
 2026-12-16,2026-12-16,prop,main,Dylan Garand saves U24.5,NYR,0.62,1.7,False,-1.0,nhl
-2026-12-16,2026-12-16,prop,main,Cutter Gauthier points U1.5,ANA,0.6708,1.61,True,0.6100000000000001,nhl
-2026-12-16,2026-12-16,prop,main,Leo Carlsson points U1.5,ANA,0.7199,1.46,True,0.45999999999999996,nhl
-2026-12-16,2026-12-16,prop,main,Leo Carlsson assists U0.5,ANA,0.5169,2.07,False,-1.0,nhl
 2026-12-16,2026-12-16,prop,main,Jack Eichel points U1.5,VGK,0.6314,1.69,True,0.69,nhl
+2026-12-16,2026-12-16,prop,main,Leo Carlsson assists U0.5,ANA,0.5169,2.07,False,-1.0,nhl
+2026-12-16,2026-12-16,prop,main,Leo Carlsson points U1.5,ANA,0.7199,1.46,True,0.45999999999999996,nhl
+2026-12-16,2026-12-16,prop,main,Cutter Gauthier points U1.5,ANA,0.6708,1.61,True,0.6100000000000001,nhl
 2026-12-15,2026-12-15,game,main,CBJ ml,CBJ,0.3572,3.11,False,-1.0,nhl
 2026-12-15,2026-12-15,game,main,CAR@CBJ O6.5,CBJ,0.5298470152984702,2.02,True,1.02,nhl
-2026-12-15,2026-12-15,game,main,NYR ml,NJD,0.4018,3.02,True,2.02,nhl
 2026-12-15,2026-12-15,game,main,NYR spread 1.5,NJD,0.6385638563856385,1.77,True,0.77,nhl
+2026-12-15,2026-12-15,game,main,NYR ml,NJD,0.4018,3.02,True,2.02,nhl
 2026-12-15,2026-12-15,game,main,BUF ml,BUF,0.6721,1.63,True,0.6299999999999999,nhl
 2026-12-15,2026-12-15,game,main,vs CGY spread 1.5,BUF,0.4192,2.54,False,-1.0,nhl
 2026-12-15,2026-12-15,game,main,CGY@BUF U6.5,BUF,0.5964403559644036,1.83,False,-1.0,nhl
-2026-12-15,2026-12-15,game,warn,PIT ml,PIT,0.6163,2.11,True,1.1099999999999999,nhl
-2026-12-15,2026-12-15,game,main,vs TBL spread -1.5,PIT,0.8304,1.42,True,0.41999999999999993,nhl
-2026-12-15,2026-12-15,game,main,SEA ml,NSH,0.4204,2.82,True,1.8199999999999998,nhl
 2026-12-15,2026-12-15,game,main,SEA spread 1.5,NSH,0.6644,1.68,True,0.6799999999999999,nhl
+2026-12-15,2026-12-15,game,main,SEA ml,NSH,0.4204,2.82,True,1.8199999999999998,nhl
+2026-12-15,2026-12-15,game,main,vs TBL spread -1.5,PIT,0.8304,1.42,True,0.41999999999999993,nhl
+2026-12-15,2026-12-15,game,warn,PIT ml,PIT,0.6163,2.11,True,1.1099999999999999,nhl
 2026-12-16,2026-12-16,game,main,NYR ml,PHI,0.4587,2.3,False,-1.0,nhl
-2026-12-16,2026-12-16,game,main,NYI ml,COL,0.4032,3.11,False,-1.0,nhl
-2026-12-16,2026-12-16,game,main,NYI spread 1.5,COL,0.6418358164183582,1.81,False,-1.0,nhl
-2026-12-16,2026-12-16,game,main,VAN@ANA U6.5,ANA,0.5204,2.15,True,1.15,nhl
 2026-12-16,2026-12-16,game,main,SJS ml,VGK,0.4142,2.93,True,1.9300000000000002,nhl
+2026-12-16,2026-12-16,game,main,VAN@ANA U6.5,ANA,0.5204,2.15,True,1.15,nhl
+2026-12-16,2026-12-16,game,main,NYI spread 1.5,COL,0.6418358164183582,1.81,False,-1.0,nhl
 2026-12-16,2026-12-16,game,main,SJS spread 1.5,VGK,0.6603,1.71,True,0.71,nhl
+2026-12-16,2026-12-16,game,main,NYI ml,COL,0.4032,3.11,False,-1.0,nhl
