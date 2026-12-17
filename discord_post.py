@@ -3,7 +3,7 @@ Usage: DISCORD_WEBHOOK_URL=... python3 discord_post.py reports/props_this_week.m
 Standard library only. Set DRY_RUN=1 to print the payloads instead of sending."""
 import json, os, re, sys, time, urllib.request
 
-COLORS = {"picks": 0x1F6FEB, "props": 0x8250DF, "moves": 0xD29922, "nba": 0xF97316,
+COLORS = {"parlay": 0x10B981, "picks": 0x1F6FEB, "props": 0x8250DF, "moves": 0xD29922, "nba": 0xF97316,
           "nfl_results": 0x2DA44E, "nba_results": 0xBF3989, "lines": 0x0EA5E9, "nhl": 0x64748B}
 
 
