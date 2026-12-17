@@ -53,14 +53,16 @@ jobs:
           DISCORD_KIND: parlay
         run: |
           today=$(TZ=America/Denver date +%F)
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           echo "$today" > data/graded_today_nhl.txt
+          git add data/graded_today_nhl.txt && git commit -qm "nhl graded $today" || true
+          for i in 1 2 3; do git pull -q --rebase -X theirs && git push -q && break; sleep 5; done
           [ -n "$DISCORD_WEBHOOK_URL" ] && echo "found DISCORD_WEBHOOK_URL_PARLAYS" || { echo "missing DISCORD_WEBHOOK_URL_PARLAYS"; exit 0; }
           [ "$(cat data/graded_today_nba.txt 2>/dev/null)" = "$today" ] && [ "$(cat data/graded_today_nhl.txt 2>/dev/null)" = "$today" ] || { echo "waiting on the other sport's grading"; exit 0; }
           [ "$(cat data/parlay_posted.txt 2>/dev/null)" = "$today" ] && { echo "parlays already posted today"; exit 0; }
-          git pull -q --rebase -X theirs || true
           python3 tools/parlay_report.py >/dev/null && python3 discord_post.py /tmp/parlay_report.md && echo "$today" > data/parlay_posted.txt
           git add data/graded_today_*.txt data/parlay_posted.txt reports/parlay_report.md 2>/dev/null
-          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "parlay report posted" && git push -q || true
+          git commit -qm "parlay report posted" && { git pull -q --rebase -X theirs; git push -q; } || true
       - name: Post to GitHub (reply here with Underdog lines)
         env:
           GH_TOKEN: ${{ github.token }}
