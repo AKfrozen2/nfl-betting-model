@@ -25,7 +25,9 @@ jobs:
       - name: Top up box scores
         run: python3 nhl/fetch.py 20262027
       - name: Grade logged lines from earlier nights
-        run: python3 nhl/grade.py || echo "::warning::NHL grading failed"
+        run: |
+          python3 nhl/grade.py || echo "::warning::NHL grading failed"
+          python3 tools/parlay_report.py >/dev/null || echo "::warning::parlay report failed"
       - name: Post results to Discord (once a day)
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL_HOCKEY_RESULTS }}
@@ -41,7 +43,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/nhl reports/nhl_today.md reports/nhl_grading.md 2>/dev/null || git add data/nhl
+          git add data/nhl data/paper_ledger_nhl.csv reports/parlay_report.md reports/nhl_today.md reports/nhl_grading.md 2>/dev/null || git add data/nhl
           git diff --cached --quiet && exit 0
           git commit -m "nhl daily $(date -u +%Y-%m-%dT%H:%MZ)"
           for i in 1 2 3; do git pull --rebase -X theirs && git push && exit 0; sleep 5; done; exit 1

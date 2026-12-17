@@ -1,0 +1,678 @@
+day,date,kind,bucket,label,game,p,mult,won,units,sport
+2026-11-25,2026-11-25,prop,main,Tyrese Maxey points U25.5,PHI,0.6016,1.79,False,-1.0,nba
+2026-11-25,2026-11-25,prop,main,Davion Mitchell points U15.5,MIA,0.6242624262426242,1.76,False,-1.0,nba
+2026-11-25,2026-11-25,prop,main,Jabari Walker points U7.5,PHI,0.6591,1.86,True,0.8600000000000001,nba
+2026-11-25,2026-11-25,prop,main,Giannis Antetokounmpo rebounds U12.5,MIA,0.6608339166083392,1.7,False,-1.0,nba
+2026-11-25,2026-11-25,prop,main,Moussa Diabate pra O22.5,CHA,0.612,1.9,True,0.8999999999999999,nba
+2026-11-25,2026-11-25,prop,main,Buddy Hield pra U19.5,CHI,0.6719,1.86,True,0.8600000000000001,nba
+2026-11-25,2026-11-25,prop,warn,Donovan Mitchell pra O44.5,CLE,0.2889288928892889,4.51,False,-1.0,nba
+2026-11-25,2026-11-25,prop,main,Karl-Anthony Towns pra O38.5,NY,0.5822417758224178,1.86,False,-1.0,nba
+2026-11-25,2026-11-25,prop,main,James Harden pra O28.5,CLE,0.6324632463246325,1.83,True,0.8300000000000001,nba
+2026-11-25,2026-11-25,prop,main,Peyton Watson pra O18.5,CLE,0.6125387461253875,1.86,False,-1.0,nba
+2026-11-30,2026-11-30,prop,main,Coby White points U18.5,CHA,0.6657665766576657,1.79,False,-1.0,nba
+2026-11-30,2026-11-30,prop,main,Alperen Sengun points U19.5,HOU,0.5531,1.9,False,-1.0,nba
+2026-11-30,2026-11-30,prop,main,Naz Reid pra U29.5,CHA,0.5647,1.88,False,-1.0,nba
+2026-11-30,2026-11-30,prop,main,Trae Young pra O29.5,WSH,0.4485,2.42,True,1.42,nba
+2026-11-30,2026-11-30,prop,main,Coby White pra U26.5,CHA,0.6843,1.79,False,-1.0,nba
+2026-11-30,2026-11-30,prop,main,Alex Sarr pra O16.5,WSH,0.6521,1.9,False,-1.0,nba
+2026-11-30,2026-11-30,prop,main,Grayson Allen pra O14.5,CHA,0.786,1.38,True,0.3799999999999999,nba
+2026-11-30,2026-11-30,prop,main,Sion James pra O11.5,CHA,0.6119,1.9,False,-1.0,nba
+2026-11-30,2026-11-30,prop,main,Nikola Jokic pra O49.5,DEN,0.3852,2.81,True,1.81,nba
+2026-11-30,2026-11-30,prop,main,Isaiah Joe pra U20.5,DET,0.6103,1.76,False,-1.0,nba
+2026-11-30,2026-11-30,prop,main,John Collins pra O19.5,DET,0.5855,2.06,True,1.06,nba
+2026-11-30,2026-11-30,prop,main,Quentin Grimes pra U19.5,LAL,0.6337,1.97,True,0.97,nba
+2026-11-30,2026-11-30,prop,main,Reed Sheppard pra O14.5,HOU,0.40274027402740276,2.68,False,-1.0,nba
+2026-11-30,2026-11-30,prop,main,Marcus Smart pra O10.5,HOU,0.604,1.86,False,-1.0,nba
+2026-11-30,2026-11-30,prop,main,Sion James rebounds O3.5,CHA,0.5669,1.9,False,-1.0,nba
+2026-11-30,2026-11-30,prop,main,Ausar Thompson rebounds O7.5,DET,0.5741,1.83,False,-1.0,nba
+2026-11-30,2026-11-30,prop,main,John Collins rebounds O5.5,DET,0.5236,2.09,False,-1.0,nba
+2026-11-30,2026-11-30,prop,main,Daniss Jenkins rebounds O3.5,DET,0.5856,1.9,True,0.8999999999999999,nba
+2026-11-30,2026-11-30,prop,main,Coby White assists U4.5,CHA,0.6451,1.93,True,0.9299999999999999,nba
+2026-11-30,2026-11-30,prop,main,Sion James assists O2.5,CHA,0.5821582158215821,1.97,False,-1.0,nba
+2026-11-30,2026-11-30,prop,main,Moussa Diabate assists O1.5,CHA,0.7024,1.57,True,0.5700000000000001,nba
+2026-11-30,2026-11-30,prop,main,Daniss Jenkins assists O5.5,DET,0.602,1.76,False,-1.0,nba
+2026-11-30,2026-11-30,prop,main,Alperen Sengun assists U6.5,HOU,0.6132,1.76,False,-1.0,nba
+2026-11-30,2026-11-30,prop,main,Kevin Durant assists O3.5,HOU,0.5581441855814419,1.97,False,-1.0,nba
+2026-11-30,2026-11-30,prop,main,Amen Thompson assists O3.5,HOU,0.548,2.19,False,-1.0,nba
+2026-11-30,2026-11-30,prop,main,Marcus Smart assists O3.5,HOU,0.32496750324967505,3.8,True,2.8,nba
+2026-11-30,2026-11-30,prop,main,Reed Sheppard assists O3.5,HOU,0.3021302130213021,3.96,False,-1.0,nba
+2026-11-30,2026-11-30,prop,main,Quentin Grimes assists U2.5,LAL,0.4785478547854785,2.24,False,-1.0,nba
+2026-11-30,2026-11-30,prop,main,Shai Gilgeous-Alexander points O29.5,OKC,0.6346,1.73,True,0.73,nba
+2026-11-30,2026-11-30,prop,main,Michael Porter Jr. points O18.5,BKN,0.6046,1.83,True,0.8300000000000001,nba
+2026-11-30,2026-11-30,prop,main,Jared McCain points O13.5,OKC,0.665033496650335,1.73,True,0.73,nba
+2026-11-30,2026-11-30,prop,main,Jayson Tatum points U27.5,BOS,0.6035,1.76,True,0.76,nba
+2026-11-30,2026-11-30,prop,main,Derrick White points U13.5,BOS,0.5675,1.9,True,0.8999999999999999,nba
+2026-11-30,2026-11-30,prop,main,Tyler Herro points O19.5,MIL,0.602,1.79,False,-1.0,nba
+2026-11-30,2026-11-30,prop,warn,Shai Gilgeous-Alexander pra O44.5,OKC,0.5456545654565457,2.81,False,-1.0,nba
+2026-11-30,2026-11-30,prop,main,Michael Porter Jr. pra O27.5,BKN,0.6109,1.86,True,0.8600000000000001,nba
+2026-11-30,2026-11-30,prop,main,Kenrich Williams pra O19.5,OKC,0.4253,2.82,False,-1.0,nba
+2026-11-30,2026-11-30,prop,main,Danny Wolf pra O14.5,BKN,0.6637663766376637,1.87,False,-1.0,nba
+2026-11-30,2026-11-30,prop,main,Derrick White pra U22.5,BOS,0.6023397660233977,1.83,True,0.8300000000000001,nba
+2026-11-30,2026-11-30,prop,main,Stephon Castle pra U30.5,SA,0.5796,1.83,False,-1.0,nba
+2026-11-30,2026-11-30,prop,main,Tyler Herro pra O28.5,MIL,0.6225,1.79,True,0.79,nba
+2026-11-30,2026-11-30,prop,main,Brayden Burries pra O20.5,MIL,0.6394,1.79,False,-1.0,nba
+2026-11-30,2026-11-30,prop,main,Ryan Rollins pra O19.5,MIL,0.6425642564256425,1.85,True,0.8500000000000001,nba
+2026-11-30,2026-11-30,prop,main,Julian Champagnie pra U19.5,SA,0.6038,1.74,False,-1.0,nba
+2026-11-30,2026-11-30,prop,main,Isaiah Hartenstein rebounds O11.5,OKC,0.5574,1.97,True,0.97,nba
+2026-11-30,2026-11-30,prop,main,Michael Porter Jr. rebounds O6.5,BKN,0.5405,2.01,True,1.0099999999999998,nba
+2026-11-30,2026-11-30,prop,main,Jared McCain rebounds O3.5,OKC,0.5458,2.07,False,-1.0,nba
+2026-11-30,2026-11-30,prop,main,Zaccharie Risacher rebounds U4.5,DAL,0.5556,2.05,True,1.0499999999999998,nba
+2026-11-30,2026-11-30,prop,main,Brayden Burries rebounds O5.5,MIL,0.6113611361136113,1.9,False,-1.0,nba
+2026-11-30,2026-11-30,prop,main,Julian Champagnie rebounds U5.5,SA,0.6046,1.79,True,0.79,nba
+2026-11-30,2026-11-30,prop,main,Tyler Herro rebounds O4.5,MIL,0.5387,2.24,False,-1.0,nba
+2026-11-30,2026-11-30,prop,main,Ryan Rollins rebounds O3.5,MIL,0.6215378462153786,1.7,True,0.7,nba
+2026-11-30,2026-11-30,prop,main,Shai Gilgeous-Alexander assists O5.5,OKC,0.6819681968196819,1.7,True,0.7,nba
+2026-11-30,2026-11-30,prop,main,Ajay Mitchell assists O3.5,OKC,0.6585658565856586,1.7,True,0.7,nba
+2026-11-30,2026-11-30,prop,main,Alex Caruso assists U3.5,OKC,0.6775,1.57,True,0.5700000000000001,nba
+2026-11-30,2026-11-30,prop,main,Michael Porter Jr. assists O1.5,BKN,0.6948,1.55,True,0.55,nba
+2026-11-30,2026-11-30,prop,main,Payton Pritchard assists O4.5,BOS,0.5034503450345034,2.09,False,-1.0,nba
+2026-11-30,2026-11-30,prop,main,Tyler Herro assists O4.5,MIL,0.5439,1.97,True,0.97,nba
+2026-11-30,2026-11-30,prop,main,Ryan Rollins assists O3.5,MIL,0.6634,1.66,True,0.6599999999999999,nba
+2026-11-30,2026-11-30,prop,main,Brayden Burries assists O2.5,MIL,0.6022602260226022,1.79,True,0.79,nba
+2026-12-01,2026-12-01,prop,main,Karl-Anthony Towns points U21.5,NY,0.6063,1.76,False,-1.0,nba
+2026-12-01,2026-12-01,prop,main,Buddy Hield points U13.5,CHI,0.6228,1.79,True,0.79,nba
+2026-12-01,2026-12-01,prop,main,Giannis Antetokounmpo points U29.5,MIA,0.5995,1.86,True,0.8600000000000001,nba
+2026-12-01,2026-12-01,prop,main,Ivica Zubac points U14.5,IND,0.7097,1.7,True,0.7,nba
+2026-12-01,2026-12-01,prop,main,Joel Embiid points O23.5,PHI,0.5926,1.9,False,-1.0,nba
+2026-12-01,2026-12-01,prop,main,LeBron James points O18.5,PHI,0.6023,1.9,True,0.8999999999999999,nba
+2026-12-01,2026-12-01,prop,main,VJ Edgecombe points O13.5,PHI,0.6345,1.86,False,-1.0,nba
+2026-12-01,2026-12-01,prop,main,Karl-Anthony Towns pra U39.5,NY,0.6068,1.83,False,-1.0,nba
+2026-12-01,2026-12-01,prop,main,Jalen Brunson pra U37.5,NY,0.621,1.73,True,0.73,nba
+2026-12-01,2026-12-01,prop,main,Buddy Hield pra U19.5,CHI,0.6243,1.92,True,0.9199999999999999,nba
+2026-12-01,2026-12-01,prop,main,Tre Jones pra O14.5,CHI,0.742,1.43,True,0.42999999999999994,nba
+2026-12-01,2026-12-01,prop,main,Nic Claxton pra O14.5,CHI,0.6078,2.01,False,-1.0,nba
+2026-12-01,2026-12-01,prop,main,Giannis Antetokounmpo pra U47.5,MIA,0.605,1.76,True,0.76,nba
+2026-12-01,2026-12-01,prop,main,Ivica Zubac pra U27.5,IND,0.7167,1.76,True,0.76,nba
+2026-12-01,2026-12-01,prop,main,Obi Toppin pra U19.5,IND,0.8169816981698169,1.36,True,0.3600000000000001,nba
+2026-12-01,2026-12-01,prop,main,Jaylon Tyson pra U17.5,CLE,0.7137,1.73,False,-1.0,nba
+2026-12-01,2026-12-01,prop,main,Joel Embiid pra O36.5,PHI,0.6162,1.9,False,-1.0,nba
+2026-12-01,2026-12-01,prop,main,LeBron James pra O31.5,PHI,0.643,1.79,True,0.79,nba
+2026-12-01,2026-12-01,prop,main,VJ Edgecombe pra O24.5,PHI,0.6121612161216121,1.93,False,-1.0,nba
+2026-12-01,2026-12-01,prop,main,Cam Spencer pra O20.5,MEM,0.5761,1.86,True,0.8600000000000001,nba
+2026-12-01,2026-12-01,prop,main,Anfernee Simons pra O15.5,PHI,0.6075392460753924,1.86,False,-1.0,nba
+2026-12-01,2026-12-01,prop,main,Jaylen Wells pra O14.5,MEM,0.6539,1.65,False,-1.0,nba
+2026-12-01,2026-12-01,prop,main,Kris Murray pra U12.5,MEM,0.7228,1.76,False,-1.0,nba
+2026-12-01,2026-12-01,prop,main,Karl-Anthony Towns ra U17.5,NY,0.5668566856685668,1.9,False,-1.0,nba
+2026-12-01,2026-12-01,prop,main,Jalen Brunson ra U10.5,NY,0.6514,1.65,True,0.6499999999999999,nba
+2026-12-01,2026-12-01,prop,main,Matas Buzelis ra O9.5,CHI,0.2896,3.8,False,-1.0,nba
+2026-12-01,2026-12-01,prop,main,Karl-Anthony Towns rebounds U13.5,NY,0.5932406759324068,1.8,True,0.8,nba
+2026-12-01,2026-12-01,prop,main,Matas Buzelis rebounds O5.5,CHI,0.4895,2.17,False,-1.0,nba
+2026-12-01,2026-12-01,prop,main,Mikal Bridges rebounds U3.5,NY,0.5373,1.97,False,-1.0,nba
+2026-12-01,2026-12-01,prop,main,Buddy Hield rebounds U3.5,CHI,0.5847,1.83,True,0.8300000000000001,nba
+2026-12-01,2026-12-01,prop,main,Isaac Okoro rebounds O2.5,CHI,0.5353,1.97,True,0.97,nba
+2026-12-01,2026-12-01,prop,main,Kingston Flemings rebounds U3.5,ATL,0.6618338166183382,1.64,False,-1.0,nba
+2026-12-01,2026-12-01,prop,main,Ivica Zubac rebounds U11.5,IND,0.7318,1.73,True,0.73,nba
+2026-12-01,2026-12-01,prop,main,Jarrett Allen rebounds U9.5,CLE,0.6532,1.73,False,-1.0,nba
+2026-12-01,2026-12-01,prop,main,Pascal Siakam rebounds U5.5,IND,0.5266,2.01,True,1.0099999999999998,nba
+2026-12-01,2026-12-01,prop,main,Jaylon Tyson rebounds U4.5,CLE,0.6715,1.67,False,-1.0,nba
+2026-12-01,2026-12-01,prop,main,Obi Toppin rebounds U3.5,IND,0.5831,2.04,True,1.04,nba
+2026-12-01,2026-12-01,prop,main,Joel Embiid rebounds O8.5,PHI,0.5801,1.86,True,0.8600000000000001,nba
+2026-12-01,2026-12-01,prop,main,VJ Edgecombe rebounds O5.5,PHI,0.6042604260426042,1.83,True,0.8300000000000001,nba
+2026-12-01,2026-12-01,prop,main,Taylor Hendricks rebounds O3.5,MEM,0.6117,1.73,True,0.73,nba
+2026-12-01,2026-12-01,prop,main,Kris Murray rebounds U3.5,MEM,0.6393,1.94,False,-1.0,nba
+2026-12-01,2026-12-01,prop,main,Ty Jerome rebounds O3.5,MEM,0.4739,2.24,True,1.2400000000000002,nba
+2026-12-01,2026-12-01,prop,main,Tyrese Maxey rebounds O3.5,PHI,0.4958,2.4,False,-1.0,nba
+2026-12-01,2026-12-01,prop,main,Jalen Brunson assists U6.5,NY,0.5817,1.9,True,0.8999999999999999,nba
+2026-12-01,2026-12-01,prop,main,Pelle Larsson assists O2.5,MIA,0.6323632363236323,1.73,True,0.73,nba
+2026-12-01,2026-12-01,prop,main,Nickeil Alexander-Walker assists O2.5,ATL,0.6257374262573743,1.76,True,0.76,nba
+2026-12-01,2026-12-01,prop,main,Andrew Nembhard assists O5.5,IND,0.7046,1.62,False,-1.0,nba
+2026-12-01,2026-12-01,prop,main,LeBron James assists O6.5,PHI,0.6129,1.76,True,0.76,nba
+2026-12-01,2026-12-01,prop,main,Tyrese Maxey assists O5.5,PHI,0.5876,2.05,False,-1.0,nba
+2026-12-01,2026-12-01,prop,main,Cam Spencer assists O4.5,MEM,0.7159,1.62,True,0.6200000000000001,nba
+2026-12-01,2026-12-01,prop,main,Joel Embiid assists O4.5,PHI,0.517,2.05,True,1.0499999999999998,nba
+2026-12-01,2026-12-01,prop,main,VJ Edgecombe assists O4.5,PHI,0.5467,2.05,True,1.0499999999999998,nba
+2026-12-01,2026-12-01,prop,main,Jaylon Tyson threes U1.5,CLE,0.6013,1.93,False,-1.0,nba
+2026-12-01,2026-12-01,prop,main,Tyrese Maxey threes O2.5,PHI,0.48754875487548754,2.19,False,-1.0,nba
+2026-12-01,2026-12-01,prop,main,Jaylen Wells threes O1.5,MEM,0.6079,1.77,False,-1.0,nba
+2026-12-01,2026-12-01,prop,main,Cam Spencer threes O1.5,MEM,0.6197,1.83,False,-1.0,nba
+2026-12-01,2026-12-01,prop,main,VJ Edgecombe threes O1.5,PHI,0.5553,1.97,False,-1.0,nba
+2026-12-01,2026-12-01,prop,main,Brandon Ingram points U17.5,LAC,0.5738,1.97,False,-1.0,nba
+2026-12-01,2026-12-01,prop,main,Dillon Brooks points O14.5,PHX,0.5585,1.9,True,0.8999999999999999,nba
+2026-12-01,2026-12-01,prop,main,Scottie Barnes points U24.5,TOR,0.5556,1.97,False,-1.0,nba
+2026-12-01,2026-12-01,prop,main,Kevin Durant points U21.5,HOU,0.5977,1.83,False,-1.0,nba
+2026-12-01,2026-12-01,prop,main,Alperen Sengun points U19.5,HOU,0.5614,1.92,True,0.9199999999999999,nba
+2026-12-01,2026-12-01,prop,main,Rui Hachimura rebounds U5.5,LAC,0.6107,1.97,True,0.97,nba
+2026-12-01,2026-12-01,prop,main,Brandon Ingram rebounds U5.5,LAC,0.6554,1.7,False,-1.0,nba
+2026-12-01,2026-12-01,prop,main,Brook Lopez rebounds U5.5,LAC,0.6277372262773723,1.69,True,0.69,nba
+2026-12-01,2026-12-01,prop,main,Jordan Goodwin rebounds U4.5,PHX,0.7004,1.67,True,0.6699999999999999,nba
+2026-12-01,2026-12-01,prop,main,Alperen Sengun rebounds U8.5,HOU,0.621,1.86,False,-1.0,nba
+2026-12-01,2026-12-01,prop,main,Jakob Poeltl rebounds U8.5,TOR,0.6623,1.62,True,0.6200000000000001,nba
+2026-12-01,2026-12-01,prop,main,Amen Thompson rebounds U7.5,HOU,0.7232723272327232,1.6,True,0.6000000000000001,nba
+2026-12-01,2026-12-01,prop,warn,Tari Eason rebounds U5.5,HOU,0.7808219178082192,1.67,False,-1.0,nba
+2026-12-01,2026-12-01,prop,main,Kevin Durant rebounds U5.5,HOU,0.688,1.57,False,-1.0,nba
+2026-12-01,2026-12-01,prop,main,Reed Sheppard rebounds U2.5,HOU,0.8228,1.55,True,0.55,nba
+2026-12-01,2026-12-01,prop,main,Kris Dunn assists U3.5,LAC,0.6794,1.61,True,0.6100000000000001,nba
+2026-12-01,2026-12-01,prop,main,Keaton Wagler assists U2.5,LAC,0.6717,1.62,True,0.6200000000000001,nba
+2026-12-01,2026-12-01,prop,main,Alperen Sengun assists U6.5,HOU,0.6518348165183482,1.65,False,-1.0,nba
+2026-12-01,2026-12-01,prop,warn,Scottie Barnes assists O5.5,TOR,0.6141,2.24,True,1.2400000000000002,nba
+2026-12-01,2026-12-01,prop,main,Amen Thompson assists U4.5,HOU,0.6752,1.57,True,0.5700000000000001,nba
+2026-12-01,2026-12-01,prop,main,Dillon Brooks threes O1.5,PHX,0.5984,1.76,True,0.76,nba
+2026-12-01,2026-12-01,prop,main,Jordan Goodwin threes U1.5,PHX,0.6158,1.79,True,0.79,nba
+2026-12-01,2026-12-01,prop,warn,Reed Sheppard threes U2.5,HOU,0.7552,1.76,True,0.76,nba
+2026-12-01,2026-12-01,prop,main,Tari Eason threes U1.5,HOU,0.7776,1.5,True,0.5,nba
+2026-12-01,2026-12-01,prop,main,Jordan Goodwin ra U9.5,PHX,0.9076,1.18,True,0.17999999999999994,nba
+2026-12-01,2026-12-01,prop,main,Brandon Ingram ra U8.5,LAC,0.6017,1.76,False,-1.0,nba
+2026-12-01,2026-12-01,prop,main,Alperen Sengun ra U15.5,HOU,0.6801319868013199,1.7,False,-1.0,nba
+2026-12-01,2026-12-01,prop,main,Amen Thompson ra U11.5,HOU,0.7017,1.73,True,0.73,nba
+2026-12-01,2026-12-01,prop,main,Kevin Durant ra U8.5,HOU,0.5768,1.93,False,-1.0,nba
+2026-12-01,2026-12-01,prop,main,Dillon Brooks pra O20.5,PHX,0.559,1.9,True,0.8999999999999999,nba
+2026-12-01,2026-12-01,prop,warn,Jordan Goodwin pra U15.5,PHX,0.7659234076592341,1.7,True,0.7,nba
+2026-12-01,2026-12-01,prop,main,Alperen Sengun pra U35.5,HOU,0.6289,1.83,False,-1.0,nba
+2026-12-01,2026-12-01,prop,main,Kevin Durant pra U30.5,HOU,0.6126387361263874,1.86,False,-1.0,nba
+2026-12-01,2026-12-01,prop,main,Amen Thompson pra U28.5,HOU,0.6609,1.73,True,0.73,nba
+2026-12-01,2026-12-01,prop,main,Reed Sheppard pra U19.5,HOU,0.9454054594540546,1.35,True,0.3500000000000001,nba
+2026-12-01,2026-12-01,prop,main,Terrence Shannon Jr. points U14.5,MIN,0.541045895410459,1.96,False,-1.0,nba
+2026-12-01,2026-12-01,prop,main,Jonathan Kuminga points O14.5,MIN,0.5946,1.93,True,0.9299999999999999,nba
+2026-12-01,2026-12-01,prop,main,Brice Sensabaugh points O12.5,UTAH,0.5615,1.9,True,0.8999999999999999,nba
+2026-12-01,2026-12-01,prop,main,Deni Avdija assists O5.5,POR,0.4925,2.24,True,1.2400000000000002,nba
+2026-12-01,2026-12-01,prop,main,Ayo Dosunmu assists O4.5,MIN,0.5242,2.14,False,-1.0,nba
+2026-12-01,2026-12-01,prop,main,Bones Hyland assists U3.5,MIN,0.5419458054194581,1.97,False,-1.0,nba
+2026-12-01,2026-12-01,prop,main,Terrence Shannon Jr. assists U3.5,MIN,0.6223622362236223,1.76,True,0.76,nba
+2026-12-01,2026-12-01,prop,main,Keyonte George assists O5.5,UTAH,0.6611,1.73,False,-1.0,nba
+2026-12-01,2026-12-01,prop,main,De'Anthony Melton assists U4.5,GS,0.7374,1.52,True,0.52,nba
+2026-12-01,2026-12-01,prop,main,Darryn Peterson assists O3.5,UTAH,0.6169,1.83,True,0.8300000000000001,nba
+2026-12-01,2026-12-01,prop,main,Deni Avdija rebounds U6.5,POR,0.533,1.97,False,-1.0,nba
+2026-12-01,2026-12-01,prop,main,Jonathan Kuminga rebounds O5.5,MIN,0.5566,1.97,True,0.97,nba
+2026-12-01,2026-12-01,prop,main,Trey Lyles rebounds O4.5,MIN,0.5241,2.05,True,1.0499999999999998,nba
+2026-12-01,2026-12-01,prop,main,Charles Bassey rebounds U8.5,GS,0.721,1.67,True,0.6699999999999999,nba
+2026-12-01,2026-12-01,prop,main,Jaxson Hayes rebounds O4.5,UTAH,0.6376,1.86,True,0.8600000000000001,nba
+2026-12-01,2026-12-01,prop,main,Darryn Peterson rebounds O4.5,UTAH,0.5079,2.14,True,1.1400000000000001,nba
+2026-12-01,2026-12-01,prop,main,De'Anthony Melton rebounds U3.5,GS,0.512,2.14,True,1.1400000000000001,nba
+2026-12-01,2026-12-01,prop,main,Gui Santos rebounds U3.5,GS,0.587,1.95,False,-1.0,nba
+2026-12-01,2026-12-01,prop,main,Terrence Shannon Jr. pra U22.5,MIN,0.6044,1.79,True,0.79,nba
+2026-12-01,2026-12-01,prop,main,Bones Hyland pra U20.5,MIN,0.6981301869813019,1.73,False,-1.0,nba
+2026-12-01,2026-12-01,prop,main,Yaxel Lendeborg pra U32.5,GS,0.6082608260826082,1.76,False,-1.0,nba
+2026-12-01,2026-12-01,prop,main,Keyonte George pra O31.5,UTAH,0.5768,1.83,False,-1.0,nba
+2026-12-01,2026-12-01,prop,warn,Charles Bassey pra U21.5,GS,0.7332,1.79,True,0.79,nba
+2026-12-01,2026-12-01,prop,main,De'Anthony Melton pra U20.5,GS,0.6341,1.7,True,0.7,nba
+2026-12-01,2026-12-01,prop,main,Brice Sensabaugh pra O17.5,UTAH,0.5955,1.79,True,0.79,nba
+2026-12-01,2026-12-01,prop,main,Gui Santos pra U14.5,GS,0.5879,1.84,False,-1.0,nba
+2026-12-02,2026-12-02,prop,main,Trey Murphy III points O16.5,NO,0.5758,1.86,True,0.8600000000000001,nba
+2026-12-02,2026-12-02,prop,main,Saddiq Bey points O14.5,NO,0.575957595759576,2.0,True,1.0,nba
+2026-12-02,2026-12-02,prop,main,Jordan Poole points O14.5,NO,0.4488,2.66,False,-1.0,nba
+2026-12-02,2026-12-02,prop,main,Jayson Tatum points U25.5,BOS,0.608,1.76,True,0.76,nba
+2026-12-02,2026-12-02,prop,main,Duncan Robinson points O11.5,DET,0.6553,1.86,True,0.8600000000000001,nba
+2026-12-02,2026-12-02,prop,main,John Collins points O10.5,DET,0.6668333166683332,1.7,False,-1.0,nba
+2026-12-02,2026-12-02,prop,main,Tyrese Maxey points U27.5,PHI,0.5917,1.79,True,0.79,nba
+2026-12-02,2026-12-02,prop,main,VJ Edgecombe points U16.5,PHI,0.5767,1.83,False,-1.0,nba
+2026-12-02,2026-12-02,prop,main,Derik Queen rebounds O5.5,NO,0.6403,1.77,True,0.77,nba
+2026-12-02,2026-12-02,prop,main,Sandro Mamukelashvili rebounds U4.5,LAL,0.5766,1.83,True,0.8300000000000001,nba
+2026-12-02,2026-12-02,prop,main,Coby White rebounds U3.5,CHA,0.6804,1.57,True,0.5700000000000001,nba
+2026-12-02,2026-12-02,prop,main,Baylor Scheierman rebounds U3.5,BOS,0.6636663666366637,1.6,True,0.6000000000000001,nba
+2026-12-02,2026-12-02,prop,main,Cedric Coward rebounds U7.5,MEM,0.6169,1.75,False,-1.0,nba
+2026-12-02,2026-12-02,prop,main,Kris Murray rebounds U4.5,MEM,0.7835,1.65,False,-1.0,nba
+2026-12-02,2026-12-02,prop,warn,Jabari Walker rebounds U6.5,PHI,0.7673,1.83,False,-1.0,nba
+2026-12-02,2026-12-02,prop,main,Trey Murphy III assists O2.5,NO,0.6483,1.73,True,0.73,nba
+2026-12-02,2026-12-02,prop,main,Jordan Poole assists O2.5,NO,0.5929,1.79,False,-1.0,nba
+2026-12-02,2026-12-02,prop,main,Saddiq Bey assists O2.5,NO,0.4989,2.14,True,1.1400000000000001,nba
+2026-12-02,2026-12-02,prop,main,Coby White assists U4.5,CHA,0.7068,1.55,True,0.55,nba
+2026-12-02,2026-12-02,prop,main,Jamal Murray assists O5.5,DEN,0.5676,2.14,False,-1.0,nba
+2026-12-02,2026-12-02,prop,main,Kentavious Caldwell-Pope assists U2.5,PHI,0.5662433756624338,1.9,True,0.8999999999999999,nba
+2026-12-02,2026-12-02,prop,main,Cameron Johnson assists O2.5,DEN,0.5053,2.27,True,1.27,nba
+2026-12-02,2026-12-02,prop,main,Aaron Gordon assists O2.5,DEN,0.49735026497350265,2.29,False,-1.0,nba
+2026-12-02,2026-12-02,prop,main,Trey Murphy III threes O2.5,NO,0.5575,2.09,True,1.0899999999999999,nba
+2026-12-02,2026-12-02,prop,main,Jordan Poole threes O1.5,NO,0.6761323867613239,1.73,False,-1.0,nba
+2026-12-02,2026-12-02,prop,main,Quentin Grimes threes O1.5,LAL,0.4859,2.19,True,1.19,nba
+2026-12-02,2026-12-02,prop,main,Coby White threes U2.5,CHA,0.6281,1.69,False,-1.0,nba
+2026-12-02,2026-12-02,prop,main,Duncan Robinson threes O2.5,DET,0.5943405659434057,1.86,False,-1.0,nba
+2026-12-02,2026-12-02,prop,main,Cam Spencer threes O1.5,MEM,0.5665,2.01,True,1.0099999999999998,nba
+2026-12-02,2026-12-02,prop,main,John Collins threes O1.5,DET,0.4223,2.59,False,-1.0,nba
+2026-12-02,2026-12-02,prop,main,Jamal Murray threes O2.5,DEN,0.5973402659734027,2.01,True,1.0099999999999998,nba
+2026-12-02,2026-12-02,prop,main,Trey Murphy III pra O23.5,NO,0.6272,1.79,True,0.79,nba
+2026-12-02,2026-12-02,prop,main,Saddiq Bey pra O21.5,NO,0.5971597159715971,1.83,True,0.8300000000000001,nba
+2026-12-02,2026-12-02,prop,main,Derik Queen pra O19.5,NO,0.5574,1.97,True,0.97,nba
+2026-12-02,2026-12-02,prop,main,Quentin Grimes pra O14.5,LAL,0.6279,1.93,True,0.9299999999999999,nba
+2026-12-02,2026-12-02,prop,main,Jayson Tatum pra U39.5,BOS,0.6069,1.8,True,0.8,nba
+2026-12-02,2026-12-02,prop,main,Paul George pra U25.5,BOS,0.6101,1.76,False,-1.0,nba
+2026-12-02,2026-12-02,prop,main,Coby White pra U24.5,CHA,0.6601,1.77,False,-1.0,nba
+2026-12-02,2026-12-02,prop,main,Moussa Diabate pra O18.5,CHA,0.5538,1.9,True,0.8999999999999999,nba
+2026-12-02,2026-12-02,prop,main,John Collins pra O17.5,DET,0.6186,1.76,False,-1.0,nba
+2026-12-02,2026-12-02,prop,main,Duncan Robinson pra O15.5,DET,0.6979,1.86,False,-1.0,nba
+2026-12-02,2026-12-02,prop,main,Jamal Murray pra O33.5,DEN,0.5767,1.83,True,0.8300000000000001,nba
+2026-12-02,2026-12-02,prop,main,VJ Edgecombe pra U28.5,PHI,0.5892,1.79,False,-1.0,nba
+2026-12-02,2026-12-02,prop,main,Jabari Walker pra U19.5,PHI,0.8405159484051595,1.48,True,0.48,nba
+2026-12-02,2026-12-02,prop,main,Christian Braun pra O18.5,DEN,0.6038,1.76,False,-1.0,nba
+2026-12-02,2026-12-02,prop,main,Cameron Johnson pra O18.5,DEN,0.5882411758824118,1.79,False,-1.0,nba
+2026-12-02,2026-12-02,prop,main,Jalen Brunson points U26.5,NY,0.6019,1.79,True,0.79,nba
+2026-12-02,2026-12-02,prop,main,Kel'el Ware points U13.5,MIL,0.6288,1.76,False,-1.0,nba
+2026-12-02,2026-12-02,prop,main,Cooper Flagg points U24.5,DAL,0.6253625362536254,1.86,False,-1.0,nba
+2026-12-02,2026-12-02,prop,main,Kyrie Irving points U21.5,DAL,0.6041,1.79,True,0.79,nba
+2026-12-02,2026-12-02,prop,main,Ajay Mitchell points U18.5,OKC,0.6034396560343966,1.76,True,0.76,nba
+2026-12-02,2026-12-02,prop,main,Mikel Brown Jr. points U13.5,BKN,0.6303630363036303,1.73,False,-1.0,nba
+2026-12-02,2026-12-02,prop,main,Kel'el Ware rebounds U9.5,MIL,0.596059605960596,1.9,False,-1.0,nba
+2026-12-02,2026-12-02,prop,main,Jaime Jaquez Jr. rebounds O4.5,MIL,0.5509449055094491,2.09,False,-1.0,nba
+2026-12-02,2026-12-02,prop,main,Tyler Herro rebounds O3.5,MIL,0.653,1.72,True,0.72,nba
+2026-12-02,2026-12-02,prop,main,Mikal Bridges rebounds U3.5,NY,0.5406540654065406,1.97,True,0.97,nba
+2026-12-02,2026-12-02,prop,main,Jalen Brunson rebounds U3.5,NY,0.6196,1.71,True,0.71,nba
+2026-12-02,2026-12-02,prop,main,Allen Graves rebounds U5.5,TOR,0.635,1.83,False,-1.0,nba
+2026-12-02,2026-12-02,prop,main,Dylan Harper rebounds O4.5,SA,0.601,1.76,False,-1.0,nba
+2026-12-02,2026-12-02,prop,warn,Goga Bitadze rebounds U6.5,ORL,0.6985,1.9,True,0.8999999999999999,nba
+2026-12-02,2026-12-02,prop,main,Daniel Gafford rebounds U5.5,DAL,0.5956,1.86,False,-1.0,nba
+2026-12-02,2026-12-02,prop,warn,Max Christie rebounds U4.5,DAL,0.9569,1.38,True,0.3799999999999999,nba
+2026-12-02,2026-12-02,prop,main,Day'Ron Sharpe rebounds U8.5,BKN,0.5976,1.79,True,0.79,nba
+2026-12-02,2026-12-02,prop,main,Aday Mara rebounds O6.5,OKC,0.6118,2.01,True,1.0099999999999998,nba
+2026-12-02,2026-12-02,prop,main,Kenrich Williams rebounds O3.5,OKC,0.6764,1.67,False,-1.0,nba
+2026-12-02,2026-12-02,prop,main,Jalen Brunson assists U6.5,NY,0.6025,1.83,False,-1.0,nba
+2026-12-02,2026-12-02,prop,main,Jaime Jaquez Jr. assists O2.5,MIL,0.7225,1.67,True,0.6699999999999999,nba
+2026-12-02,2026-12-02,prop,main,Kyle Kuzma assists O2.5,MIL,0.5321,2.05,True,1.0499999999999998,nba
+2026-12-02,2026-12-02,prop,main,Jakob Poeltl assists U2.5,TOR,0.6165,1.83,False,-1.0,nba
+2026-12-02,2026-12-02,prop,main,Victor Wembanyama assists O2.5,SA,0.6564,1.83,True,0.8300000000000001,nba
+2026-12-02,2026-12-02,prop,main,Devin Vassell assists O2.5,SA,0.636,1.86,True,0.8600000000000001,nba
+2026-12-02,2026-12-02,prop,main,Franz Wagner assists U6.5,ORL,0.5949,1.93,True,0.9299999999999999,nba
+2026-12-02,2026-12-02,prop,main,Kyrie Irving assists U4.5,DAL,0.581958195819582,1.9,False,-1.0,nba
+2026-12-02,2026-12-02,prop,main,Anthony Black assists O3.5,ORL,0.5576,1.9,True,0.8999999999999999,nba
+2026-12-02,2026-12-02,prop,main,Shai Gilgeous-Alexander assists O5.5,OKC,0.5886,1.79,True,0.79,nba
+2026-12-02,2026-12-02,prop,main,Mikel Brown Jr. assists U3.5,BKN,0.4999,2.14,True,1.1400000000000001,nba
+2026-12-02,2026-12-02,prop,main,Jalen Brunson threes U2.5,NY,0.5354,2.01,True,1.0099999999999998,nba
+2026-12-02,2026-12-02,prop,main,Tyler Herro threes O2.5,MIL,0.5542,1.9,True,0.8999999999999999,nba
+2026-12-02,2026-12-02,prop,main,Julian Champagnie threes O2.5,SA,0.5753,2.05,False,-1.0,nba
+2026-12-02,2026-12-02,prop,main,Devin Vassell threes O1.5,SA,0.6529,1.63,True,0.6299999999999999,nba
+2026-12-02,2026-12-02,prop,main,Keldon Johnson threes O0.5,SA,0.6026,1.8,False,-1.0,nba
+2026-12-02,2026-12-02,prop,main,Kyrie Irving threes U2.5,DAL,0.495,2.29,True,1.29,nba
+2026-12-02,2026-12-02,prop,main,Cooper Flagg threes U1.5,DAL,0.58,1.96,True,0.96,nba
+2026-12-02,2026-12-02,prop,main,Max Christie threes U1.5,DAL,0.635,1.73,True,0.73,nba
+2026-12-02,2026-12-02,prop,main,Anthony Black threes O1.5,ORL,0.4704470447044704,2.46,False,-1.0,nba
+2026-12-02,2026-12-02,prop,main,Naji Marshall threes U0.5,DAL,0.4398,2.41,True,1.4100000000000001,nba
+2026-12-02,2026-12-02,prop,main,Bennett Stirtz threes O1.5,OKC,0.6623,1.73,False,-1.0,nba
+2026-12-02,2026-12-02,prop,main,Kenrich Williams threes O1.5,OKC,0.5262,2.14,True,1.1400000000000001,nba
+2026-12-02,2026-12-02,prop,main,Alex Caruso threes O1.5,OKC,0.5596,2.21,True,1.21,nba
+2026-12-02,2026-12-02,prop,main,Jalen Brunson pra U37.5,NY,0.6505,1.73,True,0.73,nba
+2026-12-02,2026-12-02,prop,main,Tyler Herro pra O29.5,MIL,0.5655,1.97,True,0.97,nba
+2026-12-02,2026-12-02,prop,main,Kel'el Ware pra U24.5,MIL,0.63,1.88,False,-1.0,nba
+2026-12-02,2026-12-02,prop,main,Jaime Jaquez Jr. pra O19.5,MIL,0.6882311768823118,1.73,False,-1.0,nba
+2026-12-02,2026-12-02,prop,main,Kyle Kuzma pra O19.5,MIL,0.6065,1.8,True,0.8,nba
+2026-12-02,2026-12-02,prop,main,Mikal Bridges pra U18.5,NY,0.5762,1.86,False,-1.0,nba
+2026-12-02,2026-12-02,prop,main,Devin Vassell pra O18.5,SA,0.6204620462046204,1.73,True,0.73,nba
+2026-12-02,2026-12-02,prop,main,Julian Champagnie pra O17.5,SA,0.6421,1.76,False,-1.0,nba
+2026-12-02,2026-12-02,prop,main,Allen Graves pra U14.5,TOR,0.5031,2.47,False,-1.0,nba
+2026-12-02,2026-12-02,prop,main,Cooper Flagg pra U37.5,DAL,0.6437,1.73,False,-1.0,nba
+2026-12-02,2026-12-02,prop,main,Kyrie Irving pra U30.5,DAL,0.6316,1.76,True,0.76,nba
+2026-12-02,2026-12-02,prop,main,Anthony Black pra O19.5,ORL,0.5625,1.89,True,0.8899999999999999,nba
+2026-12-02,2026-12-02,prop,main,Mikel Brown Jr. pra U19.5,BKN,0.6267,1.88,False,-1.0,nba
+2026-12-02,2026-12-02,prop,main,Kenrich Williams pra O14.5,OKC,0.633,1.91,False,-1.0,nba
+2026-12-02,2026-12-02,prop,main,Darius Garland points U20.5,LAC,0.6043395660433957,1.83,True,0.8300000000000001,nba
+2026-12-02,2026-12-02,prop,main,Pascal Siakam points U22.5,IND,0.5972,1.76,False,-1.0,nba
+2026-12-02,2026-12-02,prop,main,Ivica Zubac points U13.5,IND,0.6717,1.73,True,0.73,nba
+2026-12-02,2026-12-02,prop,main,Brook Lopez rebounds U4.5,LAC,0.6544,1.9,False,-1.0,nba
+2026-12-02,2026-12-02,prop,main,Trey Lyles rebounds O4.5,MIN,0.6468353164683532,1.7,False,-1.0,nba
+2026-12-02,2026-12-02,prop,main,Terrence Shannon Jr. rebounds U3.5,MIN,0.5903,1.9,True,0.8999999999999999,nba
+2026-12-02,2026-12-02,prop,main,Ivica Zubac rebounds U10.5,IND,0.6375,1.67,True,0.6699999999999999,nba
+2026-12-02,2026-12-02,prop,main,Onyeka Okongwu rebounds U8.5,ATL,0.579,1.83,True,0.8300000000000001,nba
+2026-12-02,2026-12-02,prop,main,Dyson Daniels rebounds U7.5,ATL,0.4892,2.17,True,1.17,nba
+2026-12-02,2026-12-02,prop,main,Pascal Siakam rebounds U6.5,IND,0.6665,1.62,False,-1.0,nba
+2026-12-02,2026-12-02,prop,main,Obi Toppin rebounds U3.5,IND,0.5599,2.05,True,1.0499999999999998,nba
+2026-12-02,2026-12-02,prop,main,Bones Hyland assists O3.5,MIN,0.6316,1.67,False,-1.0,nba
+2026-12-02,2026-12-02,prop,main,Terrence Shannon Jr. assists U3.5,MIN,0.5842,1.82,True,0.8200000000000001,nba
+2026-12-02,2026-12-02,prop,main,Jaden McDaniels assists O3.5,MIN,0.4729,2.29,True,1.29,nba
+2026-12-02,2026-12-02,prop,main,Jonathan Kuminga assists O2.5,MIN,0.5964403559644036,2.05,True,1.0499999999999998,nba
+2026-12-02,2026-12-02,prop,main,Oso Ighodaro assists O2.5,PHX,0.5923407659234077,1.9,True,0.8999999999999999,nba
+2026-12-02,2026-12-02,prop,main,Pascal Siakam assists U3.5,IND,0.5839,1.95,True,0.95,nba
+2026-12-02,2026-12-02,prop,main,Bones Hyland threes O2.5,MIN,0.5263,2.13,True,1.13,nba
+2026-12-02,2026-12-02,prop,main,Ayo Dosunmu threes O2.5,MIN,0.5009,2.18,False,-1.0,nba
+2026-12-02,2026-12-02,prop,main,Jonathan Kuminga threes O1.5,MIN,0.4938,2.13,True,1.13,nba
+2026-12-02,2026-12-02,prop,main,Darius Garland pra U29.5,LAC,0.6049,1.8,True,0.8,nba
+2026-12-02,2026-12-02,prop,main,Terrence Shannon Jr. pra U23.5,MIN,0.6204,1.79,False,-1.0,nba
+2026-12-02,2026-12-02,prop,warn,Trey Lyles pra O19.5,MIN,0.3658,3.99,False,-1.0,nba
+2026-12-02,2026-12-02,prop,main,Brook Lopez pra U16.5,LAC,0.6525,1.83,False,-1.0,nba
+2026-12-02,2026-12-02,prop,main,Pascal Siakam pra U32.5,IND,0.6223622362236223,1.83,False,-1.0,nba
+2026-12-02,2026-12-02,prop,main,Ivica Zubac pra U26.5,IND,0.6818681868186818,1.76,True,0.76,nba
+2026-12-02,2026-12-02,prop,main,Andrew Nembhard pra U24.5,IND,0.5617561756175617,1.9,True,0.8999999999999999,nba
+2026-12-02,2026-12-02,prop,main,Kingston Flemings pra U17.5,ATL,0.6522,1.76,False,-1.0,nba
+2026-12-02,2026-12-02,prop,main,Obi Toppin pra U16.5,IND,0.6663,1.73,True,0.73,nba
+2026-12-03,2026-12-03,prop,main,Keyonte George points O17.5,UTAH,0.7816,1.38,True,0.3799999999999999,nba
+2026-12-03,2026-12-03,prop,main,Brice Sensabaugh points O15.5,UTAH,0.6154384561543846,1.76,False,-1.0,nba
+2026-12-03,2026-12-03,prop,warn,Ace Bailey points O14.5,UTAH,0.6663,1.97,False,-1.0,nba
+2026-12-03,2026-12-03,prop,main,Trae Young points O15.5,WSH,0.6133,1.73,False,-1.0,nba
+2026-12-03,2026-12-03,prop,main,Jaxson Hayes rebounds O6.5,UTAH,0.5809580958095809,2.14,True,1.1400000000000001,nba
+2026-12-03,2026-12-03,prop,main,Ace Bailey rebounds O5.5,UTAH,0.6119,2.06,True,1.06,nba
+2026-12-03,2026-12-03,prop,main,Darryn Peterson rebounds O4.5,UTAH,0.6348,1.76,False,-1.0,nba
+2026-12-03,2026-12-03,prop,main,Keyonte George rebounds O3.5,UTAH,0.6436356364363565,1.96,False,-1.0,nba
+2026-12-03,2026-12-03,prop,main,Jarrett Allen rebounds U9.5,CLE,0.6072607260726072,1.93,False,-1.0,nba
+2026-12-03,2026-12-03,prop,main,Peyton Watson rebounds U4.5,CLE,0.5457,1.93,True,0.9299999999999999,nba
+2026-12-03,2026-12-03,prop,main,Jaylon Tyson rebounds U4.5,CLE,0.6181,1.73,False,-1.0,nba
+2026-12-03,2026-12-03,prop,main,Ja Morant assists O6.5,POR,0.5387538753875387,1.97,False,-1.0,nba
+2026-12-03,2026-12-03,prop,warn,Keyonte George assists O5.5,UTAH,0.7363736373637363,2.13,False,-1.0,nba
+2026-12-03,2026-12-03,prop,main,Jrue Holiday assists O4.5,POR,0.6064,2.09,False,-1.0,nba
+2026-12-03,2026-12-03,prop,warn,Darryn Peterson assists O3.5,UTAH,0.7297,1.83,False,-1.0,nba
+2026-12-03,2026-12-03,prop,main,Scoot Henderson assists O2.5,POR,0.5698569856985698,2.01,False,-1.0,nba
+2026-12-03,2026-12-03,prop,main,Brice Sensabaugh assists O2.5,UTAH,0.5748574857485749,2.09,True,1.0899999999999999,nba
+2026-12-03,2026-12-03,prop,main,Josh Giddey assists U9.5,CHI,0.516,2.05,True,1.0499999999999998,nba
+2026-12-03,2026-12-03,prop,main,Donovan Mitchell assists U5.5,CLE,0.6078,1.75,True,0.75,nba
+2026-12-03,2026-12-03,prop,main,Anthony Davis assists O2.5,WSH,0.535,2.29,True,1.29,nba
+2026-12-03,2026-12-03,prop,main,Keyonte George threes O2.5,UTAH,0.611,1.93,False,-1.0,nba
+2026-12-03,2026-12-03,prop,main,Brice Sensabaugh threes O2.5,UTAH,0.5724,2.14,False,-1.0,nba
+2026-12-03,2026-12-03,prop,main,Ace Bailey threes O1.5,UTAH,0.6969696969696969,1.64,False,-1.0,nba
+2026-12-03,2026-12-03,prop,main,Jaylon Tyson threes U1.5,CLE,0.5792420757924208,2.02,True,1.02,nba
+2026-12-03,2026-12-03,prop,main,Meleek Thomas threes O1.5,CLE,0.6416,1.73,False,-1.0,nba
+2026-12-03,2026-12-03,prop,main,Klay Thompson threes O3.5,MIA,0.4928,2.14,False,-1.0,nba
+2026-12-03,2026-12-03,prop,main,Trae Young threes O2.5,WSH,0.4785478547854785,2.4,True,1.4,nba
+2026-12-03,2026-12-03,prop,main,Andrew Wiggins threes O1.5,MIA,0.44824482448244823,2.52,False,-1.0,nba
+2026-12-03,2026-12-03,prop,main,Tre Johnson threes U1.5,WSH,0.7671,1.43,False,-1.0,nba
+2026-12-03,2026-12-03,prop,main,Bam Adebayo threes O1.5,MIA,0.4006599340065993,2.67,True,1.67,nba
+2026-12-03,2026-12-03,prop,warn,Keyonte George pra O30.5,UTAH,0.7157,1.9,False,-1.0,nba
+2026-12-03,2026-12-03,prop,main,Ja Morant pra O27.5,POR,0.5803419658034197,1.83,False,-1.0,nba
+2026-12-03,2026-12-03,prop,main,Darryn Peterson pra O26.5,UTAH,0.6515651565156515,1.79,True,0.79,nba
+2026-12-03,2026-12-03,prop,main,Jrue Holiday pra O22.5,POR,0.5886,1.79,False,-1.0,nba
+2026-12-03,2026-12-03,prop,main,Brice Sensabaugh pra O22.5,UTAH,0.6305,1.83,False,-1.0,nba
+2026-12-03,2026-12-03,prop,warn,Ace Bailey pra O21.5,UTAH,0.7207,1.83,True,0.8300000000000001,nba
+2026-12-03,2026-12-03,prop,warn,Jaxson Hayes pra O19.5,UTAH,0.5444,2.98,True,1.98,nba
+2026-12-03,2026-12-03,prop,main,Jarrett Allen pra U27.5,CLE,0.6118,1.79,False,-1.0,nba
+2026-12-03,2026-12-03,prop,main,Meleek Thomas pra O14.5,CLE,0.6393,1.73,False,-1.0,nba
+2026-12-03,2026-12-03,prop,main,Trae Young pra O26.5,WSH,0.5914,1.79,False,-1.0,nba
+2026-12-03,2026-12-03,prop,main,Alex Sarr pra O15.5,WSH,0.701070107010701,1.73,False,-1.0,nba
+2026-12-03,2026-12-03,prop,main,Andrew Wiggins pra O13.5,MIA,0.6292,1.86,False,-1.0,nba
+2026-12-04,2026-12-04,prop,main,Cooper Flagg points U24.5,DAL,0.6349,1.84,False,-1.0,nba
+2026-12-04,2026-12-04,prop,main,Kyrie Irving points U24.5,DAL,0.7255,1.52,True,0.52,nba
+2026-12-04,2026-12-04,prop,main,P.J. Washington rebounds U6.5,DAL,0.6554,1.63,False,-1.0,nba
+2026-12-04,2026-12-04,prop,main,Daniel Gafford rebounds U4.5,DAL,0.436,2.61,False,-1.0,nba
+2026-12-04,2026-12-04,prop,warn,Dominick Barlow rebounds U5.5,PHI,0.7496250374962504,2.11,True,1.1099999999999999,nba
+2026-12-04,2026-12-04,prop,main,Stephon Castle assists O5.5,SA,0.6573,1.63,False,-1.0,nba
+2026-12-04,2026-12-04,prop,main,Cooper Flagg assists U4.5,DAL,0.372,2.98,False,-1.0,nba
+2026-12-04,2026-12-04,prop,main,VJ Edgecombe assists O4.5,PHI,0.5375,1.98,True,0.98,nba
+2026-12-04,2026-12-04,prop,main,Anfernee Simons assists O1.5,PHI,0.5734,2.11,True,1.1099999999999999,nba
+2026-12-04,2026-12-04,prop,main,Kyrie Irving threes U2.5,DAL,0.5058,2.12,True,1.12,nba
+2026-12-04,2026-12-04,prop,main,Julian Champagnie threes O2.5,SA,0.5241,2.15,False,-1.0,nba
+2026-12-04,2026-12-04,prop,main,P.J. Washington threes U1.5,DAL,0.5364,2.11,False,-1.0,nba
+2026-12-04,2026-12-04,prop,main,Cooper Flagg threes U1.5,DAL,0.581958195819582,1.84,False,-1.0,nba
+2026-12-04,2026-12-04,prop,main,Victor Wembanyama pra U49.5,SA,0.7295270472952705,1.47,True,0.47,nba
+2026-12-04,2026-12-04,prop,warn,Cooper Flagg pra U34.5,DAL,0.5568556855685568,2.49,False,-1.0,nba
+2026-12-04,2026-12-04,prop,main,Kyrie Irving pra U34.5,DAL,0.7545,1.45,True,0.44999999999999996,nba
+2026-12-04,2026-12-04,prop,main,P.J. Washington pra U20.5,DAL,0.638,1.71,False,-1.0,nba
+2026-12-04,2026-12-04,prop,main,Daniel Gafford pra U19.5,DAL,0.7677,1.37,False,-1.0,nba
+2026-12-04,2026-12-04,prop,main,Julian Champagnie pra O19.5,SA,0.4126587341265874,3.13,False,-1.0,nba
+2026-12-04,2026-12-04,prop,main,Dominick Barlow pra U19.5,PHI,0.9229,1.37,True,0.3700000000000001,nba
+2026-12-05,2026-12-05,prop,main,Jayson Tatum points U25.5,BOS,0.6354,1.8,False,-1.0,nba
+2026-12-05,2026-12-05,prop,main,Paul George points U17.5,BOS,0.6228,1.77,True,0.77,nba
+2026-12-05,2026-12-05,prop,main,Isaiah Joe points U14.5,DET,0.6117,1.98,False,-1.0,nba
+2026-12-05,2026-12-05,prop,main,Ja Morant points O18.5,POR,0.5637,1.87,True,0.8700000000000001,nba
+2026-12-05,2026-12-05,prop,main,Paul Reed rebounds O6.5,DET,0.5431,1.94,False,-1.0,nba
+2026-12-05,2026-12-05,prop,main,Mitchell Robinson rebounds U5.5,BOS,0.5783,1.95,True,0.95,nba
+2026-12-05,2026-12-05,prop,main,Paul George rebounds U4.5,BOS,0.5694,1.87,False,-1.0,nba
+2026-12-05,2026-12-05,prop,main,Isaiah Joe rebounds U3.5,DET,0.697969796979698,1.61,True,0.6100000000000001,nba
+2026-12-05,2026-12-05,prop,main,Isaiah Stewart rebounds U4.5,MEM,0.6631,1.63,False,-1.0,nba
+2026-12-05,2026-12-05,prop,main,Kris Murray rebounds U4.5,MEM,0.7649,1.63,False,-1.0,nba
+2026-12-05,2026-12-05,prop,main,Jayson Tatum assists U6.5,BOS,0.6351,1.68,True,0.6799999999999999,nba
+2026-12-05,2026-12-05,prop,main,Kevin Huerter assists O2.5,DET,0.6582,1.63,True,0.6299999999999999,nba
+2026-12-05,2026-12-05,prop,main,Isaiah Joe assists U2.5,DET,0.6367363263673633,1.77,True,0.77,nba
+2026-12-05,2026-12-05,prop,main,Duncan Robinson assists O1.5,DET,0.653,1.63,True,0.6299999999999999,nba
+2026-12-05,2026-12-05,prop,main,Ja Morant assists O6.5,POR,0.5561,2.02,False,-1.0,nba
+2026-12-05,2026-12-05,prop,main,Cedric Coward assists U3.5,MEM,0.6282,1.77,True,0.77,nba
+2026-12-05,2026-12-05,prop,warn,Scoot Henderson assists O2.5,POR,0.6101610161016101,2.2,True,1.2000000000000002,nba
+2026-12-05,2026-12-05,prop,main,Isaiah Joe threes U3.5,DET,0.6408359164083592,1.68,False,-1.0,nba
+2026-12-05,2026-12-05,prop,main,Kevin Huerter threes O1.5,DET,0.4629,2.33,False,-1.0,nba
+2026-12-05,2026-12-05,prop,main,Paul Reed threes O0.5,DET,0.3446,3.13,False,-1.0,nba
+2026-12-05,2026-12-05,prop,main,Jayson Tatum pra U40.5,BOS,0.6551,1.77,True,0.77,nba
+2026-12-05,2026-12-05,prop,main,Paul George pra U26.5,BOS,0.6589,1.74,False,-1.0,nba
+2026-12-05,2026-12-05,prop,main,Isaiah Joe pra U20.5,DET,0.6541,1.8,False,-1.0,nba
+2026-12-05,2026-12-05,prop,main,Paul Reed pra O17.5,DET,0.6801319868013199,1.77,False,-1.0,nba
+2026-12-07,2026-12-07,prop,main,Michael Porter Jr. points O24.5,BKN,0.4163,2.61,False,-1.0,nba
+2026-12-07,2026-12-07,prop,main,Mikel Brown Jr. points U16.5,BKN,0.6556655665566556,1.65,True,0.6499999999999999,nba
+2026-12-07,2026-12-07,prop,main,Brandin Podziemski points O15.5,GS,0.6047,1.77,False,-1.0,nba
+2026-12-07,2026-12-07,prop,main,Saddiq Bey points O13.5,NO,0.6583,1.9,False,-1.0,nba
+2026-12-07,2026-12-07,prop,main,Brandon Miller points U20.5,CHA,0.6194619461946194,1.71,True,0.71,nba
+2026-12-07,2026-12-07,prop,main,Coby White points U18.5,CHA,0.6233,1.71,False,-1.0,nba
+2026-12-07,2026-12-07,prop,main,Pascal Siakam points U23.5,IND,0.5952595259525952,1.77,True,0.77,nba
+2026-12-07,2026-12-07,prop,main,Buddy Hield rebounds U4.5,CHI,0.6855,1.55,True,0.55,nba
+2026-12-07,2026-12-07,prop,main,Yves Missi rebounds O6.5,NO,0.591,1.8,False,-1.0,nba
+2026-12-07,2026-12-07,prop,main,Derik Queen rebounds O6.5,NO,0.5423,1.98,False,-1.0,nba
+2026-12-07,2026-12-07,prop,main,Saddiq Bey rebounds O4.5,NO,0.5535,2.06,False,-1.0,nba
+2026-12-07,2026-12-07,prop,main,Ryan Kalkbrenner rebounds U3.5,CHA,0.5662,1.95,True,0.95,nba
+2026-12-07,2026-12-07,prop,main,Grant Williams rebounds U3.5,CHA,0.7068,1.8,False,-1.0,nba
+2026-12-07,2026-12-07,prop,main,Ivica Zubac rebounds U10.5,IND,0.6765,1.77,False,-1.0,nba
+2026-12-07,2026-12-07,prop,main,Pascal Siakam rebounds U6.5,IND,0.6437356264373563,1.71,True,0.71,nba
+2026-12-07,2026-12-07,prop,main,Aaron Nesmith rebounds U4.5,IND,0.654,1.63,True,0.6299999999999999,nba
+2026-12-07,2026-12-07,prop,main,Tyrese Haliburton rebounds O2.5,IND,0.6744,1.63,True,0.6299999999999999,nba
+2026-12-07,2026-12-07,prop,main,Mikel Brown Jr. assists U4.5,BKN,0.6077,1.74,True,0.74,nba
+2026-12-07,2026-12-07,prop,main,Egor Demin assists O2.5,BKN,0.5889,1.83,True,0.8300000000000001,nba
+2026-12-07,2026-12-07,prop,main,Zion Williamson assists O3.5,NO,0.4874487448744874,2.2,False,-1.0,nba
+2026-12-07,2026-12-07,prop,warn,Saddiq Bey assists O3.5,NO,0.33906609339066096,3.96,True,2.96,nba
+2026-12-07,2026-12-07,prop,main,Gui Santos assists O3.5,GS,0.2342,5.29,False,-1.0,nba
+2026-12-07,2026-12-07,prop,main,Scottie Barnes assists O4.5,TOR,0.7468,1.51,True,0.51,nba
+2026-12-07,2026-12-07,prop,main,Jamal Shead assists O4.5,TOR,0.6695,1.6,True,0.6000000000000001,nba
+2026-12-07,2026-12-07,prop,warn,Jakob Poeltl assists O3.5,TOR,0.2388,5.48,False,-1.0,nba
+2026-12-07,2026-12-07,prop,main,Collin Murray-Boyles assists O3.5,TOR,0.1585,6.68,False,-1.0,nba
+2026-12-07,2026-12-07,prop,main,Tyrese Haliburton assists O7.5,IND,0.5171,2.06,False,-1.0,nba
+2026-12-07,2026-12-07,prop,main,Andrew Nembhard assists O6.5,IND,0.5954404559544046,2.02,False,-1.0,nba
+2026-12-07,2026-12-07,prop,main,De'Anthony Melton threes O1.5,GS,0.6245,1.71,False,-1.0,nba
+2026-12-07,2026-12-07,prop,main,Yaxel Lendeborg threes O1.5,GS,0.6081608160816081,1.74,False,-1.0,nba
+2026-12-07,2026-12-07,prop,main,Herbert Jones threes O0.5,NO,0.7261726172617261,1.49,True,0.49,nba
+2026-12-07,2026-12-07,prop,main,Ja'Kobe Walter threes O2.5,TOR,0.4733,2.3,False,-1.0,nba
+2026-12-07,2026-12-07,prop,main,Grant Williams threes U1.5,CHA,0.7022297770222978,1.63,True,0.6299999999999999,nba
+2026-12-07,2026-12-07,prop,main,Jamal Shead threes O0.5,TOR,0.697,1.51,False,-1.0,nba
+2026-12-07,2026-12-07,prop,main,Klay Thompson threes U3.5,MIA,0.5224522452245224,2.07,True,1.0699999999999998,nba
+2026-12-07,2026-12-07,prop,main,Mikel Brown Jr. pra U23.5,BKN,0.6577657765776577,1.71,True,0.71,nba
+2026-12-07,2026-12-07,prop,main,Trey Murphy III pra O24.5,NO,0.6196380361963804,1.8,False,-1.0,nba
+2026-12-07,2026-12-07,prop,main,Brandin Podziemski pra O24.5,GS,0.5988,1.9,False,-1.0,nba
+2026-12-07,2026-12-07,prop,main,Saddiq Bey pra O19.5,NO,0.7134,1.8,False,-1.0,nba
+2026-12-07,2026-12-07,prop,main,Derik Queen pra O18.5,NO,0.6323632363236323,1.74,False,-1.0,nba
+2026-12-07,2026-12-07,prop,main,Brandon Miller pra U27.5,CHA,0.5971,1.77,True,0.77,nba
+2026-12-07,2026-12-07,prop,main,Coby White pra U25.5,CHA,0.6318,1.74,True,0.74,nba
+2026-12-07,2026-12-07,prop,main,Jakob Poeltl pra O19.5,TOR,0.5904,1.98,True,0.98,nba
+2026-12-07,2026-12-07,prop,main,Collin Murray-Boyles pra O19.5,TOR,0.44295570442955706,2.91,False,-1.0,nba
+2026-12-07,2026-12-07,prop,main,Pascal Siakam pra U33.5,IND,0.6127,1.8,True,0.8,nba
+2026-12-07,2026-12-07,prop,main,Tyrese Haliburton pra O24.5,IND,0.5852414758524148,1.8,True,0.8,nba
+2026-12-07,2026-12-07,prop,main,Ivica Zubac pra U24.5,IND,0.6254625462546254,1.87,False,-1.0,nba
+2026-12-07,2026-12-07,prop,main,Klay Thompson pra U20.5,MIA,0.6448,1.68,True,0.6799999999999999,nba
+2026-12-08,2026-12-08,prop,main,Jayson Tatum points U25.5,BOS,0.604,1.8,False,-1.0,nba
+2026-12-08,2026-12-08,prop,main,Paul George points U18.5,BOS,0.64,1.74,True,0.74,nba
+2026-12-08,2026-12-08,prop,main,Onyeka Okongwu points O12.5,ATL,0.6351,1.74,True,0.74,nba
+2026-12-08,2026-12-08,prop,main,Dyson Daniels points O9.5,ATL,0.6774,1.82,True,0.8200000000000001,nba
+2026-12-08,2026-12-08,prop,main,Victor Wembanyama points U30.5,SA,0.6309,1.71,False,-1.0,nba
+2026-12-08,2026-12-08,prop,main,Dylan Harper points U18.5,SA,0.6101,1.8,True,0.8,nba
+2026-12-08,2026-12-08,prop,main,Cam Spencer points U14.5,MEM,0.6441,1.75,False,-1.0,nba
+2026-12-08,2026-12-08,prop,main,Isaiah Stewart points U9.5,MEM,0.6262,1.75,True,0.75,nba
+2026-12-08,2026-12-08,prop,main,Onyeka Okongwu rebounds O7.5,ATL,0.5625,2.05,True,1.0499999999999998,nba
+2026-12-08,2026-12-08,prop,main,Paul George rebounds U5.5,BOS,0.6759324067593241,1.69,True,0.69,nba
+2026-12-08,2026-12-08,prop,main,Derrick White rebounds U3.5,BOS,0.6072,1.81,True,0.81,nba
+2026-12-08,2026-12-08,prop,main,Isaiah Stewart rebounds U4.5,MEM,0.6659,1.68,False,-1.0,nba
+2026-12-08,2026-12-08,prop,main,Kris Murray rebounds U4.5,MEM,0.7482,1.58,True,0.5800000000000001,nba
+2026-12-08,2026-12-08,prop,main,Jayson Tatum assists U6.5,BOS,0.5806,1.87,True,0.8700000000000001,nba
+2026-12-08,2026-12-08,prop,main,Jalen Johnson assists O5.5,ATL,0.6473,1.74,False,-1.0,nba
+2026-12-08,2026-12-08,prop,main,Dyson Daniels assists O5.5,ATL,0.584,1.83,False,-1.0,nba
+2026-12-08,2026-12-08,prop,main,Kingston Flemings assists O4.5,ATL,0.5384,2.02,False,-1.0,nba
+2026-12-08,2026-12-08,prop,main,Onyeka Okongwu assists O3.5,ATL,0.31696830316968305,4.04,True,3.04,nba
+2026-12-08,2026-12-08,prop,main,Nickeil Alexander-Walker assists O2.5,ATL,0.62,1.94,True,0.94,nba
+2026-12-08,2026-12-08,prop,main,Paul George threes U2.5,BOS,0.5201,2.02,True,1.02,nba
+2026-12-08,2026-12-08,prop,main,Jayson Tatum pra U41.5,BOS,0.6336366363363665,1.74,False,-1.0,nba
+2026-12-08,2026-12-08,prop,main,Paul George pra U27.5,BOS,0.6496649664966496,1.74,True,0.74,nba
+2026-12-08,2026-12-08,prop,main,Dyson Daniels pra O23.5,ATL,0.6416,1.8,True,0.8,nba
+2026-12-08,2026-12-08,prop,main,Onyeka Okongwu pra O19.5,ATL,0.7531,1.44,True,0.43999999999999995,nba
+2026-12-08,2026-12-08,prop,main,Neemias Queta pra U14.5,BOS,0.3508,3.25,False,-1.0,nba
+2026-12-08,2026-12-08,prop,main,Victor Wembanyama pra U45.5,SA,0.6282,1.8,False,-1.0,nba
+2026-12-08,2026-12-08,prop,main,Dylan Harper pra U28.5,SA,0.6345,1.71,True,0.71,nba
+2026-12-08,2026-12-08,prop,main,Cedric Coward pra U26.5,MEM,0.6015398460153984,1.77,False,-1.0,nba
+2026-12-08,2026-12-08,prop,main,Cam Spencer pra U23.5,MEM,0.6179,1.77,False,-1.0,nba
+2026-12-08,2026-12-08,prop,main,Isaiah Stewart pra U14.5,MEM,0.6285,1.87,True,0.8700000000000001,nba
+2026-12-08,2026-12-08,prop,main,Julian Champagnie pra O14.5,SA,0.6104,1.87,True,0.8700000000000001,nba
+2026-12-08,2026-12-08,prop,main,Dyson Daniels steals O2.5,ATL,0.5486,2.25,False,-1.0,nba
+2026-12-08,2026-12-08,prop,main,Nickeil Alexander-Walker steals O0.5,ATL,0.7067,1.53,False,-1.0,nba
+2026-12-10,2026-12-10,prop,main,Jalen Brunson points U27.5,NY,0.607,1.77,True,0.77,nba
+2026-12-10,2026-12-10,prop,main,Coby White points U19.5,CHA,0.623,1.77,False,-1.0,nba
+2026-12-10,2026-12-10,prop,main,Goga Bitadze rebounds U6.5,ORL,0.5563,1.9,False,-1.0,nba
+2026-12-10,2026-12-10,prop,main,Joel Embiid rebounds U9.5,PHI,0.5617,1.87,True,0.8700000000000001,nba
+2026-12-10,2026-12-10,prop,main,Dominick Barlow rebounds U5.5,PHI,0.6619,1.72,True,0.72,nba
+2026-12-10,2026-12-10,prop,main,Kevin Huerter rebounds O3.5,DET,0.5459,2.02,True,1.02,nba
+2026-12-10,2026-12-10,prop,main,Ivica Zubac rebounds U10.5,IND,0.5876,1.94,False,-1.0,nba
+2026-12-10,2026-12-10,prop,main,Bilal Coulibaly rebounds U3.5,WSH,0.6046,1.9,True,0.8999999999999999,nba
+2026-12-10,2026-12-10,prop,main,Andrew Nembhard assists O5.5,IND,0.599,1.77,False,-1.0,nba
+2026-12-10,2026-12-10,prop,main,Coby White assists U3.5,CHA,0.4984,2.12,False,-1.0,nba
+2026-12-10,2026-12-10,prop,main,Goga Bitadze pra U19.5,ORL,0.7824,1.38,True,0.3799999999999999,nba
+2026-12-10,2026-12-10,prop,main,Daniss Jenkins pra O24.5,DET,0.564,1.89,True,0.8899999999999999,nba
+2026-12-10,2026-12-10,prop,main,Kevin Huerter pra O16.5,DET,0.6139,1.77,True,0.77,nba
+2026-12-10,2026-12-10,prop,main,Dominick Barlow pra U14.5,PHI,0.6503,1.89,False,-1.0,nba
+2026-12-10,2026-12-10,prop,main,Ivica Zubac pra U25.5,IND,0.6137,1.74,False,-1.0,nba
+2026-12-10,2026-12-10,prop,main,Jalen Brunson pra U36.5,NY,0.5934,1.83,True,0.8300000000000001,nba
+2026-12-10,2026-12-10,prop,main,Coby White pra U26.5,CHA,0.621,1.74,False,-1.0,nba
+2026-12-10,2026-12-10,prop,main,Brayden Burries rebounds O4.5,MIL,0.5083,2.15,True,1.15,nba
+2026-12-10,2026-12-10,prop,main,Derik Queen rebounds U5.5,NO,0.5559,1.91,True,0.9099999999999999,nba
+2026-12-10,2026-12-10,prop,main,Kyrie Irving assists U5.5,DAL,0.6659,1.64,False,-1.0,nba
+2026-12-10,2026-12-10,prop,main,Toumani Camara assists O3.5,POR,0.1729,6.21,False,-1.0,nba
+2026-12-10,2026-12-10,prop,main,Zion Williamson assists U3.5,NO,0.5446,1.94,False,-1.0,nba
+2026-12-10,2026-12-10,prop,main,Jalen Green threes O1.5,PHX,0.5225,2.01,True,1.0099999999999998,nba
+2026-12-10,2026-12-10,prop,main,Kyrie Irving pra U30.5,DAL,0.5908,1.8,True,0.8,nba
+2026-12-10,2026-12-10,prop,main,Brayden Burries pra O16.5,MIL,0.5619,1.87,True,0.8700000000000001,nba
+2026-12-10,2026-12-10,prop,main,Jalen Green pra O19.5,PHX,0.5613,2.01,True,1.0099999999999998,nba
+2026-12-10,2026-12-10,prop,main,Bam Adebayo pra U29.5,MIA,0.4118,2.66,False,-1.0,nba
+2026-12-10,2026-12-10,prop,main,Keyonte George points O19.5,UTAH,0.5674,1.9,True,0.8999999999999999,nba
+2026-12-10,2026-12-10,prop,main,Stephen Curry points U24.5,GS,0.5761,1.92,True,0.9199999999999999,nba
+2026-12-10,2026-12-10,prop,main,Jusuf Nurkic rebounds O7.5,UTAH,0.5723,1.97,True,0.97,nba
+2026-12-10,2026-12-10,prop,main,Ace Bailey assists O3.5,UTAH,0.205,5.34,False,-1.0,nba
+2026-12-10,2026-12-10,prop,main,Keyonte George threes O2.5,UTAH,0.4886,2.18,True,1.1800000000000002,nba
+2026-12-10,2026-12-10,prop,main,Dejounte Murray pra O19.5,NO,0.6005,1.83,False,-1.0,nba
+2026-12-10,2026-12-10,prop,main,Keyonte George pra O29.5,UTAH,0.5693,1.9,True,0.8999999999999999,nba
+2026-12-10,2026-12-10,prop,main,Jusuf Nurkic pra O20.5,UTAH,0.6057,1.74,True,0.74,nba
+2026-12-10,2026-12-10,prop,main,Stephen Curry pra U32.5,GS,0.5967,1.77,True,0.77,nba
+2026-12-10,2026-12-10,prop,main,Brandon Ingram points U17.5,LAC,0.4788,2.3,False,-1.0,nba
+2026-12-10,2026-12-10,prop,main,Brandon Ingram pra U29.5,LAC,0.6243,1.78,False,-1.0,nba
+2026-12-12,2026-12-12,prop,main,Dominick Barlow rebounds U5.5,PHI,0.6425,1.65,True,0.6499999999999999,nba
+2026-12-12,2026-12-12,prop,main,Dennis Schroder assists O2.5,CHA,0.5444,1.98,False,-1.0,nba
+2026-12-12,2026-12-12,prop,main,James Harden assists U6.5,CLE,0.5215,2.02,False,-1.0,nba
+2026-12-12,2026-12-12,prop,main,Myron Gardner rebounds U4.5,MIA,0.6822,1.63,False,-1.0,nba
+2026-12-13,2026-12-13,prop,main,Tolu Smith rebounds U6.5,DET,0.672,1.63,False,-1.0,nba
+2026-12-13,2026-12-13,prop,main,Nic Claxton assists O3.5,CHI,0.141,8.0,False,-1.0,nba
+2026-12-14,2026-12-14,prop,main,Paul George points U21.5,BOS,0.626,1.8,True,0.8,nba
+2026-12-14,2026-12-14,prop,main,Derrick White points U17.5,BOS,0.6551,1.68,False,-1.0,nba
+2026-12-14,2026-12-14,prop,main,Isaiah Joe points U17.5,DET,0.6099,1.74,True,0.74,nba
+2026-12-14,2026-12-14,prop,main,Derrick White assists U5.5,BOS,0.5722,1.92,False,-1.0,nba
+2026-12-14,2026-12-14,prop,main,Wendell Carter Jr. assists O3.5,ORL,0.1629,6.58,False,-1.0,nba
+2026-12-14,2026-12-14,prop,main,P.J. Washington points U14.5,DAL,0.5399,1.98,True,0.98,nba
+2026-12-14,2026-12-14,prop,main,Marcus Smart pra U16.5,HOU,0.6222,1.74,False,-1.0,nba
+2026-12-14,2026-12-14,prop,main,Marcus Smart assists U3.5,HOU,0.6453,1.78,False,-1.0,nba
+2026-12-14,2026-12-14,prop,main,Naji Marshall assists U3.5,DAL,0.6288,1.7,True,0.7,nba
+2026-12-14,2026-12-14,prop,main,Jusuf Nurkic assists U5.5,UTAH,0.5476,2.03,False,-1.0,nba
+2026-12-16,2026-12-16,prop,main,Cooper Flagg points U24.5,DAL,0.4424,2.44,False,-1.0,nba
+2026-12-16,2026-12-16,prop,main,Santi Aldama points U11.5,DAL,0.7174,1.47,True,0.47,nba
+2026-12-01,2026-12-01,game,main,vs NY spread -8.5,CHI,0.6436356364363565,1.84,True,0.8400000000000001,nba
+2026-12-01,2026-12-01,game,main,NY@CHI O220.5,CHI,0.6222,1.79,True,0.79,nba
+2026-12-01,2026-12-01,game,warn,CHI ml,CHI,0.4255,3.52,True,2.52,nba
+2026-12-01,2026-12-01,game,warn,IND@CLE U237.5,CLE,0.6642,2.01,True,1.0099999999999998,nba
+2026-12-01,2026-12-01,game,main,MEM spread 4.5,PHI,0.5797,1.83,False,-1.0,nba
+2026-12-01,2026-12-01,game,main,MEM@PHI O226.5,PHI,0.57995799579958,1.9,False,-1.0,nba
+2026-12-01,2026-12-01,game,main,MEM ml,PHI,0.459,2.46,False,-1.0,nba
+2026-12-01,2026-12-01,game,main,LAC spread 7.5,PHX,0.6036,1.82,True,0.8200000000000001,nba
+2026-12-01,2026-12-01,game,main,LAC ml,PHX,0.40384038403840383,3.01,True,2.01,nba
+2026-12-01,2026-12-01,game,warn,TOR@HOU O214.5,HOU,0.7478,1.9,True,0.8999999999999999,nba
+2026-12-01,2026-12-01,game,main,TOR ml,HOU,0.386,2.81,False,-1.0,nba
+2026-12-01,2026-12-01,game,main,MIN@POR O217.5,POR,0.63,1.9,False,-1.0,nba
+2026-12-01,2026-12-01,game,main,UTAH@GS O216.5,GS,0.6405640564056405,1.86,True,0.8600000000000001,nba
+2026-12-02,2026-12-02,game,main,vs LAL spread -8.5,NO,0.618,1.93,True,0.9299999999999999,nba
+2026-12-02,2026-12-02,game,warn,NO ml,NO,0.391,3.8,False,-1.0,nba
+2026-12-02,2026-12-02,game,main,CHA spread 12.5,BOS,0.6448,1.83,True,0.8300000000000001,nba
+2026-12-02,2026-12-02,game,warn,CHA@BOS O206.5,BOS,0.7404,1.97,False,-1.0,nba
+2026-12-02,2026-12-02,game,warn,CHA ml,BOS,0.3182,5.56,False,-1.0,nba
+2026-12-02,2026-12-02,game,main,MEM@DET O216.5,DET,0.6732,1.9,False,-1.0,nba
+2026-12-02,2026-12-02,game,main,vs DEN spread -7.5,PHI,0.6401,1.82,True,0.8200000000000001,nba
+2026-12-02,2026-12-02,game,warn,PHI ml,PHI,0.4431,2.98,True,1.98,nba
+2026-12-02,2026-12-02,game,main,vs NY spread -6.5,MIL,0.6196380361963804,1.97,True,0.97,nba
+2026-12-02,2026-12-02,game,main,NY@MIL O221.5,MIL,0.5492,1.97,False,-1.0,nba
+2026-12-02,2026-12-02,game,warn,MIL ml,MIL,0.451054894510549,3.18,True,2.18,nba
+2026-12-02,2026-12-02,game,main,TOR spread 15.5,SA,0.6561,1.86,True,0.8600000000000001,nba
+2026-12-02,2026-12-02,game,warn,TOR@SA O213.5,SA,0.745,1.86,True,0.8600000000000001,nba
+2026-12-02,2026-12-02,game,warn,TOR ml,SA,0.2661,6.74,False,-1.0,nba
+2026-12-02,2026-12-02,game,main,ORL@DAL O218.5,DAL,0.5943405659434057,1.93,False,-1.0,nba
+2026-12-02,2026-12-02,game,main,BKN spread 12.5,OKC,0.5624,1.9,True,0.8999999999999999,nba
+2026-12-02,2026-12-02,game,main,BKN@OKC O223.5,OKC,0.5352,1.97,True,0.97,nba
+2026-12-02,2026-12-02,game,main,BKN ml,OKC,0.2502,5.11,True,4.11,nba
+2026-12-02,2026-12-02,game,main,vs MIN spread -5.5,LAC,0.5917,1.93,True,0.9299999999999999,nba
+2026-12-02,2026-12-02,game,main,MIN@LAC O214.5,LAC,0.6678332166783322,1.93,True,0.9299999999999999,nba
+2026-12-02,2026-12-02,game,main,LAC ml,LAC,0.4468,2.59,False,-1.0,nba
+2026-12-02,2026-12-02,game,main,SAC spread 9.5,PHX,0.6018,1.93,False,-1.0,nba
+2026-12-02,2026-12-02,game,main,SAC@PHX O221.5,PHX,0.5483,1.97,False,-1.0,nba
+2026-12-02,2026-12-02,game,main,SAC ml,PHX,0.3468,3.66,False,-1.0,nba
+2026-12-02,2026-12-02,game,main,IND ml,ATL,0.3937,2.89,True,1.8900000000000001,nba
+2026-12-03,2026-12-03,game,main,UTAH spread 10.5,POR,0.5844,1.95,True,0.95,nba
+2026-12-03,2026-12-03,game,main,UTAH ml,POR,0.3133,3.8,False,-1.0,nba
+2026-12-03,2026-12-03,game,main,vs CLE spread -3.5,CHI,0.6009,1.96,False,-1.0,nba
+2026-12-03,2026-12-03,game,main,CLE@CHI U236.5,CHI,0.5577,1.9,True,0.8999999999999999,nba
+2026-12-03,2026-12-03,game,main,CHI ml,CHI,0.5063,2.34,False,-1.0,nba
+2026-12-04,2026-12-04,game,main,vs SA spread -8.5,DAL,0.5848,1.9,True,0.8999999999999999,nba
+2026-12-04,2026-12-04,game,main,DAL ml,DAL,0.3638,3.32,False,-1.0,nba
+2026-12-04,2026-12-04,game,main,vs PHI spread -1.5,ATL,0.6005399460053995,1.81,True,0.81,nba
+2026-12-04,2026-12-04,game,main,ATL ml,ATL,0.5602,1.94,True,0.94,nba
+2026-12-05,2026-12-05,game,warn,vs BOS spread -5.5,DET,0.7028,1.9,False,-1.0,nba
+2026-12-05,2026-12-05,game,main,BOS@DET O206.5,DET,0.7187,1.77,True,0.77,nba
+2026-12-05,2026-12-05,game,warn,DET ml,DET,0.5634,2.54,False,-1.0,nba
+2026-12-07,2026-12-07,game,main,CHI spread -3.5,CHI,0.5649,1.87,False,-1.0,nba
+2026-12-07,2026-12-07,game,main,vs GS spread -3.5,NO,0.6007,1.8,True,0.8,nba
+2026-12-07,2026-12-07,game,main,GS@NO U233.5,NO,0.6389,1.8,False,-1.0,nba
+2026-12-07,2026-12-07,game,main,NO ml,NO,0.5133,2.23,False,-1.0,nba
+2026-12-07,2026-12-07,game,warn,CHA@TOR O209.5,TOR,0.7444744474447444,1.94,True,0.94,nba
+2026-12-07,2026-12-07,game,main,vs IND spread -2.5,IND,0.6169,1.8,False,-1.0,nba
+2026-12-07,2026-12-07,game,main,MIA ml,IND,0.5513,2.07,False,-1.0,nba
+2026-12-08,2026-12-08,game,main,vs BOS spread -5.5,ATL,0.6352,1.83,False,-1.0,nba
+2026-12-08,2026-12-08,game,main,BOS@ATL O218.5,ATL,0.5599559955995599,1.98,False,-1.0,nba
+2026-12-08,2026-12-08,game,main,ATL ml,ATL,0.4883,2.44,False,-1.0,nba
+2026-12-08,2026-12-08,game,main,vs SA spread -8.5,MEM,0.6117,1.9,False,-1.0,nba
+2026-12-08,2026-12-08,game,main,SA@MEM O218.5,MEM,0.6714,1.83,False,-1.0,nba
+2026-12-08,2026-12-08,game,warn,MEM ml,MEM,0.3902,3.45,False,-1.0,nba
+2026-12-10,2026-12-10,game,main,vs ORL spread -9.5,ORL,0.6366,1.83,True,0.8300000000000001,nba
+2026-12-10,2026-12-10,game,main,CHI@ORL O221.5,ORL,0.5656,1.86,False,-1.0,nba
+2026-12-10,2026-12-10,game,warn,CHI ml,ORL,0.3922,3.33,True,2.33,nba
+2026-12-10,2026-12-10,game,main,vs PHI spread -4.5,PHI,0.631,1.9,True,0.8999999999999999,nba
+2026-12-10,2026-12-10,game,main,DET@PHI O214.5,PHI,0.6387361263873613,1.94,False,-1.0,nba
+2026-12-10,2026-12-10,game,main,DET ml,PHI,0.5083,2.42,True,1.42,nba
+2026-12-10,2026-12-10,game,main,IND@WSH U233.5,WSH,0.6,1.83,True,0.8300000000000001,nba
+2026-12-10,2026-12-10,game,main,WSH ml,WSH,0.4285,2.48,True,1.48,nba
+2026-12-10,2026-12-10,game,warn,NY@CHA O208.5,CHA,0.721072107210721,1.9,True,0.8999999999999999,nba
+2026-12-10,2026-12-10,game,main,CHA ml,CHA,0.4363,2.42,False,-1.0,nba
+2026-12-10,2026-12-10,game,main,MIL ml,MIL,0.4104,3.02,False,-1.0,nba
+2026-12-10,2026-12-10,game,main,vs TOR spread -6.5,MIL,0.5847,1.9,False,-1.0,nba
+2026-12-10,2026-12-10,game,main,MIA ml,MIA,0.6299,1.8,True,0.8,nba
+2026-12-10,2026-12-10,game,main,MIA spread -1.5,MIA,0.5908,1.83,True,0.8300000000000001,nba
+2026-12-10,2026-12-10,game,main,PHX ml,PHX,0.5078,2.3,False,-1.0,nba
+2026-12-10,2026-12-10,game,main,vs OKC spread -3.5,PHX,0.5993,1.89,False,-1.0,nba
+2026-12-10,2026-12-10,game,main,UTAH@LAL O223.5,LAL,0.5624,1.98,True,0.98,nba
+2026-12-10,2026-12-10,game,main,DEN@GS U233.5,GS,0.6239,1.83,False,-1.0,nba
+2026-12-10,2026-12-10,game,main,SAC ml,SAC,0.2957704229577042,3.72,True,2.72,nba
+2026-12-10,2026-12-10,game,main,MIN@SAC O215.5,SAC,0.6435643564356435,1.87,False,-1.0,nba
+2026-12-10,2026-12-10,game,warn,LAC ml,LAC,0.3487,3.87,False,-1.0,nba
+2026-12-10,2026-12-10,game,main,vs HOU spread -9.5,LAC,0.5914,1.8,False,-1.0,nba
+2026-12-10,2026-12-10,game,main,HOU@LAC O220.5,LAC,0.624,1.8,True,0.8,nba
+2026-12-12,2026-12-12,game,main,MIL ml,MEM,0.3567,3.45,False,-1.0,nba
+2026-12-12,2026-12-12,game,main,CHA@WSH O215.5,WSH,0.6526,1.9,False,-1.0,nba
+2026-12-12,2026-12-12,game,main,ORL@PHI O212.5,PHI,0.6668,1.83,True,0.8300000000000001,nba
+2026-12-12,2026-12-12,game,main,GS spread 3.5,CLE,0.5838,1.8,True,0.8,nba
+2026-12-12,2026-12-12,game,main,GS@CLE U234.5,CLE,0.6307369263073693,1.81,True,0.81,nba
+2026-12-12,2026-12-12,game,main,NY@MIA O221.5,MIA,0.6622,1.83,False,-1.0,nba
+2026-12-12,2026-12-12,game,main,MIN@PHX O216.5,PHX,0.6438,1.86,True,0.8600000000000001,nba
+2026-12-12,2026-12-12,game,main,vs DEN spread -6.5,UTAH,0.6458,1.8,False,-1.0,nba
+2026-12-12,2026-12-12,game,main,DEN@UTAH U235.5,UTAH,0.6142,1.94,False,-1.0,nba
+2026-12-12,2026-12-12,game,main,UTAH ml,UTAH,0.472,2.61,False,-1.0,nba
+2026-12-12,2026-12-12,game,main,ATL@POR U226.5,POR,0.5807,1.91,False,-1.0,nba
+2026-12-13,2026-12-13,game,main,vs HOU spread -10.5,CHI,0.5838,1.8,True,0.8,nba
+2026-12-13,2026-12-13,game,main,HOU@CHI O226.5,CHI,0.593,1.8,False,-1.0,nba
+2026-12-13,2026-12-13,game,main,CHI ml,CHI,0.3147,3.65,True,2.65,nba
+2026-12-13,2026-12-13,game,main,vs IND spread -1.5,IND,0.5565,1.9,False,-1.0,nba
+2026-12-13,2026-12-13,game,main,DET@IND O217.5,IND,0.6053394660533947,1.8,True,0.8,nba
+2026-12-13,2026-12-13,game,main,TOR@OKC O220.5,OKC,0.6436,1.77,True,0.77,nba
+2026-12-13,2026-12-13,game,main,vs BOS spread -8.5,BKN,0.5956,1.83,False,-1.0,nba
+2026-12-13,2026-12-13,game,main,BOS@BKN O214.5,BKN,0.6186,1.9,True,0.8999999999999999,nba
+2026-12-13,2026-12-13,game,main,BKN ml,BKN,0.37153715371537155,3.22,False,-1.0,nba
+2026-12-13,2026-12-13,game,main,vs NO spread -4.5,SAC,0.57005700570057,1.9,False,-1.0,nba
+2026-12-13,2026-12-13,game,main,NO@SAC U229.5,SAC,0.5688,1.9,False,-1.0,nba
+2026-12-14,2026-12-14,game,main,WSH spread 9.5,BOS,0.5816,1.87,False,-1.0,nba
+2026-12-14,2026-12-14,game,main,WSH@BOS O214.5,BOS,0.6212621262126212,1.86,True,0.8600000000000001,nba
+2026-12-14,2026-12-14,game,main,WSH ml,BOS,0.3317,3.58,False,-1.0,nba
+2026-12-14,2026-12-14,game,main,BKN@DET O213.5,DET,0.6513,1.9,True,0.8999999999999999,nba
+2026-12-14,2026-12-14,game,warn,TOR@CHA O212.5,CHA,0.7009700970097009,1.93,False,-1.0,nba
+2026-12-14,2026-12-14,game,main,vs PHI spread -1.5,ORL,0.6114,1.9,True,0.8999999999999999,nba
+2026-12-14,2026-12-14,game,warn,PHI@ORL O211.5,ORL,0.6870312968703131,1.9,True,0.8999999999999999,nba
+2026-12-14,2026-12-14,game,main,ORL ml,ORL,0.5716,2.02,True,1.02,nba
+2026-12-14,2026-12-14,game,warn,NY@HOU O213.5,HOU,0.7292,1.89,True,0.8899999999999999,nba
+2026-12-14,2026-12-14,game,main,vs GS spread -1.5,MEM,0.612,1.85,True,0.8500000000000001,nba
+2026-12-14,2026-12-14,game,main,MEM ml,MEM,0.5754,1.93,True,0.9299999999999999,nba
+2026-12-14,2026-12-14,game,main,vs NO spread 7.5,LAL,0.5756,1.9,True,0.8999999999999999,nba
+2026-12-15,2026-12-15,game,main,DEN@POR U234.5,POR,0.6244624462446244,1.9,True,0.8999999999999999,nba
+2026-12-16,2026-12-16,game,main,PHX@DET O215.5,DET,0.6313,1.87,True,0.8700000000000001,nba
+2026-12-16,2026-12-16,game,main,WSH@BOS O216.5,BOS,0.6059,1.8,True,0.8,nba
+2026-12-16,2026-12-16,game,main,LAC@CHA O211.5,CHA,0.6666,1.77,False,-1.0,nba
+2026-12-16,2026-12-16,game,main,SA@TOR O217.5,TOR,0.6567,1.8,False,-1.0,nba
+2026-12-16,2026-12-16,game,main,MIA@MEM O226.5,MEM,0.6302,1.9,False,-1.0,nba
+2026-12-16,2026-12-16,game,main,ORL ml,ORL,0.7186,1.55,False,-1.0,nba
+2026-12-16,2026-12-16,game,main,vs CLE spread 4.5,ORL,0.6055,1.86,False,-1.0,nba
+2026-12-16,2026-12-16,game,main,CLE@ORL O217.5,ORL,0.6475,1.87,True,0.8700000000000001,nba
+2026-12-16,2026-12-16,game,main,MIL ml,HOU,0.19631963196319632,6.14,False,-1.0,nba
+2026-12-16,2026-12-16,game,main,CHI ml,CHI,0.5762,1.87,True,0.8700000000000001,nba
+2026-12-16,2026-12-16,game,main,UTAH@CHI U236.5,CHI,0.6421,1.8,True,0.8,nba
+2026-12-16,2026-12-16,game,main,NO ml,NO,0.43485651434856515,2.76,False,-1.0,nba
+2026-12-16,2026-12-16,game,main,vs NY spread -6.5,NO,0.6078,1.81,True,0.81,nba

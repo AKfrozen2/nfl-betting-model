@@ -445,3 +445,12 @@ def test_paper_parlay_prop_legs():
     finally:
         paper.PARLAYS = old
     assert t and t[0]["won"] and abs(t[0]["units"] - 1.34) < 1e-9 and "10+ (12)" in md[0]
+
+
+def test_parlay_report_esym_matches_brute_force():
+    import itertools, math, importlib.util
+    spec = importlib.util.spec_from_file_location("pr", "tools/parlay_report.py"); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    v = [0.6, 0.55, 0.7, 0.4, 0.5, 0.65]
+    e = m.esym(v)
+    for k in range(1, 6):
+        assert abs(e[k] - sum(math.prod(c) for c in itertools.combinations(v, k))) < 1e-9

@@ -64,7 +64,7 @@ jobs:
             props)  python props_report.py ;;
             moves)  python snapshot.py close
                     python line_moves.py ;;
-            report) python report.py ;;
+            report) python report.py; python tools/parlay_report.py >/dev/null || true ;;
             *)      python snapshot.py close
                     python line_moves.py || echo "::warning::line moves page failed"
                     # inactives come out ~90 min before kickoff: refresh props with live ESPN news

@@ -158,6 +158,7 @@ def main(today=None):
     md += prop_md + grade_games(today, go)
     if PAPER:
         md += paper.report(PAPER, "NHL")
+        paper.save_ledger(PAPER, "nhl")
         h = paper.headline(PAPER, "NHL")
         if h and last_night:
             last_night = last_night + ["", h]

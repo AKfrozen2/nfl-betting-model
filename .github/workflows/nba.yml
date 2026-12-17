@@ -38,6 +38,7 @@ jobs:
           cp data/nba/proj_posted.txt /tmp/proj_posted_before 2>/dev/null || true
           TZ=America/Denver date +%F > data/nba/proj_posted.txt
           python nba/grade.py || echo "::warning::grading failed"
+          python tools/parlay_report.py >/dev/null || echo "::warning::parlay report failed"
           cp "data/nba/$(TZ=America/Denver date +%F)_projections.csv" /tmp/proj_before.csv 2>/dev/null || true
           python nba/daily.py ${{ inputs.date }}
       - name: Re-price lines already logged today (later runs only; alerts only on real changes)
@@ -57,7 +58,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/nba data/nba_lines_recheck reports/nba_today.md reports/nba_grading.md reports/nba_yesterday.md 2>/dev/null || git add data/nba reports/nba_today.md
+          git add data/nba data/nba_lines_recheck data/paper_ledger_nba.csv reports/parlay_report.md reports/nba_today.md reports/nba_grading.md reports/nba_yesterday.md 2>/dev/null || git add data/nba reports/nba_today.md
           if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
           git commit -m "nba projections $(date -u +%Y-%m-%dT%H:%MZ)"
           for i in 1 2 3; do

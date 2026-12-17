@@ -67,6 +67,12 @@ def _bucket(ev):
     return "warn" if ev > BIG_EV else "main"
 
 
+def _day(r):
+    """Calendar day of the game: the row's date when it is one (NBA/NHL), else the day it was logged (NFL)."""
+    d = str(r.get("date") or "")
+    return d if len(d) == 10 and d[4] == "-" else str(r.get("logged_at") or "")[:10]
+
+
 def settle_props(rows):
     """rows: graded props with 'result' in over/under/push and 'date'. -> list of trade dicts."""
     out = []
@@ -76,8 +82,9 @@ def settle_props(rows):
         p = pick_prop(r)
         if p:
             won = p["side"] == r["result"]
-            out.append(dict(date=str(r.get("date")), kind="prop", bucket=_bucket(p["ev"]), won=won,
-                            units=p["profit"] if won else -1.0))
+            out.append(dict(date=str(r.get("date")), day=_day(r), kind="prop", bucket=_bucket(p["ev"]), won=won,
+                            units=p["profit"] if won else -1.0, p=p["p"], mult=p["profit"] + 1, game=r.get("team"),
+                            label=f"{r.get('player')} {r.get('stat')} {p['side'][0].upper()}{float(r.get('line') or 0):g}"))
     return out
 
 
@@ -90,8 +97,14 @@ def settle_games(rows):
         p = pick_game(r)
         if p:
             won = bool(r["won"]) if p["side"] == "this" else not bool(r["won"])
-            out.append(dict(date=str(r.get("date")), kind="game", bucket=_bucket(p["ev"]), won=won,
-                            units=p["profit"] if won else -1.0))
+            team, kind, line = r.get("team"), r.get("kind"), r.get("line")
+            if kind == "total":
+                lab = f"{r.get('away')}@{r.get('home')} {'O' if (p['side'] == 'this') == (r.get('pick') != 'under') else 'U'}{line}"
+            else:
+                lab = f"{team if p['side'] == 'this' else 'vs ' + str(team)} {kind} {line if kind != 'ml' else ''}".strip()
+            out.append(dict(date=str(r.get("date")), day=_day(r), kind="game", bucket=_bucket(p["ev"]), won=won,
+                            units=p["profit"] if won else -1.0, p=p["p"], mult=p["profit"] + 1, game=r.get("home"),
+                            label=lab))
     return out
 
 
@@ -201,3 +214,13 @@ def settle_parlays(sport, scores, box=None):
         md.append(f"{'✅' if won else '❌'} **{name}** ({p.get('note','')}) → {u:+.1f}u · model said {float(p['model_prob']):.1%} · "
                   + " · ".join(rows))
     return trades, md
+
+
+# ---------- ledger files (one per sport) -> cross-sport parlay research (tools/parlay_report.py) ----------
+LEDGER = "data/paper_ledger_{}.csv"
+
+
+def save_ledger(trades, sport):
+    import pandas as pd
+    cols = ["day", "date", "kind", "bucket", "label", "game", "p", "mult", "won", "units"]
+    pd.DataFrame(trades).reindex(columns=cols).assign(sport=sport).to_csv(LEDGER.format(sport), index=False)

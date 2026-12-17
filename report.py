@@ -426,6 +426,7 @@ def main():
     try:
         import paper
         md = paper.report(PAPER, "NFL")
+        paper.save_ledger(PAPER, "nfl")
         md[1] += " Real money is still anytime-TD only (see the real-money table)."
         open("reports/paper_trades.md", "w").write("\n".join(md) + "\n")
     except Exception as e:
