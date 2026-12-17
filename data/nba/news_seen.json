@@ -1,36 +1,4 @@
 {
- "2026-12-13": [
-  "dtd|Keegan Murray (SAC) \u2014 left ankle \u00b7 Day-To-Day \u00b7 32 min/g",
-  "out|Karlo Matkovic (NO) \u2014 left achilles soreness \u00b7 Out \u00b7 16 min/g",
-  "out|Keldon Johnson (SA) \u2014 right hamstring strain \u00b7 Out \u00b7 23 min/g",
-  "out|De'Aaron Fox (SA) \u2014 right hamstring \u00b7 Out \u00b7 29 min/g",
-  "dtd|Dylan Harper (SA) \u2014 right ankle soreness \u00b7 Day-To-Day \u00b7 30 min/g",
-  "dtd|Victor Wembanyama (SA) \u2014 left hip bruise \u00b7 Day-To-Day \u00b7 32 min/g",
-  "out|Yanic Konan Niederhauser (LAC) \u2014 right toe soreness \u00b7 Out \u00b7 13 min/g",
-  "out|Caleb Wilson (CHI) \u2014 right hand \u00b7 Out \u00b7 31 min/g",
-  "out|Norman Powell (CHI) \u2014 right hamstring \u00b7 Out \u00b7 29 min/g",
-  "out|Quenton Jackson (IND) \u2014 foot fracture \u00b7 Out \u00b7 21 min/g",
-  "dtd|Tyrese Haliburton (IND) \u2014 right calf soreness \u00b7 Day-To-Day \u00b7 28 min/g",
-  "out|Cade Cunningham (DET) \u2014 right knee \u00b7 Out \u00b7 35 min/g",
-  "out|Javonte Green (DET) \u2014 left groin strain \u00b7 Out \u00b7 18 min/g",
-  "out|Paul Reed (DET) \u2014 right ankle sprain \u00b7 Out \u00b7 25 min/g",
-  "out|Jalen Williams (OKC) \u2014 left leg fracture \u00b7 Out \u00b7 32 min/g",
-  "out|Chet Holmgren (OKC) \u2014 right knee \u00b7 Out \u00b7 30 min/g",
-  "out|Kawhi Leonard (TOR) \u2014 left knee inflammation \u00b7 Out \u00b7 26 min/g",
-  "out|Trayce Jackson-Davis (TOR) \u2014 left ankle sprain \u00b7 Out \u00b7 9 min/g",
-  "dtd|Collin Murray-Boyles (TOR) \u2014 lower leg bruise \u00b7 Day-To-Day \u00b7 24 min/g",
-  "out|Grant Nelson (BKN) \u2014 right ankle sprain \u00b7 Out \u00b7 15 min/g",
-  "dtd|Paul George (BOS) \u2014 rest \u00b7 Day-To-Day \u00b7 31 min/g",
-  "out|Payton Pritchard (BOS) \u2014 personal \u00b7 Out \u00b7 28 min/g",
-  "dtd|Neemias Queta (BOS) \u2014 rest \u00b7 Day-To-Day \u00b7 24 min/g",
-  "out|Keegan Murray (SAC) \u2014 left ankle \u00b7 Out \u00b7 32 min/g",
-  "out|Tyrese Haliburton (IND) \u2014 right calf soreness \u00b7 Out \u00b7 28 min/g",
-  "out|Isaiah Hartenstein (OKC) \u2014 back spasms \u00b7 Out \u00b7 27 min/g",
-  "out|Collin Murray-Boyles (TOR) \u2014 left lower leg bruise \u00b7 Out \u00b7 24 min/g",
-  "out|Paul George (BOS) \u2014 rest \u00b7 Out \u00b7 31 min/g",
-  "out|Neemias Queta (BOS) \u2014 rest \u00b7 Out \u00b7 24 min/g",
-  "out|Dylan Harper (SA) \u2014 right ankle soreness \u00b7 Out \u00b7 30 min/g"
- ],
  "2026-12-14": [
   "out|Luka Doncic (LAL) \u2014 right calf bruise \u00b7 Out \u00b7 36 min/g",
   "out|Karlo Matkovic (NO) \u2014 left achilles soreness \u00b7 Out \u00b7 16 min/g",
@@ -166,5 +134,18 @@
   "out|Payton Pritchard (BOS) \u2014 personal \u00b7 Out \u00b7 28 min/g",
   "out|Paul George (BOS) \u2014 knee \u00b7 Out \u00b7 31 min/g",
   "out|De'Anthony Melton (GS) \u2014 left knee soreness \u00b7 Out \u00b7 23 min/g"
+ ],
+ "2026-12-17": [
+  "dtd|Aaron Gordon (DEN) \u2014 not injury related \u00b7 Day-To-Day \u00b7 28 min/g",
+  "out|CJ McCollum (ATL) \u2014 left calf strain \u00b7 Out \u00b7 26 min/g",
+  "out|Jalen Johnson (ATL) \u2014 left ankle sprain \u00b7 Out \u00b7 33 min/g",
+  "out|Quenton Jackson (IND) \u2014 foot fracture \u00b7 Out \u00b7 21 min/g",
+  "dtd|Tyrese Haliburton (IND) \u2014 left leg soreness \u00b7 Day-To-Day \u00b7 27 min/g",
+  "out|Damian Lillard (POR) \u2014 right calf soreness \u00b7 Out \u00b7 30 min/g",
+  "out|Jrue Holiday (POR) \u2014 left shoulder strain \u00b7 Out \u00b7 28 min/g",
+  "out|Dean Wade (PHI) \u2014 hamstring \u00b7 Out \u00b7 27 min/g",
+  "out|Jaylen Brown (PHI) \u2014 left hamstring \u00b7 Out \u00b7 33 min/g",
+  "out|P.J. Washington (DAL) \u2014 left finger sprain \u00b7 Out \u00b7 31 min/g",
+  "dtd|Kyrie Irving (DAL) \u2014 left knee soreness \u00b7 Day-To-Day \u00b7 31 min/g"
  ]
 }
