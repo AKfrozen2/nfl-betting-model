@@ -1,0 +1,37 @@
+name: Favorite plays
+# Builds today's favorites (favorites.py: all sports, corrected EV) and posts them to the parlays channel.
+# Dispatched after each edge rundown; the last run of the day is the final list (graded by tools/parlay_report.py).
+on:
+  workflow_dispatch:
+    inputs:
+      day: {description: "Date (YYYY-MM-DD, Mountain time). Blank = today", default: ""}
+concurrency:
+  group: favorites
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -q pandas numpy scipy
+      - name: Build favorites
+        run: python3 favorites.py ${{ inputs.day }} | tee /tmp/favorites.md
+      - name: Save
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/favorites 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -m "favorites $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3; do git pull --rebase -X theirs && git push && exit 0; sleep 5; done; exit 1
+      - name: Post to the parlays channel
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL_PARLAYS }}
+          DISCORD_KIND: parlay
+        run: |
+          [ -n "$DISCORD_WEBHOOK_URL" ] || { echo "missing DISCORD_WEBHOOK_URL_PARLAYS"; exit 0; }
+          python3 discord_post.py /tmp/favorites.md

@@ -152,13 +152,6 @@ def main():
     since = a.since or newest_day(props_p, games_p)
     prows, grows = read(props_p, since), read(games_p, since)
     md = render(title, prop_edges(prows, a.sport), game_edges(grows), a.sport, len(prows) + len(grows))
-    try:                                              # ⭐ favorites for the whole day (all sports); last run is final
-        sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-        import favorites
-        day = a.key[0] if a.sport != "nfl" else None
-        md += "\n\n" + favorites.build(day)
-    except Exception as e:
-        print(f"(favorites skipped: {e})", file=sys.stderr)
     with open("/tmp/discord.md", "w") as f:
         f.write(md + "\n")
     print(md)
