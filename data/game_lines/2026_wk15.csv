@@ -1,0 +1,5 @@
+logged_at,season,week,kind,team,home,away,line,pick,p_win,p_lose,odds,odds_other,comment_id,shadow
+2026-12-17T16:21:30+00:00,2026,15,ml,SF,LAC,SF,,,0.8346,0.1654,1.15x,,0,
+2026-12-17T16:21:30+00:00,2026,15,ml,LAC,LAC,SF,,,0.1654,0.8346,5.76x,,0,
+2026-12-17T16:21:30+00:00,2026,15,spread,SF,LAC,SF,-10.5,,0.5443,0.4557,1.87x,1.87x,0,"{""game_market50"":[0.5222,0.4778]}"
+2026-12-17T16:21:30+00:00,2026,15,total,SF,LAC,SF,49.5,,0.5317,0.4682,1.71x,2.06x,0,"{""game_market50"":[0.539,0.4609]}"
