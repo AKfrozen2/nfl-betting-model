@@ -194,4 +194,5 @@ _Every edge the model agrees with (best side over +5% EV), props and game lines,
 ### 🎟️ Paper parlays (not in the totals above)
 
 ⏳ 2026-12-16 8-leg @ 18.3x: waiting on scores
+⏳ 2026-12-16 3-leg @ 2.34x: waiting on scores
 
