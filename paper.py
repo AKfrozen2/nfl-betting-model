@@ -63,6 +63,23 @@ def pick_game(r):
     return best if best and best["ev"] > CLEAR_EV else None
 
 
+def prop_label(r, p):
+    return f"{r.get('player')} {r.get('stat')} {p['side'][0].upper()}{float(r.get('line') or 0):g}"
+
+
+def game_label(r, p):
+    """Readable and stable: 'DAL +8.5', 'DAL to win', 'ATL@DEN U232.5'."""
+    team, kind, line = r.get("team"), r.get("kind"), _num(r.get("line")) or 0.0
+    home, away = r.get("home"), r.get("away")
+    if kind == "total":
+        over = (p["side"] == "this") == (r.get("pick") != "under")
+        return f"{away}@{home} {'O' if over else 'U'}{line:g}"
+    other = away if team == home else home
+    if kind == "spread":
+        return f"{team} {line:+g}" if p["side"] == "this" else f"{other} {-line:+g}"
+    return f"{team} to win" if p["side"] == "this" else f"{other} to win"
+
+
 def _bucket(ev):
     return "warn" if ev > BIG_EV else "main"
 
@@ -84,7 +101,7 @@ def settle_props(rows):
             won = p["side"] == r["result"]
             out.append(dict(date=str(r.get("date")), day=_day(r), kind="prop", bucket=_bucket(p["ev"]), won=won,
                             units=p["profit"] if won else -1.0, p=p["p"], mult=p["profit"] + 1, game=r.get("team"),
-                            label=f"{r.get('player')} {r.get('stat')} {p['side'][0].upper()}{float(r.get('line') or 0):g}"))
+                            label=prop_label(r, p)))
     return out
 
 
@@ -97,11 +114,7 @@ def settle_games(rows):
         p = pick_game(r)
         if p:
             won = bool(r["won"]) if p["side"] == "this" else not bool(r["won"])
-            team, kind, line = r.get("team"), r.get("kind"), r.get("line")
-            if kind == "total":
-                lab = f"{r.get('away')}@{r.get('home')} {'O' if (p['side'] == 'this') == (r.get('pick') != 'under') else 'U'}{line}"
-            else:
-                lab = f"{team if p['side'] == 'this' else 'vs ' + str(team)} {kind} {line if kind != 'ml' else ''}".strip()
+            lab = game_label(r, p)
             out.append(dict(date=str(r.get("date")), day=_day(r), kind="game", bucket=_bucket(p["ev"]), won=won,
                             units=p["profit"] if won else -1.0, p=p["p"], mult=p["profit"] + 1, game=r.get("home"),
                             label=lab))

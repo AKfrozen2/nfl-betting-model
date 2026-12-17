@@ -454,3 +454,15 @@ def test_parlay_report_esym_matches_brute_force():
     e = m.esym(v)
     for k in range(1, 6):
         assert abs(e[k] - sum(math.prod(c) for c in itertools.combinations(v, k))) < 1e-9
+
+
+def test_favorites_parlays_one_game_line_per_game():
+    import favorites
+    c = lambda lab, game, kind="game", pc=0.5, mult=2.2: dict(sport="nhl", kind=kind, label=lab, game=game, pc=pc, mult=mult)
+    pool = [c("CGY to win", "CGY@TBL"), c("CGY +1.5", "CGY@TBL", pc=0.62, mult=1.71), c("SEA to win", "SEA@CBJ"),
+            c("Werenski U0.5 ast", "CBJ", kind="prop")]
+    pl = favorites.best_parlays(pool)
+    for p in pl.values():
+        games = [x["game"] for x in p["legs"] if x["kind"] == "game"]
+        assert len(games) == len(set(games))
+    assert 4 not in pl and 3 in pl

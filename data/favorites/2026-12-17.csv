@@ -1,0 +1,7 @@
+type,rank,legs,pc,mult,need
+potd,1,nhl::CGY to win,0.39516376489061794,2.84,
+single,2,nhl::SEA to win,0.4269762365638504,2.54,
+single,3,nba::DAL +8.5,0.5918160609613492,1.81,
+single,4,nhl::CGY +1.5,0.6205115594504879,1.71,
+parlay,2,nhl::CGY to win | nhl::SEA to win,0.16872553715939825,7.2136,5.926785102217697
+parlay,3,nhl::CGY to win | nhl::SEA to win | nba::DAL +8.5,0.09985448278526282,13.056616,10.014572927592056
