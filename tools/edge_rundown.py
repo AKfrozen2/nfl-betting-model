@@ -129,7 +129,7 @@ def render(title, props, games, sport, n_lines):
         lines += [f"⚠️ {p['text']}" for p in warn]
     if games:
         lines += ["", "**Game lines — paper trades**"]
-        lines += [f"✅ {g['text']}" for g in games]
+        lines += [("⚠️ " if g["ev"] > BIG_EV else "✅ ") + g["text"] + (" · _check news; not in totals_" if g["ev"] > BIG_EV else "") for g in games]
     lines += ["", "_📒 Every ✅ above is a 1-unit paper trade" + (" (real money: NFL anytime TD only)" if sport == "nfl" else "") + "; graded in tomorrow's results._"]
     lines += [f"_From {n_lines} logged lines. % = model's chance (market-adjusted for props); EV = profit per $1._"]
     return "\n".join(lines)
