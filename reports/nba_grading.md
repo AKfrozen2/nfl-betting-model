@@ -237,4 +237,14 @@ _Every edge the model agrees with (best side over +5% EV), props and game lines,
 
 ❌ **2026-12-16 8-leg @ 18.3x** (Rick's 8-leg parlay (not played)) → -1.0u · model said 4.2% · ❌ DET spread 6.5 · ❌ ORL spread 7.5 · ✅ CHA spread 7.5 · ✅ IND spread 7.5 · ❌ TOR ml · ✅ MEM spread 3.5 · ✅ MIN spread 6.5 · ✅ over total 223.5
 ❌ **2026-12-16 3-leg @ 2.34x** (Rick's 3-leg TOR same-game combo (not played)) → -1.0u · model said 55.9% · ✅ Jakob Poeltl points 10+ (24) · ❌ Scottie Barnes assists 4+ (3) · ✅ Immanuel Quickley threes 1+ (1)
+⏳ 2026-12-18 8-leg @ 1173.48x: waiting on scores
+⏳ 2026-12-18 6-leg @ 10.15x: waiting on scores
+⏳ 2026-12-18 4-leg @ 753.12x: waiting on scores
+⏳ 2026-12-18 12-leg @ 32.71x: waiting on scores
+⏳ 2026-12-18 7-leg @ 120.59x: waiting on scores
+⏳ 2026-12-18 2-leg @ 2.06x: waiting on scores
+⏳ 2026-12-18 1-leg @ 1.89x: waiting on scores
+⏳ 2026-12-18 1-leg @ 1.76x: waiting on scores
+⏳ 2026-12-18 3-leg @ 4.09x: waiting on scores
+⏳ 2026-12-18 11-leg @ 34.5x: waiting on scores
 
