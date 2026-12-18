@@ -203,6 +203,10 @@ def settle_parlays(sport, scores, box=None):
                     if box is None or not any(k[0] == p["date"] for k in bx):
                         waiting = True; rows.append(f"⏳ {name} {stat} {float(line) + 0.5:g}+"); continue
                     res.append(None); rows.append(f"➖ {name} didn't play (void)"); continue
+                if stat == "dd":            # double-double: 10+ in two of points/rebounds/assists/steals/blocks
+                    act = sum(float(r0.get(k) or 0) >= 10 for k in ("points", "rebounds", "assists", "steals", "blocks"))
+                    r = act >= 2
+                    res.append(r); rows.append(("✅" if r else "❌") + f" {name} double-double"); continue
                 act = float(r0[stat]); r = act > float(line)
                 res.append(r); rows.append(("✅" if r else "❌") + f" {name} {stat} {float(line) + 0.5:g}+ ({act:g})")
                 continue
