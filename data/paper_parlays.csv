@@ -26,3 +26,6 @@ date,sport,id,multiplier,model_prob,legs,note
 2026-12-18,nba,p25,1.18,0.737,prop|4684740|pra|19.5|Amen Thompson,Skams Lab card single (not played)
 2026-12-18,nba,p26,1.58,0.542,prop|4684740|pra|24.5|Amen Thompson,Skams Lab card single (not played)
 2026-12-18,nba,p27,3.9,0.25,prop|4222252|dd|0|Isaiah Hartenstein,Skams Lab card single (not played)
+2026-12-18,nba,p28,2.45,0.505,"prop|3975|rebounds|3.5|Stephen Curry","Mix: single (sportsbook price from slip p3)"
+2026-12-18,nba,p29,8.13,0.179,"prop|3975|rebounds|3.5|Stephen Curry;DET|DET|CLE|ml|;prop|4222252|ra|11.5|Isaiah Hartenstein","Mix: steady 3-leg"
+2026-12-18,nba,p30,39.68,0.041,"prop|3134908|assists|3.5|Jakob Poeltl;prop|4684742|rebounds|11.5|Ausar Thompson","Mix: upside 2-leg"
