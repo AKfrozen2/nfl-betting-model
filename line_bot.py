@@ -543,6 +543,33 @@ def _flag_star_out(D, rows):
         print(f"shadow flag skipped: {e}", file=sys.stderr)
 
 
+NHL_LEAGUE_SV = 0.8915          # 2026-27 league save rate (saves / shots against), refreshed when goalie data loads
+
+
+def _nhl_goalie_shadow(game_rows, prop_rows, D, G):
+    """Paper-only: add the 'nhl_goalie' shadow to NHL game rows (see shadow.nhl_goalie_shadow)."""
+    try:
+        import shadow
+        import pandas as pd
+        proj = pd.read_csv(f"data/nhl/{D['date']}_projections.csv")
+        gk = proj[proj.pos == "G"]
+        goalies = {t: list(zip(s.player_id.astype(str), s.p_start, s.sv_rate)) for t, s in gk.groupby("team")}
+        listed = {str(r["player_id"]) for r in prop_rows if r.get("stat") == "saves"}
+        path = prop_log_path(D)
+        if os.path.exists(path):
+            old = pd.read_csv(path, dtype={"player_id": str})
+            listed |= set(old.loc[old.stat == "saves", "player_id"])
+        lg = NHL_LEAGUE_SV
+        gpath = "data/nhl/goalies_20262027.csv.gz"
+        if os.path.exists(gpath):
+            gg = pd.read_csv(gpath)
+            if gg.shots_against.sum() > 0: lg = gg.saves.sum() / gg.shots_against.sum()
+        mus = {(g["home"], g["away"]): (g["proj_home"], g["proj_away"]) for g in G["games"].values()}
+        shadow.nhl_goalie_shadow(game_rows, goalies, listed, lg, mus)
+    except Exception as e:
+        print(f"nhl goalie shadow skipped: {e}", file=sys.stderr)
+
+
 def main(body, comment_id="", author=""):
     if SKIP_MARKER in body: return ""
     D, G = load_dists()
@@ -570,6 +597,8 @@ def main(body, comment_id="", author=""):
         out_lines.append(unreadable_help(bad))
     if prop_rows and SPORT == "nba":
         _flag_star_out(D, prop_rows)
+    if game_rows and SPORT == "nhl":
+        _nhl_goalie_shadow(game_rows, prop_rows, D, G)
     if game_rows:
         append_csv_rows(game_log_path(G), game_rows)
         out_lines.append(f"_Logged {len(game_rows)} game line(s)._")

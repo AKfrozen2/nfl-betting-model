@@ -478,3 +478,19 @@ def test_first_goal_probabilities_sum_to_p_any_goal():
     total = sum(m.price(pid, D, G)[0] for pid in D["players"])
     assert abs(total - (1 - math.exp(-5.0))) < 1e-9
     assert m.read_rows("Anytime goalscorer\nX 2.5x 1.4x\nFirst Goalscorer\nE. Malkin 15.4x\nS. Crosby 15.4x") == [("E. Malkin", 15.4), ("S. Crosby", 15.4)]
+
+
+def test_nhl_goalie_shadow():
+    import json, shadow
+    marg, tot = shadow.nhl_game_probs(3.0, 3.0)
+    assert abs(sum(marg.values()) - 1) < 1e-9 and 0 not in marg                  # OT: no ties
+    row = dict(kind="ml", team="AAA", home="AAA", away="BBB", line="", pick="", shadow="")
+    w, l_ = shadow.nhl_row_probs(row, marg, tot)
+    assert abs(w + l_ - 1) < 1e-9 and 0.50 < w < 0.53                              # even teams, 52% OT edge at home
+    goalies = {"AAA": [("1", 0.6, 0.890), ("2", 0.4, 0.890)], "BBB": [("3", 0.5, 0.920), ("4", 0.5, 0.880)]}
+    rows = [dict(row)]
+    shadow.nhl_goalie_shadow(rows, goalies, {"3"}, 0.890, {("AAA", "BBB"): (3.0, 3.0)})    # BBB's good goalie confirmed
+    assert json.loads(rows[0]["shadow"])["nhl_goalie"][0] < w
+    rows = [dict(row)]
+    shadow.nhl_goalie_shadow(rows, goalies, set(), 0.890, {("AAA", "BBB"): (3.0, 3.0)})     # nobody confirmed: no opinion
+    assert rows[0]["shadow"] == ""

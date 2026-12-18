@@ -140,9 +140,81 @@ def nfl_consensus_veto(r):
     return mkt if model_over != cons_over else (lo, lu)
 
 
+# ---------- NHL: goalie quality in the game lines
+
+def _pois(mu, n=25):
+    p = [math.exp(-mu)]
+    for k in range(1, n): p.append(p[-1] * mu / k)
+    return p
+
+
+def nhl_game_probs(mu_h, mu_a, home_ot=0.52, n=25):
+    """-> ({home margin: p}, {total: p}) with team goals ~ Poisson and regulation ties settled in OT (+1 to one side),
+    the same rules as nhl/daily.py's simulation, computed exactly."""
+    ph, pa = _pois(mu_h, n), _pois(mu_a, n)
+    marg, tot = {}, {}
+    for h in range(n):
+        for a in range(n):
+            p = ph[h] * pa[a]
+            if h == a:
+                for m, t, q in ((1, 2 * h + 1, home_ot), (-1, 2 * h + 1, 1 - home_ot)):
+                    marg[m] = marg.get(m, 0) + p * q; tot[t] = tot.get(t, 0) + p * q
+            else:
+                marg[h - a] = marg.get(h - a, 0) + p; tot[h + a] = tot.get(h + a, 0) + p
+    return marg, tot
+
+
+def nhl_row_probs(row, marg, tot):
+    """(p_win, p_lose) for a logged NHL game row, read off the margin/total distributions (same rules as price_game)."""
+    if row["kind"] == "total":
+        line = float(row["line"])
+        over = sum(p for t, p in tot.items() if t > line); under = sum(p for t, p in tot.items() if t < line)
+        return (under, over) if row.get("pick") == "under" else (over, under)
+    home = row["team"] == row["home"]
+    sm = {(m if home else -m): p for m, p in marg.items()}
+    line = float(row["line"]) if str(row.get("line") or "") not in ("", "nan") else 0.0
+    win = sum(p for m, p in sm.items() if m + line > 0); lose = sum(p for m, p in sm.items() if m + line < 0)
+    if row["kind"] == "ml":
+        win = win + (1 - win - lose) / 2; lose = 1 - win
+    return win, lose
+
+
+def nhl_goalie_shadow(game_rows, goalies, listed, lg_sv, mus):
+    """Add 'nhl_goalie' to each NHL game row's shadow JSON.
+    goalies: {team: [(player_id, p_start, sv_rate), ...]} from tonight's projections; listed: player_ids Underdog posted a
+    saves line for today (= the expected starter). mus: {(home, away): (expected goals home, away)}. A team's goalie is the listed one if exactly one is listed, else the
+    model's start-chance mix. Each team's expected goals (sum of its skaters', which assumes a league-average goalie)
+    scale by the opposing goalie's goals allowed per shot vs league: (1 - sv) / (1 - league sv)."""
+    def sv_for(team):
+        gs = goalies.get(team) or []
+        on = [g for g in gs if str(g[0]) in listed]
+        if len(on) == 1:
+            return on[0][2], True
+        tot = sum(g[1] for g in gs)
+        return (sum(g[1] * g[2] for g in gs) / tot if tot else lg_sv), False
+    for r in game_rows:
+        try:
+            sv_h, conf_h = sv_for(r["home"]); sv_a, conf_a = sv_for(r["away"])
+            if not (conf_h or conf_a):            # no confirmed goalie: no opinion
+                continue
+            mh, ma = mus[(r["home"], r["away"])]
+            mu_h = mh * (1 - sv_a) / (1 - lg_sv)
+            mu_a = ma * (1 - sv_h) / (1 - lg_sv)
+            w, l_ = nhl_row_probs(r, *nhl_game_probs(mu_h, mu_a))
+            sh = json.loads(r.get("shadow") or "{}")
+            sh["nhl_goalie"] = [round(w, 4), round(l_, 4)]
+            r["shadow"] = json.dumps(sh, separators=(",", ":"))
+        except Exception:
+            continue
+    return game_rows
+
+
 SHADOWS = {
     "game_market50": dict(kind="game", started="2026-12-15", fn=game_market50,
                           about="Game lines mixed 50/50 with Underdog's price (live = model alone)"),
+    "nhl_goalie": dict(kind="game", started="2026-12-18", fn=lambda r: None,
+                       about="NHL game lines with goalie quality: the goalie Underdog lists for saves is the starter, "
+                             "and each team's goals scale by the opposing goalie's save rate (live ignores goalies)"),
     "nba_star_out": dict(kind="nba_prop", started="2026-12-15", fn=prop_star_out_mkt90,
                          about="NBA props when a teammate star has no Underdog line: 90% market instead of the learned mix",
                          only="star_out"),
