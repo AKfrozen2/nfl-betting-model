@@ -2,24 +2,32 @@
 
 _Every 1–5 leg combination of each day's graded edges (NBA + NHL + NFL, props and game lines; ⚠️ excluded). **model said** = average chance the model gave the combos (legs as independent). **ROI if paid legs ×** = profit if Underdog paid the legs' multipliers multiplied together (an upper bound: real parlays pay less). **needs ≥** = the share of that product a parlay must pay to break even. Paper only._
 
-**Last slate (2026-12-16 · 26 edges)**
+## ⭐ Favorite plays, graded
+
+| | bets | W–L | units | per bet |
+|---|---|---|---|---|
+| 🏆 Play of the day | 0 | – | – | – |
+| Top singles (incl. play of the day) | 1 | 1–0 | +0.8 | +81.0% |
+
+
+**Last slate (2026-12-17 · 6 edges)**
 
 | legs | combos | hit | hit % | model said | ROI if paid legs × | needs ≥ |
 |---|---|---|---|---|---|---|
-| 1 | 26 | 13 | 50.0% | 57.8% | -8% | 108% |
-| 2 | 325 | 78 | 24.0% | 33.4% | -18% | 122% |
-| 3 | 2,600 | 286 | 11.0% | 19.2% | -31% | 145% |
-| 4 | 14,950 | 715 | 4.8% | 11.1% | -45% | 182% |
-| 5 | 65,780 | 1,287 | 2.0% | 6.4% | -59% | 243% |
+| 1 | 6 | 2 | 33.3% | 59.7% | -40% | 168% |
+| 2 | 15 | 1 | 6.7% | 35.6% | -79% | 468% |
+| 3 | 20 | 0 | 0.0% | 21.2% | -100% | never hit |
+| 4 | 15 | 0 | 0.0% | 12.6% | -100% | never hit |
+| 5 | 6 | 0 | 0.0% | 7.5% | -100% | never hit |
 
-**All graded (18 days · 1036 edges)**
+**All graded (19 days · 1042 edges)**
 
 | legs | combos | hit | hit % | model said | ROI if paid legs × | needs ≥ |
 |---|---|---|---|---|---|---|
-| 1 | 1,036 | 533 | 51.4% | 59.8% | -3% | 103% |
-| 2 | 48,949 | 13,491 | 27.6% | 36.3% | -2% | 102% |
-| 3 | 1,993,165 | 293,265 | 14.7% | 22.1% | -1% | 101% |
-| 4 | 68,236,054 | 5,226,547 | 7.7% | 13.5% | -2% | 102% |
-| 5 | 1,972,611,390 | 76,797,707 | 3.9% | 8.2% | -5% | 105% |
+| 1 | 1,042 | 535 | 51.3% | 59.8% | -3% | 103% |
+| 2 | 48,964 | 13,492 | 27.6% | 36.3% | -2% | 102% |
+| 3 | 1,993,185 | 293,265 | 14.7% | 22.1% | -1% | 101% |
+| 4 | 68,236,069 | 5,226,547 | 7.7% | 13.5% | -2% | 102% |
+| 5 | 1,972,611,396 | 76,797,707 | 3.9% | 8.2% | -5% | 105% |
 
 _Hit % well below **model said** means the model is overconfident on combos; real-price results for parlays you lock in are in each sport's 🎟️ section._

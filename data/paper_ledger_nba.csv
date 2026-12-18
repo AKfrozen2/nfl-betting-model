@@ -542,6 +542,9 @@ day,date,kind,bucket,label,game,p,mult,won,units,sport
 2026-12-14,2026-12-14,prop,main,Jusuf Nurkic assists U5.5,UTAH,0.5476,2.03,False,-1.0,nba
 2026-12-16,2026-12-16,prop,main,Cooper Flagg points U24.5,DAL,0.4424,2.44,False,-1.0,nba
 2026-12-16,2026-12-16,prop,main,Santi Aldama points U11.5,DAL,0.7174,1.47,True,0.47,nba
+2026-12-17,2026-12-17,prop,main,Andrew Nembhard points U14.5,IND,0.5959,1.77,True,0.77,nba
+2026-12-17,2026-12-17,prop,main,Ivica Zubac points U14.5,IND,0.6451,1.69,False,-1.0,nba
+2026-12-17,2026-12-17,prop,main,Nikola Jokic points U24.5,DEN,0.5444,1.98,False,-1.0,nba
 2026-12-01,2026-12-01,game,main,CHI +8.5,CHI,0.6436356364363565,1.84,True,0.8400000000000001,nba
 2026-12-01,2026-12-01,game,main,NY@CHI O220.5,CHI,0.6222,1.79,True,0.79,nba
 2026-12-01,2026-12-01,game,warn,CHI to win,CHI,0.4255,3.52,True,2.52,nba
@@ -676,3 +679,7 @@ day,date,kind,bucket,label,game,p,mult,won,units,sport
 2026-12-16,2026-12-16,game,main,UTAH@CHI U236.5,CHI,0.6421,1.8,True,0.8,nba
 2026-12-16,2026-12-16,game,main,NO to win,NO,0.43485651434856515,2.76,False,-1.0,nba
 2026-12-16,2026-12-16,game,main,NO +6.5,NO,0.6078,1.81,True,0.81,nba
+2026-12-17,2026-12-17,game,main,IND to win,IND,0.5558,2.06,False,-1.0,nba
+2026-12-17,2026-12-17,game,warn,DAL to win,PHI,0.4573,3.1,False,-1.0,nba
+2026-12-17,2026-12-17,game,main,DAL +8.5,PHI,0.6799320067993201,1.81,True,0.81,nba
+2026-12-17,2026-12-17,game,main,ATL@DEN U232.5,DEN,0.5616,1.95,False,-1.0,nba
