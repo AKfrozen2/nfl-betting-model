@@ -466,3 +466,15 @@ def test_favorites_parlays_one_game_line_per_game():
         games = [x["game"] for x in p["legs"] if x["kind"] == "game"]
         assert len(games) == len(set(games))
     assert 4 not in pl and 3 in pl
+
+
+def test_first_goal_probabilities_sum_to_p_any_goal():
+    import importlib.util, math
+    spec = importlib.util.spec_from_file_location("fg", "tools/first_goal.py"); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    goals = lambda mu: [[0, 1], [round((1 - mu) * 1000), round(mu * 1000)]]
+    D = {"players": {"1": {"team": "A", "stats": {"goals": goals(0.4)}}, "2": {"team": "A", "stats": {"goals": goals(0.2)}},
+                     "3": {"team": "B", "stats": {"goals": goals(0.3)}}}}
+    G = {"games": {"g": {"home": "A", "away": "B", "proj_home": 3.0, "proj_away": 2.0}}}
+    total = sum(m.price(pid, D, G)[0] for pid in D["players"])
+    assert abs(total - (1 - math.exp(-5.0))) < 1e-9
+    assert m.read_rows("Anytime goalscorer\nX 2.5x 1.4x\nFirst Goalscorer\nE. Malkin 15.4x\nS. Crosby 15.4x") == [("E. Malkin", 15.4), ("S. Crosby", 15.4)]
