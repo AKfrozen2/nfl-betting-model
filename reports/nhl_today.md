@@ -2,29 +2,29 @@
 _Expected per player: shots on goal · points · assists · chance to score · ice time. Top 8 skaters per team; everyone is priceable. Goalie saves are *if he starts*; start % is the model's guess (the NHL doesn't name starters early; Underdog's saves line usually shows who)._
 
 ## CHI @ OTT · 11:00AM MT
-**CHI 2.5 – 3.2 OTT** · total 5.7  
+**CHI 5.0 – 6.4 OTT** · total 11.5  
 **CHI**  
 G **Spencer Knight** · 21 saves if he starts · 63% start chance  
 G **Drew Commesso** · 22 saves if he starts · 37% start chance  
-R **Roman Kantserov** · 1.6 SOG · 0.67 pts · 0.33 ast · goal 29% · 18 min  
-C **Frank Nazar** · 1.9 SOG · 0.58 pts · 0.28 ast · goal 26% · 19 min  
-L **Tyler Bertuzzi** · 1.7 SOG · 0.55 pts · 0.29 ast · goal 23% · 17 min  
-C **Anton Frondell** · 1.9 SOG · 0.52 pts · 0.30 ast · goal 20% · 17 min  
-D **Sam Rinzel** · 1.7 SOG · 0.45 pts · 0.37 ast · goal 8% · 21 min  
-C **Teuvo Teravainen** · 1.0 SOG · 0.43 pts · 0.26 ast · goal 16% · 15 min  
-C **Ryan Donato** · 1.3 SOG · 0.38 pts · 0.22 ast · goal 14% · 14 min  
-L **Andrew Mangiapane** · 1.1 SOG · 0.35 pts · 0.18 ast · goal 15% · 13 min  
+R **R. Kantserov** · 1.6 SOG · 0.67 pts · 0.33 ast · goal 29% · 18 min  
+R **Roman Kantserov** · 1.6 SOG · 0.64 pts · 0.32 ast · goal 28% · 18 min  
+C **Frank Nazar** · 2.0 SOG · 0.61 pts · 0.31 ast · goal 26% · 19 min  
+C **F. Nazar** · 1.9 SOG · 0.58 pts · 0.28 ast · goal 26% · 19 min  
+L **Tyler Bertuzzi** · 1.7 SOG · 0.55 pts · 0.29 ast · goal 24% · 17 min  
+L **T. Bertuzzi** · 1.7 SOG · 0.55 pts · 0.29 ast · goal 23% · 17 min  
+C **Anton Frondell** · 1.9 SOG · 0.53 pts · 0.31 ast · goal 20% · 17 min  
+C **A. Frondell** · 1.9 SOG · 0.52 pts · 0.30 ast · goal 20% · 17 min  
 **OTT**  
 G **Linus Ullmark** · 22 saves if he starts · 76% start chance  
 G **Samuel Ersson** · 21 saves if he starts · 24% start chance  
-C **Tim Stützle** · 2.3 SOG · 0.97 pts · 0.55 ast · goal 35% · 20 min  
-C **Shane Pinto** · 2.3 SOG · 0.69 pts · 0.34 ast · goal 30% · 20 min  
-R **Drake Batherson** · 2.1 SOG · 0.68 pts · 0.36 ast · goal 28% · 17 min  
-C **Dylan Cozens** · 2.4 SOG · 0.66 pts · 0.35 ast · goal 27% · 17 min  
-D **Jake Sanderson** · 2.1 SOG · 0.63 pts · 0.49 ast · goal 14% · 24 min  
-R **Michael Amadio** · 1.5 SOG · 0.61 pts · 0.32 ast · goal 25% · 18 min  
-R **Claude Giroux** · 1.7 SOG · 0.55 pts · 0.35 ast · goal 18% · 16 min  
-D **Thomas Chabot** · 1.7 SOG · 0.52 pts · 0.43 ast · goal 9% · 23 min  
+C **T. Stützle** · 2.3 SOG · 0.97 pts · 0.55 ast · goal 35% · 20 min  
+C **Tim Stützle** · 2.4 SOG · 0.94 pts · 0.54 ast · goal 34% · 20 min  
+C **S. Pinto** · 2.3 SOG · 0.69 pts · 0.34 ast · goal 30% · 20 min  
+C **Shane Pinto** · 2.4 SOG · 0.68 pts · 0.34 ast · goal 29% · 20 min  
+R **D. Batherson** · 2.1 SOG · 0.68 pts · 0.36 ast · goal 28% · 17 min  
+R **Drake Batherson** · 2.1 SOG · 0.67 pts · 0.35 ast · goal 28% · 17 min  
+C **D. Cozens** · 2.4 SOG · 0.66 pts · 0.35 ast · goal 27% · 17 min  
+C **Dylan Cozens** · 2.4 SOG · 0.65 pts · 0.35 ast · goal 26% · 17 min  
 
 ## NSH @ NYR · 5:00PM MT
 **NSH 3.2 – 3.1 NYR** · total 6.3  
@@ -197,7 +197,7 @@ G **Carter Hart** · 25 saves if he starts · 57% start chance
 G **Adin Hill** · 25 saves if he starts · 43% start chance  
 C **Jack Eichel** · 3.2 SOG · 1.08 pts · 0.73 ast · goal 30% · 22 min  
 R **Mitch Marner** · 2.4 SOG · 1.03 pts · 0.75 ast · goal 25% · 22 min  
-R **Mark Stone** · 2.0 SOG · 0.92 pts · 0.55 ast · goal 31% · 19 min  
+R **Mark Stone** · 2.0 SOG · 0.92 pts · 0.54 ast · goal 31% · 19 min  
 L **Ivan Barbashev** · 1.5 SOG · 0.64 pts · 0.40 ast · goal 21% · 16 min  
 C **Tomas Hertl** · 2.2 SOG · 0.63 pts · 0.37 ast · goal 24% · 16 min  
 L **Trevor Connelly** · 2.3 SOG · 0.63 pts · 0.35 ast · goal 24% · 15 min  
