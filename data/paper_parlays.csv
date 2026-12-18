@@ -1,3 +1,5 @@
 date,sport,id,multiplier,model_prob,legs,note
 2026-12-16,nba,p1,18.3,0.0416,"DET|DET|PHX|spread|6.5;ORL|ORL|CLE|spread|7.5;CHA|CHA|LAC|spread|7.5;IND|IND|GS|spread|7.5;TOR|TOR|SA|ml|;MEM|MEM|MIA|spread|3.5;MIN|MIN|LAL|spread|6.5;over|NO|NY|total|223.5","Rick's 8-leg parlay (not played)"
 2026-12-16,nba,p2,2.34,0.559,"prop|3134908|points|9.5|Jakob Poeltl;prop|4433134|assists|3.5|Scottie Barnes;prop|4395724|threes|0.5|Immanuel Quickley","Rick's 3-leg TOR same-game combo (not played)"
+2026-12-18,nba,p3,1173.48,0.00054,"prop|3136195|points|19.5|Karl-Anthony Towns;prop|4066336|points|19.5|Lauri Markkanen;prop|2595516|points|19.5|Norman Powell;prop|4278104|points|19.5|Michael Porter Jr.;prop|5142718|assists|3.5|AJ Dybantsa;prop|3975|rebounds|3.5|Stephen Curry;prop|4576087|rebounds|3.5|Peyton Watson;prop|4397189|assists|3.5|Jalen Smith","8-leg sportsbook parlay (not played); multiplier = legs multiplied"
+2026-12-18,nba,p4,10.15,0.0538,"OKC|CHA|OKC|ml|;NY|WSH|NY|spread|-6.5;DET|DET|CLE|ml|;BOS|BOS|UTAH|ml|;SA|SA|CHI|ml|;NO|NO|SAC|ml|","6-leg sportsbook favorites parlay (not played)"
