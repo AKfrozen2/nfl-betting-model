@@ -1,10 +1,10 @@
 type,rank,legs,pc,mult,need
-potd,1,nba::ORL@BKN O212.5,0.6178483563041023,1.8,
-single,2,nba::TOR to win,0.49215152141657764,2.11,
-single,3,nba::DET +1.5,0.5795890857082513,1.78,
-single,4,nba::TOR +2.5,0.548380135042796,1.87,
-single,5,nba::DET to win,0.5465663087967889,1.87,
-single,6,nba::Yves Missi rebounds U5.5,0.5141817863879178,1.98,
-parlay,2,nba::ORL@BKN O212.5 | nba::TOR to win,0.3040750085597957,3.798,3.288662244017835
-parlay,3,nba::ORL@BKN O212.5 | nba::TOR to win | nba::DET +1.5,0.17623855619790066,6.76044,5.6741272827785
-parlay,4,nba::ORL@BKN O212.5 | nba::TOR to win | nba::DET +1.5 | nba::Yves Missi rebounds U5.5,0.090618655656264,13.385671199999999,11.03525529878985
+potd,1,nba::ORL@BKN O212.5,0.6181572671424194,1.8,
+single,2,nba::TOR to win,0.49239758655134513,2.11,
+single,3,nba::DET +1.5,0.5798788677373184,1.78,
+single,4,nba::TOR +2.5,0.5486543132703563,1.87,
+single,5,nba::DET to win,0.5468395801503882,1.87,
+single,6,nba::Yves Missi rebounds U5.5,0.5142012721898307,1.98,
+parlay,2,nba::ORL@BKN O212.5 | nba::TOR to win,0.3043791464501024,3.798,3.28537618842404
+parlay,3,nba::ORL@BKN O212.5 | nba::TOR to win | nba::DET +1.5,0.1765030348063368,6.76044,5.6656249627504875
+parlay,4,nba::ORL@BKN O212.5 | nba::TOR to win | nba::DET +1.5 | nba::Yves Missi rebounds U5.5,0.09075808504278435,13.385671199999999,11.018302110810174
