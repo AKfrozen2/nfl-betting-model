@@ -207,7 +207,10 @@ def settle_parlays(sport, scores, box=None):
                     act = sum(float(r0.get(k) or 0) >= 10 for k in ("points", "rebounds", "assists", "steals", "blocks"))
                     r = act >= 2
                     res.append(r); rows.append(("✅" if r else "❌") + f" {name} double-double"); continue
-                act = float(r0[stat]); r = act > float(line)
+                COMBO = {"pra": ("points", "rebounds", "assists"), "pr": ("points", "rebounds"), "pa": ("points", "assists"),
+                         "ra": ("rebounds", "assists"), "stocks": ("steals", "blocks")}
+                act = sum(float(r0[k]) for k in COMBO[stat]) if stat in COMBO else float(r0[stat])
+                r = act > float(line)
                 res.append(r); rows.append(("✅" if r else "❌") + f" {name} {stat} {float(line) + 0.5:g}+ ({act:g})")
                 continue
             pick, home, away, kind, line = leg.split("|")
