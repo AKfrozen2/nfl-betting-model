@@ -13,3 +13,16 @@ date,sport,id,multiplier,model_prob,legs,note
 2026-12-18,nba,p12,34.5,0.012,"OKC|CHA|OKC|ml|;prop|4278073|assists|3.5|Shai Gilgeous-Alexander;MIA|MIA|LAC|ml|;prop|4396907|assists|5.5|Darius Garland;prop|3907497|assists|1.5|Dejounte Murray;PHX|MIL|PHX|ml|;prop|5041951|points|7.5|Meleek Thomas;prop|4576087|rebounds|3.5|Peyton Watson;NY|WSH|NY|ml|;BOS|BOS|UTAH|ml|;SA|SA|CHI|ml|","11-leg SGP+ (not played)"
 2026-12-18,nba,p13,5.21,0.129,"prop|6583|points|20.5|Anthony Davis;prop|4277961|threes|0.5|Jaren Jackson Jr.;prop|5142620|points|21.5|Darius Acuff Jr.;prop|4433136|rebounds|9.5|Walker Kessler","4-leg sportsbook parlay (not played); JJJ not in projections, likely out"
 2026-12-18,nba,p14,17.47,0.046,"prop|4222252|ra|11.5|Isaiah Hartenstein;prop|5175737|ra|11.5|Yaxel Lendeborg;prop|3064514|ra|8.5|Julius Randle;prop|3992|ra|8.5|James Harden;prop|4871144|ra|14.5|Alperen Sengun;prop|3064440|rebounds|2.5|Zach LaVine","6-leg reb+ast parlay, 50% boost (not played); 11.98x unboosted"
+2026-12-18,nba,p15,1.28,0.747,prop|5175737|ra|9.5|Yaxel Lendeborg,Skams Lab card single (not played)
+2026-12-18,nba,p16,1.45,0.695,prop|4066383|points|11.5|Miles Bridges,Skams Lab card single (not played)
+2026-12-18,nba,p17,1.5,0.637,prop|4395626|pa|12.5|Tre Jones,Skams Lab card single (not played)
+2026-12-18,nba,p18,1.59,0.669,prop|5174983|points|9.5|Aday Mara,Skams Lab card single (not played)
+2026-12-18,nba,p19,1.83,0.497,prop|4432639|pr|19.5|Jabari Smith Jr.,Skams Lab card single (not played)
+2026-12-18,nba,p20,1.87,0.551,prop|3448|points|9.5|Brook Lopez,Skams Lab card single (not played)
+2026-12-18,nba,p21,1.91,0.405,prop|4433192|points|8.5|Tari Eason,Skams Lab card single (not played)
+2026-12-18,nba,p22,3.8,0.144,prop|4433192|points|12.5|Tari Eason,Skams Lab card single (not played)
+2026-12-18,nba,p23,1.36,0.688,prop|4222252|rebounds|7.5|Isaiah Hartenstein,Skams Lab card single (not played)
+2026-12-18,nba,p24,1.38,0.706,prop|4432816|threes|2.5|LaMelo Ball,Skams Lab card single (not played)
+2026-12-18,nba,p25,1.18,0.737,prop|4684740|pra|19.5|Amen Thompson,Skams Lab card single (not played)
+2026-12-18,nba,p26,1.58,0.542,prop|4684740|pra|24.5|Amen Thompson,Skams Lab card single (not played)
+2026-12-18,nba,p27,3.9,0.25,prop|4222252|dd|0|Isaiah Hartenstein,Skams Lab card single (not played)
