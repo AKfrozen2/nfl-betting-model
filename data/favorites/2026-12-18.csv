@@ -1,3 +1,8 @@
 type,rank,legs,pc,mult,need
-potd,1,nba::TOR to win,0.49215152141657764,2.11,
-single,2,nba::TOR +2.5,0.548380135042796,1.87,
+potd,1,nba::ORL@BKN O212.5,0.6178483563041023,1.8,
+single,2,nba::TOR to win,0.49215152141657764,2.11,
+single,3,nba::DET +1.5,0.5795890857082513,1.78,
+single,4,nba::TOR +2.5,0.548380135042796,1.87,
+single,5,nba::DET to win,0.5465663087967889,1.87,
+parlay,2,nba::ORL@BKN O212.5 | nba::TOR to win,0.3040750085597957,3.798,3.288662244017835
+parlay,3,nba::ORL@BKN O212.5 | nba::TOR to win | nba::DET +1.5,0.17623855619790066,6.76044,5.6741272827785
