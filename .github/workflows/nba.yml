@@ -1,7 +1,11 @@
 name: NBA daily projections
 
 on:
-  # Scheduled by cron-job.org: daily 10:00 MT
+  # Scheduled by cron-job.org: daily 10:00 MT. Pre-tip re-checks (fresh injury report -> re-price logged lines):
+  # GitHub's own schedule as a backup; it can run late, so cron-job.org dispatches are the reliable path.
+  schedule:
+    - cron: "15 23 * * *"      # ~4:15 PM MT, before the 5 PM MT tips
+    - cron: "45 0 * * *"       # ~5:45 PM MT, before the 6-8 PM MT tips
   workflow_dispatch:
     inputs:
       date:
