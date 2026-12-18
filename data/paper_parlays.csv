@@ -9,3 +9,4 @@ date,sport,id,multiplier,model_prob,legs,note
 2026-12-18,nba,p8,2.06,0.386,"prop|4395625|threes|1.5|RJ Barrett;prop|5175737|rebounds|5.5|Yaxel Lendeborg","2-leg sportsbook same-game parlay (not played)"
 2026-12-18,nba,p9,1.89,0.43,"prop|4871144|ra|15.5|Alperen Sengun","Sengun 16+ reb+ast single, sportsbook (not played)"
 2026-12-18,nba,p10,1.76,0.50,"prop|5175737|ra|11.5|Yaxel Lendeborg","Lendeborg 12+ reb+ast single, sportsbook (not played)"
+2026-12-18,nba,p11,4.09,0.19,"BKN|BKN|ORL|spread|7.5;prop|3064514|points|19.5|Julius Randle;prop|5101761|points|14.5|Mikel Brown Jr.","3-leg same-game parlay, 50% boost (not played); 3.06x unboosted"
