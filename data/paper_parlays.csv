@@ -8,3 +8,4 @@ date,sport,id,multiplier,model_prob,legs,note
 2026-12-18,nba,p7,120.59,0.0043,"prop|4433627|threes|1.5|Keyonte George;prop|4397424|dd|0|Neemias Queta;LAL|MIN|LAL|ml|;HOU|MEM|HOU|ml|;prop|6583|dd|0|Anthony Davis;prop|5174983|points|8.5|Aday Mara;CLE|DET|CLE|ml|","7-leg sportsbook parlay with 50% boost (not played); 80.7x unboosted"
 2026-12-18,nba,p8,2.06,0.386,"prop|4395625|threes|1.5|RJ Barrett;prop|5175737|rebounds|5.5|Yaxel Lendeborg","2-leg sportsbook same-game parlay (not played)"
 2026-12-18,nba,p9,1.89,0.43,"prop|4871144|ra|15.5|Alperen Sengun","Sengun 16+ reb+ast single, sportsbook (not played)"
+2026-12-18,nba,p10,1.76,0.50,"prop|5175737|ra|11.5|Yaxel Lendeborg","Lendeborg 12+ reb+ast single, sportsbook (not played)"
