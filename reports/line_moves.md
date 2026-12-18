@@ -1,5 +1,5 @@
 # Line moves: Week 15
-_Updated Thu 5:11PM MT · picks lines from Tue 9:16AM → latest snapshot (closing line once a game kicks off)_
+_Updated Thu 6:10PM MT · picks lines from Tue 9:16AM → latest snapshot (closing line once a game kicks off)_
 
 ## Your bets vs. the market
 **CIN @ CAR: Under 56.5 (-115)** → now 56 (-110)  
