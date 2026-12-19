@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18",
+ "updated": "2026-12-19",
  "weights": {
   "_all": {
    "market_share": 0.718,
@@ -141,6 +141,18 @@
   },
   {
    "date": "2026-12-18",
+   "_all": 0.718,
+   "assists": 0.585,
+   "points": 0.531,
+   "pra": 0.833,
+   "ra": 0.563,
+   "rebounds": 0.645,
+   "steals": 0.622,
+   "stocks": 0.566,
+   "threes": 0.732
+  },
+  {
+   "date": "2026-12-19",
    "_all": 0.718,
    "assists": 0.585,
    "points": 0.531,
