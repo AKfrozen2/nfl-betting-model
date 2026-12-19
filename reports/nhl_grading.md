@@ -1,53 +1,62 @@
 ## NHL grading
 ### NHL props
-_533 graded · 5 void (didn't play) · market-adjusted side (% the bot showed) · pushes excluded_
+_776 graded · 9 void (didn't play) · market-adjusted side (% the bot showed) · pushes excluded_
 
 |                       |   lines | hit_rate   |
 |:----------------------|--------:|:-----------|
-| ('assists', '<55%')   |      21 | 43%        |
-| ('assists', '55–60%') |      27 | 63%        |
-| ('assists', '60%+')   |      90 | 68%        |
+| ('assists', '<55%')   |      31 | 42%        |
+| ('assists', '55–60%') |      38 | 63%        |
+| ('assists', '60%+')   |     128 | 65%        |
 | ('goals', '<55%')     |       1 | 0%         |
-| ('goals', '55–60%')   |       2 | 0%         |
-| ('goals', '60%+')     |     131 | 71%        |
-| ('points', '<55%')    |      67 | 54%        |
-| ('points', '55–60%')  |      35 | 57%        |
-| ('points', '60%+')    |      24 | 75%        |
-| ('saves', '<55%')     |       6 | 50%        |
-| ('saves', '55–60%')   |       5 | 60%        |
-| ('saves', '60%+')     |       4 | 25%        |
-| ('sog', '<55%')       |      37 | 65%        |
-| ('sog', '55–60%')     |      52 | 67%        |
-| ('sog', '60%+')       |      31 | 55%        |
+| ('goals', '55–60%')   |       3 | 33%        |
+| ('goals', '60%+')     |     189 | 70%        |
+| ('points', '<55%')    |      90 | 52%        |
+| ('points', '55–60%')  |      63 | 62%        |
+| ('points', '60%+')    |      32 | 72%        |
+| ('saves', '<55%')     |      11 | 64%        |
+| ('saves', '55–60%')   |       6 | 67%        |
+| ('saves', '60%+')     |       5 | 20%        |
+| ('sog', '<55%')       |      50 | 68%        |
+| ('sog', '55–60%')     |      84 | 62%        |
+| ('sog', '60%+')       |      45 | 58%        |
 
 **Money test at your multipliers**
 
 | version                 |   bets | hit   |   units | per bet   |
 |:------------------------|-------:|:------|--------:|:----------|
-| Market-adjusted (shown) |     10 | 60%   |     0.1 | +1.1%     |
-| Model alone             |    108 | 66%   |    17.6 | +16.3%    |
+| Market-adjusted (shown) |     11 | 55%   |    -0.9 | -8.1%     |
+| Model alone             |    145 | 59%   |     5.4 | +3.7%     |
 
-**🏒 Thu Dec 17 NHL props:** 104–58 on the bot's side · edges 1–1, -0.4 units
-❌ Zach Werenski assists 0.5 → 1  
-✅ Jake Guentzel points 1.5 → 1  
+**🏒 Fri Dec 18 NHL props:** 150–93 on the bot's side · edges 0–1, -1.0 units
+❌ Scott Wedgewood saves 27.5 → 30  
 
 ### NHL game lines
-_53 graded_
+_77 graded_
 
 | kind   |   lines | model_side_won   |
 |:-------|--------:|:-----------------|
-| ml     |      27 | 59%              |
-| spread |      13 | 69%              |
-| total  |      13 | 46%              |
+| ml     |      39 | 67%              |
+| spread |      19 | 68%              |
+| total  |      19 | 53%              |
 
 **🧪 Shadow `game_market50`:** Game lines mixed 50/50 with Underdog's price (live = model alone) · started 2026-12-15
 
 | lines            | version   |   graded |   log loss |   bets |   units | per bet   |
 |:-----------------|:----------|---------:|-----------:|-------:|--------:|:----------|
-| since it started | live      |       26 |     0.6509 |     12 |     2   | +16.9%    |
-| since it started | shadow    |       26 |     0.6511 |      2 |     1.1 | +56.5%    |
-| all logged lines | live      |       26 |     0.6509 |     12 |     2   | +16.9%    |
-| all logged lines | shadow    |       26 |     0.6511 |      2 |     1.1 | +56.5%    |
+| since it started | live      |       38 |     0.6535 |     17 |     2.2 | +12.8%    |
+| since it started | shadow    |       38 |     0.6549 |      3 |     1.7 | +57.3%    |
+| all logged lines | live      |       38 |     0.6535 |     17 |     2.2 | +12.8%    |
+| all logged lines | shadow    |       38 |     0.6549 |      3 |     1.7 | +57.3%    |
+_Lower log loss = more accurate. Earlier lines are re-scored from what was logged then; 'since it started' is the clean test. Promote only after a few hundred graded lines._
+
+**🧪 Shadow `nhl_goalie`:** NHL game lines with goalie quality: the goalie Underdog lists for saves is the starter, and each team's goals scale by the opposing goalie's save rate (live ignores goalies) · started 2026-12-18
+
+| lines            | version   |   graded |   log loss |   bets |   units | per bet   |
+|:-----------------|:----------|---------:|-----------:|-------:|--------:|:----------|
+| since it started | live      |       20 |     0.671  |      6 |    -2.5 | -41.2%    |
+| since it started | shadow    |       20 |     0.6671 |      4 |    -2.4 | -60.2%    |
+| all logged lines | live      |       20 |     0.671  |      6 |    -2.5 | -41.2%    |
+| all logged lines | shadow    |       20 |     0.6671 |      4 |    -2.4 | -60.2%    |
 _Lower log loss = more accurate. Earlier lines are re-scored from what was logged then; 'since it started' is the clean test. Promote only after a few hundred graded lines._
 
 ### 📒 NHL paper trades
@@ -55,11 +64,11 @@ _Every edge the model agrees with (best side over +5% EV), props and game lines,
 
 | | bets | W–L | units | per bet |
 |---|---|---|---|---|
-| Last slate (2026-12-17) | 8 | 4–4 | -0.5 | -6.6% |
-|   · props | 2 | 1–1 | -0.4 | -21.0% |
-|   · game lines | 6 | 3–3 | -0.1 | -1.8% |
-| All graded | 32 | 19–13 | +5.1 | +16.1% |
-|   · props | 10 | 6–4 | +0.1 | +1.1% |
-|   · game lines | 22 | 13–9 | +5.0 | +22.9% |
-| ⚠️ EV over +30% (not in totals) | 1 | 1–0 | +1.1 | +111.0% |
+| Last slate (2026-12-18) | 8 | 3–5 | -2.9 | -35.8% |
+|   · props | 1 | 0–1 | -1.0 | -100.0% |
+|   · game lines | 7 | 3–4 | -1.9 | -26.6% |
+| All graded | 40 | 22–18 | +2.3 | +5.7% |
+|   · props | 11 | 6–5 | -0.9 | -8.1% |
+|   · game lines | 29 | 16–13 | +3.2 | +11.0% |
+| ⚠️ EV over +30% (not in totals) | 2 | 1–1 | +0.1 | +5.5% |
 
