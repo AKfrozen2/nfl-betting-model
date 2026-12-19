@@ -42,3 +42,4 @@ date,sport,id,multiplier,model_prob,legs,note
 2026-12-18,nba,p41,206.3,0.009,"prop|3134908|assists|3.5|Jakob Poeltl;prop|4684742|rebounds|11.5|Ausar Thompson;prop|4066320|threes|5.5|Desmond Bane","Mix: upside 3-leg"
 2026-12-19,nfl,p42,24.7,0.034,"prop|00-0039165|tds|0.5|Zach Charbonnet;prop|00-0038543|tds|0.5|Jaxon Smith-Njigba;prop|00-0040735|tds|0.5|Luther Burden III;prop|00-0038933|tds|0.5|Dalton Kincaid","Rick: 4-leg anytime TD (SEA@PHI, CHI@BUF)"
 2026-12-19,nfl,p43,2.4,0.352,"prop|00-0039165|tds|0.5|Zach Charbonnet;prop|00-0037248|tds|0.5|James Cook","Rick: 2-leg anytime TD (SEA@PHI, CHI@BUF)"
+2026-12-19,nba,p44,25.33,0.025,"prop|4395651|assists|3.5|Coby White;prop|3995|assists|3.5|Jrue Holiday;prop|4712849|assists|5.5|Anthony Black;prop|5149077|assists|5.5|Kingston Flemings;prop|5041939|assists|7.5|Cooper Flagg;prop|5041939|rebounds|6.5|Cooper Flagg","Outside slip: 6-leg SGP+ (POR@CHA, ORL@ATL, CHI@DAL)"
