@@ -2,29 +2,31 @@
 _Expected per player: shots on goal · points · assists · chance to score · ice time. Top 8 skaters per team; everyone is priceable. Goalie saves are *if he starts*; start % is the model's guess (the NHL doesn't name starters early; Underdog's saves line usually shows who)._
 
 ## BOS @ NJD · 10:00AM MT
-**BOS 3.1 – 3.7 NJD** · total 6.8  
+**BOS 6.2 – 7.4 NJD** · total 13.6  
 **BOS**  
-G **Jeremy Swayman** · 25 saves if he starts · 55% start chance  
-G **Michael DiPietro** · 26 saves if he starts · 45% start chance  
-R **David Pastrnak** · 2.8 SOG · 0.99 pts · 0.67 ast · goal 28% · 19 min  
-C **Pavel Zacha** · 1.7 SOG · 0.77 pts · 0.48 ast · goal 26% · 19 min  
-C **Morgan Geekie** · 2.0 SOG · 0.76 pts · 0.41 ast · goal 30% · 17 min  
-D **Charlie McAvoy** · 1.5 SOG · 0.67 pts · 0.54 ast · goal 13% · 25 min  
-R **JJ Peterka** · 2.1 SOG · 0.67 pts · 0.39 ast · goal 25% · 18 min  
-C **Casey Mittelstadt** · 1.2 SOG · 0.54 pts · 0.29 ast · goal 22% · 15 min  
-C **James Hagens** · 1.7 SOG · 0.54 pts · 0.31 ast · goal 21% · 14 min  
-C **Fraser Minten** · 1.6 SOG · 0.52 pts · 0.27 ast · goal 22% · 17 min  
+G **Jeremy Swayman** · 25 saves if he starts · 64% start chance  
+G **M. DiPietro** · 26 saves if he starts · 18% start chance  
+G **Michael DiPietro** · 26 saves if he starts · 18% start chance  
+R **D. Pastrnak** · 2.8 SOG · 0.99 pts · 0.67 ast · goal 28% · 19 min  
+R **David Pastrnak** · 2.9 SOG · 0.99 pts · 0.68 ast · goal 27% · 19 min  
+C **P. Zacha** · 1.7 SOG · 0.77 pts · 0.48 ast · goal 26% · 19 min  
+C **M. Geekie** · 2.0 SOG · 0.76 pts · 0.41 ast · goal 30% · 17 min  
+C **Morgan Geekie** · 2.0 SOG · 0.75 pts · 0.42 ast · goal 29% · 17 min  
+C **Pavel Zacha** · 1.7 SOG · 0.75 pts · 0.47 ast · goal 25% · 19 min  
+D **Charlie McAvoy** · 1.5 SOG · 0.67 pts · 0.54 ast · goal 12% · 25 min  
+R **JJ Peterka** · 2.1 SOG · 0.67 pts · 0.38 ast · goal 26% · 18 min  
 **NJD**  
-G **Connor Hellebuyck** · 24 saves if he starts · 88% start chance  
-G **Jake Allen** · 24 saves if he starts · 12% start chance  
-C **Jack Hughes** · 3.5 SOG · 1.15 pts · 0.74 ast · goal 34% · 20 min  
-C **Nico Hischier** · 2.3 SOG · 0.86 pts · 0.46 ast · goal 34% · 19 min  
-R **Luke Evangelista** · 2.3 SOG · 0.72 pts · 0.49 ast · goal 20% · 17 min  
-L **Jesper Bratt** · 1.9 SOG · 0.71 pts · 0.51 ast · goal 19% · 16 min  
-R **Connor Brown** · 1.9 SOG · 0.71 pts · 0.37 ast · goal 30% · 18 min  
-R **Arseny Gritsyuk** · 2.4 SOG · 0.71 pts · 0.41 ast · goal 26% · 16 min  
-R **Timo Meier** · 3.2 SOG · 0.67 pts · 0.32 ast · goal 30% · 18 min  
-D **Luke Hughes** · 2.3 SOG · 0.64 pts · 0.42 ast · goal 21% · 25 min  
+G **Connor Hellebuyck** · 24 saves if he starts · 81% start chance  
+G **J. Allen** · 24 saves if he starts · 10% start chance  
+G **Jake Allen** · 24 saves if he starts · 10% start chance  
+C **J. Hughes** · 3.5 SOG · 1.15 pts · 0.74 ast · goal 34% · 20 min  
+C **Jack Hughes** · 3.5 SOG · 1.14 pts · 0.72 ast · goal 35% · 20 min  
+C **Nico Hischier** · 2.3 SOG · 0.86 pts · 0.45 ast · goal 35% · 19 min  
+C **N. Hischier** · 2.3 SOG · 0.86 pts · 0.46 ast · goal 34% · 19 min  
+R **Arseny Gritsyuk** · 2.4 SOG · 0.74 pts · 0.43 ast · goal 27% · 16 min  
+R **L. Evangelista** · 2.3 SOG · 0.72 pts · 0.49 ast · goal 20% · 17 min  
+L **J. Bratt** · 1.9 SOG · 0.71 pts · 0.51 ast · goal 19% · 16 min  
+R **Connor Brown** · 1.9 SOG · 0.71 pts · 0.37 ast · goal 29% · 18 min  
 
 ## CGY @ FLA · 11:00AM MT
 **CGY 2.7 – 3.5 FLA** · total 6.1  
@@ -81,7 +83,7 @@ D **Mattias Ekholm** · 1.6 SOG · 0.46 pts · 0.37 ast · goal 9% · 21 min
 **TBL**  
 G **Andrei Vasilevskiy** · 25 saves if he starts · 78% start chance  
 G **Dennis Hildeby** · 25 saves if he starts · 22% start chance  
-R **Nikita Kucherov** · 3.0 SOG · 1.23 pts · 0.81 ast · goal 35% · 20 min  
+R **Nikita Kucherov** · 3.0 SOG · 1.22 pts · 0.81 ast · goal 35% · 20 min  
 C **Jake Guentzel** · 2.8 SOG · 1.00 pts · 0.56 ast · goal 37% · 22 min  
 C **Brayden Point** · 2.2 SOG · 0.77 pts · 0.49 ast · goal 24% · 19 min  
 C **Anthony Cirelli** · 1.7 SOG · 0.69 pts · 0.39 ast · goal 26% · 17 min  
