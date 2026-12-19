@@ -41,3 +41,4 @@ date,sport,id,multiplier,model_prob,legs,note
 2026-12-18,nba,p40,7.53,0.192,"prop|3975|rebounds|3.5|Stephen Curry;DET|DET|CLE|ml|;prop|5174983|points|9.5|Aday Mara","Mix: steady 3-leg (alt)"
 2026-12-18,nba,p41,206.3,0.009,"prop|3134908|assists|3.5|Jakob Poeltl;prop|4684742|rebounds|11.5|Ausar Thompson;prop|4066320|threes|5.5|Desmond Bane","Mix: upside 3-leg"
 2026-12-19,nfl,p42,24.7,0.034,"prop|00-0039165|tds|0.5|Zach Charbonnet;prop|00-0038543|tds|0.5|Jaxon Smith-Njigba;prop|00-0040735|tds|0.5|Luther Burden III;prop|00-0038933|tds|0.5|Dalton Kincaid","Rick: 4-leg anytime TD (SEA@PHI, CHI@BUF)"
+2026-12-19,nfl,p43,2.4,0.352,"prop|00-0039165|tds|0.5|Zach Charbonnet;prop|00-0037248|tds|0.5|James Cook","Rick: 2-leg anytime TD (SEA@PHI, CHI@BUF)"
