@@ -117,9 +117,8 @@ D **Philip Broberg** · 1.6 SOG · 0.55 pts · 0.40 ast · goal 14% · 26 min
 C **Mason McTavish** · 1.9 SOG · 0.51 pts · 0.25 ast · goal 23% · 16 min  
 L **Connor McMichael** · 1.4 SOG · 0.47 pts · 0.31 ast · goal 15% · 15 min  
 **WSH**  
-G **Logan Thompson** · 24 saves if he starts · 83% start chance  
-G **Charlie Lindgren** · 23 saves if he starts · 9% start chance  
-G **Clay Stevenson** · 24 saves if he starts · 8% start chance  
+G **Logan Thompson** · 24 saves if he starts · 90% start chance  
+G **Charlie Lindgren** · 23 saves if he starts · 10% start chance  
 R **Alex Tuch** · 2.6 SOG · 0.78 pts · 0.36 ast · goal 34% · 20 min  
 D **Cole Hutson** · 2.3 SOG · 0.77 pts · 0.47 ast · goal 27% · 20 min  
 R **Ryan Leonard** · 2.5 SOG · 0.68 pts · 0.38 ast · goal 26% · 15 min  
