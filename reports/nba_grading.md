@@ -680,4 +680,5 @@ _Every edge the model agrees with (best side over +5% EV), props and game lines,
 ⏳ 2026-12-19 1-leg @ 1.236x: waiting on scores
 ⏳ 2026-12-19 1-leg @ 1.203x: waiting on scores
 ⏳ 2026-12-19 1-leg @ 1.41x: waiting on scores
+⏳ 2026-12-19 15-leg @ 18.43x: waiting on scores
 

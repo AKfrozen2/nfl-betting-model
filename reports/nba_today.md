@@ -3,18 +3,18 @@ _Median (80% range) · minutes projected from recent games · injuries applied (
 
 ## Last night
 **Fri Dec 18 results:** model 278–246 · 🟢 106–76 · -50.82 units
-⏳ 2026-12-19 1-leg @ 1.41x: waiting on scores
+⏳ 2026-12-19 15-leg @ 18.43x: waiting on scores
 
 **📒 Paper trades:** 20–12, +5.6 units last slate · -16.0 units all-time (673 bets)
 
 ## Top plays at a glance
-**Points:** Cooper Flagg 29 · Austin Reaves 26 · Nickeil Alexander-Walker 26 · Nikola Jokic 23 · Jamal Murray 23
-**Rebounds:** Walker Kessler 11 · Nikola Jokic 10 · Dyson Daniels 10 · Donovan Clingan 9 · Onyeka Okongwu 9
-**Assists:** Josh Giddey 10 · Nikola Jokic 9 · Cooper Flagg 8 · Dyson Daniels 7 · Kingston Flemings 7
-**PRA:** Cooper Flagg 46 · Nikola Jokic 42 · Austin Reaves 37 · Nickeil Alexander-Walker 34 · Jamal Murray 32
+**Points:** Cooper Flagg 29 · Austin Reaves 28 · Jamal Murray 26 · Nickeil Alexander-Walker 26 · Nikola Jokic 25
+**Rebounds:** Walker Kessler 13 · Nikola Jokic 12 · Dyson Daniels 10 · Donovan Clingan 9 · Onyeka Okongwu 9
+**Assists:** Nikola Jokic 10 · Josh Giddey 10 · Cooper Flagg 8 · Dyson Daniels 7 · Kingston Flemings 7
+**PRA:** Nikola Jokic 48 · Cooper Flagg 46 · Austin Reaves 40 · Jamal Murray 37 · Nickeil Alexander-Walker 34
 
 ## POR @ CHA · 4PM MT · 😴 B2B: CHA
-**POR 50%** · POR 110–110 CHA · total 220 _(team model: tracking only)_  
+**CHA 50%** · POR 110–110 CHA · total 220 _(team model: tracking only)_  
 **Deni Avdija** POR · 32 min · PTS 20 (10–34) · REB 6 · AST 5 · 3PM 2 · PRA 31 (18–49)  
   _shots: FGA 14 · 3PA 5 · FTA 7_  
 **Ja Morant** POR · 29 min · PTS 18 (9–31) · REB 3 · AST 6 · 3PM 1 · PRA 27 (15–42)  
@@ -79,7 +79,7 @@ _Median (80% range) · minutes projected from recent games · injuries applied (
 
 ## CHI @ DAL · 6PM MT · 😴 B2B: CHI
 **DAL 67%** · CHI 112–118 DAL · total 230 _(team model: tracking only)_  
-**Josh Giddey** (DTD) CHI · 35 min · PTS 14 (6–24) · REB 8 · AST 10 · 3PM 2 · PRA 32 (18–50)  
+**Josh Giddey** CHI · 35 min · PTS 14 (6–24) · REB 8 · AST 10 · 3PM 2 · PRA 32 (18–50)  
   _shots: FGA 12 · 3PA 5 · FTA 3_  
 **Norman Powell** CHI · 35 min · PTS 22 (11–38) · REB 3 · AST 2 · 3PM 3 · PRA 28 (16–45)  
   _shots: FGA 17 · 3PA 8 · FTA 6_  
@@ -93,7 +93,7 @@ _Median (80% range) · minutes projected from recent games · injuries applied (
   _shots: FGA 7 · 3PA 0 · FTA 3_  
 **Isaac Okoro** CHI · 33 min · PTS 10 (5–19) · REB 3 · AST 2 · 3PM 1 · PRA 16 (9–26)  
   _shots: FGA 8 · 3PA 4 · FTA 2_  
-**Patrick Williams** (right hamstring strain · DTD) CHI · 26 min · PTS 8 (3–14) · REB 3 · AST 2 · 3PM 1 · PRA 13 (7–22)  
+**Patrick Williams** CHI · 26 min · PTS 8 (3–14) · REB 3 · AST 2 · 3PM 1 · PRA 13 (7–22)  
   _shots: FGA 7 · 3PA 4 · FTA 1_  
 **Jordan Hawkins** CHI · 21 min · PTS 8 (4–16) · REB 2 · AST 1 · 3PM 1 · PRA 12 (6–21)  
   _shots: FGA 8 · 3PA 5 · FTA 1_  
@@ -113,36 +113,34 @@ _Median (80% range) · minutes projected from recent games · injuries applied (
   _shots: FGA 7 · 3PA 1 · FTA 2_  
 
 ## LAL @ DEN · 7PM MT · 😴 B2B: LAL
-**DEN 56%** · LAL 115–117 DEN · total 232 _(team model: tracking only)_  
-**Austin Reaves** LAL · 38 min · PTS 26 (13–45) · REB 4 · AST 6 · 3PM 3 · PRA 37 (22–58)  
-  _shots: FGA 19 · 3PA 8 · FTA 7_  
-**Walker Kessler** LAL · 34 min · PTS 13 (6–23) · REB 11 · AST 2 · 3PM 0 · PRA 28 (16–44)  
-  _shots: FGA 9 · 3PA 1 · FTA 4_  
-**Quentin Grimes** LAL · 32 min · PTS 15 (7–25) · REB 3 · AST 4 · 3PM 2 · PRA 22 (12–35)  
-  _shots: FGA 11 · 3PA 6 · FTA 4_  
-**Collin Sexton** LAL · 18 min · PTS 12 (5–21) · REB 2 · AST 2 · 3PM 1 · PRA 16 (9–26)  
-  _shots: FGA 9 · 3PA 4 · FTA 3_  
-**Jake LaRavia** LAL · 28 min · PTS 8 (3–15) · REB 4 · AST 2 · 3PM 1 · PRA 15 (8–25)  
-  _shots: FGA 7 · 3PA 3 · FTA 2_  
-**Sandro Mamukelashvili** LAL · 20 min · PTS 9 (4–16) · REB 4 · AST 2 · 3PM 1 · PRA 15 (8–24)  
-  _shots: FGA 7 · 3PA 4 · FTA 2_  
-**Ziaire Williams** LAL · 22 min · PTS 10 (4–18) · REB 2 · AST 1 · 3PM 2 · PRA 14 (7–23)  
-  _shots: FGA 7 · 3PA 4 · FTA 2_  
-**Matisse Thybulle** (right knee bruise · DTD) LAL · 24 min · PTS 7 (3–14) · REB 2 · AST 1 · 3PM 1 · PRA 11 (6–19)  
-  _shots: FGA 6 · 3PA 4 · FTA 1_  
-**Nikola Jokic** DEN · 36 min · PTS 23 (11–39) · REB 10 · AST 9 · 3PM 1 · PRA 42 (25–66)  
-  _shots: FGA 16 · 3PA 4 · FTA 5_  
-**Jamal Murray** DEN · 36 min · PTS 23 (11–39) · REB 4 · AST 5 · 3PM 3 · PRA 32 (18–51)  
-  _shots: FGA 16 · 3PA 7 · FTA 5_  
-**Christian Braun** DEN · 32 min · PTS 11 (5–20) · REB 4 · AST 2 · 3PM 1 · PRA 18 (10–29)  
+**DEN 58%** · LAL 115–117 DEN · total 232 _(team model: tracking only)_  
+**Austin Reaves** LAL · 40 min · PTS 28 (14–48) · REB 5 · AST 7 · 3PM 3 · PRA 40 (23–62)  
+  _shots: FGA 20 · 3PA 9 · FTA 8_  
+**Walker Kessler** LAL · 40 min · PTS 16 (7–27) · REB 13 · AST 3 · 3PM 0 · PRA 32 (19–51)  
+  _shots: FGA 11 · 3PA 1 · FTA 4_  
+**Quentin Grimes** LAL · 37 min · PTS 17 (8–29) · REB 4 · AST 4 · 3PM 3 · PRA 25 (14–40)  
+  _shots: FGA 13 · 3PA 7 · FTA 4_  
+**Collin Sexton** LAL · 21 min · PTS 14 (6–24) · REB 2 · AST 3 · 3PM 1 · PRA 19 (10–30)  
+  _shots: FGA 11 · 3PA 4 · FTA 3_  
+**Jake LaRavia** LAL · 33 min · PTS 10 (4–17) · REB 5 · AST 3 · 3PM 1 · PRA 18 (10–29)  
+  _shots: FGA 8 · 3PA 4 · FTA 2_  
+**Sandro Mamukelashvili** LAL · 23 min · PTS 10 (5–19) · REB 4 · AST 2 · 3PM 1 · PRA 17 (9–28)  
   _shots: FGA 9 · 3PA 4 · FTA 2_  
-**Aaron Gordon** (not injury related · DTD) DEN · 27 min · PTS 10 (5–18) · REB 4 · AST 2 · 3PM 1 · PRA 17 (9–28)  
-  _shots: FGA 8 · 3PA 3 · FTA 3_  
-**Cameron Johnson** DEN · 27 min · PTS 11 (5–19) · REB 3 · AST 2 · 3PM 2 · PRA 16 (9–27)  
-  _shots: FGA 8 · 3PA 5 · FTA 2_  
-**DeMar DeRozan** DEN · 22 min · PTS 11 (5–20) · REB 2 · AST 3 · 3PM 0 · PRA 16 (8–26)  
-  _shots: FGA 8 · 3PA 1 · FTA 4_  
-**Julian Strawther** DEN · 18 min · PTS 8 (4–15) · REB 2 · AST 1 · 3PM 1 · PRA 12 (6–21)  
-  _shots: FGA 7 · 3PA 3 · FTA 1_  
+**Ziaire Williams** LAL · 26 min · PTS 11 (5–20) · REB 3 · AST 2 · 3PM 2 · PRA 16 (9–26)  
+  _shots: FGA 9 · 3PA 5 · FTA 2_  
+**Nikola Jokic** DEN · 39 min · PTS 25 (13–43) · REB 12 · AST 10 · 3PM 1 · PRA 48 (28–74)  
+  _shots: FGA 18 · 3PA 4 · FTA 6_  
+**Jamal Murray** DEN · 39 min · PTS 26 (13–44) · REB 4 · AST 6 · 3PM 3 · PRA 37 (21–57)  
+  _shots: FGA 19 · 3PA 8 · FTA 6_  
+**Christian Braun** DEN · 37 min · PTS 13 (6–22) · REB 5 · AST 3 · 3PM 1 · PRA 20 (11–33)  
+  _shots: FGA 10 · 3PA 4 · FTA 2_  
+**Cameron Johnson** DEN · 31 min · PTS 12 (6–22) · REB 3 · AST 2 · 3PM 2 · PRA 19 (10–30)  
+  _shots: FGA 10 · 3PA 5 · FTA 2_  
+**DeMar DeRozan** DEN · 25 min · PTS 12 (6–22) · REB 2 · AST 3 · 3PM 0 · PRA 18 (10–29)  
+  _shots: FGA 9 · 3PA 1 · FTA 4_  
+**Julian Strawther** DEN · 21 min · PTS 10 (4–17) · REB 2 · AST 2 · 3PM 1 · PRA 14 (7–23)  
+  _shots: FGA 8 · 3PA 4 · FTA 2_  
+**Ryan Nembhard** DEN · 18 min · PTS 5 (2–10) · REB 2 · AST 4 · 3PM 0 · PRA 12 (6–20)  
+  _shots: FGA 5 · 3PA 2 · FTA 1_  
 
 **Check & log your lines:** reply to this post, e.g. `Tatum pts 27.5`, `Jokic pra 52.5 1.83x 1.76x`, or send screenshots. Stats: pts, reb, ast, 3pm, pra, pr, pa, ra, stl, blk, stocks, to.
