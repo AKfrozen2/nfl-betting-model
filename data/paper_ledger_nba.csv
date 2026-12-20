@@ -558,6 +558,8 @@ day,date,kind,bucket,label,game,p,mult,won,units,sport
 2026-12-18,2026-12-18,prop,main,Derik Queen rebounds U6.5,NO,0.6757,1.74,True,0.74,nba
 2026-12-18,2026-12-18,prop,main,Yves Missi rebounds U5.5,NO,0.5992,1.98,True,0.98,nba
 2026-12-18,2026-12-18,prop,main,Derik Queen assists U2.5,NO,0.6949,1.58,True,0.5800000000000001,nba
+2026-12-19,2026-12-19,prop,main,Kevin Porter Jr. assists O2.5,ORL,0.657,1.68,False,-1.0,nba
+2026-12-19,2026-12-19,prop,main,Coby White points U22.5,CHA,0.6086,1.74,False,-1.0,nba
 2026-12-01,2026-12-01,game,main,CHI +8.5,CHI,0.6436356364363565,1.84,True,0.8400000000000001,nba
 2026-12-01,2026-12-01,game,main,NY@CHI O220.5,CHI,0.6222,1.79,True,0.79,nba
 2026-12-01,2026-12-01,game,warn,CHI to win,CHI,0.4255,3.52,True,2.52,nba
@@ -717,3 +719,9 @@ day,date,kind,bucket,label,game,p,mult,won,units,sport
 2026-12-18,2026-12-18,game,main,MEM to win,MEM,0.429,2.5,False,-1.0,nba
 2026-12-18,2026-12-18,game,main,HOU@MEM O222.5,MEM,0.6371,1.83,True,0.8300000000000001,nba
 2026-12-18,2026-12-18,game,main,SAC@NO U231.5,NO,0.6226377362263774,1.83,False,-1.0,nba
+2026-12-19,2026-12-19,game,main,LAL to win,DEN,0.432,2.48,True,1.48,nba
+2026-12-19,2026-12-19,game,main,LAL +5.5,DEN,0.5738573857385738,1.83,True,0.8300000000000001,nba
+2026-12-19,2026-12-19,game,main,ORL@ATL O216.5,ATL,0.6182,1.9,False,-1.0,nba
+2026-12-19,2026-12-19,game,main,CHA to win,CHA,0.5007,2.36,False,-1.0,nba
+2026-12-19,2026-12-19,game,main,CHA +5.5,CHA,0.642,1.77,False,-1.0,nba
+2026-12-19,2026-12-19,game,main,POR@CHA O211.5,CHA,0.6807680768076807,1.8,True,0.8,nba
