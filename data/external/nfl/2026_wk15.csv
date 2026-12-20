@@ -1113,6 +1113,54 @@ Sleeper,00-0039746,Will Shipley,PHI,rush_rec_yds,12.8
 Sleeper,00-0039165,Zach Charbonnet,SEA,rush_rec_yds,86.32
 Sleeper,00-0030061,Zach Ertz,PHI,rush_rec_yds,10.51
 Sleeper,00-0041051,Zavion Thomas,CHI,rush_rec_yds,20.27
+ESPN,00-0038608,Kayshon Boutte,HOU,receptions,1.13
+ESPN,00-0038608,Kayshon Boutte,HOU,rec_yds,13.19
+ESPN,00-0038608,Kayshon Boutte,HOU,targets,1.73
+ESPN,00-0038608,Kayshon Boutte,HOU,tds,0.07
+ESPN,00-0035208,Olamide Zaccheaus,ATL,receptions,0.36
+ESPN,00-0035208,Olamide Zaccheaus,ATL,rec_yds,3.38
+ESPN,00-0035208,Olamide Zaccheaus,ATL,targets,0.64
+ESPN,00-0035208,Olamide Zaccheaus,ATL,tds,0.02
+ESPN,00-0040782,Isaiah Bond,CLE,tds,0.0
+ESPN,00-0040782,Isaiah Bond,CLE,rush_rec_yds,0.0
+ESPN,00-0038608,Kayshon Boutte,HOU,rush_rec_yds,13.19
+ESPN,00-0035208,Olamide Zaccheaus,ATL,rush_rec_yds,3.38
+Sleeper,00-0041106,C.J. Williams,JAX,receptions,0.03
+Sleeper,00-0041106,C.J. Williams,JAX,rec_yds,0.44
+Sleeper,00-0041106,C.J. Williams,JAX,targets,0.06
+Sleeper,00-0041106,C.J. Williams,JAX,tds,0.0
+Sleeper,00-0035208,Olamide Zaccheaus,ATL,carries,0.2
+Sleeper,00-0035208,Olamide Zaccheaus,ATL,rush_yds,0.86
+Sleeper,00-0035208,Olamide Zaccheaus,ATL,receptions,0.74
+Sleeper,00-0035208,Olamide Zaccheaus,ATL,rec_yds,8.21
+Sleeper,00-0035208,Olamide Zaccheaus,ATL,targets,1.5
+Sleeper,00-0035208,Olamide Zaccheaus,ATL,tds,0.07
+Sleeper,00-0041067,Bryce Lance,NO,receptions,0.05
+Sleeper,00-0041067,Bryce Lance,NO,rec_yds,0.57
+Sleeper,00-0041067,Bryce Lance,NO,targets,0.13
+Sleeper,00-0041067,Bryce Lance,NO,tds,0.01
+Sleeper,00-0040782,Isaiah Bond,CLE,carries,0.19
+Sleeper,00-0040782,Isaiah Bond,CLE,rush_yds,0.93
+Sleeper,00-0040782,Isaiah Bond,CLE,receptions,0.29
+Sleeper,00-0040782,Isaiah Bond,CLE,rec_yds,4.53
+Sleeper,00-0040782,Isaiah Bond,CLE,targets,0.59
+Sleeper,00-0040782,Isaiah Bond,CLE,tds,0.02
+Sleeper,00-0041129,Jam Miller,ATL,carries,0.05
+Sleeper,00-0041129,Jam Miller,ATL,rush_yds,0.21
+Sleeper,00-0041129,Jam Miller,ATL,receptions,0.01
+Sleeper,00-0041129,Jam Miller,ATL,rec_yds,0.06
+Sleeper,00-0041129,Jam Miller,ATL,targets,0.01
+Sleeper,00-0041129,Jam Miller,ATL,tds,0.0
+Sleeper,00-0038608,Kayshon Boutte,HOU,receptions,0.62
+Sleeper,00-0038608,Kayshon Boutte,HOU,rec_yds,9.95
+Sleeper,00-0038608,Kayshon Boutte,HOU,targets,0.96
+Sleeper,00-0038608,Kayshon Boutte,HOU,tds,0.06
+Sleeper,00-0041067,Bryce Lance,NO,rush_rec_yds,0.57
+Sleeper,00-0041106,C.J. Williams,JAX,rush_rec_yds,0.44
+Sleeper,00-0040782,Isaiah Bond,CLE,rush_rec_yds,5.46
+Sleeper,00-0041129,Jam Miller,ATL,rush_rec_yds,0.27
+Sleeper,00-0038608,Kayshon Boutte,HOU,rush_rec_yds,9.95
+Sleeper,00-0035208,Olamide Zaccheaus,ATL,rush_rec_yds,9.07
 ESPN,00-0039139,Jahmyr Gibbs,DET,carries,18.97
 ESPN,00-0039139,Jahmyr Gibbs,DET,rush_yds,90.11
 ESPN,00-0039139,Jahmyr Gibbs,DET,receptions,4.52
@@ -1493,6 +1541,12 @@ ESPN,00-0026498,Matthew Stafford,LA,ints,0.81
 ESPN,00-0026498,Matthew Stafford,LA,carries,1.67
 ESPN,00-0026498,Matthew Stafford,LA,rush_yds,3.67
 ESPN,00-0026498,Matthew Stafford,LA,tds,0.04
+ESPN,00-0038951,Sean Tucker,TB,carries,17.67
+ESPN,00-0038951,Sean Tucker,TB,rush_yds,76.11
+ESPN,00-0038951,Sean Tucker,TB,receptions,1.14
+ESPN,00-0038951,Sean Tucker,TB,rec_yds,9.84
+ESPN,00-0038951,Sean Tucker,TB,targets,1.43
+ESPN,00-0038951,Sean Tucker,TB,tds,0.96
 ESPN,00-0039732,Bo Nix,DEN,pass_att,31.96
 ESPN,00-0039732,Bo Nix,DEN,completions,20.34
 ESPN,00-0039732,Bo Nix,DEN,pass_yds,239.83
@@ -1501,12 +1555,6 @@ ESPN,00-0039732,Bo Nix,DEN,ints,0.59
 ESPN,00-0039732,Bo Nix,DEN,carries,4.1
 ESPN,00-0039732,Bo Nix,DEN,rush_yds,14.41
 ESPN,00-0039732,Bo Nix,DEN,tds,0.28
-ESPN,00-0038951,Sean Tucker,TB,carries,17.67
-ESPN,00-0038951,Sean Tucker,TB,rush_yds,76.11
-ESPN,00-0038951,Sean Tucker,TB,receptions,1.14
-ESPN,00-0038951,Sean Tucker,TB,rec_yds,9.84
-ESPN,00-0038951,Sean Tucker,TB,targets,1.43
-ESPN,00-0038951,Sean Tucker,TB,tds,0.96
 ESPN,00-0041013,Emmett Johnson,KC,carries,3.42
 ESPN,00-0041013,Emmett Johnson,KC,rush_yds,14.63
 ESPN,00-0041013,Emmett Johnson,KC,receptions,1.86
@@ -1693,18 +1741,18 @@ ESPN,00-0037816,Romeo Doubs,NE,receptions,3.25
 ESPN,00-0037816,Romeo Doubs,NE,rec_yds,46.86
 ESPN,00-0037816,Romeo Doubs,NE,targets,6.2
 ESPN,00-0037816,Romeo Doubs,NE,tds,0.25
-ESPN,00-0033906,Alvin Kamara,NO,carries,0.72
-ESPN,00-0033906,Alvin Kamara,NO,rush_yds,2.93
-ESPN,00-0033906,Alvin Kamara,NO,receptions,0.72
-ESPN,00-0033906,Alvin Kamara,NO,rec_yds,5.04
-ESPN,00-0033906,Alvin Kamara,NO,targets,0.94
-ESPN,00-0033906,Alvin Kamara,NO,tds,0.05
 ESPN,00-0040466,Raheim Sanders,CLE,carries,13.39
 ESPN,00-0040466,Raheim Sanders,CLE,rush_yds,59.92
 ESPN,00-0040466,Raheim Sanders,CLE,receptions,1.52
 ESPN,00-0040466,Raheim Sanders,CLE,rec_yds,9.83
 ESPN,00-0040466,Raheim Sanders,CLE,targets,1.91
 ESPN,00-0040466,Raheim Sanders,CLE,tds,0.66
+ESPN,00-0033906,Alvin Kamara,NO,carries,0.72
+ESPN,00-0033906,Alvin Kamara,NO,rush_yds,2.93
+ESPN,00-0033906,Alvin Kamara,NO,receptions,0.72
+ESPN,00-0033906,Alvin Kamara,NO,rec_yds,5.04
+ESPN,00-0033906,Alvin Kamara,NO,targets,0.94
+ESPN,00-0033906,Alvin Kamara,NO,tds,0.05
 ESPN,00-0039424,Devaughn Vele,NO,receptions,3.09
 ESPN,00-0039424,Devaughn Vele,NO,rec_yds,32.4
 ESPN,00-0039424,Devaughn Vele,NO,targets,4.71
@@ -1855,16 +1903,16 @@ ESPN,00-0039373,Audric Estime,NO,receptions,0.47
 ESPN,00-0039373,Audric Estime,NO,rec_yds,3.59
 ESPN,00-0039373,Audric Estime,NO,targets,0.63
 ESPN,00-0039373,Audric Estime,NO,tds,0.21
+ESPN,00-0041032,Kenyon Sadiq,NYJ,receptions,1.89
+ESPN,00-0041032,Kenyon Sadiq,NYJ,rec_yds,19.94
+ESPN,00-0041032,Kenyon Sadiq,NYJ,targets,2.48
+ESPN,00-0041032,Kenyon Sadiq,NYJ,tds,0.12
 ESPN,00-0040878,Mike Washington Jr.,LV,carries,8.51
 ESPN,00-0040878,Mike Washington Jr.,LV,rush_yds,36.08
 ESPN,00-0040878,Mike Washington Jr.,LV,receptions,0.41
 ESPN,00-0040878,Mike Washington Jr.,LV,rec_yds,3.05
 ESPN,00-0040878,Mike Washington Jr.,LV,targets,0.62
 ESPN,00-0040878,Mike Washington Jr.,LV,tds,0.17
-ESPN,00-0041032,Kenyon Sadiq,NYJ,receptions,1.89
-ESPN,00-0041032,Kenyon Sadiq,NYJ,rec_yds,19.94
-ESPN,00-0041032,Kenyon Sadiq,NYJ,targets,2.48
-ESPN,00-0041032,Kenyon Sadiq,NYJ,tds,0.12
 ESPN,00-0037746,Brian Robinson,ATL,carries,2.49
 ESPN,00-0037746,Brian Robinson,ATL,rush_yds,9.17
 ESPN,00-0037746,Brian Robinson,ATL,receptions,1.27
@@ -1879,6 +1927,12 @@ ESPN,00-0040170,Elic Ayomanor,TEN,receptions,2.35
 ESPN,00-0040170,Elic Ayomanor,TEN,rec_yds,30.44
 ESPN,00-0040170,Elic Ayomanor,TEN,targets,3.92
 ESPN,00-0040170,Elic Ayomanor,TEN,tds,0.34
+ESPN,00-0040429,Josh Williams,TB,carries,8.98
+ESPN,00-0040429,Josh Williams,TB,rush_yds,37.87
+ESPN,00-0040429,Josh Williams,TB,receptions,1.84
+ESPN,00-0040429,Josh Williams,TB,rec_yds,16.25
+ESPN,00-0040429,Josh Williams,TB,targets,2.28
+ESPN,00-0040429,Josh Williams,TB,tds,0.39
 ESPN,00-0033119,Jacoby Brissett,BAL,pass_att,32.3
 ESPN,00-0033119,Jacoby Brissett,BAL,completions,20.12
 ESPN,00-0033119,Jacoby Brissett,BAL,pass_yds,204.9
@@ -1887,12 +1941,6 @@ ESPN,00-0033119,Jacoby Brissett,BAL,ints,0.73
 ESPN,00-0033119,Jacoby Brissett,BAL,carries,2.81
 ESPN,00-0033119,Jacoby Brissett,BAL,rush_yds,7.73
 ESPN,00-0033119,Jacoby Brissett,BAL,tds,0.07
-ESPN,00-0040429,Josh Williams,TB,carries,8.98
-ESPN,00-0040429,Josh Williams,TB,rush_yds,37.87
-ESPN,00-0040429,Josh Williams,TB,receptions,1.84
-ESPN,00-0040429,Josh Williams,TB,rec_yds,16.25
-ESPN,00-0040429,Josh Williams,TB,targets,2.28
-ESPN,00-0040429,Josh Williams,TB,tds,0.39
 ESPN,00-0040556,Corey Kiner,NE,carries,4.05
 ESPN,00-0040556,Corey Kiner,NE,rush_yds,16.4
 ESPN,00-0040556,Corey Kiner,NE,receptions,0.22
@@ -1916,6 +1964,14 @@ ESPN,00-0036550,Rashod Bateman,BAL,receptions,2.05
 ESPN,00-0036550,Rashod Bateman,BAL,rec_yds,25.86
 ESPN,00-0036550,Rashod Bateman,BAL,targets,3.72
 ESPN,00-0036550,Rashod Bateman,BAL,tds,0.11
+ESPN,00-0038128,Malik Willis,MIA,pass_att,28.25
+ESPN,00-0038128,Malik Willis,MIA,completions,16.69
+ESPN,00-0038128,Malik Willis,MIA,pass_yds,200.49
+ESPN,00-0038128,Malik Willis,MIA,pass_tds,0.91
+ESPN,00-0038128,Malik Willis,MIA,ints,0.79
+ESPN,00-0038128,Malik Willis,MIA,carries,4.76
+ESPN,00-0038128,Malik Willis,MIA,rush_yds,28.39
+ESPN,00-0038128,Malik Willis,MIA,tds,0.21
 ESPN,00-0037252,Greg Dulcich,MIA,receptions,3.11
 ESPN,00-0037252,Greg Dulcich,MIA,rec_yds,29.47
 ESPN,00-0037252,Greg Dulcich,MIA,targets,4.3
@@ -1970,10 +2026,6 @@ ESPN,00-0036849,Tutu Atwell,LA,receptions,1.51
 ESPN,00-0036849,Tutu Atwell,LA,rec_yds,23.59
 ESPN,00-0036849,Tutu Atwell,LA,targets,2.49
 ESPN,00-0036849,Tutu Atwell,LA,tds,0.12
-ESPN,00-0038608,Kayshon Boutte,HOU,receptions,1.13
-ESPN,00-0038608,Kayshon Boutte,HOU,rec_yds,13.19
-ESPN,00-0038608,Kayshon Boutte,HOU,targets,1.73
-ESPN,00-0038608,Kayshon Boutte,HOU,tds,0.07
 ESPN,00-0039739,Roman Wilson,PIT,receptions,0.66
 ESPN,00-0039739,Roman Wilson,PIT,rec_yds,10.35
 ESPN,00-0039739,Roman Wilson,PIT,targets,1.05
@@ -2031,6 +2083,12 @@ ESPN,00-0040785,Dohnte Meyers,CIN,receptions,1.0
 ESPN,00-0040785,Dohnte Meyers,CIN,rec_yds,10.2
 ESPN,00-0040785,Dohnte Meyers,CIN,targets,1.46
 ESPN,00-0040785,Dohnte Meyers,CIN,tds,0.09
+ESPN,00-0041096,Kaytron Allen,MIA,carries,13.02
+ESPN,00-0041096,Kaytron Allen,MIA,rush_yds,59.82
+ESPN,00-0041096,Kaytron Allen,MIA,receptions,0.89
+ESPN,00-0041096,Kaytron Allen,MIA,rec_yds,5.92
+ESPN,00-0041096,Kaytron Allen,MIA,targets,1.08
+ESPN,00-0041096,Kaytron Allen,MIA,tds,0.31
 ESPN,00-0040729,Jack Bech,LV,receptions,1.43
 ESPN,00-0040729,Jack Bech,LV,rec_yds,15.47
 ESPN,00-0040729,Jack Bech,LV,targets,2.49
@@ -2041,12 +2099,6 @@ ESPN,00-0038685,Chris Brooks,GB,receptions,1.57
 ESPN,00-0038685,Chris Brooks,GB,rec_yds,11.93
 ESPN,00-0038685,Chris Brooks,GB,targets,2.07
 ESPN,00-0038685,Chris Brooks,GB,tds,0.11
-ESPN,00-0041096,Kaytron Allen,MIA,carries,13.02
-ESPN,00-0041096,Kaytron Allen,MIA,rush_yds,59.82
-ESPN,00-0041096,Kaytron Allen,MIA,receptions,0.89
-ESPN,00-0041096,Kaytron Allen,MIA,rec_yds,5.92
-ESPN,00-0041096,Kaytron Allen,MIA,targets,1.08
-ESPN,00-0041096,Kaytron Allen,MIA,tds,0.31
 ESPN,00-0040669,Isaac TeSlaa,DET,receptions,1.4
 ESPN,00-0040669,Isaac TeSlaa,DET,rec_yds,21.09
 ESPN,00-0040669,Isaac TeSlaa,DET,targets,2.71
@@ -2087,12 +2139,6 @@ ESPN,00-0033858,Jonnu Smith,GB,receptions,2.79
 ESPN,00-0033858,Jonnu Smith,GB,rec_yds,29.05
 ESPN,00-0033858,Jonnu Smith,GB,targets,3.8
 ESPN,00-0033858,Jonnu Smith,GB,tds,0.25
-ESPN,00-0036646,Simi Fehoko,ARI,carries,0.28
-ESPN,00-0036646,Simi Fehoko,ARI,rush_yds,1.53
-ESPN,00-0036646,Simi Fehoko,ARI,receptions,2.11
-ESPN,00-0036646,Simi Fehoko,ARI,rec_yds,31.67
-ESPN,00-0036646,Simi Fehoko,ARI,targets,3.71
-ESPN,00-0036646,Simi Fehoko,ARI,tds,0.18
 ESPN,00-0040522,Xavier Restrepo,TEN,receptions,3.49
 ESPN,00-0040522,Xavier Restrepo,TEN,rec_yds,34.36
 ESPN,00-0040522,Xavier Restrepo,TEN,targets,4.83
@@ -2105,6 +2151,12 @@ ESPN,00-0027973,Andy Dalton,ATL,ints,0.89
 ESPN,00-0027973,Andy Dalton,ATL,carries,2.28
 ESPN,00-0027973,Andy Dalton,ATL,rush_yds,7.29
 ESPN,00-0027973,Andy Dalton,ATL,tds,0.05
+ESPN,00-0036646,Simi Fehoko,ARI,carries,0.28
+ESPN,00-0036646,Simi Fehoko,ARI,rush_yds,1.53
+ESPN,00-0036646,Simi Fehoko,ARI,receptions,2.11
+ESPN,00-0036646,Simi Fehoko,ARI,rec_yds,31.67
+ESPN,00-0036646,Simi Fehoko,ARI,targets,3.71
+ESPN,00-0036646,Simi Fehoko,ARI,tds,0.18
 ESPN,00-0040563,Efton Chism III,NE,receptions,0.59
 ESPN,00-0040563,Efton Chism III,NE,rec_yds,4.98
 ESPN,00-0040563,Efton Chism III,NE,targets,0.98
@@ -2132,24 +2184,32 @@ ESPN,00-0041503,Nate Boerkircher,JAX,receptions,1.06
 ESPN,00-0041503,Nate Boerkircher,JAX,rec_yds,10.97
 ESPN,00-0041503,Nate Boerkircher,JAX,targets,1.52
 ESPN,00-0041503,Nate Boerkircher,JAX,tds,0.08
-ESPN,00-0040886,Nicholas Singleton,TEN,carries,2.2
-ESPN,00-0040886,Nicholas Singleton,TEN,rush_yds,10.27
-ESPN,00-0040886,Nicholas Singleton,TEN,receptions,0.72
-ESPN,00-0040886,Nicholas Singleton,TEN,rec_yds,5.47
-ESPN,00-0040886,Nicholas Singleton,TEN,targets,0.91
-ESPN,00-0040886,Nicholas Singleton,TEN,tds,0.1
 ESPN,00-0038976,Marvin Mims Jr.,DEN,carries,0.85
 ESPN,00-0038976,Marvin Mims Jr.,DEN,rush_yds,4.31
 ESPN,00-0038976,Marvin Mims Jr.,DEN,receptions,0.63
 ESPN,00-0038976,Marvin Mims Jr.,DEN,rec_yds,7.81
 ESPN,00-0038976,Marvin Mims Jr.,DEN,targets,0.89
 ESPN,00-0038976,Marvin Mims Jr.,DEN,tds,0.09
+ESPN,00-0040886,Nicholas Singleton,TEN,carries,2.2
+ESPN,00-0040886,Nicholas Singleton,TEN,rush_yds,10.27
+ESPN,00-0040886,Nicholas Singleton,TEN,receptions,0.72
+ESPN,00-0040886,Nicholas Singleton,TEN,rec_yds,5.47
+ESPN,00-0040886,Nicholas Singleton,TEN,targets,0.91
+ESPN,00-0040886,Nicholas Singleton,TEN,tds,0.1
 ESPN,00-0038896,Jacob Saylors,DET,carries,3.79
 ESPN,00-0038896,Jacob Saylors,DET,rush_yds,15.81
 ESPN,00-0038896,Jacob Saylors,DET,receptions,0.77
 ESPN,00-0038896,Jacob Saylors,DET,rec_yds,4.92
 ESPN,00-0038896,Jacob Saylors,DET,targets,1.02
 ESPN,00-0038896,Jacob Saylors,DET,tds,0.14
+ESPN,00-0040234,Quinn Ewers,JAX,pass_att,31.82
+ESPN,00-0040234,Quinn Ewers,JAX,completions,19.62
+ESPN,00-0040234,Quinn Ewers,JAX,pass_yds,228.26
+ESPN,00-0040234,Quinn Ewers,JAX,pass_tds,1.18
+ESPN,00-0040234,Quinn Ewers,JAX,ints,0.84
+ESPN,00-0040234,Quinn Ewers,JAX,carries,2.75
+ESPN,00-0040234,Quinn Ewers,JAX,rush_yds,11.54
+ESPN,00-0040234,Quinn Ewers,JAX,tds,0.09
 ESPN,00-0039407,Dylan Laube,LV,tds,0.0
 ESPN,00-0038496,Xavier Gipson,NYG,carries,0.96
 ESPN,00-0038496,Xavier Gipson,NYG,rush_yds,6.43
@@ -2203,18 +2263,18 @@ ESPN,00-0041399,CJ Daniels,LA,receptions,1.38
 ESPN,00-0041399,CJ Daniels,LA,rec_yds,18.92
 ESPN,00-0041399,CJ Daniels,LA,targets,2.18
 ESPN,00-0041399,CJ Daniels,LA,tds,0.24
-ESPN,00-0040154,Tai Felton,MIN,carries,0.22
-ESPN,00-0040154,Tai Felton,MIN,rush_yds,1.24
-ESPN,00-0040154,Tai Felton,MIN,receptions,0.84
-ESPN,00-0040154,Tai Felton,MIN,rec_yds,9.2
-ESPN,00-0040154,Tai Felton,MIN,targets,1.42
-ESPN,00-0040154,Tai Felton,MIN,tds,0.05
 ESPN,00-0035021,Ashton Dulin,IND,carries,0.31
 ESPN,00-0035021,Ashton Dulin,IND,rush_yds,1.89
 ESPN,00-0035021,Ashton Dulin,IND,receptions,1.27
 ESPN,00-0035021,Ashton Dulin,IND,rec_yds,24.58
 ESPN,00-0035021,Ashton Dulin,IND,targets,2.39
 ESPN,00-0035021,Ashton Dulin,IND,tds,0.13
+ESPN,00-0040154,Tai Felton,MIN,carries,0.22
+ESPN,00-0040154,Tai Felton,MIN,rush_yds,1.24
+ESPN,00-0040154,Tai Felton,MIN,receptions,0.84
+ESPN,00-0040154,Tai Felton,MIN,rec_yds,9.2
+ESPN,00-0040154,Tai Felton,MIN,targets,1.42
+ESPN,00-0040154,Tai Felton,MIN,tds,0.05
 ESPN,00-0040187,Mitchell Evans,CAR,receptions,1.89
 ESPN,00-0040187,Mitchell Evans,CAR,rec_yds,17.76
 ESPN,00-0040187,Mitchell Evans,CAR,targets,2.58
@@ -2231,15 +2291,11 @@ ESPN,00-0037085,Tyler Badie,DEN,receptions,0.22
 ESPN,00-0037085,Tyler Badie,DEN,rec_yds,2.07
 ESPN,00-0037085,Tyler Badie,DEN,targets,0.3
 ESPN,00-0037085,Tyler Badie,DEN,tds,0.05
-ESPN,00-0036842,Kene Nwangwu,NYJ,tds,0.0
 ESPN,00-0040509,Ben Yurosek,MIN,receptions,1.28
 ESPN,00-0040509,Ben Yurosek,MIN,rec_yds,10.76
 ESPN,00-0040509,Ben Yurosek,MIN,targets,1.78
 ESPN,00-0040509,Ben Yurosek,MIN,tds,0.06
-ESPN,00-0035208,Olamide Zaccheaus,ATL,receptions,0.36
-ESPN,00-0035208,Olamide Zaccheaus,ATL,rec_yds,3.38
-ESPN,00-0035208,Olamide Zaccheaus,ATL,targets,0.64
-ESPN,00-0035208,Olamide Zaccheaus,ATL,tds,0.02
+ESPN,00-0036842,Kene Nwangwu,NYJ,tds,0.0
 ESPN,00-0038738,Hunter Luepke,DAL,carries,0.5
 ESPN,00-0038738,Hunter Luepke,DAL,rush_yds,1.92
 ESPN,00-0038738,Hunter Luepke,DAL,receptions,0.27
@@ -2257,7 +2313,6 @@ ESPN,00-0038840,Brycen Tremayne,CAR,receptions,0.77
 ESPN,00-0038840,Brycen Tremayne,CAR,rec_yds,10.44
 ESPN,00-0038840,Brycen Tremayne,CAR,targets,1.29
 ESPN,00-0038840,Brycen Tremayne,CAR,tds,0.06
-ESPN,00-0040782,Isaiah Bond,CLE,tds,0.0
 ESPN,00-0038519,Nikko Remigio,HOU,tds,0.0
 ESPN,00-0036754,Brock Wright,DET,receptions,0.74
 ESPN,00-0036754,Brock Wright,DET,rec_yds,5.86
@@ -2569,7 +2624,6 @@ ESPN,00-0037004,Hunter Long,ARI,rush_rec_yds,8.18
 ESPN,00-0038738,Hunter Luepke,DAL,rush_rec_yds,3.59
 ESPN,00-0034365,Ian Thomas,LV,rush_rec_yds,5.66
 ESPN,00-0040669,Isaac TeSlaa,DET,rush_rec_yds,21.09
-ESPN,00-0040782,Isaiah Bond,CLE,rush_rec_yds,0.0
 ESPN,00-0039798,Isaiah Davis,NYJ,rush_rec_yds,0.0
 ESPN,00-0037838,Isaiah Likely,NYG,rush_rec_yds,55.75
 ESPN,00-0039451,Isaiah Williams,NYJ,rush_rec_yds,3.23
@@ -2627,7 +2681,6 @@ ESPN,00-0041547,KC Concepcion,CLE,rush_rec_yds,65.69
 ESPN,00-0037801,KaVontae Turpin,DAL,rush_rec_yds,15.66
 ESPN,00-0040142,Kaleb Johnson,GB,rush_rec_yds,4.61
 ESPN,00-0039589,Kameron Johnson,TB,rush_rec_yds,0.0
-ESPN,00-0038608,Kayshon Boutte,HOU,rush_rec_yds,13.19
 ESPN,00-0041096,Kaytron Allen,MIA,rush_rec_yds,65.74
 ESPN,00-0040534,Ke'Shawn Williams,ARI,rush_rec_yds,0.0
 ESPN,00-0039577,Kedon Slovis,ARI,rush_rec_yds,14.04
@@ -2648,6 +2701,7 @@ ESPN,00-0033555,Mack Hollins,NE,rush_rec_yds,37.11
 ESPN,00-0039920,Malachi Corley,CLE,rush_rec_yds,4.25
 ESPN,00-0041042,Malachi Fields,NYG,rush_rec_yds,51.01
 ESPN,00-0039337,Malik Nabers,NYG,rush_rec_yds,67.57
+ESPN,00-0038128,Malik Willis,MIA,rush_rec_yds,28.39
 ESPN,00-0034753,Mark Andrews,BAL,rush_rec_yds,16.86
 ESPN,00-0040598,Mark Redman,GB,rush_rec_yds,9.47
 ESPN,00-0039849,Marvin Harrison Jr.,HOU,rush_rec_yds,40.5
@@ -2672,7 +2726,6 @@ ESPN,00-0036554,Nico Collins,HOU,rush_rec_yds,55.15
 ESPN,00-0038519,Nikko Remigio,HOU,rush_rec_yds,0.0
 ESPN,00-0035644,Noah Fant,NO,rush_rec_yds,19.26
 ESPN,00-0036637,Noah Gray,KC,rush_rec_yds,18.74
-ESPN,00-0035208,Olamide Zaccheaus,ATL,rush_rec_yds,3.38
 ESPN,00-0041511,Omar Cooper Jr.,NYJ,rush_rec_yds,40.42
 ESPN,00-0041041,Oscar Delp,NO,rush_rec_yds,4.19
 ESPN,00-0038606,Parker Washington,JAX,rush_rec_yds,70.65
@@ -2682,6 +2735,7 @@ ESPN,00-0033873,Patrick Mahomes,KC,rush_rec_yds,14.79
 ESPN,00-0033376,Patrick Ricard,NYG,rush_rec_yds,1.48
 ESPN,00-0033439,Pharaoh Brown,IND,rush_rec_yds,10.26
 ESPN,00-0036271,Quez Watkins,IND,rush_rec_yds,17.54
+ESPN,00-0040234,Quinn Ewers,JAX,rush_rec_yds,11.54
 ESPN,00-0040730,RJ Harvey,DEN,rush_rec_yds,53.61
 ESPN,00-0037256,Rachaad White,WAS,rush_rec_yds,19.33
 ESPN,00-0040466,Raheim Sanders,CLE,rush_rec_yds,69.75
@@ -2744,11 +2798,11 @@ ESPN,00-0039894,Xavier Worthy,KC,rush_rec_yds,24.54
 ESPN,00-0041044,Zachariah Branch,ATL,rush_rec_yds,25.6
 ESPN,00-0039064,Zay Flowers,BAL,rush_rec_yds,80.27
 Sleeper,00-0038618,Xavier Hutchinson,HOU,carries,0.07
-Sleeper,00-0038618,Xavier Hutchinson,HOU,rush_yds,0.32
-Sleeper,00-0038618,Xavier Hutchinson,HOU,receptions,2.18
-Sleeper,00-0038618,Xavier Hutchinson,HOU,rec_yds,28.24
-Sleeper,00-0038618,Xavier Hutchinson,HOU,targets,4.18
-Sleeper,00-0038618,Xavier Hutchinson,HOU,tds,0.16
+Sleeper,00-0038618,Xavier Hutchinson,HOU,rush_yds,0.33
+Sleeper,00-0038618,Xavier Hutchinson,HOU,receptions,2.17
+Sleeper,00-0038618,Xavier Hutchinson,HOU,rec_yds,28.2
+Sleeper,00-0038618,Xavier Hutchinson,HOU,targets,4.17
+Sleeper,00-0038618,Xavier Hutchinson,HOU,tds,0.17
 Sleeper,00-0039868,Troy Franklin,DEN,carries,0.11
 Sleeper,00-0039868,Troy Franklin,DEN,rush_yds,0.51
 Sleeper,00-0039868,Troy Franklin,DEN,receptions,0.37
@@ -2771,10 +2825,10 @@ Sleeper,00-0040187,Mitchell Evans,CAR,receptions,2.4
 Sleeper,00-0040187,Mitchell Evans,CAR,rec_yds,27.26
 Sleeper,00-0040187,Mitchell Evans,CAR,targets,2.96
 Sleeper,00-0040187,Mitchell Evans,CAR,tds,0.15
-Sleeper,00-0040583,Woody Marks,HOU,carries,13.87
-Sleeper,00-0040583,Woody Marks,HOU,rush_yds,43.77
+Sleeper,00-0040583,Woody Marks,HOU,carries,13.89
+Sleeper,00-0040583,Woody Marks,HOU,rush_yds,43.85
 Sleeper,00-0040583,Woody Marks,HOU,receptions,2.02
-Sleeper,00-0040583,Woody Marks,HOU,rec_yds,13.28
+Sleeper,00-0040583,Woody Marks,HOU,rec_yds,13.26
 Sleeper,00-0040583,Woody Marks,HOU,targets,2.73
 Sleeper,00-0040583,Woody Marks,HOU,tds,0.26
 Sleeper,00-0040129,Emeka Egbuka,TB,carries,0.81
@@ -2804,8 +2858,8 @@ Sleeper,00-0041094,Bauer Sharp,TB,receptions,0.05
 Sleeper,00-0041094,Bauer Sharp,TB,rec_yds,0.56
 Sleeper,00-0041094,Bauer Sharp,TB,targets,0.06
 Sleeper,00-0041094,Bauer Sharp,TB,tds,0.0
-Sleeper,00-0041041,Oscar Delp,NO,receptions,0.57
-Sleeper,00-0041041,Oscar Delp,NO,rec_yds,4.49
+Sleeper,00-0041041,Oscar Delp,NO,receptions,0.59
+Sleeper,00-0041041,Oscar Delp,NO,rec_yds,4.56
 Sleeper,00-0041041,Oscar Delp,NO,targets,0.76
 Sleeper,00-0041041,Oscar Delp,NO,tds,0.03
 Sleeper,00-0041096,Kaytron Allen,MIA,carries,9.86
@@ -2814,10 +2868,6 @@ Sleeper,00-0041096,Kaytron Allen,MIA,receptions,0.78
 Sleeper,00-0041096,Kaytron Allen,MIA,rec_yds,7.15
 Sleeper,00-0041096,Kaytron Allen,MIA,targets,1.01
 Sleeper,00-0041096,Kaytron Allen,MIA,tds,0.24
-Sleeper,00-0041106,C.J. Williams,JAX,receptions,0.03
-Sleeper,00-0041106,C.J. Williams,JAX,rec_yds,0.44
-Sleeper,00-0041106,C.J. Williams,JAX,targets,0.06
-Sleeper,00-0041106,C.J. Williams,JAX,tds,0.0
 Sleeper,00-0041131,Carsen Ryan,CLE,receptions,0.16
 Sleeper,00-0041131,Carsen Ryan,CLE,rec_yds,1.67
 Sleeper,00-0041131,Carsen Ryan,CLE,targets,0.23
@@ -2861,7 +2911,7 @@ Sleeper,00-0034270,Tyler Conklin,DET,rec_yds,0.51
 Sleeper,00-0034270,Tyler Conklin,DET,targets,0.07
 Sleeper,00-0034270,Tyler Conklin,DET,tds,0.0
 Sleeper,00-0034981,Foster Moreau,HOU,receptions,0.85
-Sleeper,00-0034981,Foster Moreau,HOU,rec_yds,7.59
+Sleeper,00-0034981,Foster Moreau,HOU,rec_yds,7.58
 Sleeper,00-0034981,Foster Moreau,HOU,targets,1.09
 Sleeper,00-0034981,Foster Moreau,HOU,tds,0.1
 Sleeper,00-0034975,Justice Hill,BAL,carries,5.09
@@ -2870,12 +2920,6 @@ Sleeper,00-0034975,Justice Hill,BAL,receptions,2.21
 Sleeper,00-0034975,Justice Hill,BAL,rec_yds,12.72
 Sleeper,00-0034975,Justice Hill,BAL,targets,2.85
 Sleeper,00-0034975,Justice Hill,BAL,tds,0.16
-Sleeper,00-0035208,Olamide Zaccheaus,ATL,carries,0.2
-Sleeper,00-0035208,Olamide Zaccheaus,ATL,rush_yds,0.86
-Sleeper,00-0035208,Olamide Zaccheaus,ATL,receptions,0.74
-Sleeper,00-0035208,Olamide Zaccheaus,ATL,rec_yds,8.21
-Sleeper,00-0035208,Olamide Zaccheaus,ATL,targets,1.5
-Sleeper,00-0035208,Olamide Zaccheaus,ATL,tds,0.07
 Sleeper,00-0036358,CeeDee Lamb,DAL,carries,0.17
 Sleeper,00-0036358,CeeDee Lamb,DAL,rush_yds,0.69
 Sleeper,00-0036358,CeeDee Lamb,DAL,receptions,6.69
@@ -2894,10 +2938,10 @@ Sleeper,00-0036387,Jalen Reagor,MIA,receptions,0.08
 Sleeper,00-0036387,Jalen Reagor,MIA,rec_yds,0.9
 Sleeper,00-0036387,Jalen Reagor,MIA,targets,0.14
 Sleeper,00-0036387,Jalen Reagor,MIA,tds,0.01
-Sleeper,00-0036158,J.K. Dobbins,JAX,carries,6.64
-Sleeper,00-0036158,J.K. Dobbins,JAX,rush_yds,23.73
-Sleeper,00-0036158,J.K. Dobbins,JAX,receptions,0.75
-Sleeper,00-0036158,J.K. Dobbins,JAX,rec_yds,4.09
+Sleeper,00-0036158,J.K. Dobbins,JAX,carries,6.63
+Sleeper,00-0036158,J.K. Dobbins,JAX,rush_yds,23.69
+Sleeper,00-0036158,J.K. Dobbins,JAX,receptions,0.76
+Sleeper,00-0036158,J.K. Dobbins,JAX,rec_yds,4.7
 Sleeper,00-0036158,J.K. Dobbins,JAX,targets,0.91
 Sleeper,00-0036158,J.K. Dobbins,JAX,tds,0.27
 Sleeper,00-0036422,Adam Trautman,DEN,receptions,1.2
@@ -3052,10 +3096,10 @@ Sleeper,00-0041438,Carnell Tate,TEN,targets,8.4
 Sleeper,00-0041438,Carnell Tate,TEN,tds,0.34
 Sleeper,00-0041029,Jordyn Tyson,NO,carries,0.1
 Sleeper,00-0041029,Jordyn Tyson,NO,rush_yds,0.39
-Sleeper,00-0041029,Jordyn Tyson,NO,receptions,3.42
-Sleeper,00-0041029,Jordyn Tyson,NO,rec_yds,34.11
+Sleeper,00-0041029,Jordyn Tyson,NO,receptions,3.59
+Sleeper,00-0041029,Jordyn Tyson,NO,rec_yds,34.58
 Sleeper,00-0041029,Jordyn Tyson,NO,targets,5.31
-Sleeper,00-0041029,Jordyn Tyson,NO,tds,0.2
+Sleeper,00-0041029,Jordyn Tyson,NO,tds,0.22
 Sleeper,00-0041040,Antonio Williams,WAS,receptions,3.35
 Sleeper,00-0041040,Antonio Williams,WAS,rec_yds,38.65
 Sleeper,00-0041040,Antonio Williams,WAS,targets,4.62
@@ -3065,9 +3109,9 @@ Sleeper,00-0040894,Malik Benson,LV,rec_yds,1.44
 Sleeper,00-0040894,Malik Benson,LV,targets,0.34
 Sleeper,00-0040894,Malik Benson,LV,tds,0.01
 Sleeper,00-0032104,Ameer Abdullah,JAX,carries,0.83
-Sleeper,00-0032104,Ameer Abdullah,JAX,rush_yds,3.1
+Sleeper,00-0032104,Ameer Abdullah,JAX,rush_yds,3.09
 Sleeper,00-0032104,Ameer Abdullah,JAX,receptions,0.13
-Sleeper,00-0032104,Ameer Abdullah,JAX,rec_yds,0.84
+Sleeper,00-0032104,Ameer Abdullah,JAX,rec_yds,0.94
 Sleeper,00-0032104,Ameer Abdullah,JAX,targets,0.15
 Sleeper,00-0032104,Ameer Abdullah,JAX,tds,0.01
 Sleeper,00-0033106,Jared Goff,DET,pass_att,35.13
@@ -3080,16 +3124,16 @@ Sleeper,00-0033106,Jared Goff,DET,rush_yds,4.12
 Sleeper,00-0033106,Jared Goff,DET,tds,0.05
 Sleeper,00-0033906,Alvin Kamara,NO,carries,1.38
 Sleeper,00-0033906,Alvin Kamara,NO,rush_yds,4.28
-Sleeper,00-0033906,Alvin Kamara,NO,receptions,0.57
-Sleeper,00-0033906,Alvin Kamara,NO,rec_yds,3.26
+Sleeper,00-0033906,Alvin Kamara,NO,receptions,0.6
+Sleeper,00-0033906,Alvin Kamara,NO,rec_yds,3.32
 Sleeper,00-0033906,Alvin Kamara,NO,targets,0.66
-Sleeper,00-0033906,Alvin Kamara,NO,tds,0.09
+Sleeper,00-0033906,Alvin Kamara,NO,tds,0.1
 Sleeper,00-0033526,Samaje Perine,CIN,carries,4.91
 Sleeper,00-0033526,Samaje Perine,CIN,rush_yds,23.52
-Sleeper,00-0033526,Samaje Perine,CIN,receptions,1.27
-Sleeper,00-0033526,Samaje Perine,CIN,rec_yds,10.43
-Sleeper,00-0033526,Samaje Perine,CIN,targets,1.48
-Sleeper,00-0033526,Samaje Perine,CIN,tds,0.35
+Sleeper,00-0033526,Samaje Perine,CIN,receptions,1.74
+Sleeper,00-0033526,Samaje Perine,CIN,rec_yds,14.34
+Sleeper,00-0033526,Samaje Perine,CIN,targets,2.03
+Sleeper,00-0033526,Samaje Perine,CIN,tds,0.38
 Sleeper,00-0034855,Baker Mayfield,TB,pass_att,32.37
 Sleeper,00-0034855,Baker Mayfield,TB,completions,21.21
 Sleeper,00-0034855,Baker Mayfield,TB,pass_yds,237.43
@@ -3101,7 +3145,7 @@ Sleeper,00-0034855,Baker Mayfield,TB,tds,0.21
 Sleeper,00-0034771,Mason Rudolph,PIT,pass_att,28.71
 Sleeper,00-0034771,Mason Rudolph,PIT,completions,19.46
 Sleeper,00-0034771,Mason Rudolph,PIT,pass_yds,200.17
-Sleeper,00-0034771,Mason Rudolph,PIT,pass_tds,1.2
+Sleeper,00-0034771,Mason Rudolph,PIT,pass_tds,1.21
 Sleeper,00-0034771,Mason Rudolph,PIT,ints,0.66
 Sleeper,00-0034771,Mason Rudolph,PIT,carries,1.41
 Sleeper,00-0034771,Mason Rudolph,PIT,rush_yds,4.21
@@ -3115,7 +3159,7 @@ Sleeper,00-0035021,Ashton Dulin,IND,tds,0.14
 Sleeper,00-0036442,Joe Burrow,CIN,pass_att,36.89
 Sleeper,00-0036442,Joe Burrow,CIN,completions,25.88
 Sleeper,00-0036442,Joe Burrow,CIN,pass_yds,287.54
-Sleeper,00-0036442,Joe Burrow,CIN,pass_tds,2.24
+Sleeper,00-0036442,Joe Burrow,CIN,pass_tds,2.23
 Sleeper,00-0036442,Joe Burrow,CIN,ints,0.67
 Sleeper,00-0036442,Joe Burrow,CIN,carries,3.1
 Sleeper,00-0036442,Joe Burrow,CIN,rush_yds,15.96
@@ -3128,10 +3172,10 @@ Sleeper,00-0036900,Ja'Marr Chase,CIN,targets,9.8
 Sleeper,00-0036900,Ja'Marr Chase,CIN,tds,0.66
 Sleeper,00-0036554,Nico Collins,HOU,carries,0.23
 Sleeper,00-0036554,Nico Collins,HOU,rush_yds,1.05
-Sleeper,00-0036554,Nico Collins,HOU,receptions,4.6
-Sleeper,00-0036554,Nico Collins,HOU,rec_yds,65.08
-Sleeper,00-0036554,Nico Collins,HOU,targets,7.07
-Sleeper,00-0036554,Nico Collins,HOU,tds,0.55
+Sleeper,00-0036554,Nico Collins,HOU,receptions,4.59
+Sleeper,00-0036554,Nico Collins,HOU,rec_yds,64.99
+Sleeper,00-0036554,Nico Collins,HOU,targets,7.06
+Sleeper,00-0036554,Nico Collins,HOU,tds,0.57
 Sleeper,00-0036555,Chuba Hubbard,CAR,carries,16.27
 Sleeper,00-0036555,Chuba Hubbard,CAR,rush_yds,86.78
 Sleeper,00-0036555,Chuba Hubbard,CAR,receptions,3.21
@@ -3185,7 +3229,7 @@ Sleeper,00-0037228,Jaylen Warren,PIT,tds,0.44
 Sleeper,00-0027973,Andy Dalton,ATL,pass_att,31.96
 Sleeper,00-0027973,Andy Dalton,ATL,completions,20.37
 Sleeper,00-0027973,Andy Dalton,ATL,pass_yds,215.88
-Sleeper,00-0027973,Andy Dalton,ATL,pass_tds,1.29
+Sleeper,00-0027973,Andy Dalton,ATL,pass_tds,1.31
 Sleeper,00-0027973,Andy Dalton,ATL,ints,1.03
 Sleeper,00-0027973,Andy Dalton,ATL,carries,2.25
 Sleeper,00-0027973,Andy Dalton,ATL,rush_yds,6.89
@@ -3226,10 +3270,10 @@ Sleeper,00-0039794,Braelon Allen,NYJ,targets,1.94
 Sleeper,00-0039794,Braelon Allen,NYJ,tds,0.4
 Sleeper,00-0039373,Audric Estime,NO,carries,6.24
 Sleeper,00-0039373,Audric Estime,NO,rush_yds,21.27
-Sleeper,00-0039373,Audric Estime,NO,receptions,1.52
-Sleeper,00-0039373,Audric Estime,NO,rec_yds,10.35
+Sleeper,00-0039373,Audric Estime,NO,receptions,1.58
+Sleeper,00-0039373,Audric Estime,NO,rec_yds,10.51
 Sleeper,00-0039373,Audric Estime,NO,targets,1.86
-Sleeper,00-0039373,Audric Estime,NO,tds,0.25
+Sleeper,00-0039373,Audric Estime,NO,tds,0.24
 Sleeper,00-0039344,Jonathon Brooks,CAR,carries,4.85
 Sleeper,00-0039344,Jonathon Brooks,CAR,rush_yds,22.73
 Sleeper,00-0039344,Jonathon Brooks,CAR,receptions,1.3
@@ -3295,7 +3339,7 @@ Sleeper,00-0040142,Kaleb Johnson,GB,tds,0.04
 Sleeper,00-0040668,Shedeur Sanders,CLE,pass_att,29.28
 Sleeper,00-0040668,Shedeur Sanders,CLE,completions,18.25
 Sleeper,00-0040668,Shedeur Sanders,CLE,pass_yds,203.31
-Sleeper,00-0040668,Shedeur Sanders,CLE,pass_tds,1.24
+Sleeper,00-0040668,Shedeur Sanders,CLE,pass_tds,1.25
 Sleeper,00-0040668,Shedeur Sanders,CLE,ints,0.77
 Sleeper,00-0040668,Shedeur Sanders,CLE,carries,4.61
 Sleeper,00-0040668,Shedeur Sanders,CLE,rush_yds,24.64
@@ -3314,14 +3358,14 @@ Sleeper,00-0040208,Tahj Brooks,CIN,targets,0.04
 Sleeper,00-0040208,Tahj Brooks,CIN,tds,0.06
 Sleeper,00-0040238,LeQuint Allen Jr.,JAX,carries,0.41
 Sleeper,00-0040238,LeQuint Allen Jr.,JAX,rush_yds,1.46
-Sleeper,00-0040238,LeQuint Allen Jr.,JAX,receptions,0.49
-Sleeper,00-0040238,LeQuint Allen Jr.,JAX,rec_yds,3.23
+Sleeper,00-0040238,LeQuint Allen Jr.,JAX,receptions,0.5
+Sleeper,00-0040238,LeQuint Allen Jr.,JAX,rec_yds,3.76
 Sleeper,00-0040238,LeQuint Allen Jr.,JAX,targets,0.79
 Sleeper,00-0040238,LeQuint Allen Jr.,JAX,tds,0.03
-Sleeper,00-0040225,Thomas Fidone II,NYG,receptions,0.34
-Sleeper,00-0040225,Thomas Fidone II,NYG,rec_yds,3.74
-Sleeper,00-0040225,Thomas Fidone II,NYG,targets,0.54
-Sleeper,00-0040225,Thomas Fidone II,NYG,tds,0.02
+Sleeper,00-0040225,Thomas Fidone II,NYG,receptions,0.11
+Sleeper,00-0040225,Thomas Fidone II,NYG,rec_yds,1.25
+Sleeper,00-0040225,Thomas Fidone II,NYG,targets,0.18
+Sleeper,00-0040225,Thomas Fidone II,NYG,tds,0.01
 Sleeper,00-0040598,Mark Redman,GB,receptions,0.89
 Sleeper,00-0040598,Mark Redman,GB,rec_yds,10.75
 Sleeper,00-0040598,Mark Redman,GB,targets,1.21
@@ -3346,8 +3390,8 @@ Sleeper,00-0041496,Jonah Coleman,DEN,receptions,2.1
 Sleeper,00-0041496,Jonah Coleman,DEN,rec_yds,15.86
 Sleeper,00-0041496,Jonah Coleman,DEN,targets,2.32
 Sleeper,00-0041496,Jonah Coleman,DEN,tds,0.94
-Sleeper,00-0041084,Tanner Koziol,JAX,receptions,0.5
-Sleeper,00-0041084,Tanner Koziol,JAX,rec_yds,4.67
+Sleeper,00-0041084,Tanner Koziol,JAX,receptions,0.51
+Sleeper,00-0041084,Tanner Koziol,JAX,rec_yds,5.13
 Sleeper,00-0041084,Tanner Koziol,JAX,targets,0.68
 Sleeper,00-0041084,Tanner Koziol,JAX,tds,0.02
 Sleeper,00-0041125,Seth McGowan,IND,carries,4.48
@@ -3381,7 +3425,7 @@ Sleeper,00-0033699,Austin Ekeler,WAS,rush_yds,21.93
 Sleeper,00-0033699,Austin Ekeler,WAS,receptions,1.45
 Sleeper,00-0033699,Austin Ekeler,WAS,rec_yds,10.22
 Sleeper,00-0033699,Austin Ekeler,WAS,targets,1.73
-Sleeper,00-0033699,Austin Ekeler,WAS,tds,0.18
+Sleeper,00-0033699,Austin Ekeler,WAS,tds,0.19
 Sleeper,00-0034837,Calvin Ridley,TEN,carries,0.01
 Sleeper,00-0034837,Calvin Ridley,TEN,rush_yds,0.03
 Sleeper,00-0034837,Calvin Ridley,TEN,receptions,1.57
@@ -3401,7 +3445,7 @@ Sleeper,00-0035640,DK Metcalf,PIT,rush_yds,0.73
 Sleeper,00-0035640,DK Metcalf,PIT,receptions,3.23
 Sleeper,00-0035640,DK Metcalf,PIT,rec_yds,50.85
 Sleeper,00-0035640,DK Metcalf,PIT,targets,6.32
-Sleeper,00-0035640,DK Metcalf,PIT,tds,0.37
+Sleeper,00-0035640,DK Metcalf,PIT,tds,0.38
 Sleeper,00-0035261,Tony Pollard,TEN,carries,17.96
 Sleeper,00-0035261,Tony Pollard,TEN,rush_yds,85.83
 Sleeper,00-0035261,Tony Pollard,TEN,receptions,3.25
@@ -3418,8 +3462,8 @@ Sleeper,00-0037004,Hunter Long,ARI,targets,0.16
 Sleeper,00-0037004,Hunter Long,ARI,tds,0.01
 Sleeper,00-0036973,Travis Etienne,NO,carries,14.91
 Sleeper,00-0036973,Travis Etienne,NO,rush_yds,54.88
-Sleeper,00-0036973,Travis Etienne,NO,receptions,2.33
-Sleeper,00-0036973,Travis Etienne,NO,rec_yds,14.3
+Sleeper,00-0036973,Travis Etienne,NO,receptions,2.42
+Sleeper,00-0036973,Travis Etienne,NO,rec_yds,14.56
 Sleeper,00-0036973,Travis Etienne,NO,targets,2.99
 Sleeper,00-0036973,Travis Etienne,NO,tds,0.31
 Sleeper,00-0036556,Brevin Jordan,HOU,receptions,0.09
@@ -3462,6 +3506,14 @@ Sleeper,00-0037614,John Metchie,CAR,receptions,0.43
 Sleeper,00-0037614,John Metchie,CAR,rec_yds,5.4
 Sleeper,00-0037614,John Metchie,CAR,targets,0.71
 Sleeper,00-0037614,John Metchie,CAR,tds,0.03
+Sleeper,00-0038128,Malik Willis,MIA,pass_att,28.85
+Sleeper,00-0038128,Malik Willis,MIA,completions,16.83
+Sleeper,00-0038128,Malik Willis,MIA,pass_yds,185.67
+Sleeper,00-0038128,Malik Willis,MIA,pass_tds,0.8
+Sleeper,00-0038128,Malik Willis,MIA,ints,0.95
+Sleeper,00-0038128,Malik Willis,MIA,carries,5.29
+Sleeper,00-0038128,Malik Willis,MIA,rush_yds,27.89
+Sleeper,00-0038128,Malik Willis,MIA,tds,0.27
 Sleeper,00-0037252,Greg Dulcich,MIA,receptions,2.99
 Sleeper,00-0037252,Greg Dulcich,MIA,rec_yds,30.52
 Sleeper,00-0037252,Greg Dulcich,MIA,targets,4.33
@@ -3500,14 +3552,14 @@ Sleeper,00-0037801,KaVontae Turpin,DAL,targets,1.16
 Sleeper,00-0037801,KaVontae Turpin,DAL,tds,0.08
 Sleeper,00-0038597,Chase Brown,CIN,carries,14.42
 Sleeper,00-0038597,Chase Brown,CIN,rush_yds,69.99
-Sleeper,00-0038597,Chase Brown,CIN,receptions,4.35
-Sleeper,00-0038597,Chase Brown,CIN,rec_yds,21.0
-Sleeper,00-0038597,Chase Brown,CIN,targets,5.05
+Sleeper,00-0038597,Chase Brown,CIN,receptions,4.19
+Sleeper,00-0038597,Chase Brown,CIN,rec_yds,20.24
+Sleeper,00-0038597,Chase Brown,CIN,targets,4.87
 Sleeper,00-0038597,Chase Brown,CIN,tds,0.62
-Sleeper,00-0038935,Brenton Strange,JAX,receptions,3.26
-Sleeper,00-0038935,Brenton Strange,JAX,rec_yds,36.23
+Sleeper,00-0038935,Brenton Strange,JAX,receptions,3.33
+Sleeper,00-0038935,Brenton Strange,JAX,rec_yds,39.09
 Sleeper,00-0038935,Brenton Strange,JAX,targets,4.26
-Sleeper,00-0038935,Brenton Strange,JAX,tds,0.15
+Sleeper,00-0038935,Brenton Strange,JAX,tds,0.17
 Sleeper,00-0039066,Michael Mayer,LV,receptions,2.92
 Sleeper,00-0039066,Michael Mayer,LV,rec_yds,30.19
 Sleeper,00-0039066,Michael Mayer,LV,targets,4.11
@@ -3540,8 +3592,8 @@ Sleeper,00-0039041,Elijah Higgins,ARI,receptions,1.92
 Sleeper,00-0039041,Elijah Higgins,ARI,rec_yds,18.1
 Sleeper,00-0039041,Elijah Higgins,ARI,targets,2.42
 Sleeper,00-0039041,Elijah Higgins,ARI,tds,0.14
-Sleeper,00-0038979,Cedric Tillman,NO,receptions,0.36
-Sleeper,00-0038979,Cedric Tillman,NO,rec_yds,4.7
+Sleeper,00-0038979,Cedric Tillman,NO,receptions,0.39
+Sleeper,00-0038979,Cedric Tillman,NO,rec_yds,4.75
 Sleeper,00-0038979,Cedric Tillman,NO,targets,0.66
 Sleeper,00-0038979,Cedric Tillman,NO,tds,0.02
 Sleeper,00-0038547,Luke Schoonmaker,DAL,receptions,0.55
@@ -3549,11 +3601,11 @@ Sleeper,00-0038547,Luke Schoonmaker,DAL,rec_yds,5.04
 Sleeper,00-0038547,Luke Schoonmaker,DAL,targets,0.77
 Sleeper,00-0038547,Luke Schoonmaker,DAL,tds,0.02
 Sleeper,00-0038705,Emari Demercado,HOU,carries,1.72
-Sleeper,00-0038705,Emari Demercado,HOU,rush_yds,7.42
+Sleeper,00-0038705,Emari Demercado,HOU,rush_yds,7.43
 Sleeper,00-0038705,Emari Demercado,HOU,receptions,0.25
 Sleeper,00-0038705,Emari Demercado,HOU,rec_yds,1.42
 Sleeper,00-0038705,Emari Demercado,HOU,targets,0.32
-Sleeper,00-0038705,Emari Demercado,HOU,tds,0.05
+Sleeper,00-0038705,Emari Demercado,HOU,tds,0.06
 Sleeper,00-0038896,Jacob Saylors,DET,carries,4.38
 Sleeper,00-0038896,Jacob Saylors,DET,rush_yds,18.1
 Sleeper,00-0038896,Jacob Saylors,DET,receptions,0.74
@@ -3604,8 +3656,8 @@ Sleeper,00-0039890,Adonai Mitchell,NYJ,targets,5.06
 Sleeper,00-0039890,Adonai Mitchell,NYJ,tds,0.31
 Sleeper,00-0039893,Brian Thomas Jr.,JAX,carries,0.03
 Sleeper,00-0039893,Brian Thomas Jr.,JAX,rush_yds,0.14
-Sleeper,00-0039893,Brian Thomas Jr.,JAX,receptions,0.66
-Sleeper,00-0039893,Brian Thomas Jr.,JAX,rec_yds,9.92
+Sleeper,00-0039893,Brian Thomas Jr.,JAX,receptions,0.69
+Sleeper,00-0039893,Brian Thomas Jr.,JAX,rec_yds,10.94
 Sleeper,00-0039893,Brian Thomas Jr.,JAX,targets,1.52
 Sleeper,00-0039893,Brian Thomas Jr.,JAX,tds,0.08
 Sleeper,00-0039874,Jaylen Wright,MIA,carries,9.09
@@ -3632,12 +3684,12 @@ Sleeper,00-0039710,Jeshaun Jones,MIN,receptions,0.32
 Sleeper,00-0039710,Jeshaun Jones,MIN,rec_yds,3.7
 Sleeper,00-0039710,Jeshaun Jones,MIN,targets,0.5
 Sleeper,00-0039710,Jeshaun Jones,MIN,tds,0.03
-Sleeper,00-0040719,Bhayshul Tuten,JAX,carries,15.41
-Sleeper,00-0040719,Bhayshul Tuten,JAX,rush_yds,56.21
-Sleeper,00-0040719,Bhayshul Tuten,JAX,receptions,2.14
-Sleeper,00-0040719,Bhayshul Tuten,JAX,rec_yds,20.2
-Sleeper,00-0040719,Bhayshul Tuten,JAX,targets,2.59
-Sleeper,00-0040719,Bhayshul Tuten,JAX,tds,0.68
+Sleeper,00-0040719,Bhayshul Tuten,JAX,carries,15.38
+Sleeper,00-0040719,Bhayshul Tuten,JAX,rush_yds,56.1
+Sleeper,00-0040719,Bhayshul Tuten,JAX,receptions,2.18
+Sleeper,00-0040719,Bhayshul Tuten,JAX,rec_yds,21.93
+Sleeper,00-0040719,Bhayshul Tuten,JAX,targets,2.58
+Sleeper,00-0040719,Bhayshul Tuten,JAX,tds,0.66
 Sleeper,00-0040134,Pat Bryant,DEN,carries,0.09
 Sleeper,00-0040134,Pat Bryant,DEN,rush_yds,0.57
 Sleeper,00-0040134,Pat Bryant,DEN,receptions,3.83
@@ -3648,6 +3700,14 @@ Sleeper,00-0040154,Tai Felton,MIN,receptions,1.51
 Sleeper,00-0040154,Tai Felton,MIN,rec_yds,16.82
 Sleeper,00-0040154,Tai Felton,MIN,targets,2.66
 Sleeper,00-0040154,Tai Felton,MIN,tds,0.13
+Sleeper,00-0040234,Quinn Ewers,JAX,pass_att,30.41
+Sleeper,00-0040234,Quinn Ewers,JAX,completions,17.35
+Sleeper,00-0040234,Quinn Ewers,JAX,pass_yds,216.95
+Sleeper,00-0040234,Quinn Ewers,JAX,pass_tds,0.68
+Sleeper,00-0040234,Quinn Ewers,JAX,ints,0.91
+Sleeper,00-0040234,Quinn Ewers,JAX,carries,3.69
+Sleeper,00-0040234,Quinn Ewers,JAX,rush_yds,11.43
+Sleeper,00-0040234,Quinn Ewers,JAX,tds,0.11
 Sleeper,00-0040663,Harold Fannin Jr.,CLE,carries,0.11
 Sleeper,00-0040663,Harold Fannin Jr.,CLE,rush_yds,0.42
 Sleeper,00-0040663,Harold Fannin Jr.,CLE,receptions,3.95
@@ -3714,10 +3774,6 @@ Sleeper,00-0041037,Denzel Boston,CLE,receptions,2.84
 Sleeper,00-0041037,Denzel Boston,CLE,rec_yds,49.14
 Sleeper,00-0041037,Denzel Boston,CLE,targets,5.8
 Sleeper,00-0041037,Denzel Boston,CLE,tds,0.34
-Sleeper,00-0041067,Bryce Lance,NO,receptions,0.05
-Sleeper,00-0041067,Bryce Lance,NO,rec_yds,0.57
-Sleeper,00-0041067,Bryce Lance,NO,targets,0.13
-Sleeper,00-0041067,Bryce Lance,NO,tds,0.01
 Sleeper,00-0040948,J. Michael Sturdivant,GB,carries,0.06
 Sleeper,00-0040948,J. Michael Sturdivant,GB,rush_yds,0.29
 Sleeper,00-0040948,J. Michael Sturdivant,GB,receptions,0.39
@@ -3733,7 +3789,7 @@ Sleeper,00-0031588,Stefon Diggs,WAS,rush_yds,0.41
 Sleeper,00-0031588,Stefon Diggs,WAS,receptions,4.25
 Sleeper,00-0031588,Stefon Diggs,WAS,rec_yds,47.03
 Sleeper,00-0031588,Stefon Diggs,WAS,targets,6.36
-Sleeper,00-0031588,Stefon Diggs,WAS,tds,0.49
+Sleeper,00-0031588,Stefon Diggs,WAS,tds,0.5
 Sleeper,00-0033077,Dak Prescott,DAL,pass_att,37.65
 Sleeper,00-0033077,Dak Prescott,DAL,completions,23.6
 Sleeper,00-0033077,Dak Prescott,DAL,pass_yds,255.13
@@ -3773,9 +3829,9 @@ Sleeper,00-0035700,Josh Jacobs,GB,rush_yds,74.04
 Sleeper,00-0035700,Josh Jacobs,GB,receptions,2.74
 Sleeper,00-0035700,Josh Jacobs,GB,rec_yds,23.24
 Sleeper,00-0035700,Josh Jacobs,GB,targets,3.18
-Sleeper,00-0035700,Josh Jacobs,GB,tds,0.85
-Sleeper,00-0035644,Noah Fant,NO,receptions,1.29
-Sleeper,00-0035644,Noah Fant,NO,rec_yds,11.84
+Sleeper,00-0035700,Josh Jacobs,GB,tds,0.87
+Sleeper,00-0035644,Noah Fant,NO,receptions,1.35
+Sleeper,00-0035644,Noah Fant,NO,rec_yds,12.02
 Sleeper,00-0035644,Noah Fant,NO,targets,2.06
 Sleeper,00-0035644,Noah Fant,NO,tds,0.19
 Sleeper,00-0036407,Jerry Jeudy,CLE,carries,0.03
@@ -3793,7 +3849,7 @@ Sleeper,00-0036410,Tee Higgins,CIN,tds,0.55
 Sleeper,00-0036264,Jordan Love,GB,pass_att,30.26
 Sleeper,00-0036264,Jordan Love,GB,completions,20.54
 Sleeper,00-0036264,Jordan Love,GB,pass_yds,300.25
-Sleeper,00-0036264,Jordan Love,GB,pass_tds,2.39
+Sleeper,00-0036264,Jordan Love,GB,pass_tds,2.41
 Sleeper,00-0036264,Jordan Love,GB,ints,0.72
 Sleeper,00-0036264,Jordan Love,GB,carries,2.2
 Sleeper,00-0036264,Jordan Love,GB,rush_yds,11.18
@@ -3841,11 +3897,11 @@ Sleeper,00-0037317,Nick Muse,ATL,rec_yds,0.9
 Sleeper,00-0037317,Nick Muse,ATL,targets,0.13
 Sleeper,00-0037317,Nick Muse,ATL,tds,0.01
 Sleeper,00-0038606,Parker Washington,JAX,carries,0.28
-Sleeper,00-0038606,Parker Washington,JAX,rush_yds,0.99
-Sleeper,00-0038606,Parker Washington,JAX,receptions,3.39
-Sleeper,00-0038606,Parker Washington,JAX,rec_yds,61.86
-Sleeper,00-0038606,Parker Washington,JAX,targets,6.85
-Sleeper,00-0038606,Parker Washington,JAX,tds,0.4
+Sleeper,00-0038606,Parker Washington,JAX,rush_yds,0.98
+Sleeper,00-0038606,Parker Washington,JAX,receptions,3.5
+Sleeper,00-0038606,Parker Washington,JAX,rec_yds,66.45
+Sleeper,00-0038606,Parker Washington,JAX,targets,6.84
+Sleeper,00-0038606,Parker Washington,JAX,tds,0.41
 Sleeper,00-0038611,Chris Rodriguez Jr.,JAX,tds,0.0
 Sleeper,00-0038840,Brycen Tremayne,CAR,carries,0.04
 Sleeper,00-0038840,Brycen Tremayne,CAR,rush_yds,0.18
@@ -3877,10 +3933,10 @@ Sleeper,00-0039796,Rasheen Ali,BAL,receptions,0.1
 Sleeper,00-0039796,Rasheen Ali,BAL,rec_yds,0.71
 Sleeper,00-0039796,Rasheen Ali,BAL,targets,0.13
 Sleeper,00-0039796,Rasheen Ali,BAL,tds,0.01
-Sleeper,00-0039847,Theo Johnson,NYG,receptions,0.43
-Sleeper,00-0039847,Theo Johnson,NYG,rec_yds,5.64
-Sleeper,00-0039847,Theo Johnson,NYG,targets,0.84
-Sleeper,00-0039847,Theo Johnson,NYG,tds,0.04
+Sleeper,00-0039847,Theo Johnson,NYG,receptions,0.53
+Sleeper,00-0039847,Theo Johnson,NYG,rec_yds,7.05
+Sleeper,00-0039847,Theo Johnson,NYG,targets,1.05
+Sleeper,00-0039847,Theo Johnson,NYG,tds,0.05
 Sleeper,00-0039359,Cade Stover,HOU,carries,0.12
 Sleeper,00-0039359,Cade Stover,HOU,rush_yds,0.39
 Sleeper,00-0039359,Cade Stover,HOU,receptions,0.05
@@ -3888,8 +3944,8 @@ Sleeper,00-0039359,Cade Stover,HOU,rec_yds,0.42
 Sleeper,00-0039359,Cade Stover,HOU,targets,0.06
 Sleeper,00-0039359,Cade Stover,HOU,tds,0.0
 Sleeper,00-0039849,Marvin Harrison Jr.,HOU,receptions,2.26
-Sleeper,00-0039849,Marvin Harrison Jr.,HOU,rec_yds,31.74
-Sleeper,00-0039849,Marvin Harrison Jr.,HOU,targets,4.18
+Sleeper,00-0039849,Marvin Harrison Jr.,HOU,rec_yds,31.7
+Sleeper,00-0039849,Marvin Harrison Jr.,HOU,targets,4.17
 Sleeper,00-0039849,Marvin Harrison Jr.,HOU,tds,0.28
 Sleeper,00-0029604,Kirk Cousins,MIN,pass_att,33.3
 Sleeper,00-0029604,Kirk Cousins,MIN,completions,22.27
@@ -3901,22 +3957,16 @@ Sleeper,00-0029604,Kirk Cousins,MIN,rush_yds,6.2
 Sleeper,00-0029604,Kirk Cousins,MIN,tds,0.12
 Sleeper,00-0039424,Devaughn Vele,NO,carries,0.05
 Sleeper,00-0039424,Devaughn Vele,NO,rush_yds,0.21
-Sleeper,00-0039424,Devaughn Vele,NO,receptions,3.21
-Sleeper,00-0039424,Devaughn Vele,NO,rec_yds,37.89
+Sleeper,00-0039424,Devaughn Vele,NO,receptions,3.38
+Sleeper,00-0039424,Devaughn Vele,NO,rec_yds,38.36
 Sleeper,00-0039424,Devaughn Vele,NO,targets,5.31
-Sleeper,00-0039424,Devaughn Vele,NO,tds,0.3
+Sleeper,00-0039424,Devaughn Vele,NO,tds,0.31
 Sleeper,00-0040667,Matthew Golden,GB,carries,0.25
 Sleeper,00-0040667,Matthew Golden,GB,rush_yds,1.22
 Sleeper,00-0040667,Matthew Golden,GB,receptions,4.98
 Sleeper,00-0040667,Matthew Golden,GB,rec_yds,97.91
 Sleeper,00-0040667,Matthew Golden,GB,targets,8.47
 Sleeper,00-0040667,Matthew Golden,GB,tds,0.68
-Sleeper,00-0040782,Isaiah Bond,CLE,carries,0.19
-Sleeper,00-0040782,Isaiah Bond,CLE,rush_yds,0.93
-Sleeper,00-0040782,Isaiah Bond,CLE,receptions,0.29
-Sleeper,00-0040782,Isaiah Bond,CLE,rec_yds,4.53
-Sleeper,00-0040782,Isaiah Bond,CLE,targets,0.59
-Sleeper,00-0040782,Isaiah Bond,CLE,tds,0.02
 Sleeper,00-0040128,Tyler Warren,IND,carries,0.32
 Sleeper,00-0040128,Tyler Warren,IND,rush_yds,1.28
 Sleeper,00-0040128,Tyler Warren,IND,receptions,4.93
@@ -3947,16 +3997,10 @@ Sleeper,00-0041525,Chris Bell,MIA,targets,4.9
 Sleeper,00-0041525,Chris Bell,MIA,tds,0.12
 Sleeper,00-0041100,Josh Cameron,JAX,carries,0.12
 Sleeper,00-0041100,Josh Cameron,JAX,rush_yds,0.5
-Sleeper,00-0041100,Josh Cameron,JAX,receptions,1.36
-Sleeper,00-0041100,Josh Cameron,JAX,rec_yds,20.1
+Sleeper,00-0041100,Josh Cameron,JAX,receptions,1.4
+Sleeper,00-0041100,Josh Cameron,JAX,rec_yds,21.74
 Sleeper,00-0041100,Josh Cameron,JAX,targets,2.43
 Sleeper,00-0041100,Josh Cameron,JAX,tds,0.15
-Sleeper,00-0041129,Jam Miller,ATL,carries,0.05
-Sleeper,00-0041129,Jam Miller,ATL,rush_yds,0.21
-Sleeper,00-0041129,Jam Miller,ATL,receptions,0.01
-Sleeper,00-0041129,Jam Miller,ATL,rec_yds,0.06
-Sleeper,00-0041129,Jam Miller,ATL,targets,0.01
-Sleeper,00-0041129,Jam Miller,ATL,tds,0.0
 Sleeper,00-0040930,Camden Brown,DAL,receptions,0.09
 Sleeper,00-0040930,Camden Brown,DAL,rec_yds,1.0
 Sleeper,00-0040930,Camden Brown,DAL,targets,0.15
@@ -3980,7 +4024,7 @@ Sleeper,00-0032764,Derrick Henry,BAL,tds,0.86
 Sleeper,00-0032392,Austin Hooper,ATL,receptions,1.35
 Sleeper,00-0032392,Austin Hooper,ATL,rec_yds,12.44
 Sleeper,00-0032392,Austin Hooper,ATL,targets,1.69
-Sleeper,00-0032392,Austin Hooper,ATL,tds,0.1
+Sleeper,00-0032392,Austin Hooper,ATL,tds,0.11
 Sleeper,00-0033119,Jacoby Brissett,BAL,pass_att,32.34
 Sleeper,00-0033119,Jacoby Brissett,BAL,completions,21.11
 Sleeper,00-0033119,Jacoby Brissett,BAL,pass_yds,218.07
@@ -3997,16 +4041,16 @@ Sleeper,00-0033375,Tim Patrick,NYJ,receptions,0.04
 Sleeper,00-0033375,Tim Patrick,NYJ,rec_yds,0.51
 Sleeper,00-0033375,Tim Patrick,NYJ,targets,0.06
 Sleeper,00-0033375,Tim Patrick,NYJ,tds,0.0
-Sleeper,00-0034383,Dalton Schultz,HOU,receptions,3.34
-Sleeper,00-0034383,Dalton Schultz,HOU,rec_yds,33.43
-Sleeper,00-0034383,Dalton Schultz,HOU,targets,4.53
-Sleeper,00-0034383,Dalton Schultz,HOU,tds,0.13
+Sleeper,00-0034383,Dalton Schultz,HOU,receptions,3.33
+Sleeper,00-0034383,Dalton Schultz,HOU,rec_yds,33.39
+Sleeper,00-0034383,Dalton Schultz,HOU,targets,4.52
+Sleeper,00-0034383,Dalton Schultz,HOU,tds,0.14
 Sleeper,00-0034960,Jakobi Meyers,JAX,carries,0.08
 Sleeper,00-0034960,Jakobi Meyers,JAX,rush_yds,0.33
-Sleeper,00-0034960,Jakobi Meyers,JAX,receptions,2.89
-Sleeper,00-0034960,Jakobi Meyers,JAX,rec_yds,42.27
+Sleeper,00-0034960,Jakobi Meyers,JAX,receptions,2.98
+Sleeper,00-0034960,Jakobi Meyers,JAX,rec_yds,45.64
 Sleeper,00-0034960,Jakobi Meyers,JAX,targets,5.02
-Sleeper,00-0034960,Jakobi Meyers,JAX,tds,0.16
+Sleeper,00-0034960,Jakobi Meyers,JAX,tds,0.18
 Sleeper,00-0036271,Quez Watkins,IND,receptions,0.72
 Sleeper,00-0036271,Quez Watkins,IND,rec_yds,9.23
 Sleeper,00-0036271,Quez Watkins,IND,targets,1.14
@@ -4016,7 +4060,7 @@ Sleeper,00-0036463,Chris Blair,ATL,rec_yds,5.47
 Sleeper,00-0036463,Chris Blair,ATL,targets,0.77
 Sleeper,00-0036463,Chris Blair,ATL,tds,0.04
 Sleeper,00-0036590,Quintin Morris,JAX,receptions,0.1
-Sleeper,00-0036590,Quintin Morris,JAX,rec_yds,0.93
+Sleeper,00-0036590,Quintin Morris,JAX,rec_yds,1.03
 Sleeper,00-0036590,Quintin Morris,JAX,targets,0.15
 Sleeper,00-0036590,Quintin Morris,JAX,tds,0.01
 Sleeper,00-0036849,Tutu Atwell,LA,carries,0.01
@@ -4061,10 +4105,10 @@ Sleeper,00-0037256,Rachaad White,WAS,targets,1.73
 Sleeper,00-0037256,Rachaad White,WAS,tds,0.13
 Sleeper,00-0037239,Chris Olave,NO,carries,0.05
 Sleeper,00-0037239,Chris Olave,NO,rush_yds,0.18
-Sleeper,00-0037239,Chris Olave,NO,receptions,4.8
-Sleeper,00-0037239,Chris Olave,NO,rec_yds,72.01
+Sleeper,00-0037239,Chris Olave,NO,receptions,5.07
+Sleeper,00-0037239,Chris Olave,NO,rec_yds,72.75
 Sleeper,00-0037239,Chris Olave,NO,targets,8.47
-Sleeper,00-0037239,Chris Olave,NO,tds,0.26
+Sleeper,00-0037239,Chris Olave,NO,tds,0.29
 Sleeper,00-0037840,Kyren Williams,LA,carries,10.02
 Sleeper,00-0037840,Kyren Williams,LA,rush_yds,53.81
 Sleeper,00-0037840,Kyren Williams,LA,receptions,2.35
@@ -4099,17 +4143,13 @@ Sleeper,00-0039139,Jahmyr Gibbs,DET,receptions,4.22
 Sleeper,00-0039139,Jahmyr Gibbs,DET,rec_yds,31.87
 Sleeper,00-0039139,Jahmyr Gibbs,DET,targets,5.27
 Sleeper,00-0039139,Jahmyr Gibbs,DET,tds,0.93
-Sleeper,00-0038608,Kayshon Boutte,HOU,receptions,0.62
-Sleeper,00-0038608,Kayshon Boutte,HOU,rec_yds,9.95
-Sleeper,00-0038608,Kayshon Boutte,HOU,targets,0.96
-Sleeper,00-0038608,Kayshon Boutte,HOU,tds,0.06
-Sleeper,00-0039163,C.J. Stroud,HOU,pass_att,32.12
-Sleeper,00-0039163,C.J. Stroud,HOU,completions,20.74
-Sleeper,00-0039163,C.J. Stroud,HOU,pass_yds,233.96
-Sleeper,00-0039163,C.J. Stroud,HOU,pass_tds,1.6
+Sleeper,00-0039163,C.J. Stroud,HOU,pass_att,32.08
+Sleeper,00-0039163,C.J. Stroud,HOU,completions,20.71
+Sleeper,00-0039163,C.J. Stroud,HOU,pass_yds,233.64
+Sleeper,00-0039163,C.J. Stroud,HOU,pass_tds,1.64
 Sleeper,00-0039163,C.J. Stroud,HOU,ints,0.57
-Sleeper,00-0039163,C.J. Stroud,HOU,carries,3.06
-Sleeper,00-0039163,C.J. Stroud,HOU,rush_yds,13.09
+Sleeper,00-0039163,C.J. Stroud,HOU,carries,3.07
+Sleeper,00-0039163,C.J. Stroud,HOU,rush_yds,13.12
 Sleeper,00-0039163,C.J. Stroud,HOU,tds,0.1
 Sleeper,00-0039062,Jonathan Mingo,DAL,receptions,0.29
 Sleeper,00-0039062,Jonathan Mingo,DAL,rec_yds,3.5
@@ -4128,7 +4168,7 @@ Sleeper,00-0039050,Payne Durham,TB,tds,0.01
 Sleeper,00-0039376,Spencer Rattler,NO,pass_att,33.22
 Sleeper,00-0039376,Spencer Rattler,NO,completions,18.65
 Sleeper,00-0039376,Spencer Rattler,NO,pass_yds,203.72
-Sleeper,00-0039376,Spencer Rattler,NO,pass_tds,1.21
+Sleeper,00-0039376,Spencer Rattler,NO,pass_tds,1.16
 Sleeper,00-0039376,Spencer Rattler,NO,ints,1.16
 Sleeper,00-0039376,Spencer Rattler,NO,carries,3.89
 Sleeper,00-0039376,Spencer Rattler,NO,rush_yds,18.02
@@ -4136,7 +4176,7 @@ Sleeper,00-0039376,Spencer Rattler,NO,tds,0.13
 Sleeper,00-0039923,J.J. McCarthy,NYG,pass_att,30.14
 Sleeper,00-0039923,J.J. McCarthy,NYG,completions,16.84
 Sleeper,00-0039923,J.J. McCarthy,NYG,pass_yds,223.94
-Sleeper,00-0039923,J.J. McCarthy,NYG,pass_tds,0.94
+Sleeper,00-0039923,J.J. McCarthy,NYG,pass_tds,0.95
 Sleeper,00-0039923,J.J. McCarthy,NYG,ints,0.89
 Sleeper,00-0039923,J.J. McCarthy,NYG,carries,3.6
 Sleeper,00-0039923,J.J. McCarthy,NYG,rush_yds,20.67
@@ -4205,8 +4245,8 @@ Sleeper,00-0041070,Reggie Virgil,ARI,receptions,1.86
 Sleeper,00-0041070,Reggie Virgil,ARI,rec_yds,21.44
 Sleeper,00-0041070,Reggie Virgil,ARI,targets,3.14
 Sleeper,00-0041070,Reggie Virgil,ARI,tds,0.17
-Sleeper,00-0041503,Nate Boerkircher,JAX,receptions,1.07
-Sleeper,00-0041503,Nate Boerkircher,JAX,rec_yds,11.78
+Sleeper,00-0041503,Nate Boerkircher,JAX,receptions,1.1
+Sleeper,00-0041503,Nate Boerkircher,JAX,rec_yds,12.93
 Sleeper,00-0041503,Nate Boerkircher,JAX,targets,1.7
 Sleeper,00-0041503,Nate Boerkircher,JAX,tds,0.06
 Sleeper,00-0041048,Ted Hurst III,TB,carries,0.56
@@ -4251,10 +4291,10 @@ Sleeper,00-0036252,Michael Pittman,PIT,receptions,1.81
 Sleeper,00-0036252,Michael Pittman,PIT,rec_yds,22.36
 Sleeper,00-0036252,Michael Pittman,PIT,targets,2.76
 Sleeper,00-0036252,Michael Pittman,PIT,tds,0.16
-Sleeper,00-0036040,Juwan Johnson,NO,receptions,2.55
-Sleeper,00-0036040,Juwan Johnson,NO,rec_yds,27.07
+Sleeper,00-0036040,Juwan Johnson,NO,receptions,2.67
+Sleeper,00-0036040,Juwan Johnson,NO,rec_yds,27.4
 Sleeper,00-0036040,Juwan Johnson,NO,targets,3.85
-Sleeper,00-0036040,Juwan Johnson,NO,tds,0.3
+Sleeper,00-0036040,Juwan Johnson,NO,tds,0.31
 Sleeper,00-0036139,Rico Dowdle,PIT,carries,11.53
 Sleeper,00-0036139,Rico Dowdle,PIT,rush_yds,40.09
 Sleeper,00-0036139,Rico Dowdle,PIT,receptions,1.52
@@ -4272,7 +4312,7 @@ Sleeper,00-0036429,Charlie Woerner,ATL,tds,0.03
 Sleeper,00-0036970,Kyle Pitts,ATL,receptions,3.44
 Sleeper,00-0036970,Kyle Pitts,ATL,rec_yds,33.42
 Sleeper,00-0036970,Kyle Pitts,ATL,targets,4.95
-Sleeper,00-0036970,Kyle Pitts,ATL,tds,0.34
+Sleeper,00-0036970,Kyle Pitts,ATL,tds,0.35
 Sleeper,00-0036906,Khalil Herbert,ATL,carries,0.48
 Sleeper,00-0036906,Khalil Herbert,ATL,rush_yds,1.83
 Sleeper,00-0036906,Khalil Herbert,ATL,receptions,0.08
@@ -4317,10 +4357,10 @@ Sleeper,00-0038558,Darnell Washington,PIT,targets,2.58
 Sleeper,00-0038558,Darnell Washington,PIT,tds,0.26
 Sleeper,00-0038977,Tank Dell,HOU,carries,0.06
 Sleeper,00-0038977,Tank Dell,HOU,rush_yds,0.23
-Sleeper,00-0038977,Tank Dell,HOU,receptions,2.47
-Sleeper,00-0038977,Tank Dell,HOU,rec_yds,27.62
-Sleeper,00-0038977,Tank Dell,HOU,targets,3.73
-Sleeper,00-0038977,Tank Dell,HOU,tds,0.19
+Sleeper,00-0038977,Tank Dell,HOU,receptions,2.46
+Sleeper,00-0038977,Tank Dell,HOU,rec_yds,27.58
+Sleeper,00-0038977,Tank Dell,HOU,targets,3.72
+Sleeper,00-0038977,Tank Dell,HOU,tds,0.2
 Sleeper,00-0039067,Rashee Rice,KC,carries,0.4
 Sleeper,00-0039067,Rashee Rice,KC,rush_yds,1.56
 Sleeper,00-0039067,Rashee Rice,KC,receptions,3.84
@@ -4464,8 +4504,8 @@ Sleeper,00-0033090,Hunter Henry,NE,tds,0.11
 Sleeper,00-0033293,Aaron Jones,MIN,rush_rec_yds,56.62
 Sleeper,00-0036422,Adam Trautman,DEN,rush_rec_yds,12.71
 Sleeper,00-0039890,Adonai Mitchell,NYJ,rush_rec_yds,45.43
-Sleeper,00-0033906,Alvin Kamara,NO,rush_rec_yds,7.54
-Sleeper,00-0032104,Ameer Abdullah,JAX,rush_rec_yds,3.94
+Sleeper,00-0033906,Alvin Kamara,NO,rush_rec_yds,7.6
+Sleeper,00-0032104,Ameer Abdullah,JAX,rush_rec_yds,4.03
 Sleeper,00-0036963,Amon-Ra St. Brown,DET,rush_rec_yds,88.42
 Sleeper,00-0038619,Andrei Iosivas,CIN,rush_rec_yds,22.52
 Sleeper,00-0040298,Andrew Armstrong,KC,rush_rec_yds,1.27
@@ -4476,14 +4516,14 @@ Sleeper,00-0040394,Anthony Tyus III,CAR,rush_rec_yds,0.96
 Sleeper,00-0041040,Antonio Williams,WAS,rush_rec_yds,38.65
 Sleeper,00-0035021,Ashton Dulin,IND,rush_rec_yds,27.1
 Sleeper,00-0040122,Ashton Jeanty,LV,rush_rec_yds,77.87
-Sleeper,00-0039373,Audric Estime,NO,rush_rec_yds,31.62
+Sleeper,00-0039373,Audric Estime,NO,rush_rec_yds,31.78
 Sleeper,00-0033699,Austin Ekeler,WAS,rush_rec_yds,32.15
 Sleeper,00-0032392,Austin Hooper,ATL,rush_rec_yds,12.44
 Sleeper,00-0034855,Baker Mayfield,TB,rush_rec_yds,21.01
 Sleeper,00-0041094,Bauer Sharp,TB,rush_rec_yds,0.56
 Sleeper,00-0039912,Ben Sinnott,WAS,rush_rec_yds,4.45
 Sleeper,00-0040509,Ben Yurosek,MIN,rush_rec_yds,2.57
-Sleeper,00-0040719,Bhayshul Tuten,JAX,rush_rec_yds,76.41
+Sleeper,00-0040719,Bhayshul Tuten,JAX,rush_rec_yds,78.03
 Sleeper,00-0038542,Bijan Robinson,ATL,rush_rec_yds,111.84
 Sleeper,00-0039738,Blake Corum,LA,rush_rec_yds,126.06
 Sleeper,00-0038710,Blake Whiteheart,CLE,rush_rec_yds,7.35
@@ -4492,19 +4532,17 @@ Sleeper,00-0039732,Bo Nix,DEN,rush_rec_yds,18.41
 Sleeper,00-0039794,Braelon Allen,NYJ,rush_rec_yds,71.13
 Sleeper,00-0038120,Breece Hall,NYJ,rush_rec_yds,71.59
 Sleeper,00-0040597,Brennan Presley,LA,rush_rec_yds,5.38
-Sleeper,00-0038935,Brenton Strange,JAX,rush_rec_yds,36.23
+Sleeper,00-0038935,Brenton Strange,JAX,rush_rec_yds,39.09
 Sleeper,00-0036556,Brevin Jordan,HOU,rush_rec_yds,0.85
 Sleeper,00-0039530,Brevyn Spann-Ford,DAL,rush_rec_yds,4.77
 Sleeper,00-0037746,Brian Robinson,ATL,rush_rec_yds,21.14
-Sleeper,00-0039893,Brian Thomas Jr.,JAX,rush_rec_yds,10.06
+Sleeper,00-0039893,Brian Thomas Jr.,JAX,rush_rec_yds,11.08
 Sleeper,00-0039338,Brock Bowers,LV,rush_rec_yds,75.4
 Sleeper,00-0036754,Brock Wright,DET,rush_rec_yds,6.77
-Sleeper,00-0041067,Bryce Lance,NO,rush_rec_yds,0.57
 Sleeper,00-0039150,Bryce Young,CAR,rush_rec_yds,11.77
 Sleeper,00-0038840,Brycen Tremayne,CAR,rush_rec_yds,11.4
-Sleeper,00-0039163,C.J. Stroud,HOU,rush_rec_yds,13.09
+Sleeper,00-0039163,C.J. Stroud,HOU,rush_rec_yds,13.12
 Sleeper,00-0041399,CJ Daniels,LA,rush_rec_yds,16.19
-Sleeper,00-0041106,C.J. Williams,JAX,rush_rec_yds,0.44
 Sleeper,00-0038129,Cade Otton,TB,rush_rec_yds,41.88
 Sleeper,00-0039359,Cade Stover,HOU,rush_rec_yds,0.81
 Sleeper,00-0041523,Caleb Douglas,MIA,rush_rec_yds,58.12
@@ -4517,17 +4555,17 @@ Sleeper,00-0038564,Cameron Latu,NE,rush_rec_yds,1.24
 Sleeper,00-0041438,Carnell Tate,TEN,rush_rec_yds,89.13
 Sleeper,00-0041131,Carsen Ryan,CLE,rush_rec_yds,1.67
 Sleeper,00-0040488,Carter Runyon,LV,rush_rec_yds,1.07
-Sleeper,00-0038979,Cedric Tillman,NO,rush_rec_yds,4.7
+Sleeper,00-0038979,Cedric Tillman,NO,rush_rec_yds,4.75
 Sleeper,00-0036358,CeeDee Lamb,DAL,rush_rec_yds,94.18
 Sleeper,00-0036429,Charlie Woerner,ATL,rush_rec_yds,2.76
-Sleeper,00-0038597,Chase Brown,CIN,rush_rec_yds,90.99
+Sleeper,00-0038597,Chase Brown,CIN,rush_rec_yds,90.23
 Sleeper,00-0037809,Chig Okonkwo,WAS,rush_rec_yds,36.02
 Sleeper,00-0041525,Chris Bell,MIA,rush_rec_yds,30.82
 Sleeper,00-0036463,Chris Blair,ATL,rush_rec_yds,5.47
 Sleeper,00-0038685,Chris Brooks,GB,rush_rec_yds,26.16
 Sleeper,00-0033921,Chris Godwin Jr.,TB,rush_rec_yds,40.24
 Sleeper,00-0031484,Chris Manhertz,NYG,rush_rec_yds,0.42
-Sleeper,00-0037239,Chris Olave,NO,rush_rec_yds,72.19
+Sleeper,00-0037239,Chris Olave,NO,rush_rec_yds,72.93
 Sleeper,00-0038611,Chris Rodriguez Jr.,JAX,rush_rec_yds,0.0
 Sleeper,00-0038124,Christian Watson,GB,rush_rec_yds,93.2
 Sleeper,00-0036555,Chuba Hubbard,CAR,rush_rec_yds,111.35
@@ -4541,7 +4579,7 @@ Sleeper,00-0040890,Cyrus Allen,KC,rush_rec_yds,16.01
 Sleeper,00-0041436,DJ Herman,MIA,rush_rec_yds,4.65
 Sleeper,00-0035640,DK Metcalf,PIT,rush_rec_yds,51.58
 Sleeper,00-0033077,Dak Prescott,DAL,rush_rec_yds,11.0
-Sleeper,00-0034383,Dalton Schultz,HOU,rush_rec_yds,33.43
+Sleeper,00-0034383,Dalton Schultz,HOU,rush_rec_yds,33.39
 Sleeper,00-0038115,Daniel Bellinger,TEN,rush_rec_yds,7.6
 Sleeper,00-0037093,Dareke Young,LV,rush_rec_yds,2.39
 Sleeper,00-0038558,Darnell Washington,PIT,rush_rec_yds,23.89
@@ -4551,7 +4589,7 @@ Sleeper,00-0036425,DeeJay Dallas,MIN,rush_rec_yds,6.28
 Sleeper,00-0041132,Deion Burks,IND,rush_rec_yds,18.55
 Sleeper,00-0041037,Denzel Boston,CLE,rush_rec_yds,49.87
 Sleeper,00-0032764,Derrick Henry,BAL,rush_rec_yds,67.79
-Sleeper,00-0039424,Devaughn Vele,NO,rush_rec_yds,38.1
+Sleeper,00-0039424,Devaughn Vele,NO,rush_rec_yds,38.57
 Sleeper,00-0040785,Dohnte Meyers,CIN,rush_rec_yds,9.43
 Sleeper,00-0037238,Drake London,ATL,rush_rec_yds,98.82
 Sleeper,00-0035631,Drew Sample,CIN,rush_rec_yds,14.88
@@ -4562,13 +4600,13 @@ Sleeper,00-0041395,Eli Raridon,NE,rush_rec_yds,19.75
 Sleeper,00-0040170,Elic Ayomanor,TEN,rush_rec_yds,42.16
 Sleeper,00-0039041,Elijah Higgins,ARI,rush_rec_yds,18.1
 Sleeper,00-0040876,Elijah Sarratt,BAL,rush_rec_yds,2.16
-Sleeper,00-0038705,Emari Demercado,HOU,rush_rec_yds,8.84
+Sleeper,00-0038705,Emari Demercado,HOU,rush_rec_yds,8.85
 Sleeper,00-0040129,Emeka Egbuka,TB,rush_rec_yds,51.66
 Sleeper,00-0041013,Emmett Johnson,KC,rush_rec_yds,38.11
 Sleeper,00-0033881,Evan Engram,DEN,rush_rec_yds,25.38
 Sleeper,00-0038397,Evan Hull,ARI,rush_rec_yds,0.73
 Sleeper,00-0041562,Fernando Mendoza,LV,rush_rec_yds,13.25
-Sleeper,00-0034981,Foster Moreau,HOU,rush_rec_yds,7.59
+Sleeper,00-0034981,Foster Moreau,HOU,rush_rec_yds,7.58
 Sleeper,00-0037740,Garrett Wilson,NYJ,rush_rec_yds,70.51
 Sleeper,00-0030565,Geno Smith,NYJ,rush_rec_yds,11.17
 Sleeper,00-0037247,George Pickens,DAL,rush_rec_yds,70.76
@@ -4583,13 +4621,12 @@ Sleeper,00-0037004,Hunter Long,ARI,rush_rec_yds,1.0
 Sleeper,00-0038738,Hunter Luepke,DAL,rush_rec_yds,3.98
 Sleeper,00-0034365,Ian Thomas,LV,rush_rec_yds,4.97
 Sleeper,00-0040669,Isaac TeSlaa,DET,rush_rec_yds,16.97
-Sleeper,00-0040782,Isaiah Bond,CLE,rush_rec_yds,5.46
 Sleeper,00-0039798,Isaiah Davis,NYJ,rush_rec_yds,2.2
 Sleeper,00-0037838,Isaiah Likely,NYG,rush_rec_yds,52.0
 Sleeper,00-0039451,Isaiah Williams,NYJ,rush_rec_yds,3.05
 Sleeper,00-0040948,J. Michael Sturdivant,GB,rush_rec_yds,5.93
 Sleeper,00-0039923,J.J. McCarthy,NYG,rush_rec_yds,20.67
-Sleeper,00-0036158,J.K. Dobbins,JAX,rush_rec_yds,27.82
+Sleeper,00-0036158,J.K. Dobbins,JAX,rush_rec_yds,28.39
 Sleeper,00-0040870,Ja'Kobi Lane,BAL,rush_rec_yds,22.35
 Sleeper,00-0036900,Ja'Marr Chase,CIN,rush_rec_yds,92.9
 Sleeper,00-0039356,Ja'Tavion Sanders,CAR,rush_rec_yds,5.39
@@ -4603,14 +4640,13 @@ Sleeper,00-0037741,Jahan Dotson,ATL,rush_rec_yds,42.57
 Sleeper,00-0039139,Jahmyr Gibbs,DET,rush_rec_yds,120.28
 Sleeper,00-0040081,Jake Briningstool,KC,rush_rec_yds,3.16
 Sleeper,00-0038041,Jake Ferguson,DAL,rush_rec_yds,27.45
-Sleeper,00-0034960,Jakobi Meyers,JAX,rush_rec_yds,42.6
+Sleeper,00-0034960,Jakobi Meyers,JAX,rush_rec_yds,45.97
 Sleeper,00-0039491,Jalen Coker,CAR,rush_rec_yds,69.73
 Sleeper,00-0039855,Jalen McMillan,TB,rush_rec_yds,17.01
 Sleeper,00-0037291,Jalen Nailor,LV,rush_rec_yds,13.68
 Sleeper,00-0036387,Jalen Reagor,MIA,rush_rec_yds,0.95
 Sleeper,00-0037666,Jalen Tolbert,MIA,rush_rec_yds,11.72
 Sleeper,00-0038938,Jalin Hyatt,NYG,rush_rec_yds,7.62
-Sleeper,00-0041129,Jam Miller,ATL,rush_rec_yds,0.27
 Sleeper,00-0037282,James Mitchell,DAL,rush_rec_yds,1.21
 Sleeper,00-0037240,Jameson Williams,DET,rush_rec_yds,66.54
 Sleeper,00-0033106,Jared Goff,DET,rush_rec_yds,4.12
@@ -4636,8 +4672,8 @@ Sleeper,00-0033858,Jonnu Smith,GB,rush_rec_yds,29.71
 Sleeper,00-0038994,Jordan Addison,MIN,rush_rec_yds,49.75
 Sleeper,00-0036264,Jordan Love,GB,rush_rec_yds,11.18
 Sleeper,00-0037525,Jordan Mason,MIN,rush_rec_yds,58.25
-Sleeper,00-0041029,Jordyn Tyson,NO,rush_rec_yds,34.5
-Sleeper,00-0041100,Josh Cameron,JAX,rush_rec_yds,20.6
+Sleeper,00-0041029,Jordyn Tyson,NO,rush_rec_yds,34.97
+Sleeper,00-0041100,Josh Cameron,JAX,rush_rec_yds,22.24
 Sleeper,00-0040887,Josh Cuevas,BAL,rush_rec_yds,20.99
 Sleeper,00-0038997,Josh Downs,KC,rush_rec_yds,46.17
 Sleeper,00-0035700,Josh Jacobs,GB,rush_rec_yds,97.28
@@ -4645,12 +4681,11 @@ Sleeper,00-0040429,Josh Williams,TB,rush_rec_yds,46.2
 Sleeper,00-0037594,Julius Chestnut,TEN,rush_rec_yds,6.64
 Sleeper,00-0034975,Justice Hill,BAL,rush_rec_yds,42.6
 Sleeper,00-0036322,Justin Jefferson,MIN,rush_rec_yds,87.13
-Sleeper,00-0036040,Juwan Johnson,NO,rush_rec_yds,27.07
+Sleeper,00-0036040,Juwan Johnson,NO,rush_rec_yds,27.4
 Sleeper,00-0041547,KC Concepcion,CLE,rush_rec_yds,55.96
 Sleeper,00-0037801,KaVontae Turpin,DAL,rush_rec_yds,11.05
 Sleeper,00-0040142,Kaleb Johnson,GB,rush_rec_yds,7.99
 Sleeper,00-0039589,Kameron Johnson,TB,rush_rec_yds,2.9
-Sleeper,00-0038608,Kayshon Boutte,HOU,rush_rec_yds,9.95
 Sleeper,00-0041096,Kaytron Allen,MIA,rush_rec_yds,39.07
 Sleeper,00-0039577,Kedon Slovis,ARI,rush_rec_yds,12.68
 Sleeper,00-0036842,Kene Nwangwu,NYJ,rush_rec_yds,0.81
@@ -4667,7 +4702,7 @@ Sleeper,00-0036876,Kylen Granson,TEN,rush_rec_yds,0.75
 Sleeper,00-0037840,Kyren Williams,LA,rush_rec_yds,69.9
 Sleeper,00-0040568,Lan Larison,NE,rush_rec_yds,2.02
 Sleeper,00-0032951,Laquon Treadwell,IND,rush_rec_yds,39.87
-Sleeper,00-0040238,LeQuint Allen Jr.,JAX,rush_rec_yds,4.69
+Sleeper,00-0040238,LeQuint Allen Jr.,JAX,rush_rec_yds,5.22
 Sleeper,00-0038409,Lew Nichols III,PIT,rush_rec_yds,0.54
 Sleeper,00-0038547,Luke Schoonmaker,DAL,rush_rec_yds,5.04
 Sleeper,00-0033555,Mack Hollins,NE,rush_rec_yds,32.67
@@ -4676,9 +4711,10 @@ Sleeper,00-0041042,Malachi Fields,NYG,rush_rec_yds,39.9
 Sleeper,00-0040894,Malik Benson,LV,rush_rec_yds,1.44
 Sleeper,00-0041267,Malik McClain,NYJ,rush_rec_yds,0.03
 Sleeper,00-0039337,Malik Nabers,NYG,rush_rec_yds,71.06
+Sleeper,00-0038128,Malik Willis,MIA,rush_rec_yds,27.89
 Sleeper,00-0034753,Mark Andrews,BAL,rush_rec_yds,26.1
 Sleeper,00-0040598,Mark Redman,GB,rush_rec_yds,10.75
-Sleeper,00-0039849,Marvin Harrison Jr.,HOU,rush_rec_yds,31.74
+Sleeper,00-0039849,Marvin Harrison Jr.,HOU,rush_rec_yds,31.7
 Sleeper,00-0038976,Marvin Mims Jr.,DEN,rush_rec_yds,21.17
 Sleeper,00-0034771,Mason Rudolph,PIT,rush_rec_yds,4.21
 Sleeper,00-0040736,Mason Taylor,NYJ,rush_rec_yds,27.42
@@ -4694,18 +4730,17 @@ Sleeper,00-0040878,Mike Washington Jr.,LV,rush_rec_yds,27.28
 Sleeper,00-0040187,Mitchell Evans,CAR,rush_rec_yds,27.26
 Sleeper,00-0040506,Myles Price,MIN,rush_rec_yds,8.19
 Sleeper,00-0038783,Nate Adkins,DEN,rush_rec_yds,4.6
-Sleeper,00-0041503,Nate Boerkircher,JAX,rush_rec_yds,11.78
+Sleeper,00-0041503,Nate Boerkircher,JAX,rush_rec_yds,12.93
 Sleeper,00-0040886,Nicholas Singleton,TEN,rush_rec_yds,10.77
 Sleeper,00-0037317,Nick Muse,ATL,rush_rec_yds,0.9
 Sleeper,00-0032394,Nick Vannett,BAL,rush_rec_yds,1.28
-Sleeper,00-0036554,Nico Collins,HOU,rush_rec_yds,66.13
+Sleeper,00-0036554,Nico Collins,HOU,rush_rec_yds,66.04
 Sleeper,00-0038519,Nikko Remigio,HOU,rush_rec_yds,0.71
-Sleeper,00-0035644,Noah Fant,NO,rush_rec_yds,11.84
+Sleeper,00-0035644,Noah Fant,NO,rush_rec_yds,12.02
 Sleeper,00-0036637,Noah Gray,KC,rush_rec_yds,15.69
-Sleeper,00-0035208,Olamide Zaccheaus,ATL,rush_rec_yds,9.07
 Sleeper,00-0041511,Omar Cooper Jr.,NYJ,rush_rec_yds,47.23
-Sleeper,00-0041041,Oscar Delp,NO,rush_rec_yds,4.49
-Sleeper,00-0038606,Parker Washington,JAX,rush_rec_yds,62.85
+Sleeper,00-0041041,Oscar Delp,NO,rush_rec_yds,4.56
+Sleeper,00-0038606,Parker Washington,JAX,rush_rec_yds,67.43
 Sleeper,00-0040134,Pat Bryant,DEN,rush_rec_yds,54.81
 Sleeper,00-0036894,Pat Freiermuth,PIT,rush_rec_yds,32.36
 Sleeper,00-0033873,Patrick Mahomes,KC,rush_rec_yds,20.58
@@ -4713,7 +4748,8 @@ Sleeper,00-0033376,Patrick Ricard,NYG,rush_rec_yds,1.33
 Sleeper,00-0039050,Payne Durham,TB,rush_rec_yds,0.94
 Sleeper,00-0033439,Pharaoh Brown,IND,rush_rec_yds,3.05
 Sleeper,00-0036271,Quez Watkins,IND,rush_rec_yds,9.23
-Sleeper,00-0036590,Quintin Morris,JAX,rush_rec_yds,0.93
+Sleeper,00-0040234,Quinn Ewers,JAX,rush_rec_yds,11.43
+Sleeper,00-0036590,Quintin Morris,JAX,rush_rec_yds,1.03
 Sleeper,00-0040730,RJ Harvey,DEN,rush_rec_yds,51.82
 Sleeper,00-0037256,Rachaad White,WAS,rush_rec_yds,15.45
 Sleeper,00-0040466,Raheim Sanders,CLE,rush_rec_yds,70.85
@@ -4729,7 +4765,7 @@ Sleeper,00-0037816,Romeo Doubs,NE,rush_rec_yds,31.1
 Sleeper,00-0037557,Ronnie Rivers,LA,rush_rec_yds,3.02
 Sleeper,00-0039410,Ryan Flournoy,DAL,rush_rec_yds,32.04
 Sleeper,00-0039065,Sam LaPorta,DET,rush_rec_yds,45.1
-Sleeper,00-0033526,Samaje Perine,CIN,rush_rec_yds,33.95
+Sleeper,00-0033526,Samaje Perine,CIN,rush_rec_yds,37.86
 Sleeper,00-0040009,Savion Williams,GB,rush_rec_yds,30.6
 Sleeper,00-0038951,Sean Tucker,TB,rush_rec_yds,80.83
 Sleeper,00-0041125,Seth McGowan,IND,rush_rec_yds,31.56
@@ -4741,21 +4777,21 @@ Sleeper,00-0031588,Stefon Diggs,WAS,rush_rec_yds,47.44
 Sleeper,00-0035229,T.J. Hockenson,MIN,rush_rec_yds,47.44
 Sleeper,00-0040208,Tahj Brooks,CIN,rush_rec_yds,5.66
 Sleeper,00-0040154,Tai Felton,MIN,rush_rec_yds,16.82
-Sleeper,00-0038977,Tank Dell,HOU,rush_rec_yds,27.85
-Sleeper,00-0041084,Tanner Koziol,JAX,rush_rec_yds,4.67
+Sleeper,00-0038977,Tank Dell,HOU,rush_rec_yds,27.81
+Sleeper,00-0041084,Tanner Koziol,JAX,rush_rec_yds,5.13
 Sleeper,00-0037524,Tay Martin,DET,rush_rec_yds,1.32
 Sleeper,00-0037277,Teagan Quitoriano,ARI,rush_rec_yds,4.98
 Sleeper,00-0041048,Ted Hurst III,TB,rush_rec_yds,43.82
 Sleeper,00-0036410,Tee Higgins,CIN,rush_rec_yds,86.4
 Sleeper,00-0040124,Tetairoa McMillan,CAR,rush_rec_yds,86.37
 Sleeper,00-0040237,Tez Johnson,TB,rush_rec_yds,26.99
-Sleeper,00-0039847,Theo Johnson,NYG,rush_rec_yds,5.64
-Sleeper,00-0040225,Thomas Fidone II,NYG,rush_rec_yds,3.74
+Sleeper,00-0039847,Theo Johnson,NYG,rush_rec_yds,7.05
+Sleeper,00-0040225,Thomas Fidone II,NYG,rush_rec_yds,1.25
 Sleeper,00-0033375,Tim Patrick,NYJ,rush_rec_yds,0.51
 Sleeper,00-0038476,Tommy DeVito,NE,rush_rec_yds,14.44
 Sleeper,00-0037005,Tommy Tremble,CAR,rush_rec_yds,42.39
 Sleeper,00-0035261,Tony Pollard,TEN,rush_rec_yds,106.05
-Sleeper,00-0036973,Travis Etienne,NO,rush_rec_yds,69.18
+Sleeper,00-0036973,Travis Etienne,NO,rush_rec_yds,69.44
 Sleeper,00-0030506,Travis Kelce,KC,rush_rec_yds,57.92
 Sleeper,00-0038563,Tre Tucker,LV,rush_rec_yds,47.53
 Sleeper,00-0040734,TreVeyon Henderson,NE,rush_rec_yds,17.17
@@ -4773,9 +4809,9 @@ Sleeper,00-0040128,Tyler Warren,IND,rush_rec_yds,48.84
 Sleeper,00-0039384,Tyrone Tracy Jr.,NYG,rush_rec_yds,39.04
 Sleeper,00-0036415,Van Jefferson,WAS,rush_rec_yds,10.74
 Sleeper,00-0041524,Will Kacmarek,MIA,rush_rec_yds,4.73
-Sleeper,00-0040583,Woody Marks,HOU,rush_rec_yds,57.05
+Sleeper,00-0040583,Woody Marks,HOU,rush_rec_yds,57.11
 Sleeper,00-0038496,Xavier Gipson,NYG,rush_rec_yds,11.11
-Sleeper,00-0038618,Xavier Hutchinson,HOU,rush_rec_yds,28.56
+Sleeper,00-0038618,Xavier Hutchinson,HOU,rush_rec_yds,28.53
 Sleeper,00-0040522,Xavier Restrepo,TEN,rush_rec_yds,31.96
 Sleeper,00-0038359,Xavier Smith,LA,rush_rec_yds,27.34
 Sleeper,00-0039894,Xavier Worthy,KC,rush_rec_yds,20.28
