@@ -14,7 +14,7 @@ _Median (80% range) · minutes projected from recent games · injuries applied (
 **PRA:** Nikola Jokic 48 · Cooper Flagg 46 · Austin Reaves 40 · Jamal Murray 37 · Nickeil Alexander-Walker 34
 
 ## POR @ CHA · 4PM MT · 😴 B2B: CHA
-**CHA 50%** · POR 110–110 CHA · total 220 _(team model: tracking only)_  
+**POR 51%** · POR 110–110 CHA · total 220 _(team model: tracking only)_  
 **Deni Avdija** POR · 32 min · PTS 20 (10–34) · REB 6 · AST 5 · 3PM 2 · PRA 31 (18–49)  
   _shots: FGA 14 · 3PA 5 · FTA 7_  
 **Ja Morant** POR · 29 min · PTS 18 (9–31) · REB 3 · AST 6 · 3PM 1 · PRA 27 (15–42)  
@@ -45,23 +45,21 @@ _Median (80% range) · minutes projected from recent games · injuries applied (
   _shots: FGA 5 · 3PA 3 · FTA 1_  
 
 ## ORL @ ATL · 5PM MT · 😴 B2B: ORL
-**ATL 61%** · ORL 109–113 ATL · total 222 _(team model: tracking only)_  
-**Desmond Bane** ORL · 32 min · PTS 17 (8–30) · REB 3 · AST 3 · 3PM 3 · PRA 24 (13–38)  
-  _shots: FGA 13 · 3PA 7 · FTA 3_  
-**Kevin Porter Jr.** ORL · 28 min · PTS 14 (6–24) · REB 4 · AST 5 · 3PM 1 · PRA 23 (13–37)  
-  _shots: FGA 11 · 3PA 3 · FTA 3_  
-**Jalen Suggs** ORL · 28 min · PTS 12 (6–22) · REB 4 · AST 4 · 3PM 2 · PRA 21 (12–34)  
-  _shots: FGA 11 · 3PA 5 · FTA 2_  
-**Anthony Black** ORL · 29 min · PTS 12 (6–21) · REB 4 · AST 4 · 3PM 1 · PRA 20 (11–32)  
-  _shots: FGA 10 · 3PA 4 · FTA 3_  
-**Wendell Carter Jr.** ORL · 28 min · PTS 10 (5–19) · REB 7 · AST 1 · 3PM 1 · PRA 19 (10–31)  
-  _shots: FGA 7 · 3PA 2 · FTA 3_  
-**Tristan da Silva** ORL · 28 min · PTS 12 (5–21) · REB 3 · AST 1 · 3PM 2 · PRA 17 (9–28)  
-  _shots: FGA 9 · 3PA 6 · FTA 1_  
-**Goga Bitadze** ORL · 24 min · PTS 7 (3–14) · REB 7 · AST 1 · 3PM 0 · PRA 16 (9–26)  
-  _shots: FGA 5 · 3PA 0 · FTA 2_  
-**Nikola Vucevic** ORL · 19 min · PTS 8 (3–14) · REB 5 · AST 2 · 3PM 1 · PRA 15 (8–25)  
-  _shots: FGA 7 · 3PA 3 · FTA 1_  
+**ATL 60%** · ORL 109–113 ATL · total 222 _(team model: tracking only)_  
+**Desmond Bane** ORL · 36 min · PTS 19 (9–33) · REB 4 · AST 3 · 3PM 3 · PRA 27 (15–43)  
+  _shots: FGA 15 · 3PA 8 · FTA 3_  
+**Kevin Porter Jr.** ORL · 31 min · PTS 15 (7–26) · REB 5 · AST 6 · 3PM 1 · PRA 26 (15–41)  
+  _shots: FGA 12 · 3PA 3 · FTA 4_  
+**Jalen Suggs** ORL · 32 min · PTS 14 (6–24) · REB 5 · AST 5 · 3PM 2 · PRA 24 (13–38)  
+  _shots: FGA 12 · 3PA 6 · FTA 2_  
+**Anthony Black** ORL · 33 min · PTS 13 (6–24) · REB 4 · AST 4 · 3PM 1 · PRA 22 (12–36)  
+  _shots: FGA 11 · 3PA 4 · FTA 4_  
+**Wendell Carter Jr.** ORL · 32 min · PTS 12 (5–21) · REB 8 · AST 2 · 3PM 1 · PRA 22 (12–35)  
+  _shots: FGA 8 · 3PA 2 · FTA 3_  
+**Tristan da Silva** ORL · 32 min · PTS 13 (6–23) · REB 4 · AST 2 · 3PM 2 · PRA 19 (10–31)  
+  _shots: FGA 11 · 3PA 6 · FTA 1_  
+**Nikola Vucevic** ORL · 22 min · PTS 9 (4–16) · REB 6 · AST 2 · 3PM 1 · PRA 17 (9–28)  
+  _shots: FGA 8 · 3PA 3 · FTA 1_  
 **Nickeil Alexander-Walker** ATL · 40 min · PTS 26 (13–43) · REB 4 · AST 4 · 3PM 4 · PRA 34 (19–53)  
   _shots: FGA 20 · 3PA 11 · FTA 5_  
 **Dyson Daniels** ATL · 40 min · PTS 14 (6–24) · REB 10 · AST 7 · 3PM 0 · PRA 31 (18–49)  
@@ -113,7 +111,7 @@ _Median (80% range) · minutes projected from recent games · injuries applied (
   _shots: FGA 7 · 3PA 1 · FTA 2_  
 
 ## LAL @ DEN · 7PM MT · 😴 B2B: LAL
-**DEN 58%** · LAL 115–117 DEN · total 232 _(team model: tracking only)_  
+**DEN 57%** · LAL 115–117 DEN · total 232 _(team model: tracking only)_  
 **Austin Reaves** LAL · 40 min · PTS 28 (14–48) · REB 5 · AST 7 · 3PM 3 · PRA 40 (23–62)  
   _shots: FGA 20 · 3PA 9 · FTA 8_  
 **Walker Kessler** LAL · 40 min · PTS 16 (7–27) · REB 13 · AST 3 · 3PM 0 · PRA 32 (19–51)  
