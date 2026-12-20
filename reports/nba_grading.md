@@ -664,4 +664,20 @@ _Every edge the model agrees with (best side over +5% EV), props and game lines,
 ❌ **2026-12-18 2-leg @ 4.21x** (Mix: steady 2-leg) → -1.0u · model said 31.5% · ✅ Stephen Curry rebounds 4+ (7) · ❌ Isaiah Hartenstein ra 12+ (9)
 ❌ **2026-12-18 3-leg @ 7.53x** (Mix: steady 3-leg (alt)) → -1.0u · model said 19.2% · ✅ Stephen Curry rebounds 4+ (7) · ✅ DET ml · ❌ Aday Mara points 10+ (6)
 ❌ **2026-12-18 3-leg @ 206.3x** (Mix: upside 3-leg) → -1.0u · model said 0.9% · ❌ Jakob Poeltl assists 4+ (0) · ✅ Ausar Thompson rebounds 12+ (13) · ❌ Desmond Bane threes 6+ (2)
+⏳ 2026-12-19 6-leg @ 25.33x: waiting on scores
+⏳ 2026-12-19 6-leg @ 9.03x: waiting on scores
+⏳ 2026-12-19 1-leg @ 1.602x: waiting on scores
+⏳ 2026-12-19 1-leg @ 2.0x: waiting on scores
+⏳ 2026-12-19 1-leg @ 1.98x: waiting on scores
+⏳ 2026-12-19 1-leg @ 1.885x: waiting on scores
+⏳ 2026-12-19 1-leg @ 1.87x: waiting on scores
+⏳ 2026-12-19 1-leg @ 2.18x: waiting on scores
+⏳ 2026-12-19 1-leg @ 1.73x: waiting on scores
+⏳ 2026-12-19 1-leg @ 3.04x: waiting on scores
+⏳ 2026-12-19 1-leg @ 3.28x: waiting on scores
+⏳ 2026-12-19 1-leg @ 2.92x: waiting on scores
+⏳ 2026-12-19 1-leg @ 10.2x: waiting on scores
+⏳ 2026-12-19 1-leg @ 1.236x: waiting on scores
+⏳ 2026-12-19 1-leg @ 1.203x: waiting on scores
+⏳ 2026-12-19 1-leg @ 1.41x: waiting on scores
 

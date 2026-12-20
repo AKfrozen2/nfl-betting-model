@@ -3,14 +3,14 @@ _Median (80% range) · minutes projected from recent games · injuries applied (
 
 ## Last night
 **Fri Dec 18 results:** model 278–246 · 🟢 106–76 · -50.82 units
-❌ **2026-12-18 3-leg @ 206.3x** (Mix: upside 3-leg) → -1.0u · model said 0.9% · ❌ Jakob Poeltl assists 4+ (0) · ✅ Ausar Thompson rebounds 12+ (13) · ❌ Desmond Bane threes 6+ (2)
+⏳ 2026-12-19 1-leg @ 1.41x: waiting on scores
 
 **📒 Paper trades:** 20–12, +5.6 units last slate · -16.0 units all-time (673 bets)
 
 ## Top plays at a glance
 **Points:** Cooper Flagg 29 · Austin Reaves 26 · Nickeil Alexander-Walker 26 · Nikola Jokic 23 · Jamal Murray 23
 **Rebounds:** Walker Kessler 11 · Nikola Jokic 10 · Dyson Daniels 10 · Donovan Clingan 9 · Onyeka Okongwu 9
-**Assists:** Nikola Jokic 9 · Cooper Flagg 8 · Josh Giddey 8 · Dyson Daniels 7 · Kingston Flemings 7
+**Assists:** Josh Giddey 10 · Nikola Jokic 9 · Cooper Flagg 8 · Dyson Daniels 7 · Kingston Flemings 7
 **PRA:** Cooper Flagg 46 · Nikola Jokic 42 · Austin Reaves 37 · Nickeil Alexander-Walker 34 · Jamal Murray 32
 
 ## POR @ CHA · 4PM MT · 😴 B2B: CHA
@@ -78,25 +78,25 @@ _Median (80% range) · minutes projected from recent games · injuries applied (
   _shots: FGA 10 · 3PA 6 · FTA 2_  
 
 ## CHI @ DAL · 6PM MT · 😴 B2B: CHI
-**DAL 66%** · CHI 112–118 DAL · total 230 _(team model: tracking only)_  
-**Josh Giddey** (left shoulder soreness · DTD) CHI · 29 min · PTS 11 (5–20) · REB 6 · AST 8 · 3PM 1 · PRA 26 (14–41)  
-  _shots: FGA 10 · 3PA 4 · FTA 2_  
-**Norman Powell** (illness · DTD) CHI · 29 min · PTS 18 (9–31) · REB 2 · AST 2 · 3PM 2 · PRA 23 (13–37)  
-  _shots: FGA 14 · 3PA 6 · FTA 5_  
-**Matas Buzelis** CHI · 28 min · PTS 14 (7–25) · REB 4 · AST 2 · 3PM 2 · PRA 21 (11–33)  
-  _shots: FGA 11 · 3PA 6 · FTA 3_  
-**Jalen Smith** (left calf soreness · DTD) CHI · 25 min · PTS 11 (5–20) · REB 7 · AST 2 · 3PM 2 · PRA 20 (11–32)  
-  _shots: FGA 9 · 3PA 5 · FTA 2_  
-**Tre Jones** (illness · DTD) CHI · 22 min · PTS 12 (5–21) · REB 2 · AST 4 · 3PM 0 · PRA 19 (10–30)  
-  _shots: FGA 8 · 3PA 1 · FTA 3_  
-**Buddy Hield** CHI · 21 min · PTS 10 (5–18) · REB 3 · AST 2 · 3PM 2 · PRA 15 (8–25)  
+**DAL 67%** · CHI 112–118 DAL · total 230 _(team model: tracking only)_  
+**Josh Giddey** (DTD) CHI · 35 min · PTS 14 (6–24) · REB 8 · AST 10 · 3PM 2 · PRA 32 (18–50)  
+  _shots: FGA 12 · 3PA 5 · FTA 3_  
+**Norman Powell** CHI · 35 min · PTS 22 (11–38) · REB 3 · AST 2 · 3PM 3 · PRA 28 (16–45)  
+  _shots: FGA 17 · 3PA 8 · FTA 6_  
+**Matas Buzelis** CHI · 34 min · PTS 17 (8–30) · REB 6 · AST 2 · 3PM 2 · PRA 26 (14–41)  
+  _shots: FGA 13 · 3PA 7 · FTA 4_  
+**Tre Jones** CHI · 27 min · PTS 14 (7–25) · REB 3 · AST 5 · 3PM 0 · PRA 23 (13–36)  
+  _shots: FGA 10 · 3PA 2 · FTA 4_  
+**Buddy Hield** CHI · 25 min · PTS 12 (6–22) · REB 4 · AST 2 · 3PM 3 · PRA 19 (10–30)  
+  _shots: FGA 9 · 3PA 7 · FTA 1_  
+**Nic Claxton** CHI · 27 min · PTS 10 (4–18) · REB 6 · AST 2 · 3PM 0 · PRA 19 (10–30)  
+  _shots: FGA 7 · 3PA 0 · FTA 3_  
+**Isaac Okoro** CHI · 33 min · PTS 10 (5–19) · REB 3 · AST 2 · 3PM 1 · PRA 16 (9–26)  
+  _shots: FGA 8 · 3PA 4 · FTA 2_  
+**Patrick Williams** (right hamstring strain · DTD) CHI · 26 min · PTS 8 (3–14) · REB 3 · AST 2 · 3PM 1 · PRA 13 (7–22)  
+  _shots: FGA 7 · 3PA 4 · FTA 1_  
+**Jordan Hawkins** CHI · 21 min · PTS 8 (4–16) · REB 2 · AST 1 · 3PM 1 · PRA 12 (6–21)  
   _shots: FGA 8 · 3PA 5 · FTA 1_  
-**Nic Claxton** CHI · 22 min · PTS 8 (3–15) · REB 5 · AST 2 · 3PM 0 · PRA 15 (8–25)  
-  _shots: FGA 6 · 3PA 0 · FTA 2_  
-**Isaac Okoro** CHI · 27 min · PTS 8 (4–15) · REB 3 · AST 2 · 3PM 1 · PRA 13 (7–22)  
-  _shots: FGA 7 · 3PA 3 · FTA 2_  
-**Patrick Williams** (right hamstring strain · DTD) CHI · 21 min · PTS 6 (2–12) · REB 3 · AST 1 · 3PM 1 · PRA 11 (5–18)  
-  _shots: FGA 6 · 3PA 3 · FTA 1_  
 **Cooper Flagg** DAL · 40 min · PTS 29 (15–50) · REB 8 · AST 8 · 3PM 2 · PRA 46 (27–71)  
   _shots: FGA 22 · 3PA 6 · FTA 9_  
 **Daniel Gafford** DAL · 31 min · PTS 14 (7–25) · REB 8 · AST 2 · 3PM 0 · PRA 25 (14–39)  
@@ -113,7 +113,7 @@ _Median (80% range) · minutes projected from recent games · injuries applied (
   _shots: FGA 7 · 3PA 1 · FTA 2_  
 
 ## LAL @ DEN · 7PM MT · 😴 B2B: LAL
-**DEN 57%** · LAL 115–117 DEN · total 232 _(team model: tracking only)_  
+**DEN 56%** · LAL 115–117 DEN · total 232 _(team model: tracking only)_  
 **Austin Reaves** LAL · 38 min · PTS 26 (13–45) · REB 4 · AST 6 · 3PM 3 · PRA 37 (22–58)  
   _shots: FGA 19 · 3PA 8 · FTA 7_  
 **Walker Kessler** LAL · 34 min · PTS 13 (6–23) · REB 11 · AST 2 · 3PM 0 · PRA 28 (16–44)  
