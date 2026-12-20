@@ -504,3 +504,18 @@ def test_override_qbs(tmp_path, monkeypatch):
     rw = pd.DataFrame(dict(full_name=["Malik Willis", "Kyle McCord"], team=["GB", "MIA"], gsis_id=["W1", "M1"]))
     out = props._override_qbs(rw, 2026, 15)
     assert out == {"MIA": ("W1", "Malik Willis")}      # roster team lagging still matches by name; unknown ignored
+
+
+def test_nba_pool_drops_traded_players_old_team(monkeypatch):
+    import pandas as pd, types, sys
+    sys.path.insert(0, "nba")
+    import daily
+    pb = pd.DataFrame(dict(season=2027, game_date=pd.to_datetime(["2026-11-01", "2026-12-15", "2026-12-15", "2026-12-16"]),
+                           team=["NO", "PHX", "NO", "PHX"], pid=[1, 1, 2, 3], name=["Murray", "Murray", "A", "B"],
+                           pos="G", minutes=30.0, game_id=[10, 11, 12, 11]))
+    monkeypatch.setattr(daily, "team_rotation", lambda tp: (tp.game_id.drop_duplicates(), tp.groupby("pid").size(),
+                                                            tp.groupby("pid").minutes.mean(), tp.drop_duplicates("pid", keep="last")))
+    m = types.SimpleNamespace(pb=pb, season=2027)
+    games = pd.DataFrame(dict(game_id=[1, 2], game_date=["2026-12-20"] * 2, home=["MEM", "NO"], away=["PHX", "SA"], t=["", ""]))
+    out = daily.player_pool(m, games, {})
+    assert set(out[out.pid == 1].team) == {"PHX"}

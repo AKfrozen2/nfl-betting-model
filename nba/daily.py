@@ -161,7 +161,16 @@ def player_pool(m, games, inj):
                 p_play = min(games_played.get(r.pid, 0) / max(len(last), 1), 1.0) if r.pid in games_played else P_PLAY_RETURNING
                 rows.append(dict(game_id=g.game_id, game_date=pd.Timestamp(g.game_date), season=m.season, pid=r.pid, name=r.name,
                                  team=team, pos=r.pos, status=status, injury=hurt, tip=g.t, p_play=p_play, out=out))
-    return pd.DataFrame(rows)
+    df = pd.DataFrame(rows)
+    if df.empty:
+        return df
+    # a traded player shows up in both teams' recent rotations: keep only the team he played for most recently
+    cur = pb.groupby("pid").team.last()
+    dup = df.pid.duplicated(keep=False)
+    keep = ~dup | (df.team == df.pid.map(cur))
+    for r in df[~keep].itertuples():
+        print(f"traded: dropping {r.name} from {r.team} (now {cur.get(r.pid)})")
+    return df[keep].reset_index(drop=True)
 
 
 # ---------- projections and distributions
