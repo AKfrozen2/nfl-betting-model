@@ -494,3 +494,13 @@ def test_nhl_goalie_shadow():
     rows = [dict(row)]
     shadow.nhl_goalie_shadow(rows, goalies, set(), 0.890, {("AAA", "BBB"): (3.0, 3.0)})     # nobody confirmed: no opinion
     assert rows[0]["shadow"] == ""
+
+
+def test_override_qbs(tmp_path, monkeypatch):
+    import pandas as pd, props
+    f = tmp_path / "qb.csv"
+    f.write_text("season,week,team,player\n2026,15,MIA,Malik Willis\n2026,15,JAX,Nobody Here\n2026,14,DAL,Old Row\n")
+    monkeypatch.setattr(props, "QB_OVERRIDES_PATH", str(f))
+    rw = pd.DataFrame(dict(full_name=["Malik Willis", "Kyle McCord"], team=["GB", "MIA"], gsis_id=["W1", "M1"]))
+    out = props._override_qbs(rw, 2026, 15)
+    assert out == {"MIA": ("W1", "Malik Willis")}      # roster team lagging still matches by name; unknown ignored

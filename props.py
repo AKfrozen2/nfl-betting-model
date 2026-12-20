@@ -45,6 +45,7 @@ RECENT_WEEKS = 4                                    # played within this many we
 HURT_LOOKBACK_WEEKS = 6                             # ...or was hurt within this window and is back
 NEWS_POOL_WEEKS = 6                                 # ESPN news is checked for players seen this recently
 OVERRIDES_PATH = "data/overrides_out.csv"
+QB_OVERRIDES_PATH = "data/overrides_qb.csv"     # season,week,team,player: force a starting QB the data doesn't know yet
 PUSH_SHOWN = 0.005
 
 
@@ -379,6 +380,7 @@ class Props:
         active = (pd.concat([rw[["gsis_id", "team"]], injw[["gsis_id", "team"]]]).drop_duplicates("gsis_id", keep="last")
                   .query("gsis_id in @act_ids").rename(columns={"gsis_id": "player_id"}))
         out_ids = set(injw[ruled_out].gsis_id) | _override_outs(rw, season, week)
+        self.qb_override = _override_qbs(rw, season, week)
         q_ids = set(injw[injw.report_status == "Questionable"].gsis_id)
         self.news = []
         if self.c.get("ESPN_NEWS", True):
@@ -432,7 +434,16 @@ class Props:
         for t in games.itertuples():
             cand = active[active.team == t.team].merge(recent, on="player_id")
             cand = cand[~cand.player_id.isin(out_ids)]
-            qb = self._starting_qb(t, cand, last_qb, season)
+            forced = getattr(self, "qb_override", {}).get(t.team)
+            if forced:
+                pid, name = forced
+                if pid not in set(cand.player_id):       # no recent snaps for this team: add him to the pool by hand
+                    cand = pd.concat([cand, pd.DataFrame([dict(player_id=pid, team=t.team, name=name, position="QB")])],
+                                     ignore_index=True)
+                qb = pid
+                print(f"{t.team}: starting QB set by override -> {name}")
+            else:
+                qb = self._starting_qb(t, cand, last_qb, season)
             cand = cand[(cand.position != "QB") | (cand.player_id == qb)]
             q.append(cand.assign(season=season, week=week, query=True))
         return pd.concat(q, ignore_index=True)
@@ -549,6 +560,26 @@ def _override_outs(rw, season, week):
         print(f"override OUT: {o.player} ({o.team}) -> {len(match)} match")
         ids |= match
     return ids
+
+
+def _override_qbs(rw, season, week):
+    """Manual starting QBs (data/overrides_qb.csv: season,week,team,player) for when the starter has no recent snaps
+    for his team (new signing, backup promoted) so the data can't pick him. -> {team: (player_id, name)}."""
+    try:
+        ov = pd.read_csv(QB_OVERRIDES_PATH)
+    except FileNotFoundError:
+        return {}
+    out = {}
+    for o in ov[(ov.season == season) & (ov.week == week)].itertuples():
+        m = rw[(rw.full_name == o.player) & (rw.team == o.team)]
+        if m.empty:
+            m = rw[rw.full_name == o.player]          # roster team can lag a trade/signing
+        if m.empty:
+            print(f"override QB: {o.player} ({o.team}) -> no roster match, ignored")
+            continue
+        out[o.team] = (m.gsis_id.iloc[-1], o.player)
+        print(f"override QB: {o.player} ({o.team})")
+    return out
 
 
 STATS = ["pass_att", "completions", "pass_yds", "pass_tds", "ints", "targets", "receptions", "rec_yds",
