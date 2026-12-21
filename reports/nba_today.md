@@ -287,7 +287,7 @@ _Median (80% range) · minutes projected from recent games · injuries applied (
   _shots: FGA 13 · 3PA 7 · FTA 4_  
 **Charles Bassey** GS · 22 min · PTS 10 (4–18) · REB 7 · AST 1 · 3PM 0 · PRA 19 (10–30)  
   _shots: FGA 7 · 3PA 0 · FTA 2_  
-**Gui Santos** (DTD) GS · 24 min · PTS 10 (4–18) · REB 4 · AST 3 · 3PM 1 · PRA 17 (9–28)  
+**Gui Santos** GS · 24 min · PTS 10 (4–18) · REB 4 · AST 3 · 3PM 1 · PRA 17 (9–28)  
   _shots: FGA 8 · 3PA 4 · FTA 3_  
 **Georges Niang** GS · 19 min · PTS 7 (3–13) · REB 2 · AST 1 · 3PM 1 · PRA 11 (5–18)  
   _shots: FGA 6 · 3PA 4 · FTA 1_  
@@ -324,7 +324,7 @@ _Median (80% range) · minutes projected from recent games · injuries applied (
   _shots: FGA 8 · 3PA 4 · FTA 2_  
 **Darius Garland** LAC · 29 min · PTS 17 (8–29) · REB 2 · AST 6 · 3PM 2 · PRA 25 (14–40)  
   _shots: FGA 13 · 3PA 6 · FTA 3_  
-**Brandon Ingram** (head bruise · DTD) LAC · 28 min · PTS 15 (7–27) · REB 4 · AST 3 · 3PM 1 · PRA 23 (13–36)  
+**Brandon Ingram** LAC · 28 min · PTS 15 (7–27) · REB 4 · AST 3 · 3PM 1 · PRA 23 (13–36)  
   _shots: FGA 12 · 3PA 3 · FTA 4_  
 **Rui Hachimura** LAC · 29 min · PTS 12 (5–21) · REB 4 · AST 1 · 3PM 2 · PRA 18 (10–29)  
   _shots: FGA 10 · 3PA 4 · FTA 1_  
