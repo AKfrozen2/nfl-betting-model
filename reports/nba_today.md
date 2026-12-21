@@ -10,7 +10,7 @@ _Median (80% range) · minutes projected from recent games · injuries applied (
 ## Top plays at a glance
 **Points:** Shai Gilgeous-Alexander 33 · Victor Wembanyama 30 · Devin Booker 29 · Giannis Antetokounmpo 27 · Stephen Curry 25
 **Rebounds:** Victor Wembanyama 12 · Isaiah Hartenstein 12 · Kel'el Ware 12 · Giannis Antetokounmpo 11 · Domantas Sabonis 10
-**Assists:** Trae Young 8 · Immanuel Quickley 8 · Davion Mitchell 8 · Stephon Castle 8 · Shai Gilgeous-Alexander 7
+**Assists:** Trae Young 8 · Immanuel Quickley 8 · Davion Mitchell 8 · Stephon Castle 8 · Andrew Nembhard 7
 **PRA:** Victor Wembanyama 47 · Shai Gilgeous-Alexander 45 · Giannis Antetokounmpo 44 · Devin Booker 38 · Jayson Tatum 37
 
 ## WSH @ BKN · 1PM MT
@@ -150,7 +150,7 @@ _Median (80% range) · minutes projected from recent games · injuries applied (
   _shots: FGA 8 · 3PA 4 · FTA 1_  
 
 ## SAC @ MIA · 4PM MT
-**MIA 80%** · SAC 108–120 MIA · total 229 _(team model: tracking only)_  
+**MIA 79%** · SAC 108–120 MIA · total 229 _(team model: tracking only)_  
 **Darius Acuff Jr.** SAC · 36 min · PTS 22 (11–37) · REB 3 · AST 6 · 3PM 3 · PRA 32 (18–50)  
   _shots: FGA 20 · 3PA 8 · FTA 4_  
 **Domantas Sabonis** SAC · 28 min · PTS 13 (6–22) · REB 10 · AST 4 · 3PM 0 · PRA 27 (15–43)  
@@ -177,7 +177,7 @@ _Median (80% range) · minutes projected from recent games · injuries applied (
   _shots: FGA 8 · 3PA 6 · FTA 2_  
 
 ## OKC @ ATL · 5PM MT · 😴 B2B: ATL
-**OKC 59%** · OKC 114–111 ATL · total 226 _(team model: tracking only)_  
+**OKC 58%** · OKC 114–111 ATL · total 226 _(team model: tracking only)_  
 **Shai Gilgeous-Alexander** OKC · 39 min · PTS 33 (17–56) · REB 4 · AST 7 · 3PM 2 · PRA 45 (26–70)  
   _shots: FGA 25 · 3PA 6 · FTA 10_  
 **Isaiah Hartenstein** OKC · 35 min · PTS 11 (5–19) · REB 12 · AST 4 · 3PM 0 · PRA 28 (16–44)  
@@ -212,7 +212,7 @@ _Median (80% range) · minutes projected from recent games · injuries applied (
   _shots: FGA 9 · 3PA 6 · FTA 2_  
 
 ## SA @ NO · 5PM MT
-**SA 62%** · SA 116–111 NO · total 227 _(team model: tracking only)_  
+**SA 63%** · SA 116–111 NO · total 227 _(team model: tracking only)_  
 **Victor Wembanyama** SA · 36 min · PTS 30 (16–52) · REB 12 · AST 3 · 3PM 2 · PRA 47 (28–73)  
   _shots: FGA 22 · 3PA 7 · FTA 8_  
 **Stephon Castle** SA · 37 min · PTS 19 (9–32) · REB 5 · AST 8 · 3PM 2 · PRA 32 (19–51)  
@@ -278,7 +278,7 @@ _Median (80% range) · minutes projected from recent games · injuries applied (
   _shots: FGA 6 · 3PA 5 · FTA 0_  
 
 ## GS @ MIL · 6PM MT
-**GS 55%** · GS 115–113 MIL · total 228 _(team model: tracking only)_  
+**GS 56%** · GS 115–113 MIL · total 228 _(team model: tracking only)_  
 **Stephen Curry** GS · 31 min · PTS 25 (13–42) · REB 3 · AST 5 · 3PM 5 · PRA 34 (19–53)  
   _shots: FGA 17 · 3PA 11 · FTA 5_  
 **Yaxel Lendeborg** GS · 34 min · PTS 18 (9–30) · REB 7 · AST 4 · 3PM 2 · PRA 29 (17–46)  
@@ -310,18 +310,18 @@ _Median (80% range) · minutes projected from recent games · injuries applied (
 
 ## IND @ LAC · 8PM MT
 **IND 56%** · IND 113–111 LAC · total 225 _(team model: tracking only)_  
-**Pascal Siakam** IND · 29 min · PTS 19 (9–33) · REB 5 · AST 3 · 3PM 1 · PRA 27 (15–43)  
-  _shots: FGA 15 · 3PA 4 · FTA 4_  
-**Ivica Zubac** IND · 26 min · PTS 11 (5–20) · REB 9 · AST 2 · 3PM 0 · PRA 22 (12–36)  
-  _shots: FGA 8 · 3PA 0 · FTA 3_  
-**Andrew Nembhard** IND · 31 min · PTS 12 (6–22) · REB 2 · AST 7 · 3PM 2 · PRA 22 (12–35)  
+**Pascal Siakam** IND · 30 min · PTS 20 (10–34) · REB 5 · AST 3 · 3PM 2 · PRA 28 (16–45)  
+  _shots: FGA 15 · 3PA 5 · FTA 5_  
+**Ivica Zubac** IND · 27 min · PTS 12 (5–21) · REB 9 · AST 2 · 3PM 0 · PRA 24 (13–38)  
+  _shots: FGA 9 · 3PA 0 · FTA 3_  
+**Andrew Nembhard** IND · 32 min · PTS 13 (6–23) · REB 2 · AST 7 · 3PM 2 · PRA 23 (13–37)  
   _shots: FGA 11 · 3PA 5 · FTA 3_  
-**Aaron Nesmith** IND · 29 min · PTS 12 (6–22) · REB 3 · AST 2 · 3PM 2 · PRA 18 (10–29)  
+**Aaron Nesmith** IND · 30 min · PTS 13 (6–23) · REB 4 · AST 2 · 3PM 2 · PRA 19 (10–31)  
+  _shots: FGA 10 · 3PA 6 · FTA 3_  
+**Kelly Oubre Jr.** IND · 28 min · PTS 12 (6–22) · REB 4 · AST 1 · 3PM 1 · PRA 18 (10–29)  
   _shots: FGA 10 · 3PA 5 · FTA 3_  
-**Kelly Oubre Jr.** IND · 27 min · PTS 12 (5–21) · REB 4 · AST 1 · 3PM 1 · PRA 17 (9–28)  
-  _shots: FGA 9 · 3PA 4 · FTA 3_  
-**Obi Toppin** IND · 20 min · PTS 10 (5–18) · REB 4 · AST 2 · 3PM 1 · PRA 16 (8–26)  
-  _shots: FGA 8 · 3PA 4 · FTA 2_  
+**Obi Toppin** IND · 21 min · PTS 11 (5–19) · REB 4 · AST 2 · 3PM 1 · PRA 17 (9–27)  
+  _shots: FGA 8 · 3PA 5 · FTA 2_  
 **Darius Garland** LAC · 29 min · PTS 17 (8–29) · REB 2 · AST 6 · 3PM 2 · PRA 25 (14–40)  
   _shots: FGA 13 · 3PA 6 · FTA 3_  
 **Brandon Ingram** LAC · 28 min · PTS 15 (7–27) · REB 4 · AST 3 · 3PM 1 · PRA 23 (13–36)  
