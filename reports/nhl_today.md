@@ -2,29 +2,31 @@
 _Expected per player: shots on goal · points · assists · chance to score · ice time. Top 8 skaters per team; everyone is priceable. Goalie saves are *if he starts*; start % is the model's guess (the NHL doesn't name starters early; Underdog's saves line usually shows who)._
 
 ## WSH @ TOR · 12:00PM MT
-**WSH 3.3 – 3.1 TOR** · total 6.4  
+**WSH 6.6 – 6.2 TOR** · total 12.9  
 **WSH**  
-G **Logan Thompson** · 25 saves if he starts · 90% start chance  
-G **Charlie Lindgren** · 25 saves if he starts · 10% start chance  
-D **Cole Hutson** · 2.2 SOG · 0.76 pts · 0.48 ast · goal 26% · 20 min  
-R **Alex Tuch** · 2.5 SOG · 0.75 pts · 0.35 ast · goal 34% · 20 min  
-R **Ryan Leonard** · 2.4 SOG · 0.67 pts · 0.37 ast · goal 27% · 15 min  
-C **Dylan Strome** · 1.7 SOG · 0.64 pts · 0.41 ast · goal 21% · 15 min  
-C **Pierre-Luc Dubois** · 1.5 SOG · 0.62 pts · 0.39 ast · goal 21% · 16 min  
-R **Jordan Kyrou** · 1.9 SOG · 0.60 pts · 0.36 ast · goal 22% · 14 min  
-L **Aliaksei Protas** · 1.9 SOG · 0.60 pts · 0.37 ast · goal 20% · 17 min  
-R **Tom Wilson** · 1.8 SOG · 0.57 pts · 0.32 ast · goal 22% · 18 min  
+G **L. Thompson** · 25 saves if he starts · 47% start chance  
+G **Logan Thompson** · 26 saves if he starts · 47% start chance  
+G **Charlie Lindgren** · 25 saves if he starts · 5% start chance  
+D **C. Hutson** · 2.2 SOG · 0.76 pts · 0.48 ast · goal 26% · 20 min  
+R **A. Tuch** · 2.5 SOG · 0.75 pts · 0.35 ast · goal 34% · 20 min  
+R **Alex Tuch** · 2.4 SOG · 0.75 pts · 0.36 ast · goal 33% · 20 min  
+D **Cole Hutson** · 2.3 SOG · 0.74 pts · 0.47 ast · goal 26% · 20 min  
+R **Ryan Leonard** · 2.5 SOG · 0.67 pts · 0.36 ast · goal 28% · 15 min  
+R **R. Leonard** · 2.4 SOG · 0.67 pts · 0.37 ast · goal 27% · 15 min  
+C **D. Strome** · 1.7 SOG · 0.64 pts · 0.41 ast · goal 21% · 15 min  
+C **Dylan Strome** · 1.7 SOG · 0.63 pts · 0.40 ast · goal 20% · 15 min  
 **TOR**  
-G **Anthony Stolarz** · 23 saves if he starts · 71% start chance  
-G **Sergei Bobrovsky** · 22 saves if he starts · 29% start chance  
-C **Auston Matthews** · 3.2 SOG · 0.85 pts · 0.48 ast · goal 31% · 21 min  
-R **William Nylander** · 2.2 SOG · 0.75 pts · 0.43 ast · goal 27% · 18 min  
-R **Kirill Marchenko** · 2.3 SOG · 0.68 pts · 0.41 ast · goal 24% · 17 min  
-D **Darren Raddysh** · 2.6 SOG · 0.67 pts · 0.52 ast · goal 14% · 24 min  
-C **John Tavares** · 2.0 SOG · 0.67 pts · 0.38 ast · goal 25% · 16 min  
-C **Jack Roslovic** · 2.1 SOG · 0.61 pts · 0.33 ast · goal 24% · 17 min  
-L **Gavin McKenna** · 1.5 SOG · 0.55 pts · 0.32 ast · goal 21% · 15 min  
-R **Easton Cowan** · 1.6 SOG · 0.52 pts · 0.30 ast · goal 20% · 16 min  
+G **Anthony Stolarz** · 23 saves if he starts · 62% start chance  
+G **S. Bobrovsky** · 22 saves if he starts · 19% start chance  
+G **Sergei Bobrovsky** · 22 saves if he starts · 19% start chance  
+C **A. Matthews** · 3.2 SOG · 0.85 pts · 0.48 ast · goal 31% · 21 min  
+C **Auston Matthews** · 3.2 SOG · 0.83 pts · 0.47 ast · goal 31% · 21 min  
+R **W. Nylander** · 2.2 SOG · 0.75 pts · 0.43 ast · goal 27% · 18 min  
+R **William Nylander** · 2.1 SOG · 0.71 pts · 0.41 ast · goal 26% · 17 min  
+R **K. Marchenko** · 2.3 SOG · 0.68 pts · 0.41 ast · goal 24% · 17 min  
+R **Kirill Marchenko** · 2.3 SOG · 0.67 pts · 0.40 ast · goal 24% · 18 min  
+D **D. Raddysh** · 2.6 SOG · 0.67 pts · 0.52 ast · goal 14% · 24 min  
+C **J. Tavares** · 2.0 SOG · 0.67 pts · 0.38 ast · goal 25% · 16 min  
 
 ## STL @ FLA · 5:00PM MT
 **STL 3.1 – 3.6 FLA** · total 6.7  
@@ -61,7 +63,7 @@ L **Matthew Knies** · 1.8 SOG · 0.69 pts · 0.39 ast · goal 26% · 20 min
 C **Charlie Coyle** · 2.0 SOG · 0.67 pts · 0.38 ast · goal 26% · 20 min  
 C **Kent Johnson** · 2.0 SOG · 0.65 pts · 0.42 ast · goal 20% · 19 min  
 R **Valeri Nichushkin** · 1.9 SOG · 0.64 pts · 0.43 ast · goal 18% · 19 min  
-C **Adam Fantilli** · 2.4 SOG · 0.60 pts · 0.31 ast · goal 25% · 19 min  
+C **Adam Fantilli** · 2.4 SOG · 0.59 pts · 0.31 ast · goal 25% · 19 min  
 D **Damon Severson** · 1.2 SOG · 0.44 pts · 0.31 ast · goal 13% · 22 min  
 C **Sean Monahan** · 1.4 SOG · 0.44 pts · 0.30 ast · goal 13% · 16 min  
 **PHI**  
