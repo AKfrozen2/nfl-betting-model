@@ -95,8 +95,8 @@ _Lower log loss = more accurate. Earlier lines are re-scored from what was logge
 ✅ Marcus Smart 3PM 1.5: model under 70% → 0  
 ❌ Carter Bryant REB 4.5: model under 70% → 7  
 ❌ Charles Bassey REB 7.5: model under 70% → 13  
-✅ Brandon Ingram REB 5.5: model under 69% → 3  
 ❌ Jusuf Nurkic PRA 20.5: model over 69% → 18  
+✅ Brandon Ingram REB 5.5: model under 69% → 3  
 ❌ Zion Williamson 3PM 0.5: model under 69% → 1  
 ❌ Yaxel Lendeborg PTS 19.5: model under 69% → 26  
 ❌ Aday Mara REB 7.5: model over 69% → 7  
@@ -121,21 +121,21 @@ _Lower log loss = more accurate. Earlier lines are re-scored from what was logge
 ❌ Aday Mara PRA 22.5: model over 67% → 21  
 ❌ Aaron Nesmith PRA 21.5: model under 67% → 22  
 ✅ Ace Bailey PRA 19.5: model over 67% → 28  
-✅ Jordan Goodwin REB 5.5: model under 67% → 2  
 ❌ Stephen Curry PRA 34.5: model under 67% → 39  
+✅ Jordan Goodwin REB 5.5: model under 67% → 2  
 ✅ Alex Sarr 3PM 0.5: model over 67% → 2  
 ✅ Jamal Shead 3PM 1.5: model under 67% → 1  
 ✅ Onyeka Okongwu 3PM 1.5: model over 67% → 6  
 ❌ Mikel Brown Jr. PRA 24.5: model under 67% → 32  
 ❌ Alex Sarr REB 6.5: model under 67% → 9  
-✅ Julius Randle PTS 23.5: model under 66% → 15  
 ✅ AJ Dybantsa PTS 18.5: model under 66% → 10  
+✅ Julius Randle PTS 23.5: model under 66% → 15  
 ❌ Jayson Tatum PTS 26.5: model under 66% → 35  
 ✅ Darius Garland PTS 20.5: model under 66% → 18  
 ✅ Allen Graves 3PM 1.5: model under 66% → 0  
 ❌ Cedric Coward PTS 21.5: model under 66% → 31  
-✅ Keyonte George AST 5.5: model over 66% → 12  
 ❌ Evan Mobley REB 8.5: model under 66% → 9  
+✅ Keyonte George AST 5.5: model over 66% → 12  
 ✅ Julius Randle PRA 34.5: model under 66% → 31  
 ✅ Dylan Harper 3PM 1.5: model under 66% → 0  
 ❌ Pascal Siakam PRA 31.5: model under 66% → 32  
@@ -162,8 +162,8 @@ _Lower log loss = more accurate. Earlier lines are re-scored from what was logge
 ✅ Peyton Watson 3PM 1.5: model under 64% → 0  
 ✅ Day'Ron Sharpe REB 9.5: model under 64% → 6  
 ✅ Sam Merrill 3PM 2.5: model under 64% → 2  
-❌ Shai Gilgeous-Alexander 3PM 1.5: model over 64% → 0  
 ❌ Svi Mykhailiuk 3PM 1.5: model over 64% → 1  
+❌ Shai Gilgeous-Alexander 3PM 1.5: model over 64% → 0  
 ✅ Keyonte George PRA 28.5: model over 64% → 39  
 ❌ Zach LaVine REB 3.5: model under 64% → 4  
 ✅ Bobby Portis 3PM 1.5: model under 64% → 1  
@@ -189,8 +189,8 @@ _Lower log loss = more accurate. Earlier lines are re-scored from what was logge
 ✅ Cam Spencer PRA 28.5: model under 63% → 24  
 ❌ Darius Acuff Jr. PRA 35.5: model under 62% → 41  
 ❌ Giannis Antetokounmpo PTS 28.5: model under 62% → 33  
-✅ AJ Dybantsa 3PM 1.5: model under 62% → 0  
 ❌ Miles Bridges PTS 16.5: model under 62% → 19  
+✅ AJ Dybantsa 3PM 1.5: model under 62% → 0  
 ✅ Pascal Siakam REB 5.5: model under 62% → 5  
 ✅ Brandin Podziemski PRA 26.5: model under 62% → 23  
 ❌ Davion Mitchell AST 8.5: model under 62% → 9  
@@ -211,17 +211,17 @@ _Lower log loss = more accurate. Earlier lines are re-scored from what was logge
 ✅ Kevin Durant PTS 22.5: model under 62% → 21  
 ❌ Julius Randle AST 4.5: model under 62% → 8  
 ✅ Mikel Brown Jr. AST 4.5: model under 61% → 4  
-✅ Luguentz Dort 3PM 1.5: model over 61% → 3  
 ✅ Kyshawn George AST 4.5: model under 61% → 1  
+✅ Luguentz Dort 3PM 1.5: model over 61% → 3  
 ✅ Immanuel Quickley REB 4.5: model under 61% → 1  
-✅ Pelle Larsson 3PM 0.5: model over 61% → 1  
 ✅ Cam Spencer PTS 17.5: model under 61% → 11  
+✅ Pelle Larsson 3PM 0.5: model over 61% → 1  
 ❌ Devin Booker REB 3.5: model under 61% → 9  
 ✅ Klay Thompson PRA 18.5: model under 61% → 14  
 ✅ Fred VanVleet 3PM 1.5: model over 61% → 6  
+✅ Stephen Curry REB 3.5: model under 61% → 2  
 ❌ Miles Bridges PRA 25.5: model under 61% → 26  
 ✅ Ryan Rollins 3PM 1.5: model over 61% → 4  
-✅ Stephen Curry REB 3.5: model under 61% → 2  
 ❌ Trey Murphy III PRA 24.5: model over 61% → 24  
 ✅ Jeremiah Fears REB 4.5: model under 61% → 3  
 ❌ Trae Young REB 2.5: model under 61% → 3  
@@ -231,8 +231,8 @@ _Lower log loss = more accurate. Earlier lines are re-scored from what was logge
 ✅ De'Andre Hunter 3PM 1.5: model over 61% → 3  
 ✅ Shai Gilgeous-Alexander REB 3.5: model over 61% → 6  
 ✅ Kelly Oubre Jr. PTS 13.5: model under 61% → 12  
-❌ Ausar Thompson AST 5.5: model under 61% → 7  
 ❌ Darius Acuff Jr. PTS 24.5: model under 61% → 25  
+❌ Ausar Thompson AST 5.5: model under 61% → 7  
 ❌ Andrew Nembhard PRA 24.5: model under 61% → 36  
 ❌ Domantas Sabonis REB 11.5: model under 61% → 15  
 ❌ James Harden PRA 30.5: model under 61% → 34  
@@ -240,8 +240,8 @@ _Lower log loss = more accurate. Earlier lines are re-scored from what was logge
 ✅ Dylan Harper PTS 19.5: model under 60% → 13  
 ❌ Ryan Rollins PTS 15.5: model under 60% → 24  
 ✅ Zion Williamson AST 3.5: model under 60% → 3  
-❌ Bam Adebayo 3PM 1.5: model under 60% → 2  
 ✅ Dylan Harper PRA 29.5: model under 60% → 27  
+❌ Bam Adebayo 3PM 1.5: model under 60% → 2  
 ✅ Keyonte George PTS 19.5: model over 60% → 21  
 ❌ Aday Mara PTS 12.5: model over 60% → 12  
 ✅ Cam Spencer AST 7.5: model under 60% → 7  
@@ -254,8 +254,8 @@ _Lower log loss = more accurate. Earlier lines are re-scored from what was logge
 ❌ Ryan Conwell 3PM 1.5: model over 60% → 1  
 ❌ Stephen Curry 3PM 4.5: model under 60% → 6  
 ✅ Evan Mobley PTS 16.5: model under 60% → 13  
-❌ James Harden PTS 19.5: model under 60% → 22  
 ✅ Carter Bryant 3PM 1.5: model under 60% → 1  
+❌ James Harden PTS 19.5: model under 60% → 22  
 ✅ Jaylen Wells AST 1.5: model under 59% → 0  
 ❌ Kenrich Williams REB 4.5: model over 59% → 2  
 ✅ Payton Pritchard PTS 13.5: model under 59% → 12  
@@ -290,8 +290,8 @@ _Lower log loss = more accurate. Earlier lines are re-scored from what was logge
 ❌ Bobby Portis REB 4.5: model under 58% → 9  
 ❌ Alperen Sengun REB 8.5: model under 58% → 10  
 ✅ Cedric Coward REB 7.5: model under 58% → 6  
-❌ Isaiah Joe 3PM 2.5: model over 58% → 0  
 ✅ Payton Pritchard 3PM 1.5: model over 58% → 2  
+❌ Isaiah Joe 3PM 2.5: model over 58% → 0  
 ✅ Victor Wembanyama 3PM 2.5: model under 58% → 0  
 ❌ Brook Lopez 3PM 1.5: model under 58% → 3  
 ✅ Immanuel Quickley PTS 19.5: model under 58% → 18  
@@ -324,8 +324,8 @@ _Lower log loss = more accurate. Earlier lines are re-scored from what was logge
 ❌ Jeremiah Fears PTS 12.5: model over 57% → 12  
 ✅ Darius Acuff Jr. REB 3.5: model under 56% → 3  
 ❌ Brook Lopez REB 4.5: model under 56% → 8  
-✅ Jared McCain AST 2.5: model under 56% → 1  
 ❌ T.J. McConnell PRA 15.5: model under 56% → 21  
+✅ Jared McCain AST 2.5: model under 56% → 1  
 ✅ Tari Eason REB 5.5: model under 56% → 3  
 ✅ Lauri Markkanen 3PM 2.5: model over 56% → 3  
 ✅ Zach Edey PTS 10.5: model under 56% → 6  
@@ -340,8 +340,8 @@ _Lower log loss = more accurate. Earlier lines are re-scored from what was logge
 ❌ Stephon Castle PTS 17.5: model over 56% → 16  
 ✅ Isaiah Hartenstein REB 11.5: model over 56% → 16  
 ✅ Allen Graves PRA 15.5: model under 56% → 11  
-❌ Trey Murphy III REB 4.5: model over 56% → 0  
 ✅ Duncan Robinson 3PM 2.5: model over 56% → 5  
+❌ Trey Murphy III REB 4.5: model over 56% → 0  
 ❌ Isaiah Stewart REB 4.5: model under 56% → 5  
 ✅ Danny Wolf REB 5.5: model under 56% → 3  
 ✅ Jabari Smith Jr. PRA 21.5: model under 56% → 11  
@@ -354,8 +354,8 @@ _Lower log loss = more accurate. Earlier lines are re-scored from what was logge
 ❌ John Collins 3PM 1.5: model under 55% → 3  
 ✅ Isaiah Joe PRA 20.5: model under 55% → 11  
 ❌ Anthony Davis PTS 22.5: model under 55% → 23  
-❌ Trae Young PRA 28.5: model under 55% → 33  
 ✅ Kyle Kuzma AST 2.5: model over 55% → 4  
+❌ Trae Young PRA 28.5: model under 55% → 33  
 ❌ Domantas Sabonis PRA 28.5: model under 55% → 38  
 ❌ Bam Adebayo PTS 19.5: model under 55% → 30  
 ❌ Brandin Podziemski 3PM 2.5: model under 55% → 3  
@@ -366,8 +366,8 @@ _Lower log loss = more accurate. Earlier lines are re-scored from what was logge
 ❌ RJ Barrett 3PM 1.5: model over 55% → 0  
 ✅ Jordan Goodwin AST 2.5: model under 55% → 2  
 ❌ Kingston Flemings PRA 23.5: model under 54% → 28  
-✅ Michael Porter Jr. PRA 25.5: model over 54% → 26  
 ❌ Davion Mitchell 3PM 1.5: model over 54% → 0  
+✅ Michael Porter Jr. PRA 25.5: model over 54% → 26  
 ❌ Julius Randle 3PM 1.5: model under 54% → 2  
 ✅ Anthony Davis REB 10.5: model under 54% → 9  
 ✅ RJ Barrett REB 5.5: model over 54% → 9  
@@ -377,8 +377,8 @@ _Lower log loss = more accurate. Earlier lines are re-scored from what was logge
 ✅ Jarrett Allen REB 7.5: model under 54% → 5  
 ✅ Amen Thompson AST 3.5: model under 54% → 1  
 ❌ Kingston Flemings PTS 12.5: model under 54% → 14  
-✅ Jabari Smith Jr. PTS 13.5: model under 54% → 6  
 ❌ Dylan Harper AST 4.5: model under 54% → 7  
+✅ Jabari Smith Jr. PTS 13.5: model under 54% → 6  
 ❌ Julian Champagnie REB 5.5: model under 54% → 9  
 ✅ Isaiah Joe PTS 14.5: model under 54% → 6  
 ❌ Ace Bailey REB 4.5: model over 54% → 4  
@@ -386,31 +386,31 @@ _Lower log loss = more accurate. Earlier lines are re-scored from what was logge
 ❌ Dyson Daniels REB 8.5: model over 54% → 6  
 ❌ Yaxel Lendeborg 3PM 1.5: model under 54% → 2  
 ✅ Amen Thompson PTS 15.5: model under 54% → 4  
-✅ Anthony Davis PRA 35.5: model under 54% → 35  
 ❌ Jabari Smith Jr. 3PM 1.5: model over 54% → 0  
+✅ Anthony Davis PRA 35.5: model under 54% → 35  
 ✅ Cedric Coward AST 3.5: model under 54% → 3  
 ✅ Devin Vassell PRA 19.5: model over 54% → 32  
 ✅ Amen Thompson PRA 25.5: model under 54% → 13  
 ❌ Isaiah Stewart 3PM 0.5: model over 54% → 0  
 ❌ RJ Barrett PRA 31.5: model over 54% → 29  
 ❌ Jeremiah Fears PRA 21.5: model over 54% → 17  
-❌ Daniss Jenkins AST 4.5: model over 54% → 4  
 ✅ Ryan Conwell PRA 12.5: model under 54% → 3  
+❌ Daniss Jenkins AST 4.5: model over 54% → 4  
 ❌ Obi Toppin 3PM 1.5: model under 54% → 4  
 ❌ Donovan Mitchell 3PM 2.5: model under 54% → 5  
 ❌ Michael Porter Jr. PTS 17.5: model over 54% → 12  
 ❌ Kris Murray AST 1.5: model over 53% → 1  
 ❌ Daniss Jenkins PTS 15.5: model under 53% → 23  
-✅ Ryan Rollins REB 3.5: model over 53% → 7  
 ✅ Tari Eason PRA 15.5: model over 53% → 18  
+✅ Ryan Rollins REB 3.5: model over 53% → 7  
 ❌ Zach LaVine PTS 17.5: model under 53% → 19  
 ❌ Oso Ighodaro REB 4.5: model under 53% → 7  
 ✅ Kingston Flemings REB 3.5: model over 53% → 6  
 ✅ De'Andre Hunter REB 4.5: model under 53% → 4  
 ✅ Dyson Daniels AST 6.5: model over 53% → 7  
 ❌ Ausar Thompson PRA 24.5: model under 53% → 27  
-✅ Pelle Larsson PRA 16.5: model under 53% → 12  
 ✅ Dejounte Murray REB 4.5: model under 53% → 3  
+✅ Pelle Larsson PRA 16.5: model under 53% → 12  
 ✅ Stephon Castle AST 7.5: model over 53% → 9  
 ❌ Zach LaVine 3PM 2.5: model under 53% → 3  
 ❌ AJ Dybantsa REB 6.5: model under 53% → 9  
@@ -425,10 +425,10 @@ _Lower log loss = more accurate. Earlier lines are re-scored from what was logge
 ❌ Dejounte Murray PTS 14.5: model under 52% → 15  
 ✅ Dylan Harper REB 4.5: model over 52% → 7  
 ❌ Trae Young AST 8.5: model under 52% → 9  
+✅ Donovan Mitchell AST 4.5: model under 52% → 4  
+❌ Nickeil Alexander-Walker PTS 22.5: model over 52% → 22  
 ✅ Kyle Kuzma REB 4.5: model under 52% → 4  
 ❌ Noah Clowney REB 3.5: model over 52% → 1  
-❌ Nickeil Alexander-Walker PTS 22.5: model over 52% → 22  
-✅ Donovan Mitchell AST 4.5: model under 52% → 4  
 ✅ Marcus Smart AST 2.5: model under 52% → 2  
 ✅ Cam Spencer 3PM 2.5: model under 52% → 1  
 ✅ Oso Ighodaro AST 2.5: model under 52% → 2  
@@ -440,10 +440,10 @@ _Lower log loss = more accurate. Earlier lines are re-scored from what was logge
 ❌ Miles Bridges AST 2.5: model over 52% → 1  
 ✅ James Harden 3PM 2.5: model under 52% → 2  
 ❌ Jalen Green 3PM 1.5: model under 52% → 3  
-❌ Ryan Dunn 3PM 0.5: model over 52% → 0  
 ✅ RJ Barrett PTS 22.5: model under 52% → 16  
-✅ Mikel Brown Jr. 3PM 2.5: model over 52% → 4  
+❌ Ryan Dunn 3PM 0.5: model over 52% → 0  
 ❌ Corey Kispert PTS 13.5: model over 52% → 9  
+✅ Mikel Brown Jr. 3PM 2.5: model over 52% → 4  
 ✅ Zion Williamson REB 5.5: model under 52% → 4  
 ❌ Jordan Goodwin 3PM 1.5: model under 52% → 4  
 ✅ Anthony Davis AST 2.5: model over 52% → 3  
@@ -457,8 +457,8 @@ _Lower log loss = more accurate. Earlier lines are re-scored from what was logge
 ✅ Corey Kispert 3PM 2.5: model under 52% → 1  
 ❌ Daniss Jenkins PRA 23.5: model under 52% → 28  
 ❌ Kevin Durant AST 3.5: model over 52% → 2  
-✅ Egor Demin 3PM 1.5: model over 52% → 5  
 ✅ Payton Pritchard AST 3.5: model over 52% → 4  
+✅ Egor Demin 3PM 1.5: model over 52% → 5  
 ✅ Fred VanVleet AST 4.5: model under 51% → 3  
 ❌ Julian Champagnie 3PM 2.5: model under 51% → 4  
 ❌ Day'Ron Sharpe AST 3.5: model over 51% → 2  
@@ -467,8 +467,8 @@ _Lower log loss = more accurate. Earlier lines are re-scored from what was logge
 ❌ John Collins REB 5.5: model under 51% → 10  
 ❌ De'Andre Hunter PTS 14.5: model under 51% → 18  
 ❌ Victor Wembanyama PRA 46.5: model over 51% → 40  
-❌ Immanuel Quickley 3PM 2.5: model under 51% → 4  
 ✅ Jeremiah Fears AST 4.5: model under 51% → 2  
+❌ Immanuel Quickley 3PM 2.5: model under 51% → 4  
 ✅ Kevin Durant 3PM 1.5: model under 51% → 1  
 ❌ Brayden Burries AST 3.5: model under 51% → 4  
 ❌ Nickeil Alexander-Walker PRA 30.5: model over 51% → 27  
@@ -479,8 +479,8 @@ _Lower log loss = more accurate. Earlier lines are re-scored from what was logge
 ❌ Isaiah Joe AST 2.5: model over 51% → 1  
 ❌ Kingston Flemings AST 6.5: model under 51% → 8  
 ✅ Stephon Castle REB 5.5: model under 51% → 4  
-✅ Peyton Watson REB 3.5: model under 51% → 3  
 ✅ Jayson Tatum AST 5.5: model under 51% → 4  
+✅ Peyton Watson REB 3.5: model under 51% → 3  
 ❌ Pascal Siakam 3PM 1.5: model under 51% → 2  
 ❌ Zion Williamson PRA 29.5: model over 50% → 24  
 ❌ Davion Mitchell REB 2.5: model under 50% → 4  
@@ -490,8 +490,8 @@ _Lower log loss = more accurate. Earlier lines are re-scored from what was logge
 ❌ Kris Murray 3PM 0.5: model under 50% → 2  
 ✅ Egor Demin AST 2.5: model over 50% → 4  
 ❌ Zion Williamson PTS 20.5: model over 50% → 17  
-✅ Reed Sheppard 3PM 1.5: model over 50% → 2  
 ❌ Duncan Robinson PTS 13.5: model under 50% → 15  
+✅ Reed Sheppard 3PM 1.5: model over 50% → 2  
 ❌ Luguentz Dort REB 3.5: model under 50% → 5  
 ✅ Trae Young PTS 16.5: model over 50% → 21  
 ❌ Jayson Tatum 3PM 2.5: model under 50% → 4  
@@ -588,4 +588,5 @@ _Every edge the model agrees with (best side over +5% EV), props and game lines,
 ✅ **2026-12-19 1-leg @ 1.203x** (Skams: WCJ 13+ PR) → +0.2u · model said 77.7% · ✅ Wendell Carter Jr. pr 13+ (17)
 ✅ **2026-12-19 1-leg @ 1.41x** (Skams: Mavs ML (priced at Underdog 1.41x)) → +0.4u · model said 66.9% · ✅ DAL ml
 ✅ **2026-12-19 15-leg @ 18.43x** (Outside slip: 15-leg SGP (POR@CHA)) → +17.4u · model said 0.0% · ✅ Coby White points 20+ (30) · ✅ Ja Morant points 20+ (31) · ✅ Naz Reid points 15+ (28) · ✅ Scoot Henderson points 15+ (18) · ✅ Brandon Miller points 15+ (18) · ✅ Toumani Camara points 10+ (23) · ✅ Jrue Holiday points 5+ (9) · ✅ Deni Avdija assists 6+ (9) · ✅ Ja Morant assists 4+ (7) · ✅ Jrue Holiday assists 2+ (6) · ✅ Grayson Allen assists 2+ (2) · ✅ Deni Avdija rebounds 8+ (12) · ✅ Naz Reid rebounds 8+ (8) · ✅ Donovan Clingan rebounds 8+ (10) · ✅ Moussa Diabate rebounds 6+ (9)
+⏳ 2026-12-21 5-leg @ 16.32x: waiting on scores
 
