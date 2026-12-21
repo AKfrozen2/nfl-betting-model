@@ -1,5 +1,5 @@
 # Line moves: Week 15
-_Updated Sun 2:10PM MT · picks lines from Tue 9:16AM → latest snapshot (closing line once a game kicks off)_
+_Updated Sun 5:10PM MT · picks lines from Tue 9:16AM → latest snapshot (closing line once a game kicks off)_
 
 ## Your bets vs. the market
 **CIN @ CAR: Under 56.5 (-115)** → now 56.5 (-109) · closed  
@@ -26,7 +26,7 @@ _Updated Sun 2:10PM MT · picks lines from Tue 9:16AM → latest snapshot (closi
 ➖ DEN -6.5 → now DEN -6.5  
 ❌ DAL +3.5 → now DAL +4  
 ➖ NYJ -4.5 → now NYJ -4.5  
-➖ DET +3.5 → now DET +3.5  
+❌ DET +3.5 → now DET +4  
 
 ## Every game (biggest moves first)
 _Home spread · total. ⚡ = moved 1.5+ points, often injury or QB news_
@@ -41,9 +41,9 @@ _Home spread · total. ⚡ = moved 1.5+ points, often injury or QB news_
 ⚡ **IND @ TEN** Sun 11AM · closed · TEN +0 → -1.5 · O/U 48 → 47.5  
 **SEA @ PHI** Sat 3PM · closed · PHI +11.5 · O/U 39.5 → 40.5  
 **NYJ @ ARI** Sun 2:05PM · closed · ARI +3.5 → +4.5 · O/U 43.5 → 43  
+**DET @ MIN** Sun 6:20PM · MIN -3.5 → -4 · O/U 45.5 → 46.5  
 **CIN @ CAR** Sun 11AM · closed · CAR +3.5 · O/U 56 → 56.5  
 **BAL @ PIT** Sun 11AM · closed · PIT -2.5 · O/U 39 → 39.5  
-**DAL @ LA** Sun 2:25PM · LA -3.5 → -4 · O/U 51.5  
-**DEN @ LV** Sun 2:25PM · LV +6.5 · O/U 45 → 44.5  
+**DAL @ LA** Sun 2:25PM · closed · LA -3.5 → -4 · O/U 51.5  
+**DEN @ LV** Sun 2:25PM · closed · LV +6.5 · O/U 45 → 44.5  
 **NO @ TB** Sun 11AM · closed · TB -6.5 · O/U 43  
-**DET @ MIN** Sun 6:20PM · MIN -3.5 · O/U 45.5  
