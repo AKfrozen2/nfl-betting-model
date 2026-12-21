@@ -1,13 +1,13 @@
 type,rank,legs,pc,mult,need
-potd,1,nba::LAC to win,0.33328850663190646,3.52,
-single,2,nba::CHI to win,0.36752303258485775,2.96,
-single,3,nba::IND to win,0.3034917895987822,3.52,
-single,4,nba::NY@CLE O219.5,0.5655036509265282,1.87,
-single,5,nba::NY +1.5,0.5688546494986425,1.85,
-single,6,nba::LAC +10.5,0.5809906983814347,1.8,
-single,7,nba::NY to win,0.5340767183718349,1.94,
-single,8,nba::MIL +15.5,0.5649602457526719,1.83,
-parlay,2,nba::LAC to win | nba::CHI to win,0.12249120268303673,10.4192,8.163851591755867
-parlay,3,nba::LAC to win | nba::CHI to win | nba::IND to win,0.03717507431238197,36.675584,26.899744479244475
-parlay,4,nba::LAC to win | nba::CHI to win | nba::IND to win | nba::NY@CLE O219.5,0.021022640247117,68.58334208000001,47.56776447892352
-parlay,5,nba::LAC to win | nba::CHI to win | nba::IND to win | nba::NY@CLE O219.5 | nba::MIL +15.5,0.01187695600038123,125.50751600640002,84.19665779412685
+potd,1,nba::LAC to win,0.32670874546656037,3.52,
+single,2,nba::CHI to win,0.3602674155172016,2.96,
+single,3,nba::IND to win,0.29750027338544666,3.52,
+single,4,nba::NY@CLE O219.5,0.5543395126883703,1.87,
+single,5,nba::NY +1.5,0.5576243560531157,1.85,
+single,6,nba::LAC +10.5,0.5695208158065175,1.8,
+single,7,nba::NY to win,0.5235330087000832,1.94,
+single,8,nba::MIL +15.5,0.5538068353859792,1.83,
+parlay,2,nba::LAC to win | nba::CHI to win,0.11770251535610496,10.4192,8.49599515332815
+parlay,3,nba::LAC to win | nba::CHI to win | nba::IND to win,0.035016530496595956,36.675584,28.557940658832905
+parlay,4,nba::LAC to win | nba::CHI to win | nba::IND to win | nba::NY@CLE O219.5,0.01941104645152046,68.58334208000001,51.51705769689044
+parlay,5,nba::LAC to win | nba::CHI to win | nba::IND to win | nba::NY@CLE O219.5 | nba::MIL +15.5,0.010749970206846787,125.50751600640002,93.02351362453896
