@@ -1,0 +1,7 @@
+type,rank,legs,pc,mult,need
+potd,1,nba::NY@CLE O219.5,0.5655036509265282,1.87,
+single,2,nba::NY +1.5,0.5688546494986425,1.85,
+single,3,nba::NY to win,0.5340767183718349,1.94,
+single,4,nba::CHA +1.5,0.5527336293409035,1.86,
+single,5,nba::CHA to win,0.5176839956271677,1.98,
+parlay,2,nba::NY@CLE O219.5 | nba::CHA +1.5,0.31257288538215133,3.4782,3.199253827718936
