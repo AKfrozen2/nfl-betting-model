@@ -16,6 +16,15 @@ SHORT = dict(points="PTS", rebounds="REB", assists="AST", threes="3PM", pra="PRA
              pass_yds="Pass yds", pass_tds="Pass TDs", pass_att="Pass att", completions="Comp", ints="INTs",
              rec_yds="Rec yds", receptions="Rec", rush_yds="Rush yds", carries="Carries", targets="Targets",
              rush_rec_yds="Rush+Rec", tds="TDs", sog="SOG", goals="Goals", saves="Saves")
+LOW = dict(points="pts", rebounds="reb", assists="ast", threes="3pm", pra="pra", pr="p+r", pa="p+a", ra="r+a",
+           steals="stl", blocks="blk", stocks="stl+blk", turnovers="to",
+           pass_yds="pass yds", pass_tds="pass TDs", pass_att="pass att", completions="comp", ints="INTs",
+           rec_yds="rec yds", receptions="rec", rush_yds="rush yds", carries="carries", targets="targets",
+           rush_rec_yds="rush+rec", tds="TDs", sog="SOG", goals="goals", saves="saves")
+SUFFIX = {"jr", "jr.", "sr", "sr.", "ii", "iii", "iv", "v"}
+LEGEND = ("**Key** · ✅ edge (over +5% EV) · ➖ about fair · ❌ price too short · ⚠️ edge over +30%, usually missing news · "
+          "🟢🟡⚪ model lean when there's no price · line = pick · model's chance · Underdog multiplier · EV per $1 · "
+          "props % = market-adjusted · others = ESPN+Sleeper avg (🆚 = they disagree)")
 KEY = ("_✅ edge at the price · ⚠️ edge over +30% (usually missing news, skip) · ➖ no edge · ❌ price too short · "
        "🟢 60%+ / 🟡 55–60% / ⚪ under 55% when unpriced · "
        "O/U = over/under · % = model's chance · EV = profit per $1_")
@@ -50,13 +59,25 @@ def _worth_showing(p, ev):
 
 
 def _tail(p, odds, ev):
-    price = f" @{odds}" if odds else ""
-    edge = f" · EV {ev:+.0%}" if ev is not None else ""
-    return f"{p:.0%}{price}{edge}"
+    """' · 61% · 1.8x · +9%' (price and EV only when priced)."""
+    return f" · {p:.0%}" + (f" · {odds}" if odds else "") + (f" · {(ev if round(ev, 2) else 0.0):+.0%}" if ev is not None else "")
 
 
-def prop_line(r):
-    """-> (show?, text). r = a logged prop row."""
+def last_name(full):
+    parts = full.split()
+    while len(parts) > 1 and parts[-1].lower() in SUFFIX:
+        parts = parts[:-1]
+    return parts[-1] if parts else full
+
+
+def short_name(full, clash):
+    """Last name; 'M. Tkachuk' when two players in the same game share it."""
+    ln = last_name(full)
+    return f"{full.split()[0][0]}. {ln}" if ln in clash and len(full.split()) > 1 else ln
+
+
+def prop_line(r, clash=frozenset()):
+    """-> (show?, sort value, text). r = a logged prop row; clash = last names shared within its game."""
     adj = r.get("p_over_adj") not in (None, "")       # NBA: market-adjusted chances when both sides were priced
     p_o, p_u = (float(r["p_over_adj"]), float(r["p_under_adj"])) if adj else (float(r["p_over"]), float(r["p_under"]))
     odds = r.get("odds") or ""
@@ -66,14 +87,16 @@ def prop_line(r):
     else:
         side, p, odds_shown, ev = _best(p_o, p_u, odds)
     atd = r["stat"] in ("tds", "goals") and float(r["line"]) == 0.5
+    name = short_name(r["player"], clash)
     if atd:
-        what = f"Anytime {'goal' if r['stat'] == 'goals' else 'TD'} · {'yes' if side == 'a' else 'no'}"
+        what = f"{name} {'goal' if r['stat'] == 'goals' else 'TD'} {'yes' if side == 'a' else 'no'}"
     else:
-        what = f"{SHORT.get(r['stat'], r['stat'])} {float(r['line']):g} · {'O' if side == 'a' else 'U'}"
+        what = f"{name} {'o' if side == 'a' else 'u'}{float(r['line']):g} {LOW.get(r['stat'], r['stat'])}"
     mark = ev_mark(ev) if ev is not None else confidence_mark(p)
     st = float(r["stake"]) if r.get("stake") not in (None, "") else 0.0
     stake = f" · **stake {st:.1%}**" if st > 0 else ""
-    return _worth_showing(p, ev), f"{mark} {r['player']} {what} {_tail(p, odds_shown, ev)}{stake}{_others(r, side == 'a', atd)}"
+    return (_worth_showing(p, ev), ev if ev is not None else p - 1,
+            f"{mark} {what}{_tail(p, odds_shown, ev)}{stake}{_others(r, side == 'a', atd)}")
 
 
 def _others(r, model_over, atd):
@@ -89,7 +112,7 @@ def _others(r, model_over, atd):
 
 
 def game_line(r, nba):
-    """-> (show?, text). r = a logged game-line row."""
+    """-> (show?, sort value, text). r = a logged game-line row."""
     p_w, p_l = float(r["p_win"]), float(r["p_lose"])
     other = r["away"] if r["team"] == r["home"] else r["home"]
     side, p, odds, ev = _best(p_w, p_l, r.get("odds") or "", r.get("odds_other") or "")
@@ -103,8 +126,8 @@ def game_line(r, nba):
         what = f"{r['team']} {ln:+g}" if mine else f"{other} {-ln:+g}"
     else:
         what = f"{r['team'] if mine else other} to win"
-    mark = "📋" if nba else (ev_mark(ev) if ev is not None else confidence_mark(p))
-    return _worth_showing(p, ev), f"{mark} {what} {_tail(p, odds, ev)}"
+    mark = ev_mark(ev) if ev is not None else confidence_mark(p)
+    return _worth_showing(p, ev), ev if ev is not None else p - 1, f"{mark} {what}{_tail(p, odds, ev)}"
 
 
 # ---------- game headers
@@ -152,40 +175,47 @@ def projected_score(g):
     return f"**{win} {pw:.0%}** · {g['away']} {away_pts:{f}}–{home_pts:{f}} {g['home']} · total {total:{f}}"
 
 
+def short_score(g):
+    """'CHA 57% · total 220' (hockey: one decimal), or ''."""
+    full = projected_score(g)
+    if not full:
+        return ""
+    win, rest = full.split(" · ", 1)
+    total = rest.split(" · ")[-1]
+    return f"{win.strip('*')} · {total}"
+
+
 # ---------- the post
 
 def render(prop_rows, game_rows, D, G, sport, title=""):
-    nba = sport in ("nba", "nhl")
+    """Style A: one header line per game, edges first, one short line per pick. The icon key is pinned in Discord."""
     info = game_info(D, G, sport)
     players = D.get("players", {})
     games = {f"{g['away']} @ {g['home']}": g for g in ((G or {}).get("games") or {}).values()}
+    game_of = lambda r: (players.get(str(r["player_id"])) or {}).get("game", r["team"])
+    names = {}
+    for r in prop_rows:
+        names.setdefault(game_of(r), {}).setdefault(last_name(r["player"]), set()).add(r["player"])
+    clash = {g: {ln for ln, full in d.items() if len(full) > 1} for g, d in names.items()}
     groups, edges = {}, 0
     for r in game_rows:
-        show, text = game_line(r, nba)
+        show, val, text = game_line(r, True)
         edges += show
-        groups.setdefault(f"{r['away']} @ {r['home']}", []).append((0, "", text))
+        groups.setdefault(f"{r['away']} @ {r['home']}", []).append((not show, 0, -val, text))
     for r in prop_rows:
-        show, text = prop_line(r)
+        g = game_of(r)
+        show, val, text = prop_line(r, clash.get(g, set()))
         edges += show
-        game = (players.get(str(r["player_id"])) or {}).get("game", r["team"])
-        groups.setdefault(game, []).append((1, r["player"], text))
-    n_props, n_games = len(prop_rows), len(game_rows)
-    head = [title] if title else []
-    counts = [f"{n_props} props"] + ([f"{n_games} game lines"] if n_games else []) + [f"{edges} with an edge"]
-    has_others = any(r.get("consensus") not in (None, "") for r in prop_rows)
-    md = (head + [f"**{' · '.join(counts)}**", KEY] + ([OTHERS_KEY] if has_others else [])
-          + ([NBA_GAME_KEY.format(S=sport.upper())] if nba and n_games else [])
-          + ([NBA_PROPS_KEY.format(S=sport.upper())] if nba and n_props else []) + [""])
-    order = sorted(groups, key=lambda k: (info.get(k, ("~",))[0], k))
-    for game in order:
+        groups.setdefault(g, []).append((not show, 1, -val, text))
+    counts = [f"{len(prop_rows)} props"] + ([f"{len(game_rows)} game lines"] if game_rows else []) + [f"{edges} with an edge"]
+    md = ([title] if title else []) + [f"**{' · '.join(counts)}**", ""]
+    for game in sorted(groups, key=lambda k: (info.get(k, ("~",))[0], k)):
         _, when, wx = info.get(game, ("", "", ""))
-        md.append(f"## {game}" + (f" · {when}" if when else ""))
-        score = projected_score(games.get(game))
-        if score:
-            md.append(score)
+        head = [f"**{game}**"] + ([when.split(" ", 1)[-1]] if when else []) + ([short_score(games[game])] if games.get(game) else [])
+        md.append(" · ".join(x for x in head if x))
         if wx:
             md.append(f"_{wx}_")
-        md += [t for _, _, t in sorted(groups[game], key=lambda x: (x[0], x[1]))]
+        md += [t for *_, t in sorted(groups[game], key=lambda x: (x[0], 0 if x[0] else x[1], x[2]))]   # edges: game lines first; the rest by EV
         md.append("")
-    md.append("_Full detail (over/under split, median) on the GitHub post._")
+    md.append("_Key is pinned · full detail on the GitHub post._")
     return "\n".join(md).rstrip() + "\n"
