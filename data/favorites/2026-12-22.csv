@@ -1,1 +1,4 @@
 type,rank,legs,pc,mult,need
+potd,1,nhl::STL +1.5,0.6497574120360031,1.68,
+single,2,nhl::CBJ to win,0.43236778442148327,2.36,
+parlay,2,nhl::STL +1.5 | nhl::CBJ to win,0.2809341726534435,3.9647999999999994,3.5595527256614172
