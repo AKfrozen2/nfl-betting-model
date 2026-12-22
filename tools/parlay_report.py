@@ -121,12 +121,15 @@ def record(rows):
 
 
 def slip_line(r):
-    """One short line per slip: '❌ 5-leg @16.3x · 2 of 5 · missed Mitchell 28+ p+a (25), ...'"""
+    """One short line per slip, led by whose it is when it isn't Rick's: '❌ AlgoNate 5-leg @16.3x · 2 of 5 · missed Mitchell 28+ p+a (25), ...'"""
     live = int(r.legs - r.void)
     txt = lambda v: "" if v != v or not v else str(v).replace("; ", ", ")
+    note = txt(getattr(r, "note", ""))
+    who = note.split(":")[0].strip() if ":" in note else ""
+    who = "" if who in ("Rick", "Outside slip") or len(who) > 20 else who + " · "
     if r.legs == 1:
-        return f"{ICON[r.result]} {txt(r.hits) or txt(r.misses) or txt(r.voids)} @{r.mult:.3g}x · {r.units:+.1f}u"
-    head = f"{ICON[r.result]} **{int(r.legs)}-leg @{r.mult:.3g}x** · {int(r.hit)} of {live}"
+        return f"{ICON[r.result]} {who}{txt(r.hits) or txt(r.misses) or txt(r.voids)} @{r.mult:.3g}x · {r.units:+.1f}u"
+    head = f"{ICON[r.result]} **{who}{int(r.legs)}-leg @{r.mult:.3g}x** · {int(r.hit)} of {live}"
     if r.result == "won":
         return head + f" · {r.units:+.1f}u"
     return head + (f" · missed {txt(r.misses)}" if r.result == "lost" else " · no action")
