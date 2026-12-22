@@ -25,14 +25,25 @@ jobs:
       - name: Re-project tonight, then re-price logged lines
         run: |
           day=$(TZ=America/Denver date +%F)
-          [ -f "data/nhl_lines/$day.csv" ] || { echo "no NHL lines logged today"; exit 0; }
+          [ -f "data/nhl_lines/$day.csv" ] || [ -f "data/nhl_game_lines/$day.csv" ] || { echo "no NHL lines logged today"; exit 0; }
           cp "data/nhl/${day}_projections.csv" /tmp/nhl_proj_before.csv 2>/dev/null || true
           python3 nhl/daily.py
           python3 nhl/recheck.py /tmp/nhl_proj_before.csv ${{ inputs.full_recheck && '--full' || '' }} || echo "::warning::NHL re-check failed"
+      - name: Did the news make (or kill) a play?
+        run: SPORT=nhl python3 plays_update.py || echo "::warning::play update failed"
+      - name: Post play updates to the parlays channel
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL_PARLAYS }}
+          DISCORD_KIND: parlay
+        run: |
+          [ -f /tmp/plays_update.md ] || { echo "no play changes"; exit 0; }
+          [ -n "$DISCORD_WEBHOOK_URL" ] || { echo "missing DISCORD_WEBHOOK_URL_PARLAYS"; exit 0; }
+          python3 discord_post.py /tmp/plays_update.md || echo "::warning::play update post failed"
       - name: Save
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/plays_state data/late_plays.csv 2>/dev/null || git add data/plays_state 2>/dev/null || true
           git add data/nhl data/nhl_lines_recheck reports/nhl_today.md 2>/dev/null || true
           git diff --cached --quiet && exit 0
           git commit -m "nhl re-check $(date -u +%Y-%m-%dT%H:%MZ)"

@@ -82,6 +82,19 @@ jobs:
         if: steps.mode.outputs.mode == 'props' || steps.mode.outputs.mode == 'close' || (steps.mode.outputs.mode == 'gate' && steps.gate.outputs.run == 'true')
         run: python nfl_recheck.py || echo "::warning::re-check failed"
 
+      - name: Did the news make (or kill) a play?
+        if: steps.mode.outputs.mode == 'props' || steps.mode.outputs.mode == 'close' || (steps.mode.outputs.mode == 'gate' && steps.gate.outputs.run == 'true')
+        run: SPORT=nfl python3 plays_update.py || echo "::warning::play update failed"
+      - name: Post play updates to the parlays channel
+        if: steps.mode.outputs.mode == 'props' || steps.mode.outputs.mode == 'close' || (steps.mode.outputs.mode == 'gate' && steps.gate.outputs.run == 'true')
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL_PARLAYS }}
+          DISCORD_KIND: parlay
+        run: |
+          [ -f /tmp/plays_update.md ] || { echo "no play changes"; exit 0; }
+          [ -n "$DISCORD_WEBHOOK_URL" ] || { echo "missing DISCORD_WEBHOOK_URL_PARLAYS"; exit 0; }
+          python3 discord_post.py /tmp/plays_update.md || echo "::warning::play update post failed"
+
       - name: Commit results
         if: steps.mode.outputs.mode != 'gate' || steps.gate.outputs.run == 'true'
         run: |

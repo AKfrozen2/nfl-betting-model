@@ -47,6 +47,17 @@ jobs:
       - name: Re-price lines already logged today (later runs only; alerts only on real changes)
         if: ${{ inputs.date == '' }}
         run: python nba/recheck.py /tmp/proj_before.csv ${{ inputs.full_recheck && '--full' || '' }} || echo "::warning::re-check failed"
+      - name: Did the news make (or kill) a play?
+        if: ${{ inputs.date == '' }}
+        run: SPORT=nba python3 plays_update.py || echo "::warning::play update failed"
+      - name: Post play updates to the parlays channel
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL_PARLAYS }}
+          DISCORD_KIND: parlay
+        run: |
+          [ -f /tmp/plays_update.md ] || { echo "no play changes"; exit 0; }
+          [ -n "$DISCORD_WEBHOOK_URL" ] || { echo "missing DISCORD_WEBHOOK_URL_PARLAYS"; exit 0; }
+          python3 discord_post.py /tmp/plays_update.md || echo "::warning::play update post failed"
       - name: Post results to Discord (once per day)
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL_NBA_RESULTS || secrets.DISCORD_WEBHOOK_URL_NBA || secrets.DISCORD_WEBHOOK_URL }}
@@ -61,6 +72,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/plays_state data/late_plays.csv 2>/dev/null || git add data/plays_state 2>/dev/null || true
           git add data/nba data/nba_lines_recheck data/paper_ledger_nba.csv data/parlay_results.csv reports/parlay_report.md reports/nba_today.md reports/nba_grading.md reports/nba_yesterday.md 2>/dev/null || git add data/nba reports/nba_today.md
           if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
           git commit -m "nba projections $(date -u +%Y-%m-%dT%H:%MZ)"

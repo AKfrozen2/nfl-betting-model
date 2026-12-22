@@ -79,6 +79,17 @@ def todays_rows(day):
     return rows
 
 
+def candidate(sport, kind, r, p, shrink):
+    """One edge as a dict: its label, rundown wording, chance, corrected chance and EVs."""
+    pc = p["p"] * shrink[kind]
+    mult = p["profit"] + 1
+    label = paper.prop_label(r, p) if kind == "prop" else paper.game_label(r, p)
+    game = r.get("team") if kind == "prop" else f"{r.get('away')}@{r.get('home')}"
+    text = (prop_edges([r], sport) if kind == "prop" else game_edges([r])) or [dict(text=label)]
+    return dict(sport=sport, kind=kind, text=text[0]["text"], label=label, game=game, p=p["p"], pc=pc, mult=mult,
+                ev=p["ev"], evc=pc * mult - 1)
+
+
 def candidates(day, shrink):
     out = []
     for sport, kind, r in todays_rows(day):
@@ -86,13 +97,7 @@ def candidates(day, shrink):
         p = paper.pick_prop(r) if kind == "prop" else paper.pick_game(r)
         if not p or p["ev"] > paper.BIG_EV:
             continue
-        pc = p["p"] * shrink[kind]
-        mult = p["profit"] + 1
-        label = paper.prop_label(r, p) if kind == "prop" else paper.game_label(r, p)
-        game = r.get("team") if kind == "prop" else f"{r.get('away')}@{r.get('home')}"
-        text = (prop_edges([r], sport) if kind == "prop" else game_edges([r])) or [dict(text=label)]
-        out.append(dict(sport=sport, kind=kind, text=text[0]["text"], label=label, game=game, p=p["p"], pc=pc, mult=mult,
-                        ev=p["ev"], evc=pc * mult - 1))
+        out.append(candidate(sport, kind, r, p, shrink))
     return sorted(out, key=lambda c: -c["evc"])
 
 

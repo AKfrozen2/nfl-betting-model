@@ -602,3 +602,21 @@ def test_nfl_dvp_factors_and_scaling():
     assert 1 < f["CAR"] < 1.05 and 0.95 < f["NE"] < 1                               # soft up, tough down, both small
     x = nfl_dvp.scaled(np.full(20000, 5), 1.04, np.random.default_rng(0))
     assert abs(x.mean() - 5.2) < 0.02 and set(x) <= {5, 6}
+
+
+def test_plays_update_finds_new_dropped_and_out(monkeypatch):
+    import pandas as pd, line_bot as lb, plays_update as pu
+    monkeypatch.setattr(lb, "nba_market_share", lambda s: 0.0); monkeypatch.setattr(pu, "SPORT", "nba"); monkeypatch.setattr(lb, "SPORT", "nba")
+    G = dict(games={"1": dict(home="GS", away="DAL", tip="2026-12-22T20:30:00-07:00", margin=[[-5, 5], [35, 65]], total=[[220, 230], [50, 50]])})
+    prop = lambda pid, name, po: ("prop", dict(player_id=pid, player=name, team="GS", stat="points", line=9.5, odds="o1.8x/u1.8x", p_over=po, p_under=1 - po))
+    ml = ("game", dict(kind="ml", team="GS", home="GS", away="DAL", line=None, odds="1.8x", p_win=.5, p_lose=.5))
+    rows = [prop("1", "A Up", .5), prop("2", "B Down", .65), prop("3", "C Out", .65), ml]
+    D = dict(players={"1": dict(stats=dict(points=[[5, 15], [30, 70]])), "2": dict(stats=dict(points=[[5, 15], [50, 50]]))})
+    now, sh = pd.Timestamp("2026-12-22T22:00Z"), dict(prop=1.0, game=1.0)
+    new, warn, dropped, out, st = pu.compare(rows, D, G, {}, sh, now)
+    assert {c["label"] for c in new} == {"A Up points O9.5", "GS to win"} and not warn
+    assert len(dropped) == 1 and "B Down" in dropped[0] and len(out) == 1 and "C Out" in out[0]
+    again = pu.compare(rows, D, G, st, sh, now)
+    assert not any(again[:4])                                                              # nothing new: stays quiet
+    assert not any(pu.compare(rows, D, G, {}, sh, pd.Timestamp("2026-12-23T04:00Z"))[:4])    # game under way: ignored
+    assert "New plays (2)" in pu.render(new, warn, dropped, out, now)
