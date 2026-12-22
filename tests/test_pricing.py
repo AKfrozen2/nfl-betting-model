@@ -499,6 +499,30 @@ def test_nhl_goalie_shadow():
     assert rows[0]["shadow"] == ""
 
 
+def test_nhl_defense_shadow():
+    import json, shadow
+    row = dict(kind="ml", team="AAA", home="AAA", away="BBB", line="", pick="", shadow="")
+    rows = [dict(row), dict(row, home="CCC", team="CCC")]
+    shadow.nhl_defense_shadow(rows, {"1": dict(home="AAA", away="BBB", def_home=3.5, def_away=2.5), "2": dict(home="CCC", away="BBB")})
+    w, l_ = json.loads(rows[0]["shadow"])["nhl_defense"]
+    assert w > 0.6 and abs(w + l_ - 1) < 1e-3
+    assert rows[1]["shadow"] == ""                                              # no defense numbers for that game: no opinion
+
+
+def test_nhl_team_form():
+    import pandas as pd
+    sys.path.insert(0, os.path.join(ROOT, "nhl"))
+    import defense
+    rows = []
+    for i in range(60):                                                         # AAA wins 4-2 every time
+        for t, o, g in (("AAA", "BBB", 4), ("BBB", "AAA", 2)):
+            rows.append(dict(season=1, game_id=i, date=pd.Timestamp("2026-10-01") + pd.Timedelta(days=i), team=t, opp=o, goals=g))
+    lg, form = defense.team_form(pd.DataFrame(rows))
+    assert lg == 3 and form["AAA"][0] > 0 > form["AAA"][1] and form["BBB"][1] > 0
+    h, a = defense.expected("2026-12-15", "AAA", "BBB", 3.0, 3.0, lg, form)
+    assert h > 3 > a
+
+
 def test_override_qbs(tmp_path, monkeypatch):
     import pandas as pd, props
     f = tmp_path / "qb.csv"

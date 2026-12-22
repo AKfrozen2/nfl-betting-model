@@ -19,6 +19,7 @@ import pandas as pd
 
 sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.path.dirname(os.path.dirname(os.path.abspath(__file__)))]
 import shadow  # noqa: E402
+import defense  # noqa: E402
 from model import NHL, SK_STATS, back_to_back  # noqa: E402
 
 API = "https://api-web.nhle.com/v1/"
@@ -162,6 +163,13 @@ def main(day=None):
         h = h + (tie & home_ot); a = a + (tie & ~home_ot)
         gd[str(g["game_id"])] = dict(home=g["home"], away=g["away"], start=g["start_utc"], margin=_counts(h - a),
                                      total=_counts(h + a), proj_home=round(float(mu_h), 2), proj_away=round(float(mu_a), 2))
+
+    try:                                  # shadow: expected goals counting team defense (nhl/defense.py), for game lines only
+        lg, form = defense.team_form(sk)
+        for x in gd.values():
+            x["def_home"], x["def_away"] = defense.expected(day, x["home"], x["away"], x["proj_home"], x["proj_away"], lg, form)
+    except Exception as e:
+        print(f"::warning::NHL team-defense shadow skipped: {e}")
 
     os.makedirs(OUT, exist_ok=True)
     proj = pd.concat([

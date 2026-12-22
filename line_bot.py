@@ -632,6 +632,11 @@ def main(body, comment_id="", author=""):
         _flag_star_out(D, prop_rows)
     if game_rows and SPORT == "nhl":
         _nhl_goalie_shadow(game_rows, prop_rows, D, G)
+        try:
+            import shadow
+            shadow.nhl_defense_shadow(game_rows, G["games"])
+        except Exception as e:
+            print(f"nhl defense shadow skipped: {e}", file=sys.stderr)
     if game_rows:
         append_csv_rows(game_log_path(G), game_rows)
         out_lines.append(f"_Logged {len(game_rows)} game line(s)._")

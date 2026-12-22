@@ -42,4 +42,6 @@
     Win/loss: a bit better, not certain (log loss 0.6759 -> 0.6738, range -5.2 to +1.0 per 1000; worse in 2025-26). Where the live model liked a team
     6+ points more (822 games): live said 51%, new said 42%, actual 44%. Totals: clearly better (0.6891 -> 0.6840 at 5.5), mostly because live
     overs run hot (62%+ overs at 5.5 hit 59%), but still barely better than guessing the average over rate.
-    - [ ] Rick to decide: run it as a shadow next to the live model, then switch if it holds up
+    [x] Shadow `nhl_defense` runs from Dec 22 (nhl/defense.py, weights frozen; 8 of 11 games that night: MTL@CBJ, STL@TBL, NJD@NYR were
+    logged before the back-to-back fix, so they're left out).
+    - [ ] Decide after about 100 graded games
