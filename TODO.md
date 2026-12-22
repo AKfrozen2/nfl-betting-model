@@ -29,3 +29,6 @@
 13. [x] NHL back-to-backs + empty-net fix live Dec 22 (tools/nhl_b2b_backtest.py). Tired team vs. rested: goals x0.92 for, x1.06 against;
     12% of one-goal leads become two-goal wins. First three games that day were logged before the change.
     - [ ] Shadow NHL game lines mixed with the market: the model still rates most games near even
+14. [x] OddsPapi backfill NBA Dec 11-21 (69 games). Books' CLOSING prices beat Underdog's morning price (Pinnacle 3%+: 39-27, +8.6u over both
+    periods), OPENING prices don't (Dec 11+: 7-15, -8.3u). The gap is news after we log, so it's only usable near tip-off.
+    - [ ] Near-tip test: fresh Underdog screenshots vs. live book prices at the same moment
