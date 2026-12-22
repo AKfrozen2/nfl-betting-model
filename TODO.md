@@ -26,3 +26,6 @@
     - [ ] Rick: add a 7:45 PM MT nba.yml cron-job.org job (last check is 5:30; late tips are 8:30)
     - [ ] Grade data/late_plays.csv on its own once there are enough
 12. [x] Track two groups from Dec 22 on (70%+ chance; EV 20-30%), shown in the parlays results — [ ] decide at 100 new picks each
+13. [x] NHL back-to-backs + empty-net fix live Dec 22 (tools/nhl_b2b_backtest.py). Tired team vs. rested: goals x0.92 for, x1.06 against;
+    12% of one-goal leads become two-goal wins. First three games that day were logged before the change.
+    - [ ] Shadow NHL game lines mixed with the market: the model still rates most games near even

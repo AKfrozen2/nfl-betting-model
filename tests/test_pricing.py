@@ -635,3 +635,16 @@ def test_plays_update_finds_new_dropped_and_out(monkeypatch):
     G["games"]["1"]["margin"] = [[-5, 5], [65, 35]]
     _, w, _, _, st = pu.compare([dal], D, G, {}, sh, now)
     assert len(w) == 1 and not any(pu.compare([dal], D, G, st, sh, now)[:4])
+
+
+def test_nhl_back_to_back_and_empty_net():
+    import importlib.util, pandas as pd, pytest, shadow
+    marg, tot = shadow.nhl_game_probs(3.1, 3.1)
+    assert abs(sum(marg.values()) - 1) < 1e-9 and abs(sum(tot.values()) - 1) < 1e-9
+    assert 0.695 < sum(p for m, p in marg.items() if m > -1.5) < 0.735                     # was ~0.735 before the empty-net fix
+    pytest.importorskip("scipy")
+    spec = importlib.util.spec_from_file_location("nhl_model", "nhl/model.py"); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    g = pd.DataFrame([(1, "STL", "2026-12-21"), (1, "FLA", "2026-12-21"), (2, "STL", "2026-12-22"), (2, "TBL", "2026-12-22"), (3, "TBL", "2026-12-20")],
+                     columns=["game_id", "team", "date"]); g["date"] = pd.to_datetime(g.date)
+    b = m.back_to_back(g)
+    assert b[(2, "STL")] and not b[(2, "TBL")] and not b[(1, "STL")]

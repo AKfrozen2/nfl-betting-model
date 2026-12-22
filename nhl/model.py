@@ -13,7 +13,12 @@ from scipy import stats
 
 DATA = "data/nhl"
 SK_STATS = ["sog", "goals", "assists", "points"]
+# Back-to-backs (tools/nhl_b2b_backtest.py, 2023-24 -> Dec 2026, same size in every season): what a team does on the second
+# night of a back-to-back, and against an opponent on one, relative to both teams rested.
+B2B_OWN = {"sog": 0.980, "goals": 0.921, "assists": 0.927, "points": 0.924}
+B2B_OPP = {"sog": 1.037, "goals": 1.059, "assists": 1.066, "points": 1.063}
 CFG = dict(
+    B2B=True,            # apply the back-to-back factors (the backtest turns this off to measure them)
     HL_TOI=8,            # games: half-life for expected ice time
     HL_RATE=30,          # games: half-life for per-60 rates
     PRIOR_MIN={"sog": 120, "goals": 300, "assists": 400, "points": 400},   # minutes of position average; goals 300
@@ -31,6 +36,13 @@ def load(kind="skaters"):
     d = pd.concat([pd.read_csv(f).assign(season=int(os.path.basename(f).split("_")[1][:8])) for f in fs], ignore_index=True)
     d["date"] = pd.to_datetime(d.date)
     return d.sort_values(["date", "game_id"]).reset_index(drop=True)
+
+
+def back_to_back(games):
+    """games: one row per game_id + team, with date. -> {(game_id, team): played the day before}."""
+    g = games.drop_duplicates(["game_id", "team"]).sort_values("date")
+    tired = g.groupby("team").date.diff().dt.days == 1
+    return dict(zip(zip(g.game_id, g.team), tired))
 
 
 def dsum(df, key, cols, hl):
@@ -84,6 +96,11 @@ class NHL:
         for st in SK_STATS:
             adj = s.opp_adj if st == "sog" else s.opp_adj ** 0.5    # scoring tracks shots, but less than one-for-one
             s[f"mu_{st}"] = s.exp_toi * s[f"rate_{st}"] * adj
+        if c["B2B"]:
+            b = back_to_back(s)
+            own = np.array([b[k] for k in zip(s.game_id, s.team)]); opp = np.array([b.get(k, False) for k in zip(s.game_id, s.opp)])
+            for st in SK_STATS:
+                s[f"mu_{st}"] *= np.where(own, B2B_OWN[st], 1.0) * np.where(opp, B2B_OPP[st], 1.0)
         return s
 
     def probs(self, mu, stat, line):
@@ -116,6 +133,10 @@ class NHL:
         # 'allowed' here is what the goalie's team allowed before (opp of the shooter = goalie team)
         m["exp_shots"] = (lg * (m.sf / lg) * (m.allowed / lg)).fillna(lg)
         m["exp_shots"] = m.exp_shots * np.where(m.home == 1, 1 - c["HOME"], 1 + c["HOME"])
+        if c["B2B"]:                     # a goalie on a tired team sees more shots; against one, fewer
+            b = back_to_back(self.sk)
+            own = np.array([b.get(k, False) for k in zip(m.game_id, m.team)]); opp = np.array([b.get(k, False) for k in zip(m.game_id, m.opp)])
+            m["exp_shots"] *= np.where(own, B2B_OPP["sog"], 1.0) * np.where(opp, B2B_OWN["sog"], 1.0)
         m["mu_saves"] = m.exp_shots * m.sv_rate
         return m
 

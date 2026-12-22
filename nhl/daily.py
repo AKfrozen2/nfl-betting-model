@@ -17,8 +17,9 @@ from datetime import datetime, timedelta, timezone
 import numpy as np
 import pandas as pd
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from model import NHL, SK_STATS  # noqa: E402
+sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.path.dirname(os.path.dirname(os.path.abspath(__file__)))]
+import shadow  # noqa: E402
+from model import NHL, SK_STATS, back_to_back  # noqa: E402
 
 API = "https://api-web.nhle.com/v1/"
 OUT = "data/nhl"
@@ -152,8 +153,11 @@ def main(day=None):
     for g in games:
         mu_h = f[(f.game_id == g["game_id"]) & (f.team == g["home"])].mu_goals.sum()
         mu_a = f[(f.game_id == g["game_id"]) & (f.team == g["away"])].mu_goals.sum()
-        h, a = RNG.poisson(mu_h, N_SIMS), RNG.poisson(mu_a, N_SIMS)
-        tie = h == a
+        k = shadow.empty_net_scale(mu_h, mu_a)            # the late goals added below are already in the averages
+        h, a = RNG.poisson(mu_h * k, N_SIMS), RNG.poisson(mu_a * k, N_SIMS)
+        tie, late = h == a, RNG.random(N_SIMS) < shadow.EMPTY_NET
+        up_h, up_a = late & (h - a == 1), late & (a - h == 1)
+        h, a = h + up_h, a + up_a
         home_ot = RNG.random(N_SIMS) < 0.52
         h = h + (tie & home_ot); a = a + (tie & ~home_ot)
         gd[str(g["game_id"])] = dict(home=g["home"], away=g["away"], start=g["start_utc"], margin=_counts(h - a),
@@ -170,7 +174,8 @@ def main(day=None):
     with gzip.open(dist, "wt") as fh:
         json.dump(dict(sport="nhl", date=day, season=int(f.season.max()), n_sims=N_SIMS, players=players, games=gd), fh, separators=(",", ":"))
     json.dump(dict(sport="nhl", date=day, dist=dist), open(f"{OUT}/current.json", "w"))
-    report(day, games, f, gf, gd)
+    b2b = back_to_back(m.sk)
+    report(day, games, f, gf, gd, {t for (gid, t), tired in b2b.items() if tired and gid in today_ids})
 
 
 def _label(games, gid):
@@ -178,7 +183,7 @@ def _label(games, gid):
     return f"{g['away']} @ {g['home']}"
 
 
-def report(day, games, f, gf, gd):
+def report(day, games, f, gf, gd, tired=()):
     md = [f"# NHL {pd.Timestamp(day):%a %b %-d} projections", "_Expected per player: shots on goal · points · assists · chance to score · ice time. Top 8 skaters per team; "
           "everyone is priceable. Goalie saves are *if he starts*; start % is the model's guess (the NHL doesn't name starters "
           "early; Underdog's saves line usually shows who)._", ""]
@@ -186,7 +191,8 @@ def report(day, games, f, gf, gd):
         G = gd[str(g["game_id"])]
         h, a = G["proj_home"], G["proj_away"]
         t = pd.Timestamp(g["start_utc"]).tz_convert("America/Denver")
-        md += [f"## {g['away']} @ {g['home']} · {t:%-I:%M%p} MT", f"**{g['away']} {a:.1f} – {h:.1f} {g['home']}** · total {a + h:.1f}  "]
+        md += [f"## {g['away']} @ {g['home']} · {t:%-I:%M%p} MT" + (f" · 😴 played last night: {', '.join(x for x in (g['away'], g['home']) if x in tired)}" if {g["away"], g["home"]} & set(tired) else ""),
+               f"**{g['away']} {a:.1f} – {h:.1f} {g['home']}** · total {a + h:.1f}  "]
         for team in (g["away"], g["home"]):
             md.append(f"**{team}**  ")
             gs = gf[(gf.game_id == g["game_id"]) & (gf.team == team)].sort_values("p_start", ascending=False)

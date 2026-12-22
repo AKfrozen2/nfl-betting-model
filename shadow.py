@@ -151,10 +151,22 @@ def _pois(mu, n=25):
     return p
 
 
-def nhl_game_probs(mu_h, mu_a, home_ot=0.52, n=25):
-    """-> ({home margin: p}, {total: p}) with team goals ~ Poisson and regulation ties settled in OT (+1 to one side),
-    the same rules as nhl/daily.py's simulation, computed exactly."""
+EMPTY_NET = 0.12         # chance a one-goal lead in regulation ends as a two-goal win (empty-netters). Without it +1.5 came out
+                         # ~2 points too high; 0.12 was more accurate on both 2023-25 and 2025-27.
+
+
+def empty_net_scale(mu_h, mu_a, n=25):
+    """Shrinks both teams' goals a touch so adding late empty-netters leaves the average total where it was."""
     ph, pa = _pois(mu_h, n), _pois(mu_a, n)
+    one = sum(ph[i] * pa[i + 1] + ph[i + 1] * pa[i] for i in range(n - 1))
+    return 1 - EMPTY_NET * one / max(mu_h + mu_a, 1e-9)
+
+
+def nhl_game_probs(mu_h, mu_a, home_ot=0.52, n=25):
+    """-> ({home margin: p}, {total: p}) with team goals ~ Poisson, some one-goal leads padded into an empty net, and
+    regulation ties settled in OT (+1 to one side): the same rules as nhl/daily.py's simulation, computed exactly."""
+    k = empty_net_scale(mu_h, mu_a, n)
+    ph, pa = _pois(mu_h * k, n), _pois(mu_a * k, n)
     marg, tot = {}, {}
     for h in range(n):
         for a in range(n):
@@ -163,7 +175,9 @@ def nhl_game_probs(mu_h, mu_a, home_ot=0.52, n=25):
                 for m, t, q in ((1, 2 * h + 1, home_ot), (-1, 2 * h + 1, 1 - home_ot)):
                     marg[m] = marg.get(m, 0) + p * q; tot[t] = tot.get(t, 0) + p * q
             else:
-                marg[h - a] = marg.get(h - a, 0) + p; tot[h + a] = tot.get(h + a, 0) + p
+                late = EMPTY_NET if abs(h - a) == 1 else 0.0
+                for m, t, q in ((h - a, h + a, 1 - late), (2 * (h - a), h + a + 1, late)):
+                    marg[m] = marg.get(m, 0) + p * q; tot[t] = tot.get(t, 0) + p * q
     return marg, tot
 
 
