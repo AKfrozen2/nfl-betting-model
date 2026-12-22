@@ -1,30 +1,30 @@
 # NHL Tue Dec 22 projections
 _Expected per player: shots on goal · points · assists · chance to score · ice time. Top 8 skaters per team; everyone is priceable. Goalie saves are *if he starts*; start % is the model's guess (the NHL doesn't name starters early; Underdog's saves line usually shows who)._
 
-## STL @ TBL · 5:00PM MT
-**STL 3.2 – 3.2 TBL** · total 6.5  
+## STL @ TBL · 5:00PM MT · 😴 played last night: STL
+**STL 3.0 – 3.4 TBL** · total 6.4  
 **STL**  
-G **Joel Hofer** · 23 saves if he starts · 98% start chance  
-G **Jordan Binnington** · 23 saves if he starts · 2% start chance  
-C **Robert Thomas** · 1.4 SOG · 0.96 pts · 0.67 ast · goal 25% · 19 min  
-R **Jimmy Snuggerud** · 2.3 SOG · 0.80 pts · 0.39 ast · goal 34% · 18 min  
-L **Dylan Holloway** · 2.2 SOG · 0.71 pts · 0.39 ast · goal 28% · 17 min  
-L **Jake Neighbours** · 1.5 SOG · 0.62 pts · 0.38 ast · goal 21% · 17 min  
-L **Pavel Buchnevich** · 1.4 SOG · 0.59 pts · 0.34 ast · goal 22% · 17 min  
-D **Philip Broberg** · 1.5 SOG · 0.58 pts · 0.44 ast · goal 13% · 26 min  
-C **Mason McTavish** · 1.8 SOG · 0.51 pts · 0.27 ast · goal 22% · 15 min  
-L **Connor McMichael** · 1.4 SOG · 0.49 pts · 0.31 ast · goal 17% · 15 min  
+G **Joel Hofer** · 24 saves if he starts · 98% start chance  
+G **Jordan Binnington** · 24 saves if he starts · 2% start chance  
+C **Robert Thomas** · 1.4 SOG · 0.89 pts · 0.62 ast · goal 24% · 19 min  
+R **Jimmy Snuggerud** · 2.2 SOG · 0.73 pts · 0.36 ast · goal 32% · 18 min  
+L **Dylan Holloway** · 2.2 SOG · 0.65 pts · 0.36 ast · goal 26% · 17 min  
+L **Jake Neighbours** · 1.5 SOG · 0.57 pts · 0.35 ast · goal 20% · 17 min  
+L **Pavel Buchnevich** · 1.4 SOG · 0.55 pts · 0.32 ast · goal 21% · 17 min  
+D **Philip Broberg** · 1.5 SOG · 0.53 pts · 0.41 ast · goal 12% · 26 min  
+C **Mason McTavish** · 1.8 SOG · 0.47 pts · 0.25 ast · goal 20% · 15 min  
+L **Connor McMichael** · 1.4 SOG · 0.46 pts · 0.29 ast · goal 15% · 15 min  
 **TBL**  
-G **Dennis Hildeby** · 24 saves if he starts · 59% start chance  
+G **Dennis Hildeby** · 23 saves if he starts · 59% start chance  
 G **Andrei Vasilevskiy** · 24 saves if he starts · 41% start chance  
-R **Nikita Kucherov** · 3.2 SOG · 1.29 pts · 0.82 ast · goal 38% · 21 min  
-C **Jake Guentzel** · 2.8 SOG · 0.99 pts · 0.54 ast · goal 37% · 21 min  
-C **Brayden Point** · 2.3 SOG · 0.78 pts · 0.50 ast · goal 24% · 19 min  
-C **Anthony Cirelli** · 1.7 SOG · 0.67 pts · 0.38 ast · goal 25% · 17 min  
-D **John Carlson** · 2.3 SOG · 0.63 pts · 0.48 ast · goal 15% · 20 min  
-R **Ilya Mikheyev** · 1.7 SOG · 0.52 pts · 0.28 ast · goal 21% · 16 min  
-C **Gage Goncalves** · 1.4 SOG · 0.47 pts · 0.28 ast · goal 17% · 16 min  
-R **Sam O'Reilly** · 1.4 SOG · 0.46 pts · 0.22 ast · goal 22% · 14 min  
+R **Nikita Kucherov** · 3.3 SOG · 1.37 pts · 0.88 ast · goal 40% · 21 min  
+C **Jake Guentzel** · 2.9 SOG · 1.06 pts · 0.58 ast · goal 39% · 21 min  
+C **Brayden Point** · 2.4 SOG · 0.83 pts · 0.54 ast · goal 25% · 19 min  
+C **Anthony Cirelli** · 1.7 SOG · 0.71 pts · 0.41 ast · goal 27% · 17 min  
+D **John Carlson** · 2.4 SOG · 0.67 pts · 0.51 ast · goal 15% · 20 min  
+R **Ilya Mikheyev** · 1.8 SOG · 0.55 pts · 0.30 ast · goal 22% · 16 min  
+C **Gage Goncalves** · 1.5 SOG · 0.50 pts · 0.30 ast · goal 18% · 16 min  
+R **Sam O'Reilly** · 1.4 SOG · 0.49 pts · 0.23 ast · goal 23% · 14 min  
 
 ## BOS @ NYI · 5:00PM MT
 **BOS 3.1 – 2.8 NYI** · total 5.9  
@@ -102,56 +102,56 @@ L **Nick Robertson** · 1.6 SOG · 0.42 pts · 0.20 ast · goal 20% · 13 min
 R **Rutger McGroarty** · 1.4 SOG · 0.41 pts · 0.23 ast · goal 16% · 13 min  
 C **Connor Dewar** · 1.2 SOG · 0.41 pts · 0.27 ast · goal 13% · 14 min  
 
-## MTL @ CBJ · 5:00PM MT
-**MTL 3.1 – 3.0 CBJ** · total 6.2  
+## MTL @ CBJ · 5:00PM MT · 😴 played last night: CBJ
+**MTL 3.3 – 2.8 CBJ** · total 6.1  
 **MTL**  
-G **Jakub Dobes** · 25 saves if he starts · 65% start chance  
-G **Jacob Fowler** · 25 saves if he starts · 35% start chance  
-C **Nick Suzuki** · 2.2 SOG · 1.00 pts · 0.64 ast · goal 31% · 20 min  
-D **Lane Hutson** · 1.7 SOG · 0.79 pts · 0.66 ast · goal 12% · 25 min  
-R **Cole Caufield** · 2.7 SOG · 0.77 pts · 0.37 ast · goal 34% · 18 min  
-L **Juraj Slafkovský** · 2.2 SOG · 0.75 pts · 0.48 ast · goal 23% · 18 min  
-C **Dylan Larkin** · 2.7 SOG · 0.72 pts · 0.39 ast · goal 28% · 18 min  
-C **Alex Newhook** · 1.4 SOG · 0.51 pts · 0.27 ast · goal 21% · 16 min  
-D **Mike Matheson** · 1.5 SOG · 0.41 pts · 0.34 ast · goal 7% · 23 min  
-C **Jake Evans** · 1.1 SOG · 0.41 pts · 0.24 ast · goal 15% · 17 min  
+G **Jakub Dobes** · 24 saves if he starts · 65% start chance  
+G **Jacob Fowler** · 24 saves if he starts · 35% start chance  
+C **Nick Suzuki** · 2.3 SOG · 1.07 pts · 0.68 ast · goal 32% · 20 min  
+D **Lane Hutson** · 1.8 SOG · 0.84 pts · 0.70 ast · goal 13% · 25 min  
+R **Cole Caufield** · 2.8 SOG · 0.82 pts · 0.39 ast · goal 36% · 18 min  
+L **Juraj Slafkovský** · 2.3 SOG · 0.80 pts · 0.51 ast · goal 25% · 18 min  
+C **Dylan Larkin** · 2.8 SOG · 0.76 pts · 0.41 ast · goal 30% · 18 min  
+C **Alex Newhook** · 1.5 SOG · 0.54 pts · 0.29 ast · goal 22% · 16 min  
+D **Mike Matheson** · 1.6 SOG · 0.44 pts · 0.36 ast · goal 8% · 23 min  
+C **Jake Evans** · 1.1 SOG · 0.44 pts · 0.26 ast · goal 16% · 17 min  
 **CBJ**  
-G **Jet Greaves** · 23 saves if he starts · 97% start chance  
+G **Jet Greaves** · 24 saves if he starts · 97% start chance  
 G **Cam Talbot** · 23 saves if he starts · 3% start chance  
-D **Zach Werenski** · 3.2 SOG · 0.85 pts · 0.63 ast · goal 21% · 27 min  
-L **Matthew Knies** · 1.9 SOG · 0.72 pts · 0.41 ast · goal 26% · 20 min  
-C **Charlie Coyle** · 2.1 SOG · 0.68 pts · 0.38 ast · goal 26% · 20 min  
-C **Kent Johnson** · 2.1 SOG · 0.67 pts · 0.42 ast · goal 22% · 19 min  
-R **Valeri Nichushkin** · 2.0 SOG · 0.67 pts · 0.45 ast · goal 19% · 19 min  
-C **Adam Fantilli** · 2.6 SOG · 0.63 pts · 0.31 ast · goal 28% · 19 min  
-D **Damon Severson** · 1.2 SOG · 0.47 pts · 0.33 ast · goal 13% · 22 min  
-C **Sean Monahan** · 1.5 SOG · 0.46 pts · 0.30 ast · goal 14% · 16 min  
+D **Zach Werenski** · 3.2 SOG · 0.79 pts · 0.58 ast · goal 19% · 27 min  
+L **Matthew Knies** · 1.9 SOG · 0.66 pts · 0.38 ast · goal 25% · 20 min  
+C **Charlie Coyle** · 2.1 SOG · 0.63 pts · 0.36 ast · goal 24% · 20 min  
+C **Kent Johnson** · 2.0 SOG · 0.62 pts · 0.39 ast · goal 20% · 19 min  
+R **Valeri Nichushkin** · 1.9 SOG · 0.61 pts · 0.42 ast · goal 17% · 19 min  
+C **Adam Fantilli** · 2.5 SOG · 0.58 pts · 0.29 ast · goal 26% · 19 min  
+D **Damon Severson** · 1.2 SOG · 0.43 pts · 0.31 ast · goal 12% · 22 min  
+C **Sean Monahan** · 1.5 SOG · 0.43 pts · 0.28 ast · goal 13% · 16 min  
 
-## TOR @ DET · 5:00PM MT
-**TOR 3.0 – 3.0 DET** · total 6.1  
+## TOR @ DET · 5:00PM MT · 😴 played last night: TOR
+**TOR 2.8 – 3.2 DET** · total 6.0  
 **TOR**  
-G **Anthony Stolarz** · 23 saves if he starts · 98% start chance  
-G **Sergei Bobrovsky** · 23 saves if he starts · 2% start chance  
-C **Auston Matthews** · 3.0 SOG · 0.81 pts · 0.46 ast · goal 30% · 21 min  
-R **William Nylander** · 2.0 SOG · 0.69 pts · 0.40 ast · goal 25% · 17 min  
-R **Kirill Marchenko** · 2.2 SOG · 0.66 pts · 0.40 ast · goal 23% · 18 min  
-D **Darren Raddysh** · 2.5 SOG · 0.65 pts · 0.50 ast · goal 14% · 24 min  
-C **John Tavares** · 1.9 SOG · 0.64 pts · 0.36 ast · goal 24% · 16 min  
-C **Jack Roslovic** · 2.0 SOG · 0.59 pts · 0.32 ast · goal 24% · 17 min  
-L **Gavin McKenna** · 1.4 SOG · 0.53 pts · 0.30 ast · goal 20% · 15 min  
-R **Easton Cowan** · 1.5 SOG · 0.51 pts · 0.29 ast · goal 19% · 16 min  
+G **Anthony Stolarz** · 24 saves if he starts · 98% start chance  
+G **Sergei Bobrovsky** · 24 saves if he starts · 2% start chance  
+C **Auston Matthews** · 3.0 SOG · 0.75 pts · 0.43 ast · goal 28% · 21 min  
+R **William Nylander** · 2.0 SOG · 0.64 pts · 0.37 ast · goal 24% · 17 min  
+R **Kirill Marchenko** · 2.1 SOG · 0.61 pts · 0.37 ast · goal 22% · 18 min  
+D **Darren Raddysh** · 2.4 SOG · 0.60 pts · 0.47 ast · goal 13% · 24 min  
+C **John Tavares** · 1.9 SOG · 0.59 pts · 0.34 ast · goal 23% · 16 min  
+C **Jack Roslovic** · 2.0 SOG · 0.54 pts · 0.30 ast · goal 22% · 17 min  
+L **Gavin McKenna** · 1.4 SOG · 0.49 pts · 0.28 ast · goal 19% · 15 min  
+R **Easton Cowan** · 1.5 SOG · 0.47 pts · 0.27 ast · goal 18% · 16 min  
 **DET**  
 G **Daniil Tarasov** · 24 saves if he starts · 38% start chance  
-G **Michal Postava** · 25 saves if he starts · 32% start chance  
+G **Michal Postava** · 24 saves if he starts · 32% start chance  
 G **John Gibson** · 24 saves if he starts · 30% start chance  
-L **Lucas Raymond** · 2.5 SOG · 0.87 pts · 0.54 ast · goal 28% · 19 min  
-R **Alex DeBrincat** · 3.5 SOG · 0.78 pts · 0.41 ast · goal 32% · 19 min  
-L **Viktor Arvidsson** · 2.7 SOG · 0.72 pts · 0.42 ast · goal 26% · 17 min  
-C **Andrew Copp** · 1.8 SOG · 0.62 pts · 0.41 ast · goal 19% · 19 min  
-D **Moritz Seider** · 2.4 SOG · 0.61 pts · 0.53 ast · goal 7% · 25 min  
-C **Emmitt Finnie** · 1.9 SOG · 0.56 pts · 0.29 ast · goal 24% · 18 min  
-L **J.T. Compher** · 1.4 SOG · 0.47 pts · 0.25 ast · goal 20% · 16 min  
-D **Justin Faulk** · 1.9 SOG · 0.47 pts · 0.30 ast · goal 15% · 22 min  
+L **Lucas Raymond** · 2.6 SOG · 0.93 pts · 0.58 ast · goal 30% · 19 min  
+R **Alex DeBrincat** · 3.6 SOG · 0.83 pts · 0.44 ast · goal 33% · 19 min  
+L **Viktor Arvidsson** · 2.8 SOG · 0.77 pts · 0.45 ast · goal 27% · 17 min  
+C **Andrew Copp** · 1.8 SOG · 0.66 pts · 0.43 ast · goal 20% · 19 min  
+D **Moritz Seider** · 2.4 SOG · 0.64 pts · 0.57 ast · goal 7% · 25 min  
+C **Emmitt Finnie** · 2.0 SOG · 0.59 pts · 0.31 ast · goal 25% · 18 min  
+L **J.T. Compher** · 1.4 SOG · 0.50 pts · 0.27 ast · goal 21% · 16 min  
+D **Justin Faulk** · 2.0 SOG · 0.50 pts · 0.32 ast · goal 16% · 22 min  
 
 ## WPG @ NSH · 6:00PM MT
 **WPG 3.2 – 3.3 NSH** · total 6.5  
@@ -229,30 +229,30 @@ R **Ryan Hartman** · 2.1 SOG · 0.56 pts · 0.31 ast · goal 22% · 15 min
 R **Maxim Shabanov** · 1.6 SOG · 0.56 pts · 0.31 ast · goal 22% · 15 min  
 D **Brock Faber** · 2.3 SOG · 0.55 pts · 0.41 ast · goal 13% · 26 min  
 
-## VGK @ ANA · 7:30PM MT
-**VGK 3.0 – 3.6 ANA** · total 6.6  
+## VGK @ ANA · 7:30PM MT · 😴 played last night: VGK
+**VGK 2.8 – 3.8 ANA** · total 6.6  
 **VGK**  
-G **Carter Hart** · 23 saves if he starts · 94% start chance  
-G **Adin Hill** · 23 saves if he starts · 6% start chance  
-C **Jack Eichel** · 3.0 SOG · 1.03 pts · 0.70 ast · goal 28% · 22 min  
-R **Mitch Marner** · 2.3 SOG · 1.01 pts · 0.70 ast · goal 27% · 22 min  
-R **Mark Stone** · 1.9 SOG · 0.87 pts · 0.51 ast · goal 31% · 20 min  
-L **Trevor Connelly** · 2.0 SOG · 0.62 pts · 0.36 ast · goal 23% · 16 min  
-L **Ivan Barbashev** · 1.4 SOG · 0.61 pts · 0.39 ast · goal 20% · 16 min  
-C **Tomas Hertl** · 2.0 SOG · 0.60 pts · 0.34 ast · goal 23% · 16 min  
-C **William Karlsson** · 2.0 SOG · 0.58 pts · 0.30 ast · goal 25% · 18 min  
-D **Shea Theodore** · 1.5 SOG · 0.41 pts · 0.29 ast · goal 12% · 22 min  
+G **Carter Hart** · 24 saves if he starts · 94% start chance  
+G **Adin Hill** · 24 saves if he starts · 6% start chance  
+C **Jack Eichel** · 2.9 SOG · 0.95 pts · 0.65 ast · goal 26% · 22 min  
+R **Mitch Marner** · 2.2 SOG · 0.93 pts · 0.65 ast · goal 25% · 22 min  
+R **Mark Stone** · 1.8 SOG · 0.80 pts · 0.47 ast · goal 29% · 20 min  
+L **Trevor Connelly** · 2.0 SOG · 0.57 pts · 0.34 ast · goal 21% · 16 min  
+L **Ivan Barbashev** · 1.4 SOG · 0.56 pts · 0.36 ast · goal 18% · 16 min  
+C **Tomas Hertl** · 2.0 SOG · 0.56 pts · 0.32 ast · goal 22% · 16 min  
+C **William Karlsson** · 2.0 SOG · 0.54 pts · 0.28 ast · goal 23% · 18 min  
+D **Shea Theodore** · 1.5 SOG · 0.37 pts · 0.26 ast · goal 11% · 22 min  
 **ANA**  
-G **Ville Husso** · 23 saves if he starts · 85% start chance  
-G **Lukas Dostal** · 23 saves if he starts · 15% start chance  
-L **Cutter Gauthier** · 3.8 SOG · 0.92 pts · 0.36 ast · goal 45% · 20 min  
-R **Beckett Sennecke** · 2.7 SOG · 0.90 pts · 0.52 ast · goal 32% · 20 min  
-C **Leo Carlsson** · 2.3 SOG · 0.87 pts · 0.55 ast · goal 28% · 20 min  
-C **Mikael Granlund** · 1.9 SOG · 0.83 pts · 0.55 ast · goal 25% · 21 min  
-D **Jackson LaCombe** · 1.2 SOG · 0.77 pts · 0.68 ast · goal 8% · 25 min  
-D **Stian Solberg** · 1.9 SOG · 0.51 pts · 0.38 ast · goal 14% · 19 min  
-R **Judd Caulfield** · 1.3 SOG · 0.49 pts · 0.27 ast · goal 20% · 15 min  
-C **Ryan Poehling** · 1.3 SOG · 0.49 pts · 0.28 ast · goal 19% · 15 min  
+G **Ville Husso** · 22 saves if he starts · 85% start chance  
+G **Lukas Dostal** · 22 saves if he starts · 15% start chance  
+L **Cutter Gauthier** · 3.9 SOG · 0.98 pts · 0.38 ast · goal 47% · 20 min  
+R **Beckett Sennecke** · 2.8 SOG · 0.95 pts · 0.56 ast · goal 33% · 20 min  
+C **Leo Carlsson** · 2.4 SOG · 0.92 pts · 0.58 ast · goal 29% · 20 min  
+C **Mikael Granlund** · 2.0 SOG · 0.89 pts · 0.58 ast · goal 26% · 21 min  
+D **Jackson LaCombe** · 1.3 SOG · 0.82 pts · 0.73 ast · goal 9% · 25 min  
+D **Stian Solberg** · 1.9 SOG · 0.55 pts · 0.40 ast · goal 14% · 19 min  
+R **Judd Caulfield** · 1.4 SOG · 0.52 pts · 0.28 ast · goal 21% · 15 min  
+C **Ryan Poehling** · 1.4 SOG · 0.52 pts · 0.30 ast · goal 20% · 15 min  
 
 ## SJS @ SEA · 7:40PM MT
 **SJS 3.1 – 3.3 SEA** · total 6.4  
