@@ -5,9 +5,9 @@ name: Tests
 # use the built-in token, which GitHub doesn't let trigger workflows, so those never run this either.
 on:
   push:
-    paths: ["**.py", "tests/**", ".github/workflows/tests.yml"]
+    paths: ["**.py", "tests/**", "requirements.txt", ".github/workflows/tests.yml"]
   pull_request:
-    paths: ["**.py", "tests/**", ".github/workflows/tests.yml"]
+    paths: ["**.py", "tests/**", "requirements.txt", ".github/workflows/tests.yml"]
   workflow_dispatch:
 
 jobs:
@@ -20,7 +20,6 @@ jobs:
           python-version: "3.12"
           cache: pip
       - name: Install
-        # only what the tested modules import; the full data stack isn't needed
-        run: pip install -q pytest pandas numpy tabulate nflreadpy polars pyarrow
+        run: pip install -q pytest -r requirements.txt
       - name: Run tests
         run: python -m pytest tests -q
