@@ -509,6 +509,19 @@ def test_nhl_defense_shadow():
     assert rows[1]["shadow"] == ""                                              # no defense numbers for that game: no opinion
 
 
+def test_nfl_nfelo_shadow(tmp_path):
+    import shadow
+    f = tmp_path / "nfelo.csv"; f.write_text("season,week,away,home,home_by\n2026,16,BUF,DEN,-4.5\n")
+    r = dict(kind="spread", season=2026, week=16, home="DEN", away="BUF", team="DEN", line=3.0, odds="1.9x", odds_other="1.9x",
+             p_win=0.54, p_lose=0.44, p_win_raw=0.60, p_lose_raw=0.38)
+    shadow._NFELO["data/nfelo.csv"] = {}; assert shadow.nfl_nfelo(r) is None               # no nfelo number: no opinion
+    shadow.nfelo_home_by(r, str(f)); shadow._NFELO["data/nfelo.csv"] = shadow._NFELO[str(f)]
+    w, l_ = shadow.nfl_nfelo(r); assert abs(w - l_) < 1e-6                                  # nfelo likes BUF: back to the even price
+    assert shadow.nfl_nfelo(dict(r, line=5.0)) == (0.54, 0.44)                             # both like DEN +5: live chance kept
+    assert shadow.nfl_nfelo(dict(r, kind="ml")) is None
+    shadow._NFELO.clear()
+
+
 def test_nhl_team_form():
     import pandas as pd
     sys.path.insert(0, os.path.join(ROOT, "nhl"))

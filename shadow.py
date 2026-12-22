@@ -143,6 +143,38 @@ def nfl_consensus_veto(r):
     return mkt if model_over != cons_over else (lo, lu)
 
 
+_NFELO = {}
+
+
+def nfelo_home_by(r, path="data/nfelo.csv"):
+    """Points nfelo has the home team winning by (tools/fetch_nfelo.py), or None."""
+    if path not in _NFELO:
+        import csv
+        try:
+            with open(path) as f:
+                _NFELO[path] = {(x["season"], x["week"], x["home"], x["away"]): float(x["home_by"]) for x in csv.DictReader(f)}
+        except OSError:
+            _NFELO[path] = {}
+    return _NFELO[path].get((str(r.get("season")), str(r.get("week")), r.get("home"), r.get("away")))
+
+
+def nfl_nfelo(r):
+    """NFL spreads: keep the live chance, except drop to Underdog's own price (= no edge) when nfelo's spread is on the
+    other side of Underdog's number from our pick."""
+    if r.get("kind") != "spread" or r.get("p_win_raw") in (None, "") or r["p_win_raw"] != r["p_win_raw"]:
+        return None                                          # only NFL lines log the model's own chance
+    a, b, by = _profit(r.get("odds")), _profit(r.get("odds_other")), nfelo_home_by(r)
+    if a is None or b is None or by is None:
+        return None
+    pw, pl = float(r["p_win_raw"]), float(r["p_lose_raw"])
+    mw, ml, mkt = market_blend(pw, pl, a, b, w=1.0)          # Underdog's price alone
+    gap = (by if r["team"] == r["home"] else -by) + float(r["line"])
+    if gap == 0:
+        return float(r["p_win"]), float(r["p_lose"])         # right on the number: no opinion, keep live
+    ours = pw / max(pw + pl, 1e-9) > mkt
+    return (round(mw, 4), round(ml, 4)) if ours != (gap > 0) else (float(r["p_win"]), float(r["p_lose"]))
+
+
 # ---------- NHL: goalie quality in the game lines
 
 def _pois(mu, n=25):
@@ -267,6 +299,9 @@ SHADOWS = {
                            about="NFL anytime TD trusting the model more: 25% market (live: learned, 77% after Week 14)"),
     "nfl_attd_mkt50": dict(kind="nfl_prop", started="2026-12-15", fn=attd_market(0.50),
                            about="NFL anytime TD at a fixed 50% market (live: learned, 77% after Week 14)"),
+    "nfl_nfelo": dict(kind="game", started="2026-12-22", fn=nfl_nfelo,
+                      about="NFL spreads: no edge when nfelo's spread (nfeloapp.com, before it mixes in the market) is on the other "
+                            "side of Underdog's number from our pick"),
     "nfl_consensus_veto": dict(kind="nfl_prop", started="2026-12-15", fn=nfl_consensus_veto,
                                about="NFL props: no edge when ESPN/Sleeper disagree with the model's side"),
 }
