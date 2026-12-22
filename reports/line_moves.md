@@ -1,5 +1,5 @@
 # Line moves: Week 15
-_Updated Mon 5:10PM MT · picks lines from Tue 9:16AM → latest snapshot (closing line once a game kicks off)_
+_Updated Mon 6:10PM MT · picks lines from Tue 9:16AM → latest snapshot (closing line once a game kicks off)_
 
 ## Your bets vs. the market
 **CIN @ CAR: Under 56.5 (-115)** → now 56.5 (-109) · closed  
@@ -27,7 +27,7 @@ _Updated Mon 5:10PM MT · picks lines from Tue 9:16AM → latest snapshot (closi
 ❌ DAL +3.5 → now DAL +4  
 ➖ NYJ -4.5 → now NYJ -4.5  
 ❌ DET +3.5 → now DET +4  
-➖ NE +10.5 → now NE +10.5  
+❌ NE +10.5 → now NE +11.5  
 
 ## Every game (biggest moves first)
 _Home spread · total. ⚡ = moved 1.5+ points, often injury or QB news_
@@ -35,7 +35,7 @@ _Home spread · total. ⚡ = moved 1.5+ points, often injury or QB news_
 ⚡ **MIA @ GB** Sun 11AM · closed · GB -13.5 · O/U 42.5 → 45  
 ⚡ **JAX @ HOU** Sun 11AM · closed · HOU -3.5 → -4 · O/U 42.5 → 40.5  
 ⚡ **ATL @ WAS** Sun 11AM · closed · WAS -5.5 · O/U 41.5 → 43.5  
-⚡ **NE @ KC** Mon 6:15PM · KC -10.5 · O/U 39 → 37  
+⚡ **NE @ KC** Mon 6:15PM · KC -10.5 → -11.5 · O/U 39 → 37  
 ⚡ **SF @ LAC** Thu 6:15PM · closed · LAC +11 → +9.5 · O/U 50.5  
 ⚡ **CHI @ BUF** Sat 6:20PM · closed · BUF -2.5 → -3.5 · O/U 56.5 → 55  
 ⚡ **CLE @ NYG** Sun 11AM · closed · NYG -3 → -2.5 · O/U 39.5 → 41  
