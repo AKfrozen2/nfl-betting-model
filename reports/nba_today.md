@@ -9,12 +9,12 @@ _Median (80% range) · minutes projected from recent games · injuries applied (
 
 ## Top plays at a glance
 **Points:** Luka Doncic 31 · Devin Booker 29 · Julius Randle 28 · Karl-Anthony Towns 27 · Stephon Castle 26
-**Rebounds:** Karl-Anthony Towns 15 · Kel'el Ware 12 · Rudy Gobert 11 · Walker Kessler 11 · Giannis Antetokounmpo 10
-**Assists:** Stephon Castle 10 · Josh Giddey 9 · Nikola Jokic 8 · LaMelo Ball 8 · Andrew Nembhard 8
+**Rebounds:** Karl-Anthony Towns 15 · Kel'el Ware 12 · Walker Kessler 11 · Rudy Gobert 10 · Giannis Antetokounmpo 10
+**Assists:** Stephon Castle 10 · Josh Giddey 9 · Nikola Jokic 8 · Andrew Nembhard 8 · LaMelo Ball 7
 **PRA:** Karl-Anthony Towns 48 · Luka Doncic 44 · Stephon Castle 43 · Julius Randle 42 · Nikola Jokic 41
 
 ## PHI @ CHA · 5PM MT
-**CHA 58%** · PHI 109–112 CHA · total 221 _(team model: tracking only)_  
+**CHA 57%** · PHI 109–112 CHA · total 221 _(team model: tracking only)_  
 **LeBron James** PHI · 34 min · PTS 17 (8–30) · REB 5 · AST 6 · 3PM 1 · PRA 29 (16–46)  
   _shots: FGA 13 · 3PA 4 · FTA 4_  
 **Tyrese Maxey** PHI · 35 min · PTS 21 (10–35) · REB 3 · AST 5 · 3PM 2 · PRA 28 (16–45)  
@@ -41,7 +41,7 @@ _Median (80% range) · minutes projected from recent games · injuries applied (
   _shots: FGA 6 · 3PA 0 · FTA 2_  
 
 ## NY @ CLE · 5PM MT · 😴 B2B: CLE
-**NY 59%** · NY 114–111 CLE · total 225 _(team model: tracking only)_  
+**NY 60%** · NY 114–111 CLE · total 225 _(team model: tracking only)_  
 **Karl-Anthony Towns** NY · 40 min · PTS 27 (14–47) · REB 15 · AST 5 · 3PM 2 · PRA 48 (28–75)  
   _shots: FGA 18 · 3PA 6 · FTA 7_  
 **OG Anunoby** NY · 40 min · PTS 23 (12–39) · REB 6 · AST 3 · 3PM 3 · PRA 32 (19–51)  
@@ -50,23 +50,23 @@ _Median (80% range) · minutes projected from recent games · injuries applied (
   _shots: FGA 12 · 3PA 6 · FTA 2_  
 **Mikal Bridges** NY · 40 min · PTS 18 (9–32) · REB 4 · AST 4 · 3PM 3 · PRA 28 (16–44)  
   _shots: FGA 16 · 3PA 8 · FTA 2_  
-**Donovan Mitchell** CLE · 32 min · PTS 21 (10–36) · REB 3 · AST 4 · 3PM 2 · PRA 29 (16–45)  
-  _shots: FGA 16 · 3PA 7 · FTA 5_  
-**James Harden** CLE · 31 min · PTS 16 (8–27) · REB 4 · AST 5 · 3PM 2 · PRA 25 (14–40)  
-  _shots: FGA 11 · 3PA 6 · FTA 5_  
-**Evan Mobley** CLE · 30 min · PTS 13 (6–24) · REB 6 · AST 3 · 3PM 1 · PRA 23 (13–37)  
-  _shots: FGA 10 · 3PA 3 · FTA 4_  
-**Jarrett Allen** CLE · 26 min · PTS 11 (5–19) · REB 6 · AST 1 · 3PM 0 · PRA 19 (10–31)  
+**Donovan Mitchell** CLE · 35 min · PTS 23 (12–40) · REB 4 · AST 4 · 3PM 2 · PRA 32 (18–50)  
+  _shots: FGA 18 · 3PA 7 · FTA 5_  
+**James Harden** CLE · 34 min · PTS 17 (8–30) · REB 4 · AST 6 · 3PM 2 · PRA 27 (16–43)  
+  _shots: FGA 12 · 3PA 7 · FTA 5_  
+**Evan Mobley** CLE · 33 min · PTS 15 (7–26) · REB 7 · AST 3 · 3PM 1 · PRA 25 (14–40)  
+  _shots: FGA 11 · 3PA 3 · FTA 4_  
+**Jarrett Allen** CLE · 29 min · PTS 12 (6–21) · REB 7 · AST 1 · 3PM 0 · PRA 21 (12–34)  
   _shots: FGA 7 · 3PA 0 · FTA 4_  
-**Peyton Watson** (back soreness · DTD) CLE · 24 min · PTS 10 (4–18) · REB 3 · AST 1 · 3PM 1 · PRA 15 (8–24)  
-  _shots: FGA 8 · 3PA 3 · FTA 2_  
-**Sam Merrill** CLE · 24 min · PTS 8 (3–14) · REB 2 · AST 2 · 3PM 2 · PRA 12 (6–20)  
-  _shots: FGA 6 · 3PA 5 · FTA 1_  
-**Meleek Thomas** CLE · 18 min · PTS 8 (3–15) · REB 2 · AST 1 · 3PM 1 · PRA 11 (6–19)  
+**Meleek Thomas** CLE · 23 min · PTS 10 (4–18) · REB 2 · AST 1 · 3PM 2 · PRA 14 (7–23)  
+  _shots: FGA 9 · 3PA 5 · FTA 1_  
+**Sam Merrill** CLE · 26 min · PTS 8 (4–16) · REB 2 · AST 2 · 3PM 2 · PRA 13 (7–21)  
+  _shots: FGA 7 · 3PA 5 · FTA 1_  
+**Jaylon Tyson** CLE · 22 min · PTS 7 (3–13) · REB 3 · AST 2 · 3PM 1 · PRA 12 (6–20)  
   _shots: FGA 7 · 3PA 4 · FTA 1_  
 
 ## SAC @ ORL · 5PM MT · 😴 B2B: SAC
-**ORL 78%** · SAC 104–116 ORL · total 220 _(team model: tracking only)_  
+**ORL 77%** · SAC 104–116 ORL · total 220 _(team model: tracking only)_  
 **Darius Acuff Jr.** SAC · 35 min · PTS 20 (10–35) · REB 3 · AST 6 · 3PM 2 · PRA 30 (17–47)  
   _shots: FGA 19 · 3PA 8 · FTA 4_  
 **Domantas Sabonis** SAC · 29 min · PTS 12 (6–22) · REB 10 · AST 4 · 3PM 0 · PRA 26 (15–42)  
@@ -114,7 +114,7 @@ _Median (80% range) · minutes projected from recent games · injuries applied (
   _shots: FGA 21 · 3PA 6 · FTA 8_  
 **Danny Wolf** BKN · 30 min · PTS 13 (6–23) · REB 8 · AST 3 · 3PM 2 · PRA 24 (13–38)  
   _shots: FGA 11 · 3PA 6 · FTA 3_  
-**Egor Demin** (right hip bruise · DTD) BKN · 27 min · PTS 14 (6–24) · REB 3 · AST 4 · 3PM 2 · PRA 21 (11–33)  
+**Egor Demin** BKN · 27 min · PTS 14 (6–24) · REB 3 · AST 4 · 3PM 2 · PRA 21 (11–33)  
   _shots: FGA 12 · 3PA 7 · FTA 3_  
 **Jordan Poole** BKN · 24 min · PTS 15 (7–26) · REB 2 · AST 3 · 3PM 2 · PRA 21 (11–33)  
   _shots: FGA 12 · 3PA 7 · FTA 4_  
@@ -133,7 +133,7 @@ _Median (80% range) · minutes projected from recent games · injuries applied (
   _shots: FGA 12 · 3PA 6 · FTA 3_  
 **Tre Jones** CHI · 24 min · PTS 13 (6–23) · REB 3 · AST 5 · 3PM 0 · PRA 21 (11–33)  
   _shots: FGA 9 · 3PA 2 · FTA 4_  
-**Nic Claxton** (DTD) CHI · 24 min · PTS 9 (4–16) · REB 5 · AST 2 · 3PM 0 · PRA 17 (9–27)  
+**Nic Claxton** CHI · 24 min · PTS 9 (4–16) · REB 5 · AST 2 · 3PM 0 · PRA 17 (9–27)  
   _shots: FGA 6 · 3PA 0 · FTA 2_  
 **Buddy Hield** CHI · 22 min · PTS 11 (5–19) · REB 3 · AST 2 · 3PM 2 · PRA 17 (9–27)  
   _shots: FGA 8 · 3PA 6 · FTA 1_  
@@ -174,50 +174,48 @@ _Median (80% range) · minutes projected from recent games · injuries applied (
   _shots: FGA 6 · 3PA 4 · FTA 1_  
 **Ryan Dunn** PHX · 22 min · PTS 5 (2–10) · REB 4 · AST 1 · 3PM 1 · PRA 11 (6–19)  
   _shots: FGA 5 · 3PA 2 · FTA 1_  
-**LaMelo Ball** MIN · 38 min · PTS 24 (12–41) · REB 5 · AST 8 · 3PM 5 · PRA 38 (22–60)  
-  _shots: FGA 21 · 3PA 13 · FTA 3_  
-**Ayo Dosunmu** MIN · 40 min · PTS 21 (10–36) · REB 5 · AST 4 · 3PM 2 · PRA 30 (17–48)  
-  _shots: FGA 16 · 3PA 6 · FTA 3_  
-**Jaden McDaniels** MIN · 40 min · PTS 19 (9–33) · REB 7 · AST 4 · 3PM 2 · PRA 30 (17–47)  
-  _shots: FGA 15 · 3PA 5 · FTA 3_  
-**Jonathan Kuminga** MIN · 40 min · PTS 19 (9–32) · REB 7 · AST 3 · 3PM 2 · PRA 29 (16–45)  
-  _shots: FGA 15 · 3PA 5 · FTA 5_  
-**Rudy Gobert** MIN · 39 min · PTS 11 (5–20) · REB 11 · AST 2 · 3PM 0 · PRA 25 (14–40)  
-  _shots: FGA 8 · 3PA 0 · FTA 5_  
-**Trey Lyles** MIN · 30 min · PTS 10 (4–18) · REB 6 · AST 2 · 3PM 2 · PRA 18 (10–29)  
-  _shots: FGA 8 · 3PA 5 · FTA 2_  
+**LaMelo Ball** MIN · 35 min · PTS 22 (11–37) · REB 5 · AST 7 · 3PM 4 · PRA 34 (20–54)  
+  _shots: FGA 19 · 3PA 11 · FTA 3_  
+**Ayo Dosunmu** MIN · 39 min · PTS 20 (10–34) · REB 4 · AST 4 · 3PM 2 · PRA 29 (16–45)  
+  _shots: FGA 15 · 3PA 6 · FTA 3_  
+**Jaden McDaniels** MIN · 39 min · PTS 18 (9–31) · REB 6 · AST 4 · 3PM 1 · PRA 28 (16–45)  
+  _shots: FGA 15 · 3PA 4 · FTA 2_  
+**Jonathan Kuminga** MIN · 38 min · PTS 17 (8–29) · REB 6 · AST 3 · 3PM 2 · PRA 26 (14–41)  
+  _shots: FGA 13 · 3PA 5 · FTA 5_  
+**Rudy Gobert** MIN · 36 min · PTS 10 (4–18) · REB 10 · AST 2 · 3PM 0 · PRA 23 (13–37)  
+  _shots: FGA 7 · 3PA 0 · FTA 5_  
+**Terrence Shannon Jr.** MIN · 30 min · PTS 15 (7–26) · REB 3 · AST 3 · 3PM 2 · PRA 21 (12–34)  
+  _shots: FGA 11 · 3PA 4 · FTA 4_  
+**Trey Lyles** MIN · 27 min · PTS 9 (4–16) · REB 6 · AST 1 · 3PM 1 · PRA 16 (9–27)  
+  _shots: FGA 7 · 3PA 4 · FTA 2_  
 
 ## MEM @ NO · 6PM MT · 😴 B2B: MEM, NO
 **MEM 53%** · MEM 114–113 NO · total 228 _(team model: tracking only)_  
-**Cedric Coward** MEM · 29 min · PTS 17 (8–30) · REB 7 · AST 3 · 3PM 2 · PRA 28 (16–44)  
-  _shots: FGA 14 · 3PA 6 · FTA 3_  
-**Cam Spencer** MEM · 29 min · PTS 14 (7–25) · REB 3 · AST 6 · 3PM 2 · PRA 24 (14–39)  
-  _shots: FGA 11 · 3PA 5 · FTA 3_  
-**Zach Edey** MEM · 23 min · PTS 10 (4–17) · REB 8 · AST 1 · 3PM 0 · PRA 19 (10–31)  
-  _shots: FGA 7 · 3PA 0 · FTA 2_  
-**Jerami Grant** MEM · 22 min · PTS 12 (5–21) · REB 2 · AST 1 · 3PM 2 · PRA 15 (8–25)  
-  _shots: FGA 9 · 3PA 4 · FTA 3_  
-**Isaiah Stewart** (right knee soreness · DTD) MEM · 21 min · PTS 10 (4–18) · REB 4 · AST 1 · 3PM 1 · PRA 15 (8–25)  
-  _shots: FGA 7 · 3PA 2 · FTA 2_  
-**Jaylen Wells** MEM · 24 min · PTS 10 (4–17) · REB 3 · AST 1 · 3PM 2 · PRA 14 (7–23)  
-  _shots: FGA 8 · 3PA 5 · FTA 2_  
-**Taylor Hendricks** MEM · 20 min · PTS 8 (3–15) · REB 3 · AST 1 · 3PM 1 · PRA 13 (7–21)  
-  _shots: FGA 7 · 3PA 3 · FTA 2_  
-**Kris Murray** MEM · 24 min · PTS 6 (2–11) · REB 4 · AST 2 · 3PM 0 · PRA 11 (6–19)  
+**Cameron Boozer** MEM · 28 min · PTS 15 (7–26) · REB 7 · AST 4 · 3PM 1 · PRA 27 (15–43)  
+  _shots: FGA 12 · 3PA 5 · FTA 4_  
+**Cedric Coward** MEM · 29 min · PTS 17 (8–29) · REB 6 · AST 3 · 3PM 2 · PRA 26 (15–42)  
+  _shots: FGA 13 · 3PA 6 · FTA 3_  
+**Cam Spencer** MEM · 28 min · PTS 14 (7–25) · REB 3 · AST 6 · 3PM 2 · PRA 23 (13–37)  
+  _shots: FGA 10 · 3PA 5 · FTA 3_  
+**Zach Edey** MEM · 18 min · PTS 7 (3–14) · REB 6 · AST 1 · 3PM 0 · PRA 14 (8–24)  
+  _shots: FGA 5 · 3PA 0 · FTA 2_  
+**Jaylen Wells** MEM · 23 min · PTS 9 (4–17) · REB 3 · AST 1 · 3PM 1 · PRA 13 (7–22)  
+  _shots: FGA 8 · 3PA 4 · FTA 2_  
+**Kris Murray** MEM · 24 min · PTS 6 (2–11) · REB 3 · AST 1 · 3PM 0 · PRA 11 (5–18)  
   _shots: FGA 5 · 3PA 2 · FTA 1_  
-**Zion Williamson** NO · 35 min · PTS 22 (11–38) · REB 5 · AST 3 · 3PM 0 · PRA 31 (18–49)  
+**Zion Williamson** NO · 35 min · PTS 22 (11–37) · REB 5 · AST 3 · 3PM 0 · PRA 31 (18–48)  
   _shots: FGA 14 · 3PA 1 · FTA 7_  
-**Michael Porter Jr.** (illness · DTD) NO · 33 min · PTS 19 (9–33) · REB 6 · AST 2 · 3PM 3 · PRA 27 (16–44)  
+**Michael Porter Jr.** NO · 33 min · PTS 19 (9–33) · REB 6 · AST 2 · 3PM 3 · PRA 27 (15–43)  
   _shots: FGA 15 · 3PA 8 · FTA 4_  
-**Jeremiah Fears** NO · 31 min · PTS 15 (7–26) · REB 4 · AST 5 · 3PM 1 · PRA 23 (13–37)  
+**Jeremiah Fears** NO · 31 min · PTS 15 (7–25) · REB 4 · AST 5 · 3PM 1 · PRA 23 (13–37)  
   _shots: FGA 13 · 3PA 4 · FTA 4_  
-**Jalen Green** NO · 30 min · PTS 15 (7–26) · REB 3 · AST 3 · 3PM 2 · PRA 22 (12–35)  
+**Jalen Green** NO · 29 min · PTS 15 (7–26) · REB 3 · AST 3 · 3PM 2 · PRA 22 (12–35)  
   _shots: FGA 14 · 3PA 5 · FTA 3_  
-**Derik Queen** NO · 22 min · PTS 10 (5–18) · REB 6 · AST 2 · 3PM 0 · PRA 19 (10–31)  
+**Derik Queen** NO · 22 min · PTS 10 (5–18) · REB 6 · AST 2 · 3PM 0 · PRA 19 (10–30)  
   _shots: FGA 8 · 3PA 1 · FTA 3_  
 **Saddiq Bey** NO · 26 min · PTS 12 (6–22) · REB 4 · AST 2 · 3PM 2 · PRA 18 (10–29)  
   _shots: FGA 10 · 3PA 5 · FTA 3_  
-**Yves Missi** NO · 20 min · PTS 5 (2–11) · REB 6 · AST 1 · 3PM 0 · PRA 13 (7–22)  
+**Yves Missi** NO · 20 min · PTS 5 (2–11) · REB 6 · AST 1 · 3PM 0 · PRA 13 (7–21)  
   _shots: FGA 5 · 3PA 0 · FTA 2_  
 **Bryce McGowens** NO · 18 min · PTS 7 (3–13) · REB 2 · AST 1 · 3PM 1 · PRA 10 (5–17)  
   _shots: FGA 5 · 3PA 2 · FTA 2_  
@@ -225,7 +223,7 @@ _Median (80% range) · minutes projected from recent games · injuries applied (
   _shots: FGA 6 · 3PA 3 · FTA 1_  
 
 ## MIL @ SA · 6PM MT · 😴 B2B: MIL, SA
-**SA 78%** · MIL 107–118 SA · total 224 _(team model: tracking only)_  
+**SA 77%** · MIL 107–118 SA · total 224 _(team model: tracking only)_  
 **Kel'el Ware** MIL · 35 min · PTS 18 (9–32) · REB 12 · AST 2 · 3PM 2 · PRA 33 (19–51)  
   _shots: FGA 15 · 3PA 5 · FTA 3_  
 **Ryan Rollins** MIL · 34 min · PTS 19 (9–32) · REB 5 · AST 6 · 3PM 3 · PRA 30 (17–48)  
@@ -252,7 +250,7 @@ _Median (80% range) · minutes projected from recent games · injuries applied (
   _shots: FGA 6 · 3PA 3 · FTA 2_  
 
 ## IND @ LAL · 8PM MT · 😴 B2B: IND
-**LAL 67%** · IND 112–118 LAL · total 230 _(team model: tracking only)_  
+**LAL 66%** · IND 112–118 LAL · total 230 _(team model: tracking only)_  
 **Pascal Siakam** IND · 30 min · PTS 20 (10–34) · REB 5 · AST 3 · 3PM 2 · PRA 28 (16–45)  
   _shots: FGA 16 · 3PA 5 · FTA 5_  
 **Ivica Zubac** IND · 27 min · PTS 12 (5–21) · REB 9 · AST 2 · 3PM 0 · PRA 23 (13–37)  
