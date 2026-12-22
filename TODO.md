@@ -32,3 +32,8 @@
 14. [x] OddsPapi backfill NBA Dec 11-21 (69 games). Books' CLOSING prices beat Underdog's morning price (Pinnacle 3%+: 39-27, +8.6u over both
     periods), OPENING prices don't (Dec 11+: 7-15, -8.3u). The gap is news after we log, so it's only usable near tip-off.
     - [ ] Near-tip test: fresh Underdog screenshots vs. live book prices at the same moment
+15. [x] Polymarket US test, Dec 22 (tools/probe_polymarket.py, manual polymarket_probe.yml; read-only, no key). `/v1/events` lists games,
+    `/v1/events/slug/{slug}` returns every market with buy prices (`marketSides[].quote`). Fee = feeCoefficient (0.11) x p x (1-p) per share.
+    After fees, 504 matched sides vs. Underdog (logged 0.5-2 h earlier): Polymarket better on 310, median +0.8%; NBA props +1.6 to +4.2%, NHL about even.
+    No NHL shots; NBA points/PRA only at a few round numbers; if a player sits, it settles at the last fair price instead of voiding.
+    - [ ] Price check in the rundown: show the better price per play (waiting on Rick's OK)
