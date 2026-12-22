@@ -558,6 +558,16 @@ def test_results_post_lines():
     assert nightly.results("nba", "2026-12-21", "head", [l], "2026-12-25") is None
 
 
+def test_groups_only_count_new_picks():
+    import importlib.util, pandas as pd
+    spec = importlib.util.spec_from_file_location("pr", "tools/parlay_report.py"); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    t = lambda day, p, mult, won: dict(day=day, p=p, mult=mult, won=won, units=mult - 1 if won else -1.0)
+    d = pd.DataFrame([t("2026-12-21", .75, 1.5, True), t("2026-12-22", .75, 1.5, False), t("2026-12-23", .50, 2.5, True), t("2026-12-23", .55, 2.0, True)])
+    md = "\n".join(m.groups_md(d))
+    assert "70%+ chance** · 1 of 100" in md and "New: 0–1" in md and "Before Dec 22: 1–0" in md
+    assert "EV 20–30%** · 1 of 100" in md and "Everything else since Dec 22: 1–0" in md
+
+
 def test_plays_by_sport_then_mixed():
     import favorites as F
     c = lambda sp, lab, mult=2.2: dict(sport=sp, kind="game", label=lab, text=f"{lab} @{mult:g}x", game=lab[:3], pc=0.5, p=.55, ev=.2, evc=.1, mult=mult)

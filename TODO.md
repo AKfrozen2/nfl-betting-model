@@ -25,3 +25,4 @@
 11. [x] Play updates (plays_update.py): after each later refresh, props + game lines are re-priced and the parlays channel hears about new, upgraded, dropped and out plays — Dec 22
     - [ ] Rick: add a 7:45 PM MT nba.yml cron-job.org job (last check is 5:30; late tips are 8:30)
     - [ ] Grade data/late_plays.csv on its own once there are enough
+12. [x] Track two groups from Dec 22 on (70%+ chance; EV 20-30%), shown in the parlays results — [ ] decide at 100 new picks each

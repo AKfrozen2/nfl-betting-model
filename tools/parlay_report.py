@@ -230,6 +230,26 @@ def season_md(d):
     return ["## 📈 Season so far", *[f"{name}: {f(d[d.sport == sp])}" for sp, name in SPORTS if (d.sport == sp).any()], ""]
 
 
+# Two groups that looked best when 1,299 trades were sorted on Dec 22. Found by looking, so only picks made from
+# GROUPS_SINCE on count as the test; the earlier record is shown for comparison. Don't move the cut-offs.
+GROUPS_SINCE, GROUPS_NEED = "2026-12-22", 100
+GROUPS = (("70%+ chance", lambda d: d.p > 0.70), ("EV 20–30%", lambda d: (d.p * d.mult - 1).between(0.20, 0.30, inclusive="right")))
+
+
+def groups_md(d):
+    """d: graded paper trades, over-30% edges already left out."""
+    f = lambda g: (f"{int(g.won.sum())}–{int((~g.won.astype(bool)).sum())}, {g.won.mean():.0%} hit (said {g.p.mean():.0%}), "
+                   f"{g.units.sum():+.1f} units") if len(g) else "none graded yet"
+    new = d.day.astype(str) >= GROUPS_SINCE
+    md = ["## 🔬 Groups being tested"]
+    for name, rule in GROUPS:
+        g = d[rule(d)]
+        n = int(new[g.index].sum())
+        md += [f"**{name}** · {n} of {GROUPS_NEED} picks", f"New: {f(g[new[g.index]])}", f"Before Dec 22: {f(g[~new[g.index]])}"]
+    rest = d[new & ~pd.concat([rule(d) for _, rule in GROUPS], axis=1).any(axis=1)]
+    return md + [f"Everything else since Dec 22: {f(rest)}", ""]
+
+
 def main():
     d = load()
     yday = str((pd.Timestamp.now(tz="America/Denver") - pd.Timedelta(days=1)).date())
@@ -244,7 +264,7 @@ def main():
         days = sorted(d.day.unique())
         per = {day: day_stats(g) for day, g in d.groupby("day")}
         last = days[-1]
-        brief += season_md(d) + favorites_short(*fav)
+        brief += season_md(d) + groups_md(d) + favorites_short(*fav)
         brief += ["## Every possible combo of my edges", *short_table(list(per.values())),
                   f"_{len(days)} days, {len(d)} edges. Hit below 'model said' = the model is too confident on parlays._", ""]
         full += favorites_section(*fav)
