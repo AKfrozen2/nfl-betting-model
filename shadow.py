@@ -226,16 +226,17 @@ def nhl_goalie_shadow(game_rows, goalies, listed, lg_sv, mus):
     return game_rows
 
 
-def nhl_defense_shadow(game_rows, games):
-    """Add 'nhl_defense' to each NHL game row's shadow JSON, from tonight's def_home / def_away (nhl/defense.py)."""
-    mus = {(g["home"], g["away"]): (g["def_home"], g["def_away"]) for g in games.values() if g.get("def_home")}
-    for r in game_rows:
-        if (r["home"], r["away"]) not in mus:
-            continue
-        w, l_ = nhl_row_probs(r, *nhl_game_probs(*mus[(r["home"], r["away"])]))
-        sh = json.loads(r["shadow"]) if isinstance(r.get("shadow"), str) and r["shadow"] else {}
-        sh["nhl_defense"] = [round(w, 4), round(l_, 4)]
-        r["shadow"] = json.dumps(sh, separators=(",", ":"))
+def nhl_team_shadows(game_rows, games):
+    """Add 'nhl_defense' and 'nhl_xg' to each NHL game row's shadow JSON, from tonight's expected goals (nhl/defense.py)."""
+    for name, k in (("nhl_defense", "def"), ("nhl_xg", "xg")):
+        mus = {(g["home"], g["away"]): (g[f"{k}_home"], g[f"{k}_away"]) for g in games.values() if g.get(f"{k}_home")}
+        for r in game_rows:
+            if (r["home"], r["away"]) not in mus:
+                continue
+            w, l_ = nhl_row_probs(r, *nhl_game_probs(*mus[(r["home"], r["away"])]))
+            sh = json.loads(r["shadow"]) if isinstance(r.get("shadow"), str) and r["shadow"] else {}
+            sh[name] = [round(w, 4), round(l_, 4)]
+            r["shadow"] = json.dumps(sh, separators=(",", ":"))
     return game_rows
 
 
@@ -250,6 +251,9 @@ SHADOWS = {
     "nhl_defense": dict(kind="game", started="2026-12-22", fn=lambda r: None,
                         about="NHL game lines counting team defense: expected goals from our skaters, the team's recent scoring "
                               "and the goals its opponent has been allowing (live barely sees defense)"),
+    "nhl_xg": dict(kind="game", started="2026-12-22", fn=lambda r: None,
+                   about="NHL game lines counting team defense AND shot quality: how good the 5-on-5 chances each team creates and "
+                         "allows have been (built from MoneyPuck.com data)"),
     "nba_star_out": dict(kind="nba_prop", started="2026-12-15", fn=prop_star_out_mkt90,
                          about="NBA props when a teammate star has no Underdog line: 90% market instead of the learned mix",
                          only="star_out"),

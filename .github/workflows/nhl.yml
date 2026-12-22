@@ -37,6 +37,8 @@ jobs:
           [ -f /tmp/nhl_results.md ] || { echo "nothing new graded"; exit 0; }
           [ "$(cat data/nhl/results_posted.txt 2>/dev/null)" = "$today" ] && { echo "results already posted today"; exit 0; }
           python3 discord_post.py /tmp/nhl_results.md && echo "$today" > data/nhl/results_posted.txt || echo "::warning::results post failed"
+      - name: Team shot-quality ratings (MoneyPuck.com data, one download a day)
+        run: python3 nhl/xg_form.py || echo "::warning::shot-quality ratings not refreshed"
       - name: Project tonight
         run: python3 nhl/daily.py ${{ inputs.date }}
       - name: Save

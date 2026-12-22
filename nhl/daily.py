@@ -170,6 +170,15 @@ def main(day=None):
             x["def_home"], x["def_away"] = defense.expected(day, x["home"], x["away"], x["proj_home"], x["proj_away"], lg, form)
     except Exception as e:
         print(f"::warning::NHL team-defense shadow skipped: {e}")
+    try:                                  # shadow: the same plus 5-on-5 shot quality (ratings refreshed each morning)
+        x = json.load(open(f"{OUT}/xg_form.json"))
+        if (pd.Timestamp(day) - pd.Timestamp(x["made"])).days in (0, 1):
+            for g in gd.values():
+                g["xg_home"], g["xg_away"] = defense.expected(day, g["home"], g["away"], g["proj_home"], g["proj_away"], lg, form, x["teams"])
+        else:
+            print(f"::warning::NHL shot-quality ratings are from {x['made']}; nhl_xg shadow skipped")
+    except Exception as e:
+        print(f"::warning::NHL shot-quality shadow skipped: {e}")
 
     os.makedirs(OUT, exist_ok=True)
     proj = pd.concat([
