@@ -1,68 +1,68 @@
 day,date,kind,bucket,label,game,p,mult,won,units,sport
 2026-12-15,2026-12-15,prop,main,Jacob Markstrom saves O21.5,FLA,0.581,1.87,True,0.8700000000000001,nhl
-2026-12-15,2026-12-15,prop,main,Jet Greaves saves U28.5,CBJ,0.6372,1.9,True,0.8999999999999999,nhl
 2026-12-15,2026-12-15,prop,main,Pyotr Kochetkov saves O20.5,CAR,0.6131,1.81,False,-1.0,nhl
+2026-12-15,2026-12-15,prop,main,Jet Greaves saves U28.5,CBJ,0.6372,1.9,True,0.8999999999999999,nhl
 2026-12-16,2026-12-16,prop,main,Dylan Garand saves U24.5,NYR,0.62,1.7,False,-1.0,nhl
-2026-12-16,2026-12-16,prop,main,Cutter Gauthier points U1.5,ANA,0.6708,1.61,True,0.6100000000000001,nhl
-2026-12-16,2026-12-16,prop,main,Leo Carlsson points U1.5,ANA,0.7199,1.46,True,0.45999999999999996,nhl
-2026-12-16,2026-12-16,prop,main,Leo Carlsson assists U0.5,ANA,0.5169,2.07,False,-1.0,nhl
 2026-12-16,2026-12-16,prop,main,Jack Eichel points U1.5,VGK,0.6314,1.69,True,0.69,nhl
+2026-12-16,2026-12-16,prop,main,Leo Carlsson assists U0.5,ANA,0.5169,2.07,False,-1.0,nhl
+2026-12-16,2026-12-16,prop,main,Leo Carlsson points U1.5,ANA,0.7199,1.46,True,0.45999999999999996,nhl
+2026-12-16,2026-12-16,prop,main,Cutter Gauthier points U1.5,ANA,0.6708,1.61,True,0.6100000000000001,nhl
 2026-12-17,2026-12-17,prop,main,Zach Werenski assists U0.5,CBJ,0.4777,2.26,False,-1.0,nhl
 2026-12-17,2026-12-17,prop,main,Jake Guentzel points U1.5,TBL,0.6672,1.58,True,0.5800000000000001,nhl
 2026-12-18,2026-12-18,prop,main,Scott Wedgewood saves U27.5,COL,0.6293,1.77,False,-1.0,nhl
 2026-12-19,2026-12-19,prop,main,Michael DiPietro saves U27.5,BOS,0.5762,1.83,False,-1.0,nhl
 2026-12-19,2026-12-19,prop,main,Jacob Markstrom saves O23.5,FLA,0.5339,2.02,True,1.02,nhl
 2026-12-19,2026-12-19,prop,main,Stuart Skinner saves U22.5,WPG,0.6091,1.81,True,0.81,nhl
-2026-12-19,2026-12-19,prop,main,Anthony Stolarz saves U21.5,TOR,0.4177,2.54,False,-1.0,nhl
 2026-12-19,2026-12-19,prop,main,Anthony Cirelli goals O0.5,TBL,0.2389,4.41,False,-1.0,nhl
+2026-12-19,2026-12-19,prop,main,Anthony Stolarz saves U21.5,TOR,0.4177,2.54,False,-1.0,nhl
 2026-12-20,2026-12-20,prop,main,Jeremy Swayman saves U23.5,BOS,0.608,1.78,False,-1.0,nhl
 2026-12-15,2026-12-15,game,main,CBJ to win,CBJ,0.3572,3.11,False,-1.0,nhl
 2026-12-15,2026-12-15,game,main,CAR@CBJ O6.5,CBJ,0.5298470152984702,2.02,True,1.02,nhl
-2026-12-15,2026-12-15,game,main,NYR to win,NJD,0.4018,3.02,True,2.02,nhl
 2026-12-15,2026-12-15,game,main,NYR +1.5,NJD,0.6385638563856385,1.77,True,0.77,nhl
+2026-12-15,2026-12-15,game,main,NYR to win,NJD,0.4018,3.02,True,2.02,nhl
 2026-12-15,2026-12-15,game,main,BUF to win,BUF,0.6721,1.63,True,0.6299999999999999,nhl
 2026-12-15,2026-12-15,game,main,BUF -1.5,BUF,0.4192,2.54,False,-1.0,nhl
 2026-12-15,2026-12-15,game,main,CGY@BUF U6.5,BUF,0.5964403559644036,1.83,False,-1.0,nhl
-2026-12-15,2026-12-15,game,warn,PIT to win,PIT,0.6163,2.11,True,1.1099999999999999,nhl
-2026-12-15,2026-12-15,game,main,PIT +1.5,PIT,0.8304,1.42,True,0.41999999999999993,nhl
-2026-12-15,2026-12-15,game,main,SEA to win,NSH,0.4204,2.82,True,1.8199999999999998,nhl
 2026-12-15,2026-12-15,game,main,SEA +1.5,NSH,0.6644,1.68,True,0.6799999999999999,nhl
+2026-12-15,2026-12-15,game,main,SEA to win,NSH,0.4204,2.82,True,1.8199999999999998,nhl
+2026-12-15,2026-12-15,game,main,PIT +1.5,PIT,0.8304,1.42,True,0.41999999999999993,nhl
+2026-12-15,2026-12-15,game,warn,PIT to win,PIT,0.6163,2.11,True,1.1099999999999999,nhl
 2026-12-16,2026-12-16,game,main,NYR to win,PHI,0.4587,2.3,False,-1.0,nhl
-2026-12-16,2026-12-16,game,main,NYI to win,COL,0.4032,3.11,False,-1.0,nhl
-2026-12-16,2026-12-16,game,main,NYI +1.5,COL,0.6418358164183582,1.81,False,-1.0,nhl
-2026-12-16,2026-12-16,game,main,VAN@ANA U6.5,ANA,0.5204,2.15,True,1.15,nhl
 2026-12-16,2026-12-16,game,main,SJS to win,VGK,0.4142,2.93,True,1.9300000000000002,nhl
 2026-12-16,2026-12-16,game,main,SJS +1.5,VGK,0.6603,1.71,True,0.71,nhl
-2026-12-17,2026-12-17,game,main,DET to win,WSH,0.4122,2.61,True,1.6099999999999999,nhl
-2026-12-17,2026-12-17,game,main,SEA to win,CBJ,0.49054905490549056,2.54,False,-1.0,nhl
-2026-12-17,2026-12-17,game,main,SEA +1.5,CBJ,0.7288,1.57,True,0.5700000000000001,nhl
-2026-12-17,2026-12-17,game,main,CGY to win,TBL,0.454,2.84,False,-1.0,nhl
+2026-12-16,2026-12-16,game,main,VAN@ANA U6.5,ANA,0.5204,2.15,True,1.15,nhl
+2026-12-16,2026-12-16,game,main,NYI +1.5,COL,0.6418358164183582,1.81,False,-1.0,nhl
+2026-12-16,2026-12-16,game,main,NYI to win,COL,0.4032,3.11,False,-1.0,nhl
 2026-12-17,2026-12-17,game,main,CGY +1.5,TBL,0.7129,1.71,True,0.71,nhl
 2026-12-17,2026-12-17,game,main,CGY@TBL U6.5,TBL,0.6309,1.83,False,-1.0,nhl
-2026-12-18,2026-12-18,game,main,SEA to win,PIT,0.4181,2.61,False,-1.0,nhl
-2026-12-18,2026-12-18,game,main,SEA +1.5,PIT,0.6607660766076607,1.61,True,0.6100000000000001,nhl
-2026-12-18,2026-12-18,game,main,DET to win,PHI,0.4585,2.36,False,-1.0,nhl
+2026-12-17,2026-12-17,game,main,SEA +1.5,CBJ,0.7288,1.57,True,0.5700000000000001,nhl
+2026-12-17,2026-12-17,game,main,CGY to win,TBL,0.454,2.84,False,-1.0,nhl
+2026-12-17,2026-12-17,game,main,DET to win,WSH,0.4122,2.61,True,1.6099999999999999,nhl
+2026-12-17,2026-12-17,game,main,SEA to win,CBJ,0.49054905490549056,2.54,False,-1.0,nhl
 2026-12-18,2026-12-18,game,main,DET +1.5,PHI,0.706,1.51,False,-1.0,nhl
-2026-12-18,2026-12-18,game,main,CAR@COL O6.5,COL,0.5843,1.94,True,0.94,nhl
-2026-12-18,2026-12-18,game,warn,ANA to win,MIN,0.5585,2.54,False,-1.0,nhl
-2026-12-18,2026-12-18,game,main,ANA +1.5,MIN,0.7714,1.59,True,0.5900000000000001,nhl
+2026-12-18,2026-12-18,game,main,DET to win,PHI,0.4585,2.36,False,-1.0,nhl
+2026-12-18,2026-12-18,game,main,SEA +1.5,PIT,0.6607660766076607,1.61,True,0.6100000000000001,nhl
+2026-12-18,2026-12-18,game,main,SEA to win,PIT,0.4181,2.61,False,-1.0,nhl
 2026-12-18,2026-12-18,game,main,ANA@MIN O6.5,MIN,0.5653,1.87,False,-1.0,nhl
+2026-12-18,2026-12-18,game,main,ANA +1.5,MIN,0.7714,1.59,True,0.5900000000000001,nhl
+2026-12-18,2026-12-18,game,warn,ANA to win,MIN,0.5585,2.54,False,-1.0,nhl
+2026-12-18,2026-12-18,game,main,CAR@COL O6.5,COL,0.5843,1.94,True,0.94,nhl
 2026-12-19,2026-12-19,game,main,CGY to win,FLA,0.3801,3.11,False,-1.0,nhl
 2026-12-19,2026-12-19,game,main,CGY +1.5,FLA,0.6273,1.78,False,-1.0,nhl
 2026-12-19,2026-12-19,game,main,UTA@EDM O6.5,EDM,0.5896,1.98,False,-1.0,nhl
-2026-12-19,2026-12-19,game,main,WPG to win,WPG,0.493,2.2,True,1.2000000000000002,nhl
-2026-12-19,2026-12-19,game,main,DAL@WPG O5.5,WPG,0.6,1.77,True,0.77,nhl
 2026-12-19,2026-12-19,game,main,MTL to win,MIN,0.4823,2.25,True,1.25,nhl
 2026-12-19,2026-12-19,game,main,MTL@MIN O5.5,MIN,0.6077,1.74,True,0.74,nhl
-2026-12-19,2026-12-19,game,main,STL to win,WSH,0.4466,2.48,True,1.48,nhl
+2026-12-19,2026-12-19,game,main,WPG to win,WPG,0.493,2.2,True,1.2000000000000002,nhl
+2026-12-19,2026-12-19,game,main,DAL@WPG O5.5,WPG,0.6,1.77,True,0.77,nhl
 2026-12-19,2026-12-19,game,main,STL +1.5,WSH,0.6855,1.54,True,0.54,nhl
 2026-12-19,2026-12-19,game,main,TOR to win,TOR,0.5019,2.11,False,-1.0,nhl
+2026-12-19,2026-12-19,game,main,STL to win,WSH,0.4466,2.48,True,1.48,nhl
 2026-12-20,2026-12-20,game,main,NSH@NJD O6.5,NJD,0.575057505750575,2.02,False,-1.0,nhl
+2026-12-20,2026-12-20,game,main,ANA@EDM O6.5,EDM,0.6126387361263874,1.98,False,-1.0,nhl
 2026-12-20,2026-12-20,game,main,ANA to win,EDM,0.4959,2.15,False,-1.0,nhl
 2026-12-20,2026-12-20,game,main,ANA +1.5,EDM,0.7158,1.47,True,0.47,nhl
-2026-12-20,2026-12-20,game,main,ANA@EDM O6.5,EDM,0.6126387361263874,1.98,False,-1.0,nhl
-2026-12-20,2026-12-20,game,main,LAK to win,BUF,0.4838,2.3,False,-1.0,nhl
 2026-12-20,2026-12-20,game,main,LAK +1.5,BUF,0.7115,1.48,False,-1.0,nhl
+2026-12-20,2026-12-20,game,main,LAK to win,BUF,0.4838,2.3,False,-1.0,nhl
 2026-12-21,2026-12-21,game,main,TOR to win,TOR,0.4776,2.2,False,-1.0,nhl
 2026-12-21,2026-12-21,game,main,STL@FLA O6.5,FLA,0.5523,1.98,True,0.98,nhl
 2026-12-21,2026-12-21,game,main,VAN to win,VAN,0.3935,3.12,True,2.12,nhl
