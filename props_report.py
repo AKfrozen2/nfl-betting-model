@@ -28,6 +28,11 @@ def line(r):
 def save_distributions(m, players, season):
     """Simulated outcomes per player/stat as value->count tables, so the line bot can price any line instantly."""
     out = {"season": season, "week": int(m.week), "n_sims": int(m.c["N_SIMS"]), "players": {}}
+    try:                                       # paper-only: defense vs. position (nfl_dvp.py)
+        import nfl_dvp
+        dvp, rng = nfl_dvp.load(season, int(m.week)), np.random.default_rng(7)
+    except Exception as e:
+        print("matchup shadow skipped:", e); dvp = {}
     for r in players.itertuples():
         stats = {}
         for k, arr in m.sims.get(r.player_id, {}).items():
@@ -35,6 +40,14 @@ def save_distributions(m, players, season):
             v, c = np.unique(arr, return_counts=True)
             stats[k] = [v.tolist(), c.tolist()]
         out["players"][r.player_id] = dict(name=r.player, team=r.team, pos=r.pos, game=r.game, stats=stats)
+        alt = {}
+        for k in stats:
+            fac = dvp.get((r.opp, r.pos, k))
+            if fac:
+                v, c = np.unique(nfl_dvp.scaled(m.sims[r.player_id][k], fac, rng), return_counts=True)
+                alt[k] = [v.tolist(), c.tolist()]
+        if alt:
+            out["players"][r.player_id]["dvp"] = alt
     path = f"data/props/{season}_wk{m.week:02d}_dist.json.gz"
     with gzip.open(path, "wt") as f: json.dump(out, f, separators=(",", ":"))
     json.dump({"season": season, "week": int(m.week), "dist": path}, open("data/props/current.json", "w"))

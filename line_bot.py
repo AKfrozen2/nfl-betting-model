@@ -499,7 +499,7 @@ def check_prop_line(line, p, D, comment_id, cons=None):
                comment_id=comment_id, odds=odds_logged or "", consensus=cons_val)
     row.update(p_over_adj=round(o, 4) if adj else "", p_under_adj=round(u, 4) if adj else "",   # model's own stay in p_over/p_under
                stake=round(stake, 4) if stake else "")
-    if SPORT == "nba" and p["stat"] in pl.get("dvp", {}):      # paper-only: defense vs. position, blended like the live %
+    if p["stat"] in pl.get("dvp", {}):      # paper-only: defense vs. position, blended like the live %
         o2, u2, _ = price_distribution(pl["dvp"][p["stat"]], p["line"])
         if adj:
             if p.get("over_px"):
@@ -508,13 +508,14 @@ def check_prop_line(line, p, D, comment_id, cons=None):
                 o2, u2, _ = market_blend(o2, u2, p["profit"], w=w)
             else:
                 u2, o2, _ = market_blend(u2, o2, p["profit"], w=w)
-        row["shadow"] = json.dumps({"nba_dvp": [round(o2, 4), round(u2, 4)]}, separators=(",", ":"))
+        row["shadow"] = json.dumps({f"{SPORT}_dvp": [round(o2, 4), round(u2, 4)]}, separators=(",", ":"))
     if SPORT == "nfl":                         # paper-only alternative models (shadow.py); never shown in the reply
         try:
             from shadow import shadow_json
-            row["shadow"] = shadow_json("nfl_prop", row)
+            both = {**json.loads(row.get("shadow") or "{}"), **json.loads(shadow_json("nfl_prop", row) or "{}")}
+            row["shadow"] = json.dumps(both, separators=(",", ":")) if both else ""
         except Exception:
-            row["shadow"] = ""
+            row.setdefault("shadow", "")
     return reply, row
 
 

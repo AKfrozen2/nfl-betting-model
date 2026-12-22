@@ -11,6 +11,7 @@ import numpy as np, pandas as pd
 
 sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.path.dirname(os.path.dirname(os.path.abspath(__file__)))]
 from injury_text import describe, with_injury
+from pricing import shortest_range
 from nba_model import NBA, STATS, COMBOS, ATTEMPTS
 
 MT = "America/Denver"
@@ -335,13 +336,15 @@ def projected_score_line(gp):
             f"_(team model: tracking only)_")
 
 
-def write_report(m, pr, games, day, have_inj, game_proj=None):
+def write_report(m, pr, games, day, have_inj, game_proj=None, players=None):
+    """players: the simulated distributions; ranges shown are the narrowest that hold 90% of them."""
     def med(r, s): return m.quantiles([getattr(r, f"mu_{s}")], s, qs=(0.5,))[0][0]
     def rng(r, s):
-        lo, mid, hi = (x[0] for x in m.quantiles([getattr(r, f"mu_{s}")], s, qs=(0.1, 0.5, 0.9)))
+        mid = med(r, s)
+        lo, hi = shortest_range(players[str(r.pid)]["stats"][s])
         return f"{mid:.0f} ({lo:.0f}–{hi:.0f})"
     md = [f"# NBA {day:%a %b %-d} projections",
-          f"_Median (80% range) · minutes projected from recent games · {'injuries applied (ESPN)' if have_inj else '⚠️ injury list unavailable, check before using'} · (ankle sprain · DTD) = day-to-day, with the injury · 😴 B2B = 2nd night of a back-to-back (starters trimmed, bench bumped)_", ""]
+          f"_Median (90% range) · minutes projected from recent games · {'injuries applied (ESPN)' if have_inj else '⚠️ injury list unavailable, check before using'} · (ankle sprain · DTD) = day-to-day, with the injury · 😴 B2B = 2nd night of a back-to-back (starters trimmed, bench bumped)_", ""]
     yday = open("reports/nba_yesterday.md").read().strip() if os.path.exists("reports/nba_yesterday.md") else ""
     if yday: md += ["## Last night", yday, ""]
     md.append("## Top plays at a glance")
@@ -362,8 +365,8 @@ def write_report(m, pr, games, day, have_inj, game_proj=None):
             for r in tp.itertuples():
                 hurt = r.injury if isinstance(getattr(r, "injury", ""), str) and r.injury else ""
                 flag = f" ({hurt + ' · ' if hurt else ''}DTD)" if isinstance(r.status, str) and r.status and r.status.lower() != "active" else ""
-                md.append(f"**{r.name}**{flag} {team} · {r.proj_min:.0f} min · PTS {rng(r, 'points')} · REB {med(r, 'rebounds'):.0f} · "
-                          f"AST {med(r, 'assists'):.0f} · 3PM {med(r, 'threes'):.0f} · PRA {rng(r, 'pra')}  "
+                md.append(f"**{r.name}**{flag} {team} · {r.proj_min:.0f} min · PTS {rng(r, 'points')} · REB {rng(r, 'rebounds')} · "
+                          f"AST {rng(r, 'assists')} · 3PM {rng(r, 'threes')} · PRA {rng(r, 'pra')}  "
                           + (f"\n  _shots: FGA {r.mu_fga:.0f} · 3PA {r.mu_fg3a:.0f} · FTA {r.mu_fta:.0f}_  " if hasattr(r, "mu_fga") else ""))
         md.append("")
     md.append("**Check & log your lines:** reply to this post, e.g. `Tatum pts 27.5`, `Jokic pra 52.5 1.83x 1.76x`, "
@@ -399,7 +402,7 @@ def main(day=None, replay=False):
     dist = simulate(m, pr, games, day)
     save_dist(dist, day)
     save_projections(m, pr, day)
-    write_report(m, pr, games, day, inj is not None, dist.get("games", {}))
+    write_report(m, pr, games, day, inj is not None, dist.get("games", {}), dist["players"])
 
 
 if __name__ == "__main__":

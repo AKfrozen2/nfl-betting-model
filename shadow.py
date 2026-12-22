@@ -226,6 +226,9 @@ SHADOWS = {
     "nba_dvp": dict(kind="nba_prop", started="2026-12-22", fn=lambda r: None,
                     about="NBA defense vs. position: guards' assists and centers' points / PRA scaled by what this "
                           "defense has allowed that position vs. our projections (live: team-wide defense only)"),
+    "nfl_dvp": dict(kind="nfl_prop", started="2026-12-22", fn=lambda r: None,
+                    about="NFL defense vs. position: catches (WR/TE/RB), tight end yards and running back rushing yards "
+                          "scaled by what this defense has allowed that position vs. our projections"),
     "nfl_attd_mkt25": dict(kind="nfl_prop", started="2026-12-15", fn=attd_market(0.25),
                            about="NFL anytime TD trusting the model more: 25% market (live: learned, 77% after Week 14)"),
     "nfl_attd_mkt50": dict(kind="nfl_prop", started="2026-12-15", fn=attd_market(0.50),

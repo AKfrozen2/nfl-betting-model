@@ -11,13 +11,13 @@
    - [ ] Warn automatically when a team's listed backs add up to too few carries (starter out, nobody promoted)
 6. [x] NHL saves lean 75% on the market (was 50%) — Dec 22. Only 40 lines graded; recheck around 150.
 7. Range test: replayed on 2,506 graded NBA players Dec 22. The shortest range holding 90% is narrower AND closer to target
-   (REB 96->93%, AST 96->95%, 3PM 98->96%, PTS 90->91%). [ ] Switch when Rick says so.
+   (REB 96->93%, AST 96->95%, 3PM 98->96%, PTS 90->91%). [x] Live Dec 22; the daily post shows it (it showed the 80% range before).
 8. Schedules (Rick adds the cron-job.org jobs; token stays with him)
    - [x] NBA: late GitHub backup runs removed Dec 22
    - [x] NHL morning: cron-job.org confirmed, late GitHub run removed Dec 22
    - [ ] NHL re-checks (3:00, 4:40 PM): once both cron-job.org jobs are seen, delete `schedule:` in nhl_recheck.yml
 9. [x] Defense vs. position, NFL: tested 2023-26, week 5 on (tools/dvp_backtest.py). Misses did not shrink for yards or catches;
-   TE targets 0.4% better. Not worth a shadow. 
+   TE targets 0.4% better. Rick wants the live check anyway: shadow `nfl_dvp` from Week 16 (nfl_dvp.py, refreshed Tuesdays). 
    [x] NBA, tested 2023-26 (tools/nba_dvp_backtest.py): small but real for guards' assists and centers' points/PRA; no profit vs.
    Underdog on logged lines. Shadow `nba_dvp` runs from Dec 22. Decide after a few hundred lines.
 10. [x] Parlay results: short phone report, one line per slip; NFL slips grade too — shipped Dec 22

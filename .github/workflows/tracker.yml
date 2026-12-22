@@ -59,6 +59,7 @@ jobs:
         run: |
           case "${{ steps.mode.outputs.mode }}" in
             early)  python report.py || echo "::warning::CLV report failed; continuing with picks"
+                    python nfl_dvp.py || echo "::warning::matchup shadow not refreshed"
                     python snapshot.py early
                     python line_moves.py || echo "::warning::line moves page failed" ;;
             props)  python props_report.py ;;

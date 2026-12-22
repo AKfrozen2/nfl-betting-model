@@ -128,6 +128,22 @@ def dist_quantile(dist, q):
     return pairs[-1][0]
 
 
+def shortest_range(dist, share=0.90):
+    """Narrowest [low, high] holding at least `share` of a simulated distribution [[values], [counts]].
+    Cutting 5% off each end overshoots on small whole numbers (0-3 threes held 98%); this doesn't waste that room."""
+    pairs = sorted(zip(*dist))
+    need, best, run, j = share * sum(c for _, c in pairs) - 1e-9, None, 0, 0
+    for i, (low, c) in enumerate(pairs):
+        while j < len(pairs) and run < need:
+            run += pairs[j][1]; j += 1
+        if run < need:
+            break
+        if best is None or pairs[j - 1][0] - low < best[1] - best[0]:
+            best = (low, pairs[j - 1][0])
+        run -= c
+    return best
+
+
 def append_csv_rows(path, rows):
     """Append rows to a CSV log, widening the header if new columns appeared (old rows get blanks)."""
     os.makedirs(os.path.dirname(path), exist_ok=True)

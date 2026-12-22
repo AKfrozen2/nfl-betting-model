@@ -5,13 +5,13 @@
 3. NBA game lines (tracking only): did the team model's side win?
 Players who didn't play are voided.
 """
-import glob, gzip, json, os, sys
+import functools, glob, gzip, json, os, sys
 import numpy as np, pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.dirname(HERE)]          # nba/ modules + the repo-root pricing helpers
 from nba_model import COMBOS, STAT_LABELS, STATS
-from pricing import LEAN_PCT, STRONG_LEAN_PCT, dist_quantile, market_blend, profit_from_text, two_sided_profits
+from pricing import LEAN_PCT, STRONG_LEAN_PCT, dist_quantile, market_blend, profit_from_text, shortest_range, two_sided_profits
 from retry import retry
 
 MT = "America/Denver"
@@ -152,6 +152,26 @@ def inside_90(d, y, s):
     return f"{((y >= d[f'q05_{s}']) & (y <= d[f'q95_{s}']))[has].mean():.0%}" if has.any() else "–"
 
 
+def inside_new_90(d, y, s):
+    """Share inside the range shown since Dec 22 (pricing.shortest_range), replayed on every slate's saved simulations."""
+    hit = []
+    for (date, pid), act in zip(zip(d.date, d.pid), y):
+        dist = _dists(date).get(str(pid), {}).get("stats", {}).get(s)
+        if dist:
+            lo, hi = shortest_range(dist)
+            hit.append(lo <= act <= hi)
+    return f"{np.mean(hit):.0%}" if hit else "–"
+
+
+@functools.lru_cache(maxsize=None)
+def _dists(date):
+    path = f"data/nba/{date}_dist.json.gz"
+    if not os.path.exists(path):
+        return {}
+    with gzip.open(path, "rt") as f:
+        return json.load(f)["players"]
+
+
 def grade_projections(proj_files, box):
     P = pd.concat([pd.read_csv(f).assign(date=file_date(f)) for f in proj_files], ignore_index=True)
     if "q50_points" not in P:          # files from before ranges were saved
@@ -166,12 +186,12 @@ def grade_projections(proj_files, box):
         rows.append(dict(stat=LAB[s], players=len(d),
                          over_median=f"{((y > d[f'q50_{s}']) & nonpush).sum() / max(nonpush.sum(), 1):.0%}",
                          inside_80=f"{((y >= d[f'q10_{s}']) & (y <= d[f'q90_{s}'])).mean():.0%}",
-                         inside_90=inside_90(d, y, s),
+                         inside_90=inside_new_90(d, y, s), old_90=inside_90(d, y, s),
                          avg_miss=round((d[f"mu_{s}"] - y).abs().mean(), 1)))
     if not rows:
         return []
     return ["### Projections vs. box scores (players projected 18+ min)",
-            "_Targets: over median ≈ 50%, inside 80% range ≈ 80%, inside 90% range ≈ 90% (85% at least) · avg miss: lower is better._", "", pd.DataFrame(rows).to_markdown(index=False), ""]
+            "_Targets: over median ≈ 50%, inside 80% range ≈ 80%, inside 90% range ≈ 90% (85% at least; old_90 = how it was cut before Dec 22) · avg miss: lower is better._", "", pd.DataFrame(rows).to_markdown(index=False), ""]
 
 
 # ---------- 2. logged lines

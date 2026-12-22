@@ -571,3 +571,20 @@ def test_nba_dvp_shadow_logged_beside_live(monkeypatch):
         raise AssertionError(f"prop fields changed: {e}")
     sh = json.loads(row["shadow"])["nba_dvp"]
     assert row["p_over"] == 0.5 and row["p_over_adj"] == 0.5 and 0.5 < sh[0] < 0.6
+
+
+def test_shortest_range():
+    from pricing import shortest_range
+    assert shortest_range([[0, 1, 2, 3, 4], [50, 30, 12, 5, 3]]) == (0, 2)          # old 5%-each-end cut gave 0-3
+    assert shortest_range([[3, 1, 2], [5, 5, 90]]) == (2, 2)
+    assert shortest_range([[7], [10]]) == (7, 7)
+
+
+def test_nfl_dvp_factors_and_scaling():
+    import numpy as np, pandas as pd, nfl_dvp
+    v = pd.DataFrame([dict(week=w, opp=o, pos="TE", stat="receptions", actual=a, mean=5.0)
+                      for w in range(1, 9) for o, a in (("CAR", 6.0), ("NE", 4.0))])
+    f = nfl_dvp.factors(v).set_index("opp").factor
+    assert 1 < f["CAR"] < 1.05 and 0.95 < f["NE"] < 1                               # soft up, tough down, both small
+    x = nfl_dvp.scaled(np.full(20000, 5), 1.04, np.random.default_rng(0))
+    assert abs(x.mean() - 5.2) < 0.02 and set(x) <= {5, 6}
