@@ -223,6 +223,9 @@ SHADOWS = {
     "nba_star_out": dict(kind="nba_prop", started="2026-12-15", fn=prop_star_out_mkt90,
                          about="NBA props when a teammate star has no Underdog line: 90% market instead of the learned mix",
                          only="star_out"),
+    "nba_dvp": dict(kind="nba_prop", started="2026-12-22", fn=lambda r: None,
+                    about="NBA defense vs. position: guards' assists and centers' points / PRA scaled by what this "
+                          "defense has allowed that position vs. our projections (live: team-wide defense only)"),
     "nfl_attd_mkt25": dict(kind="nfl_prop", started="2026-12-15", fn=attd_market(0.25),
                            about="NFL anytime TD trusting the model more: 25% market (live: learned, 77% after Week 14)"),
     "nfl_attd_mkt50": dict(kind="nfl_prop", started="2026-12-15", fn=attd_market(0.50),

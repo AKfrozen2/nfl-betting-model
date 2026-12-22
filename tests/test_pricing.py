@@ -556,3 +556,18 @@ def test_morning_post_is_paper_trades_and_favorites(tmp_path, monkeypatch):
     md = nightly.morning("nba", [t(), t(kind="prop", won=False, units=-1.0, mult=1.8, label="Domantas Sabonis rebounds U11.5")], "2026-12-22")
     assert "1–1, +1.5 units" in md and "Sabonis u11.5 reb" in md and "✅ 🏆 LAC to win @3.5x" in md and "VAN" not in md
     assert nightly.morning("nba", [t()], "2026-12-25") is None
+
+
+def test_nba_dvp_shadow_logged_beside_live(monkeypatch):
+    import json, line_bot as lb
+    monkeypatch.setattr(lb, "SPORT", "nba"); monkeypatch.setattr(lb, "nba_market_share", lambda s: 0.5)
+    monkeypatch.setattr(lb, "LABEL", {"assists": "AST"})
+    D = dict(season=2027, week="2026-12-22", date="2026-12-22", players={"1": dict(
+        name="A Bee", team="PHX", stats=dict(assists=[[3, 6], [50, 50]]), dvp=dict(assists=[[3, 6], [40, 60]]))})
+    p = dict(player_text="A Bee", stat="assists", line=4.5, pick="", profit=None, over_px=("1.8x", 0.8), under_px=("1.8x", 0.8), odds=None)
+    try:
+        _, row = lb.check_prop_line("x", p, D, "0")
+    except KeyError as e:
+        raise AssertionError(f"prop fields changed: {e}")
+    sh = json.loads(row["shadow"])["nba_dvp"]
+    assert row["p_over"] == 0.5 and row["p_over_adj"] == 0.5 and 0.5 < sh[0] < 0.6

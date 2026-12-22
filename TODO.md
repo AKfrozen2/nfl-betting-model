@@ -17,6 +17,8 @@
    - [x] NHL morning: cron-job.org confirmed, late GitHub run removed Dec 22
    - [ ] NHL re-checks (3:00, 4:40 PM): once both cron-job.org jobs are seen, delete `schedule:` in nhl_recheck.yml
 9. [x] Defense vs. position, NFL: tested 2023-26, week 5 on (tools/dvp_backtest.py). Misses did not shrink for yards or catches;
-   TE targets 0.4% better. Not worth a shadow. [ ] NBA (guards/wings/bigs) still untested.
+   TE targets 0.4% better. Not worth a shadow. 
+   [x] NBA, tested 2023-26 (tools/nba_dvp_backtest.py): small but real for guards' assists and centers' points/PRA; no profit vs.
+   Underdog on logged lines. Shadow `nba_dvp` runs from Dec 22. Decide after a few hundred lines.
 10. [x] Parlay results: short phone report, one line per slip; NFL slips grade too — shipped Dec 22
     - [ ] NFL player who played but recorded no stat at all is read as "didn't play" (void); check snap counts

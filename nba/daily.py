@@ -181,12 +181,40 @@ def _with_combos(df):
     return df
 
 
+# Shadow only (never shown, never in the live numbers): defense vs. position. How much of a defense's past gap vs. our
+# projections carries over to its next opponent, 2023-24 -> Dec 2026 (tools/nba_dvp_backtest.py). Every other
+# position/stat pair was too weak to use.
+DVP_GROUP = dict(PG="G", SG="G", G="G", SF="F", PF="F", F="F", C="C")
+DVP_CARRY = {("G", "assists"): 0.56, ("C", "points"): 0.44, ("C", "pra"): 0.43}
+DVP_SHRINK, DVP_MIN_GAMES = 8, 10
+
+
+def dvp_factors(hist_proj):
+    """{(defense, group, stat): multiplier} from this season's games: actual / projected allowed, shrunk, then damped."""
+    h = hist_proj[hist_proj.proj_min >= 18].assign(g=lambda d: d.pos.map(DVP_GROUP))
+    out = {}
+    for (g, s), carry in DVP_CARRY.items():
+        d = h[(h.g == g) & h[f"mu_{s}"].notna()]
+        act = d[s] if s in d else sum(d[x] for x in COMBOS[s])
+        d = d.assign(a=act.astype(float), mu=d[f"mu_{s}"].astype(float) * act.sum() / d[f"mu_{s}"].sum())
+        t = d.groupby("opp").agg(a=("a", "sum"), mu=("mu", "sum"), n=("game_id", "nunique"))
+        avg = t.mu.sum() / t.n.sum()
+        ratio = (t.a + DVP_SHRINK * avg) / (t.mu + DVP_SHRINK * avg)
+        out.update({(o, g, s): 1 + carry * (r - 1) for o, r in ratio[t.n >= DVP_MIN_GAMES].items()})
+    return out
+
+
 def project(m, games, pool):
     """Mean projections for today's available players; the stat spreads are refitted on recent seasons first."""
     q = pool.drop(columns=["status", "injury", "tip", "p_play", "out"]).assign(starter=np.nan, minutes=np.nan)
     f = m.features(q)
     hist = f[f.minutes.notna() & f.exp_min.notna() & (f.m_one >= DISPERSION_MIN_GAMES)]
-    m.fit_dispersion(_with_combos(m.project(hist[hist.season >= m.season - DISPERSION_SEASONS])))
+    hp = _with_combos(m.project(hist[hist.season >= m.season - DISPERSION_SEASONS]))
+    m.fit_dispersion(hp)
+    try:
+        m.dvp = dvp_factors(hp[hp.season == m.season])
+    except Exception as e:                  # a shadow must never stop the projections
+        print(f"dvp shadow skipped: {e}"); m.dvp = {}
     f = f[f.minutes.isna() & f.game_id.isin(games.game_id)]
     f = f.merge(pool[["game_id", "pid", "status", "injury", "tip", "p_play", "out"]], on=["game_id", "pid"], how="left")
     pr = live_minutes_cal(absorb_absences(m, f))
@@ -261,11 +289,19 @@ def game_dists(pr, games, rng, n=N_SIMS):
 def simulate(m, pr, games, day):
     """Distributions for the line bot (simulated, like the NFL props). Players first, then games, from one seeded stream."""
     rng = np.random.default_rng(SIM_SEED)
+    rng_dvp = np.random.default_rng(SIM_SEED + 1)      # its own stream: the live draws stay exactly the same
     dist = {"sport": "nba", "date": str(day), "season": m.season, "n_sims": N_SIMS, "players": {}}
     for r in pr.itertuples():
         stats = {s: _histogram(m.sample(getattr(r, f"mu_{s}"), s, N_SIMS, rng)) for s in STATS + list(COMBOS)}
         g = games[games.game_id == r.game_id].iloc[0]
         dist["players"][str(r.pid)] = dict(name=r.name, team=r.team, pos=r.pos, game=f"{g.away} @ {g.home}", stats=stats)
+        alt = {}
+        for (grp, s) in DVP_CARRY:
+            fac = getattr(m, "dvp", {}).get((r.opp, grp, s))
+            if fac and DVP_GROUP.get(r.pos) == grp:
+                alt[s] = _histogram(m.sample(getattr(r, f"mu_{s}") * fac, s, N_SIMS, rng_dvp))
+        if alt:
+            dist["players"][str(r.pid)]["dvp"] = alt
     dist["games"] = game_dists(pr, games, rng)
     return dist
 
