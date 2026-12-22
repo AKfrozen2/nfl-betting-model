@@ -20,6 +20,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ROOT)
 import paper  # noqa: E402
 from nightly import short  # noqa: E402
+from tools.edge_rundown import game_edges, prop_edges  # noqa: E402  (same wording as the edge rundown Rick likes)
 
 MT = "America/Denver"
 OUT_DIR = "data/favorites"
@@ -89,7 +90,8 @@ def candidates(day, shrink):
         mult = p["profit"] + 1
         label = paper.prop_label(r, p) if kind == "prop" else paper.game_label(r, p)
         game = r.get("team") if kind == "prop" else f"{r.get('away')}@{r.get('home')}"
-        out.append(dict(sport=sport, kind=kind, label=label, game=game, p=p["p"], pc=pc, mult=mult,
+        text = (prop_edges([r], sport) if kind == "prop" else game_edges([r])) or [dict(text=label)]
+        out.append(dict(sport=sport, kind=kind, text=text[0]["text"], label=label, game=game, p=p["p"], pc=pc, mult=mult,
                         ev=p["ev"], evc=pc * mult - 1))
     return sorted(out, key=lambda c: -c["evc"])
 
@@ -132,8 +134,11 @@ def render(day, cands, singles, groups, logged):
         md += [f"## {name}"]
         if not mine:
             md.append("_No edges today_" if sp in logged else "_Waiting on lines_"); continue
-        md += [f"{'⭐ ' if (sp, c['label']) in fav else ''}{short(c['label'])} · {c['mult']:g}x · {c['p']:.0%} · {c['ev']:+.0%}" for c in mine]
-        md += parlay_lines(groups.get(sp, {})) or ["_No parlay worth playing_"]
+        for kind, name2 in (("prop", "Props"), ("game", "Game lines")):
+            k = [c for c in mine if c["kind"] == kind]
+            if k:
+                md += [f"**{name2} ({len(k)})**", *[f"✅ {'⭐ ' if (sp, c['label']) in fav else ''}{c['text']}" for c in k], ""]
+        md += ["**Parlays**"] + (parlay_lines(groups.get(sp, {})) or ["_None worth playing_"])
     md += ["## 🔀 Mixed"] + (parlay_lines(groups.get("mixed", {})) or ["_Needs ⭐ plays from two sports_"])
     return md + ["", "_⭐ = still worth it after correcting for overconfidence. Paper only; graded tomorrow._"]
 

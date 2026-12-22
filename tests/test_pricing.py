@@ -560,12 +560,12 @@ def test_results_post_lines():
 
 def test_plays_by_sport_then_mixed():
     import favorites as F
-    c = lambda sp, lab, mult=2.2: dict(sport=sp, kind="game", label=lab, game=lab[:3], pc=0.5, p=.55, ev=.2, evc=.1, mult=mult)
+    c = lambda sp, lab, mult=2.2: dict(sport=sp, kind="game", label=lab, text=f"{lab} @{mult:g}x", game=lab[:3], pc=0.5, p=.55, ev=.2, evc=.1, mult=mult)
     good = [c("nba", "LAC to win"), c("nba", "CHI to win"), c("nhl", "VAN to win", 2.1)]
     m = F.best_parlays(good, mixed=True)
     assert all(len({x["sport"] for x in p["legs"]}) > 1 for p in m.values()) and set(m) == {2, 3}
     md = "\n".join(F.render("2026-12-21", good, good, dict(nba=F.best_parlays(good[:2]), mixed=m), {"nba", "nhl"}))
-    assert md.index("NBA") < md.index("🏒 NHL") < md.index("🔀 Mixed") and "⭐ LAC to win · 2.2x" in md and "NFL" not in md
+    assert md.index("NBA") < md.index("🏒 NHL") < md.index("🔀 Mixed") and "✅ ⭐ LAC to win @2.2x" in md and "NFL" not in md
 
 
 def test_nba_dvp_shadow_logged_beside_live(monkeypatch):
