@@ -3,7 +3,6 @@ _Median (80% range) · minutes projected from recent games · injuries applied (
 
 ## Last night
 **Mon Dec 21 results:** model 227–170 · 🟢 100–49 · -9.18 units
-❌ **2026-12-21 5-leg @ 16.32x** (Rick: FanDuel 5-leg NBA, 50% boost, 3% Bet Protect ($15.70)) → -1.0u · model said 3.5% · ✅ Desmond Bane threes 4+ (7) · ❌ Donovan Mitchell pa 28+ (25) · ❌ Deni Avdija pra 36+ (24) · ❌ Giannis Antetokounmpo ra 18+ (13) · ✅ LaMelo Ball pra 33+ (50)
 
 **📒 Paper trades:** 13–11, -0.3 units last slate · -15.5 units all-time (730 bets)
 
@@ -93,7 +92,7 @@ _Median (80% range) · minutes projected from recent games · injuries applied (
   _shots: FGA 8 · 3PA 1 · FTA 2_  
 **Caleb Martin** DAL · 27 min · PTS 8 (3–14) · REB 4 · AST 3 · 3PM 1 · PRA 15 (8–24)  
   _shots: FGA 7 · 3PA 3 · FTA 1_  
-**Stephen Curry** GS · 29 min · PTS 23 (12–39) · REB 3 · AST 4 · 3PM 4 · PRA 30 (17–48)  
+**Stephen Curry** (right elbow · DTD) GS · 29 min · PTS 23 (12–39) · REB 3 · AST 4 · 3PM 4 · PRA 30 (17–48)  
   _shots: FGA 15 · 3PA 10 · FTA 5_  
 **Yaxel Lendeborg** GS · 32 min · PTS 16 (8–28) · REB 6 · AST 4 · 3PM 1 · PRA 27 (15–42)  
   _shots: FGA 13 · 3PA 5 · FTA 4_  
