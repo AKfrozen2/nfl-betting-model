@@ -3,18 +3,20 @@
 1. Code check / cleanup (housekeeping first)
 2. Reports
    - [x] Discord style A (one short line per pick, edges first, key pinned) — shipped Dec 21
-   - [ ] Morning results post: lead with paper trades + favorites; drop the "every logged line" W–L/units
-   - [ ] Nightly grading report: one-page summary on top, shadow tests + full tables in an appendix
-3. NFL game lines: blend with market price (like props). Tuesday NFL grades stay as is.
-4. NHL projection-miss table (avg miss / inside 80% / inside 90%), matching NBA + NFL
-5. Lead-back override for NFL RBs (like data/overrides_qb.csv) — Bucky Irving/Sean Tucker case
-6. NHL saves calibration (60%+ picks hitting 29%) — pull toward market
-7. Range test: target 91–93% inside the 90% range (NBA REB/AST/3PM sit at 95–98%) — shadow first
+   - [x] Morning results post: paper trades + favorites only (NBA, NHL) — Dec 22, nightly.py
+   - [x] Nightly grading report: one page on top, appendix below (NBA, NHL) — Dec 22
+3. [x] NFL game lines lean 75% on the market price (237 graded lines) — Dec 22. Tuesday NFL grades stay as is.
+4. [x] NHL projection-miss table — Dec 22
+5. [x] Lead-back override: data/overrides_rb.csv — Dec 22
+   - [ ] Warn automatically when a team's listed backs add up to too few carries (starter out, nobody promoted)
+6. [x] NHL saves lean 75% on the market (was 50%) — Dec 22. Only 40 lines graded; recheck around 150.
+7. Range test: replayed on 2,506 graded NBA players Dec 22. The shortest range holding 90% is narrower AND closer to target
+   (REB 96->93%, AST 96->95%, 3PM 98->96%, PTS 90->91%). [ ] Switch when Rick says so.
 8. Schedules (Rick adds the cron-job.org jobs; token stays with him)
    - [x] NBA: late GitHub backup runs removed Dec 22
    - [x] NHL morning: cron-job.org confirmed, late GitHub run removed Dec 22
    - [ ] NHL re-checks (3:00, 4:40 PM): once both cron-job.org jobs are seen, delete `schedule:` in nhl_recheck.yml
-9. Defense vs. position: backtest NFL first (allowed-vs-position, opponent-adjusted, shrunk);
-   if it predicts misses, run as a shadow model; NBA (guards/wings/bigs) second
+9. [x] Defense vs. position, NFL: tested 2023-26, week 5 on (tools/dvp_backtest.py). Misses did not shrink for yards or catches;
+   TE targets 0.4% better. Not worth a shadow. [ ] NBA (guards/wings/bigs) still untested.
 10. [x] Parlay results: short phone report, one line per slip; NFL slips grade too — shipped Dec 22
     - [ ] NFL player who played but recorded no stat at all is read as "didn't play" (void); check snap counts

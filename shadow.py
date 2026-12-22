@@ -27,7 +27,10 @@ def game_market50(r):
     a, b = _profit(r.get("odds")), _profit(r.get("odds_other"))
     if a is None or b is None:
         return None
-    w, l_, _ = market_blend(float(r["p_win"]), float(r["p_lose"]), a, b, w=0.5)
+    pw, pl = (r.get("p_win_raw"), r.get("p_lose_raw"))      # NFL lines log a blended p_win plus the model's own
+    if pw in (None, "") or pw != pw:
+        pw, pl = r["p_win"], r["p_lose"]
+    w, l_, _ = market_blend(float(pw), float(pl), a, b, w=0.5)
     return round(w, 4), round(l_, 4)
 
 
@@ -209,6 +212,8 @@ def nhl_goalie_shadow(game_rows, goalies, listed, lg_sv, mus):
     return game_rows
 
 
+VERDICTS = []          # one plain line per shadow from the last compare() calls (nightly.one_page)
+
 SHADOWS = {
     "game_market50": dict(kind="game", started="2026-12-15", fn=game_market50,
                           about="Game lines mixed 50/50 with Underdog's price (live = model alone)"),
@@ -289,6 +294,11 @@ def compare(rows, kind):
         if not recs:
             continue
         d = pd.DataFrame(recs)
+        new = d[d.new]
+        if len(new):
+            a, b = (new[new.ver == v].ll.mean() for v in ("live", "shadow"))
+            word = "about even" if abs(a - b) < 0.002 else "ahead of live" if b < a else "behind live"
+            VERDICTS.append(f"`{name}`: {word} after {len(new) // 2} lines (error {b:.3f} vs {a:.3f} live)")
         out = []
         for period, sub in (("since it started", d[d.new]), ("all logged lines", d)):
             for ver in ("live", "shadow"):

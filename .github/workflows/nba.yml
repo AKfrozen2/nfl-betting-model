@@ -54,7 +54,7 @@ jobs:
         run: |
           today=$(TZ=America/Denver date +%F)
           [ "$(cat data/nba/results_posted.txt 2>/dev/null)" = "$today" ] && { echo "results already posted today"; exit 0; }
-          python3 results_discord.py nba && [ -f /tmp/nba_results.md ] || exit 0
+          [ -f /tmp/nba_results.md ] || { echo "nothing new graded"; exit 0; }
           python3 discord_post.py /tmp/nba_results.md && echo "$today" > data/nba/results_posted.txt || echo "::warning::Discord results post failed"
 
       - name: Commit results

@@ -46,6 +46,8 @@ HURT_LOOKBACK_WEEKS = 6                             # ...or was hurt within this
 NEWS_POOL_WEEKS = 6                                 # ESPN news is checked for players seen this recently
 OVERRIDES_PATH = "data/overrides_out.csv"
 QB_OVERRIDES_PATH = "data/overrides_qb.csv"     # season,week,team,player: force a starting QB the data doesn't know yet
+RB_OVERRIDES_PATH = "data/overrides_rb.csv"           # manual lead backs
+LEAD_BACK_SHARE = 0.55                               # share of team carries a clear lead back gets
 PUSH_SHOWN = 0.005
 
 
@@ -361,6 +363,8 @@ class Props:
         for t in games.itertuples():
             P = feats[(feats.team == t.team) & feats.tgt_share.notna()]
             if P.empty: continue
+            if getattr(self, "rb_override", None):
+                P = P.assign(lead_share=P.player_id.map(self.rb_override))
             res = self.simulate_team(P, self._game_row(games, t), rng, n)
             for r in P.itertuples():
                 s = res.get(r.player_id, {})
@@ -381,6 +385,7 @@ class Props:
                   .query("gsis_id in @act_ids").rename(columns={"gsis_id": "player_id"}))
         out_ids = set(injw[ruled_out].gsis_id) | _override_outs(rw, season, week)
         self.qb_override = _override_qbs(rw, season, week)
+        self.rb_override = _override_rbs(rw, season, week)
         q_ids = set(injw[injw.report_status == "Questionable"].gsis_id)
         self.news = []
         if self.c.get("ESPN_NEWS", True):
@@ -540,6 +545,13 @@ def _renormalize_shares(P):
     ts, cs = P.tgt_share.fillna(0).clip(0), P.car_share.fillna(0).clip(0)
     P["ts"] = ts * min(1 / ts.sum(), SHARE_BOOST_CAP) if ts.sum() > 0 else 0
     P["cs"] = cs * min(1 / cs.sum(), SHARE_BOOST_CAP) if cs.sum() > 0 else 0
+    lead = P["lead_share"].notna() if "lead_share" in P else pd.Series(False, index=P.index)
+    if lead.any():                       # manual lead back: he gets his share, the others split what's left
+        P["cs"] = P["cs"].astype(float)
+        P.loc[lead, "cs"] = np.maximum(P.cs[lead], P.lead_share[lead].astype(float))
+        rest = P.cs[~lead].sum()
+        if rest > 0:
+            P.loc[~lead, "cs"] *= min(1.0, max(0.0, 1 - P.cs[lead].sum()) / rest)
 
 
 def _week_roster(season, week):
@@ -560,6 +572,23 @@ def _override_outs(rw, season, week):
         print(f"override OUT: {o.player} ({o.team}) -> {len(match)} match")
         ids |= match
     return ids
+
+
+def _override_rbs(rw, season, week):
+    """Manual lead backs (data/overrides_rb.csv: season,week,team,player,carry_share) for when the starter is out and
+    his backup's recent carries undersell his new role. carry_share blank = LEAD_BACK_SHARE. -> {player_id: share}."""
+    try:
+        ov = pd.read_csv(RB_OVERRIDES_PATH)
+    except FileNotFoundError:
+        return {}
+    out = {}
+    for o in ov[(ov.season == season) & (ov.week == week)].itertuples():
+        m = rw[(rw.full_name == o.player) & (rw.team == o.team)]
+        if m.empty:
+            print(f"override RB: {o.player} ({o.team}) -> no roster match, ignored"); continue
+        out[m.gsis_id.iloc[0]] = float(o.carry_share) if pd.notna(o.carry_share) else LEAD_BACK_SHARE
+        print(f"override RB: {o.player} ({o.team}) leads at {out[m.gsis_id.iloc[0]]:.0%} of carries")
+    return out
 
 
 def _override_qbs(rw, season, week):

@@ -11,7 +11,7 @@ from datetime import datetime, timezone
 
 import compact
 import external_proj
-from pricing import (MARKET_WEIGHT, BIG_EV, CLEAR_EV, kelly_stake, market_blend, american_profit, append_csv_rows, big_ev_note, break_even, confidence_mark, ev_mark,
+from pricing import (MARKET_WEIGHT, profit_from_text, BIG_EV, CLEAR_EV, kelly_stake, market_blend, american_profit, append_csv_rows, big_ev_note, break_even, confidence_mark, ev_mark,
                      expected_value, price_distribution)
 
 STAT_ALIASES = [  # longest phrases first
@@ -358,6 +358,22 @@ def game_price_text(g, w, l_, other):
     return ""
 
 
+NFL_GAME_MARKET = 0.75     # share of Underdog's price in NFL game lines. 237 graded lines through Week 15: the more
+                           # market in the mix the smaller the error, on moneylines, spreads and totals alike.
+ML_PRICES = {}             # team -> moneyline profit in this batch, so both sides' prices can be de-vigged together
+
+
+def blend_game(g, w, l_, other):
+    """NFL only: (win, lose) mixed with Underdog's no-vig price, and the note for the reply. Others: unchanged."""
+    a = profit_from_text(g["odds"]) if g.get("odds") else None
+    if SPORT != "nfl" or not a:
+        return w, l_, ""
+    b = profit_from_text(g["odds2"]) if g.get("odds2") else ML_PRICES.get(other) if g["kind"] == "ml" else None
+    bw, bl, mkt = market_blend(w, l_, a, b, w=NFL_GAME_MARKET)
+    return bw, bl, (f"  \n  ↳ model {w / max(w + l_, 1e-9):.0%} · Underdog {mkt:.0%} → {bw / max(bw + bl, 1e-9):.0%} "
+                    f"({NFL_GAME_MARKET:.0%} market)")
+
+
 def check_game_line(line, g, G, comment_id):
     """-> (reply line, log row or None)."""
     priced = price_game(g, G)
@@ -365,13 +381,17 @@ def check_game_line(line, g, G, comment_id):
         return f"❓ `{line}`: no game found for {g['team']} this week", None
     w, l_, game, exp = priced
     other = game["away"] if g["team"] == game["home"] else game["home"]
+    w_raw, l_raw = w, l_
+    w, l_, note = blend_game(g, w, l_, other)
     mark = confidence_mark(max(w, l_))
-    txt = describe_game(g, w, l_, game, exp, other) + game_price_text(g, w, l_, other)
+    txt = describe_game(g, w, l_, game, exp, other) + note + game_price_text(g, w, l_, other)
     if DAILY:                # team model not validated against the market yet
         mark = "📋"; txt += NBA_GAME_NOTE
     row = dict(logged_at=now_utc(), season=G["season"], week=G["week"], kind=g["kind"], team=g["team"], home=game["home"],
                away=game["away"], line=g.get("line", ""), pick=g.get("pick") or "", p_win=round(w, 4), p_lose=round(l_, 4),
                odds=g.get("odds") or "", odds_other=g.get("odds2") or "", comment_id=comment_id)
+    if SPORT == "nfl":
+        row.update(p_win_raw=round(w_raw, 4), p_lose_raw=round(l_raw, 4))      # the model's own, before the price
     try:                                       # paper-only alternative models (shadow.py); never shown in the reply
         from shadow import shadow_json
         row["shadow"] = shadow_json("game", row)
@@ -430,9 +450,9 @@ def outside_text(cons, pid, stat, is_atd):
 
 def nba_market_share(stat):
     """Learned market share for this stat. NBA and NFL each have their own file; NFL falls back to its all-stat share.
-    NHL: a flat 50/50 until it has enough graded lines to learn its own."""
+    NHL: a flat 50/50 until it has enough graded lines to learn its own; saves 75% (its confident saves calls missed)."""
     if SPORT == "nhl":
-        return MARKET_WEIGHT
+        return 0.75 if stat == "saves" else MARKET_WEIGHT
     try:
         sys.path.insert(0, "nba")
         from market_weights import share_for, NFL_WEIGHTS_FILE
@@ -576,6 +596,13 @@ def main(body, comment_id="", author=""):
     cons = external_proj.consensus("nfl", D["season"], D["week"]) if SPORT == "nfl" else {}
     out_lines, prop_rows, game_rows, bad = [], [], [], []
     heading, ctx = None, {}
+    ML_PRICES.clear()
+    if SPORT == "nfl" and G:
+        pre = {}
+        for l in body.splitlines():
+            g = parse_game(l.strip(), pre) if l.strip() and BOT_ARROW not in l else None
+            if g and g.get("kind") == "ml" and g.get("odds"):
+                ML_PRICES[g["team"]] = profit_from_text(g["odds"])
     for line in [l.strip() for l in body.splitlines() if l.strip() and BOT_ARROW not in l]:
         h = stat_heading(line)
         if h:

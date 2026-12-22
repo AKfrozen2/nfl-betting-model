@@ -1,4 +1,36 @@
-## NHL grading
+## NHL grading: one page
+
+### Projections vs. box scores
+_Skaters who played, goalies who started. avg miss: lower is better. Goals, assists and points are small whole numbers, so their ranges can't land right on 80% / 90%._
+
+| stat          |   players |   avg_projected |   avg_actual |   avg_miss | inside_80   | inside_90   |
+|:--------------|----------:|----------------:|-------------:|-----------:|:------------|:------------|
+| Shots on goal |      1848 |            1.55 |         1.61 |       1.01 | 93%         | 97%         |
+| Goals         |      1848 |            0.18 |         0.17 |       0.28 | 97%         | 98%         |
+| Assists       |      1848 |            0.3  |         0.29 |       0.41 | 97%         | 98%         |
+| Points        |      1848 |            0.48 |         0.46 |       0.53 | 96%         | 98%         |
+| Saves         |       102 |           23.61 |        24.55 |       5.91 | 79%         | 88%         |
+
+### 📒 NHL paper trades
+_Every edge the model agrees with (best side over +5% EV), props and game lines, 1 unit each at your multiplier. Paper only._
+
+| | bets | W–L | units | per bet |
+|---|---|---|---|---|
+| Last slate (2026-12-21) | 6 | 4–2 | +2.7 | +45.3% |
+|   · props | 0 | – | – | – |
+|   · game lines | 6 | 4–2 | +2.7 | +45.3% |
+| All graded | 68 | 35–33 | +0.3 | +0.4% |
+|   · props | 17 | 8–9 | -3.1 | -18.0% |
+|   · game lines | 51 | 27–24 | +3.4 | +6.6% |
+| ⚠️ EV over +30% (not in totals) | 2 | 1–1 | +0.1 | +5.5% |
+
+### 🧪 Shadow tests
+- `game_market50`: about even after 76 lines (error 0.642 vs 0.642 live)
+- `nhl_goalie`: behind live after 76 lines (error 0.689 vs 0.672 live)
+_Promoted only after a few hundred graded lines, and only if it is more accurate._
+
+<details><summary>Appendix: every table and last night's lines</summary>
+
 ### NHL props
 _1506 graded · 19 void (didn't play) · market-adjusted side (% the bot showed) · pushes excluded_
 
@@ -58,16 +90,5 @@ _Lower log loss = more accurate. Earlier lines are re-scored from what was logge
 | all logged lines | shadow    |       76 |     0.6888 |     18 |      -6 | -33.4%    |
 _Lower log loss = more accurate. Earlier lines are re-scored from what was logged then; 'since it started' is the clean test. Promote only after a few hundred graded lines._
 
-### 📒 NHL paper trades
-_Every edge the model agrees with (best side over +5% EV), props and game lines, 1 unit each at your multiplier. Paper only._
 
-| | bets | W–L | units | per bet |
-|---|---|---|---|---|
-| Last slate (2026-12-21) | 6 | 4–2 | +2.7 | +45.3% |
-|   · props | 0 | – | – | – |
-|   · game lines | 6 | 4–2 | +2.7 | +45.3% |
-| All graded | 68 | 35–33 | +0.3 | +0.4% |
-|   · props | 17 | 8–9 | -3.1 | -18.0% |
-|   · game lines | 51 | 27–24 | +3.4 | +6.6% |
-| ⚠️ EV over +30% (not in totals) | 2 | 1–1 | +0.1 | +5.5% |
-
+</details>

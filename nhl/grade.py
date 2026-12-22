@@ -7,7 +7,7 @@ goalie who didn't play, is void (Underdog voids those too). Game lines: data/nhl
 (shootout winner counted +1, as books do). Units = 1 unit at your multipliers on the side the version flags (EV > +5%).
 Tracking only: this is how we'll know whether NHL ever earns real money.
 """
-import glob, os, sys
+import glob, gzip, json, os, sys
 from datetime import datetime, timedelta, timezone
 
 import numpy as np
@@ -16,10 +16,13 @@ import pandas as pd
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 import shadow  # noqa: E402
+import nightly  # noqa: E402
 import paper  # noqa: E402
+from pricing import dist_quantile  # noqa: E402
 
 DATA = os.path.join(ROOT, "data")
 CLEAR_EV = 0.05
+LABELS = dict(sog="Shots on goal", goals="Goals", assists="Assists", points="Points", saves="Saves")
 
 
 def mt_today():
@@ -82,6 +85,30 @@ def money_table(d):
 
 
 PAPER = []
+
+
+def grade_projections(today, act):
+    """How far off the projections were: skaters who played, goalies who started. Ranges come from that day's simulations."""
+    rows = []
+    act = {(p, d, s): v for p, d, s, v in act[["player_id", "date", "stat", "actual"]].itertuples(index=False)}
+    for f in _files(f"{DATA}/nhl/*_dist.json.gz", today):
+        day = os.path.basename(f)[:10]
+        P = pd.read_csv(f.replace("_dist.json.gz", "_projections.csv")).drop_duplicates("player_id").set_index("player_id")
+        with gzip.open(f, "rt") as fh:
+            players = json.load(fh)["players"]
+        for pid, pl in players.items():
+            for s, dist in pl["stats"].items():
+                y = act.get((pid, day, s))
+                if y is None or int(pid) not in P.index:
+                    continue
+                q = lambda x: dist_quantile(dist, x)
+                rows.append(dict(stat=LABELS[s], mu=float(P.loc[int(pid), f"mu_{s}"]), y=float(y), d80=(q(.1), q(.9)), d90=(q(.05), q(.95))))
+    if not rows:
+        return []
+    order = {v: i for i, v in enumerate(LABELS.values())}
+    rows.sort(key=lambda r: order[r["stat"]])
+    return ["### Projections vs. box scores", "_Skaters who played, goalies who started. avg miss: lower is better. Goals, assists "
+            "and points are small whole numbers, so their ranges can't land right on 80% / 90%._", "", nightly.range_table(rows), ""]
 
 
 def grade_props(today, act):
@@ -153,22 +180,23 @@ def grade_games(today, go):
 def main(today=None):
     today = today or mt_today()
     act, go = actuals()
-    md = ["## NHL grading"]
-    prop_md, last_night = grade_props(today, act)
-    md += prop_md + grade_games(today, go)
+    detail = grade_props(today, act)[0] + grade_games(today, go)
+    starts = set(zip(go[go.starter == 1].player_id.astype(str), go[go.starter == 1].date))
+    played = act[(act.stat != "saves") | np.array([k in starts for k in zip(act.player_id, act.date)])]
+    try:
+        proj_md = grade_projections(today, played)
+    except Exception as e:
+        print(f"::warning::NHL projection grading failed: {e}"); proj_md = []
+    paper_md = []
     if PAPER:
-        md += paper.report(PAPER, "NHL")
+        paper_md = paper.report(PAPER, "NHL")
         paper.save_ledger(PAPER, "nhl")
-        h = paper.headline(PAPER, "NHL")
-        if h and last_night:
-            last_night = last_night + ["", h]
-    if len(md) == 1:
-        md.append("_Nothing logged to grade yet._")
+        post = nightly.morning("nhl", PAPER, today)
+        if post:
+            open("/tmp/nhl_results.md", "w").write(post)
+    md = nightly.one_page("nhl", proj_md, paper_md, detail)
     os.makedirs(os.path.join(ROOT, "reports"), exist_ok=True)
     open(os.path.join(ROOT, "reports/nhl_grading.md"), "w").write("\n".join(md) + "\n")
-    if last_night:
-        open("/tmp/nhl_results.md", "w").write("# 🏒 NHL results\n\n" + "\n".join(last_night) +
-                                               "\n\n_Paper trades only. Full grading on GitHub (reports/nhl_grading.md)._\n")
     print("\n".join(md))
 
 

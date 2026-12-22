@@ -84,7 +84,7 @@ def main(before_path=None, full=False):
     lines = pd.read_csv(lines_path, dtype={"player_id": str}).drop_duplicates(["player_id", "stat", "line"], keep="last")
     out_path = f"{RECHECK_DIR}/{day}.csv"
     prev = {} if full else load_previous_recheck(out_path)
-    rows, gone, ch = reprice(lines, players, prev, make_label(players), share_for=lambda s: MARKET_WEIGHT)
+    rows, gone, ch = reprice(lines, players, prev, make_label(players), share_for=lambda s: 0.75 if s == "saves" else MARKET_WEIGHT)
     os.makedirs(RECHECK_DIR, exist_ok=True)
     pd.DataFrame(rows).assign(checked_at=datetime.now(timezone.utc).isoformat(timespec="seconds")).to_csv(out_path, index=False)
     goalies = goalie_changes(before_path, day, lines)

@@ -522,3 +522,37 @@ def test_nba_pool_drops_traded_players_old_team(monkeypatch):
     games = pd.DataFrame(dict(game_id=[1, 2], game_date=["2026-12-20"] * 2, home=["MEM", "NO"], away=["PHX", "SA"], t=["", ""]))
     out = daily.player_pool(m, games, {})
     assert set(out[out.pid == 1].team) == {"PHX"}
+
+
+def test_nfl_game_lines_lean_on_price(monkeypatch):
+    import line_bot as lb
+    monkeypatch.setattr(lb, "SPORT", "nfl"); monkeypatch.setattr(lb, "ML_PRICES", {"KC": 0.8})
+    g = dict(kind="spread", odds="1.8x", odds2="1.8x")
+    w, l_, note = lb.blend_game(g, 0.60, 0.40, "KC")
+    assert 0.51 < w < 0.54 and abs(w + l_ - 1) < 1e-9 and "Underdog 50%" in note
+    w, _, note = lb.blend_game(dict(kind="ml", odds="1.8x"), 0.60, 0.40, "KC")     # the other team's price de-vigs it
+    assert "Underdog 50%" in note
+    assert lb.blend_game(dict(kind="ml"), 0.6, 0.4, "KC")[:2] == (0.6, 0.4)        # no price: model alone
+    monkeypatch.setattr(lb, "SPORT", "nba")
+    assert lb.blend_game(g, 0.6, 0.4, "KC")[:2] == (0.6, 0.4)
+    monkeypatch.setattr(lb, "SPORT", "nhl")
+    assert lb.nba_market_share("saves") == 0.75 and lb.nba_market_share("sog") == 0.5
+
+
+def test_lead_back_override_shares():
+    import pandas as pd, props
+    P = pd.DataFrame(dict(tgt_share=[.1, .1, .0], car_share=[.2, .4, .15], lead_share=[.55, None, None]))
+    props._renormalize_shares(P)
+    assert abs(P.cs[0] - .55) < 1e-9 and P.cs.sum() <= 1 + 1e-9 and P.cs[1] < .5
+    Q = P.drop(columns=["lead_share", "cs", "ts"]); props._renormalize_shares(Q)
+    assert abs(Q.cs.sum() - .75 * 1.25) < 1e-9
+
+
+def test_morning_post_is_paper_trades_and_favorites(tmp_path, monkeypatch):
+    import nightly
+    monkeypatch.chdir(tmp_path); (tmp_path / "data/favorites").mkdir(parents=True)
+    (tmp_path / "data/favorites/2026-12-21.csv").write_text("type,rank,legs,pc,mult,need\npotd,1,nba::LAC to win,0.3,3.5,\nsingle,2,nhl::VAN to win,0.3,3,\n")
+    t = lambda **k: dict(dict(day="2026-12-21", date="2026-12-21", bucket="main", kind="game", won=True, units=2.5, mult=3.5, label="LAC to win"), **k)
+    md = nightly.morning("nba", [t(), t(kind="prop", won=False, units=-1.0, mult=1.8, label="Domantas Sabonis rebounds U11.5")], "2026-12-22")
+    assert "1–1, +1.5 units" in md and "Sabonis u11.5 reb" in md and "✅ 🏆 LAC to win @3.5x" in md and "VAN" not in md
+    assert nightly.morning("nba", [t()], "2026-12-25") is None

@@ -22,7 +22,7 @@ RANGE_MIN_MIN = 18              # same cut as the phone report: grade the player
 STRONG, LEAN = STRONG_LEAN_PCT / 100, LEAN_PCT / 100
 BUCKETS = dict(bins=[0, LEAN, STRONG, 1.01], labels=["⚪ <55%", "🟡 55–60%", "🟢 60%+"])
 BOX_NUMERIC = ["minutes", "points", "rebounds", "assists", "three_point_field_goals_made", "steals", "blocks", "turnovers"]
-OUT_REPORT, OUT_YESTERDAY = "reports/nba_grading.md", "reports/nba_yesterday.md"
+OUT_REPORT, OUT_YESTERDAY = "reports/nba_grading.md", "reports/nba_yesterday.md"   # yesterday: one line for the projections post
 
 
 # ---------- inputs
@@ -270,22 +270,17 @@ def slate_summary(d, g, day):
     return head, lines
 
 
-def is_last_night(day):
-    """Only the most recent slate belongs in 'Last night'; older results stay in the cumulative report."""
-    return pd.Timestamp(day).date() >= (pd.Timestamp.now(tz=MT) - pd.Timedelta(days=1)).date()
-
-
 PAPER = []          # paper trades from props + game lines, reported once at the end
 
 
 def grade_logged_lines(line_files, box):
-    """-> (report markdown, 'last night' markdown)."""
+    """-> report markdown (appendix tables + last night, line by line)."""
     L = load_logged_lines(line_files)
     have = set(box.date)
     pending = L[~L.date.isin(have)]          # slate's box scores not out yet: not void, just not graded
     d, void = attach_results(L[L.date.isin(have)], box)
     if not len(d):
-        return [], []
+        return []
     g = decided(d)
     _paper_props(d)
     wait = f" · {len(pending)} pending ({', '.join(sorted(pending.date.unique()))}: box scores not out yet)" if len(pending) else ""
@@ -321,7 +316,7 @@ def grade_logged_lines(line_files, box):
     last = d.date.max()
     head, lines = slate_summary(d, g, last)
     md += ["", head, *[l + "  " for l in lines]]
-    return md, ([head] if is_last_night(last) else [])
+    return md
 
 
 # ---------- 3. game lines
@@ -408,24 +403,24 @@ def main(today=None):
     if not proj_files and not line_files:
         print("nothing to grade yet"); return
     box = box_scores([file_date(f) for f in proj_files + line_files])
-    md, yday_md = ["## NBA grading"], []
-    if proj_files:
-        md += grade_projections(proj_files, box)
-    if line_files:
-        lines_md, yday_md = grade_logged_lines(line_files, box)
-        md += lines_md
-    md += grade_game_lines(today)
+    proj_md = grade_projections(proj_files, box) if proj_files else []
+    detail = grade_logged_lines(line_files, box) if line_files else []
+    detail += grade_game_lines(today)
+    paper_md, post = [], None
     try:
         import paper
-        md += paper.report(PAPER, "NBA")
+        paper_md = paper.report(PAPER, "NBA")
         paper.save_ledger(PAPER, "nba")
-        h = paper.headline(PAPER, "NBA")
-        if h and yday_md:
-            yday_md = yday_md + ["", h]
+        import nightly
+        post = nightly.morning("nba", PAPER, today)
+        open(OUT_YESTERDAY, "w").write((paper.headline(PAPER, "NBA") or "") + "\n" if post else "")
     except Exception as e:
         print(f"::warning::paper report failed: {e}")
+    import nightly
+    md = nightly.one_page("nba", proj_md, paper_md, detail)
     open(OUT_REPORT, "w").write("\n".join(md) + "\n")
-    open(OUT_YESTERDAY, "w").write("\n".join(yday_md) + ("\n" if yday_md else ""))
+    if post:
+        open("/tmp/nba_results.md", "w").write(post)
     print("\n".join(md))
 
 
