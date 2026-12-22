@@ -499,15 +499,9 @@ def check_prop_line(line, p, D, comment_id, cons=None):
                comment_id=comment_id, odds=odds_logged or "", consensus=cons_val)
     row.update(p_over_adj=round(o, 4) if adj else "", p_under_adj=round(u, 4) if adj else "",   # model's own stay in p_over/p_under
                stake=round(stake, 4) if stake else "")
-    if p["stat"] in pl.get("dvp", {}):      # paper-only: defense vs. position, blended like the live %
+    if p["stat"] in pl.get("dvp", {}):      # paper-only: defense vs. position. Logged before the price is mixed in (and
+        # graded against the model's own chance): at 60-93% market the two would look the same
         o2, u2, _ = price_distribution(pl["dvp"][p["stat"]], p["line"])
-        if adj:
-            if p.get("over_px"):
-                o2, u2, _ = market_blend(o2, u2, p["over_px"][1], p["under_px"][1], w=w)
-            elif (p["pick"] or "over") == "over":
-                o2, u2, _ = market_blend(o2, u2, p["profit"], w=w)
-            else:
-                u2, o2, _ = market_blend(u2, o2, p["profit"], w=w)
         row["shadow"] = json.dumps({f"{SPORT}_dvp": [round(o2, 4), round(u2, 4)]}, separators=(",", ":"))
     if SPORT == "nfl":                         # paper-only alternative models (shadow.py); never shown in the reply
         try:

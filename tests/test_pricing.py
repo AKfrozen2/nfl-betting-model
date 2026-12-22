@@ -570,7 +570,11 @@ def test_nba_dvp_shadow_logged_beside_live(monkeypatch):
     except KeyError as e:
         raise AssertionError(f"prop fields changed: {e}")
     sh = json.loads(row["shadow"])["nba_dvp"]
-    assert row["p_over"] == 0.5 and row["p_over_adj"] == 0.5 and 0.5 < sh[0] < 0.6
+    assert row["p_over"] == 0.5 and row["p_over_adj"] == 0.5 and sh == [0.6, 0.4]       # raw, not blended
+    import shadow
+    r = dict(row, p_over_adj=0.52, p_under_adj=0.48, odds="o1.8x/u1.8x", won=True, push=False, logged_at="2026-12-23")
+    shadow.VERDICTS.clear(); shadow.compare([r], "nba_prop")
+    assert any("nba_dvp" in v and "0.511 vs 0.693" in v for v in shadow.VERDICTS)      # graded against the model's own 50%
 
 
 def test_shortest_range():

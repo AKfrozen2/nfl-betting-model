@@ -223,12 +223,12 @@ SHADOWS = {
     "nba_star_out": dict(kind="nba_prop", started="2026-12-15", fn=prop_star_out_mkt90,
                          about="NBA props when a teammate star has no Underdog line: 90% market instead of the learned mix",
                          only="star_out"),
-    "nba_dvp": dict(kind="nba_prop", started="2026-12-22", fn=lambda r: None,
+    "nba_dvp": dict(kind="nba_prop", raw=True, started="2026-12-22", fn=lambda r: None,
                     about="NBA defense vs. position: guards' assists and centers' points / PRA scaled by what this "
-                          "defense has allowed that position vs. our projections (live: team-wide defense only)"),
-    "nfl_dvp": dict(kind="nfl_prop", started="2026-12-22", fn=lambda r: None,
+                          "defense has allowed that position vs. our projections (live: team-wide defense only). Both before Underdog's price is mixed in"),
+    "nfl_dvp": dict(kind="nfl_prop", raw=True, started="2026-12-22", fn=lambda r: None,
                     about="NFL defense vs. position: catches (WR/TE/RB), tight end yards and running back rushing yards "
-                          "scaled by what this defense has allowed that position vs. our projections"),
+                          "scaled by what this defense has allowed that position vs. our projections. Both before Underdog's price is mixed in"),
     "nfl_attd_mkt25": dict(kind="nfl_prop", started="2026-12-15", fn=attd_market(0.25),
                            about="NFL anytime TD trusting the model more: 25% market (live: learned, 77% after Week 14)"),
     "nfl_attd_mkt50": dict(kind="nfl_prop", started="2026-12-15", fn=attd_market(0.50),
@@ -289,6 +289,8 @@ def compare(rows, kind):
                 continue
             if kind.endswith("_prop"):
                 (pw, pl), (a, b) = prop_live(r), _prop_prices(r)
+                if s.get("raw"):                    # both sides before the market is mixed in
+                    pw, pl = float(r["p_over"]), float(r["p_under"])
             else:
                 a, b = _profit(r.get("odds")), _profit(r.get("odds_other"))
                 pw, pl = float(r["p_win"]), float(r["p_lose"])
