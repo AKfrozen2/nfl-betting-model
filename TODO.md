@@ -45,3 +45,5 @@
     [x] Shadow `nhl_defense` runs from Dec 22 (nhl/defense.py, weights frozen; 8 of 11 games that night: MTL@CBJ, STL@TBL, NJD@NYR were
     logged before the back-to-back fix, so they're left out).
     - [ ] Decide after about 100 graded games
+17. Back pocket (Rick, Dec 22: not now): trust label per section in the morning results, like "🧪 121 of 400". Bar: 400+ graded plays (800+ for
+    long shots), profit bigger than its margin of error, honest percentages, and beating Underdog's own odds.
