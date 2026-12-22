@@ -1,9 +1,12 @@
 name: NHL shot-quality test (MoneyPuck)
 # Manual, one request. Runs the backtest here and prints the results: the data itself is never saved or committed.
 # Data: MoneyPuck.com, free for non-commercial use with credit.
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      fit: {type: boolean, default: false, description: "Print the final weights and save today's team ratings instead"}
 permissions:
-  contents: read
+  contents: write
 jobs:
   fetch:
     runs-on: ubuntu-latest
@@ -11,4 +14,10 @@ jobs:
       - uses: actions/checkout@v4
       - run: pip install -q pandas
       - run: python3 tools/fetch_moneypuck.py /tmp/moneypuck_teams.csv.gz 2022
-      - run: pip install -q -r requirements.txt && python3 tools/nhl_xg_backtest.py /tmp/moneypuck_teams.csv.gz
+      - run: pip install -q -r requirements.txt && python3 tools/nhl_xg_backtest.py /tmp/moneypuck_teams.csv.gz ${{ inputs.fit && '--fit' || '' }}
+      - name: Save today's team ratings
+        if: inputs.fit
+        run: |
+          python3 nhl/xg_form.py
+          git config user.name github-actions; git config user.email actions@github.com
+          git add data/nhl/xg_form.json; git diff --cached --quiet || { git commit -qm "NHL shot-quality team ratings"; git pull -q --rebase; git push -q; }

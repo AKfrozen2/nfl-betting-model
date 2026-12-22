@@ -22,7 +22,25 @@ def xg_form(path, hl):
     return out
 
 
+def fit(path):
+    """Final weights for nhl/defense.py (all games so far), and a check that nhl/xg_form.py gives the same ratings as the backtest."""
+    from sklearn.linear_model import PoissonRegressor
+    from xg_form import team_xg
+    D = VERS["+ allowed + team scoring (40g)"] + ["ef", "o_ea"]
+    x = xg_form(path, 20); t = table().merge(x, on=["game_id", "team"]).merge(x.rename(columns={"team": "opp", "ea": "o_ea"})[["game_id", "opp", "o_ea"]], on=["game_id", "opp"])
+    r = PoissonRegressor(alpha=1e-4, max_iter=500).fit(t[D], t.goals / t.lg, sample_weight=t.lg)
+    print("FIT", dict(zip(D, r.coef_.round(4).tolist())), "const", round(float(r.intercept_), 4), len(t) // 2, "games")
+    m = pd.read_csv(path); worst = 0
+    for day in ("2025-01-14", "2026-03-10", "2026-12-19"):
+        f = team_xg(m[m.gameDate < int(day.replace("-", ""))])
+        for q in t[t.date == day].itertuples():
+            worst = max(worst, abs(f[q.team][0] - q.ef), abs(f[q.opp][1] - q.o_ea))
+    print("CHECK largest gap between live ratings and backtest ratings:", round(worst, 4))
+
+
 if __name__ == "__main__":
+    if "--fit" in sys.argv:
+        fit(sys.argv[1]); sys.exit(0)
     t0 = table(); D = VERS["+ allowed + team scoring (40g)"]; B = ["base", "home", "own_b2b", "opp_b2b"]; rng = np.random.default_rng(0)
     for hl in (20, 40, 80):
         x = xg_form(sys.argv[1], hl); t = t0.merge(x, on=["game_id", "team"], how="left")

@@ -11,8 +11,13 @@ KEEP = ["season", "gameId", "gameDate", "team", "playerTeam", "opposingTeam", "h
         "flurryScoreVenueAdjustedxGoalsAgainst", "shotsOnGoalFor", "shotsOnGoalAgainst", "highDangerxGoalsFor", "highDangerxGoalsAgainst",
         "goalsFor", "goalsAgainst"]
 
-if __name__ == "__main__":
+
+def fetch(first=2022):
     d = pd.read_csv(URL, storage_options={"User-Agent": "nfl-betting-model (personal, non-commercial)"}, usecols=lambda c: c in KEEP)
-    d = d[d.season >= int(sys.argv[2] if len(sys.argv) > 2 else 2022)]
+    return d[d.season >= first]
+
+
+if __name__ == "__main__":
+    d = fetch(int(sys.argv[2] if len(sys.argv) > 2 else 2022))
     print(len(d), "rows", d.gameDate.min(), "->", d.gameDate.max(), d.situation.unique().tolist())
     d.to_csv(sys.argv[1], index=False)
