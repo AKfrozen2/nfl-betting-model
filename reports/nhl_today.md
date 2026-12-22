@@ -2,7 +2,7 @@
 _Expected per player: shots on goal · points · assists · chance to score · ice time. Top 8 skaters per team; everyone is priceable. Goalie saves are *if he starts*; start % is the model's guess (the NHL doesn't name starters early; Underdog's saves line usually shows who)._
 
 ## STL @ TBL · 5:00PM MT · 😴 played last night: STL
-**STL 3.0 – 3.4 TBL** · total 6.4  
+**STL 3.0 – 3.3 TBL** · total 6.2  
 **STL**  
 G **Joel Hofer** · 24 saves if he starts · 98% start chance  
 G **Jordan Binnington** · 24 saves if he starts · 2% start chance  

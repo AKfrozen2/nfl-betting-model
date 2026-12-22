@@ -1,6 +1,5 @@
 game_id,team,opp,player_id,name,pos,exp_toi,mu_sog,mu_goals,mu_assists,mu_points,p_start,mu_shots,sv_rate,mu_saves
 2026020590,TBL,STL,8478010,Brayden Point,C,19.135,2.431,0.294,0.536,0.83,,,,
-2026020590,TBL,STL,8481592,Jakob Pelletier,L,11.342,1.142,0.158,0.21,0.37,,,,
 2026020590,TBL,STL,8484770,Sam O'Reilly,R,14.214,1.449,0.259,0.234,0.487,,,,
 2026020590,TBL,STL,8479705,Jeffrey Viel,L,11.0,1.255,0.102,0.179,0.289,,,,
 2026020590,TBL,STL,8476878,Zemgus Girgensons,C,15.785,1.542,0.14,0.261,0.412,,,,
