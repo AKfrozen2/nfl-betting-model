@@ -37,3 +37,6 @@
     After fees, 504 matched sides vs. Underdog (logged 0.5-2 h earlier): Polymarket better on 310, median +0.8%; NBA props +1.6 to +4.2%, NHL about even.
     No NHL shots; NBA points/PRA only at a few round numbers; if a player sits, it settles at the last fair price instead of voiding.
     - [ ] Price check in the rundown: show the better price per play (waiting on Rick's OK)
+16. [ ] NHL game model barely sees team defense. Projected goals = the team's own scorers x a damped shots-allowed factor; goals allowed and
+    the opposing goalie are left out. Example Dec 22, VGK@ANA: ANA 65% although VGK allow 2.86 a game and ANA 3.68; averaging each team's
+    scoring with the other's goals allowed (plus the back-to-back factors) gives about 52%. Backtest adding goals allowed / goalie before changing.
