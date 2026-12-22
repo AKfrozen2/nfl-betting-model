@@ -419,15 +419,6 @@ def main(today=None):
         import paper
         md += paper.report(PAPER, "NBA")
         paper.save_ledger(PAPER, "nba")
-        try:
-            pdates = sorted({p["date"] for p in __import__("csv").DictReader(open(paper.PARLAYS)) if p["date"] < str(today)})
-            pt, pmd = paper.settle_parlays("nba", final_scores(pdates), box_scores(pdates) if pdates else None)
-            if pmd:
-                md += ["### 🎟️ Paper parlays (not in the totals above)", "", *pmd, ""]
-                if yday_md and pt:
-                    yday_md = yday_md + [pmd[-1]]
-        except Exception as e:
-            print(f"::warning::paper parlays failed: {e}")
         h = paper.headline(PAPER, "NBA")
         if h and yday_md:
             yday_md = yday_md + ["", h]

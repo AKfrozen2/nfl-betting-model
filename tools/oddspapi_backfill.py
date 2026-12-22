@@ -9,8 +9,8 @@ Games already saved are skipped (no request). MAX_GAMES caps a run.
 Writes data/{nba|nfl}_book_hist/{date}_{away}_{home}.csv: book, player, stat, line, side, open/close price and time
 (close = last price before tip-off).
 """
-import csv, glob, gzip, json, os, sys, time, urllib.parse, urllib.request
-from datetime import datetime, timedelta, timezone
+import csv, glob, json, os, sys, time, urllib.parse, urllib.request
+from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
 BASE = "https://api.oddspapi.io/v4"

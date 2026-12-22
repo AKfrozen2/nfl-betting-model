@@ -1,11 +1,9 @@
 name: NBA daily projections
 
 on:
-  # Scheduled by cron-job.org: daily 10:00 MT. Pre-tip re-checks (fresh injury report -> re-price logged lines):
-  # GitHub's own schedule as a backup; it can run late, so cron-job.org dispatches are the reliable path.
-  schedule:
-    - cron: "15 23 * * *"      # ~4:15 PM MT, before the 5 PM MT tips
-    - cron: "45 0 * * *"       # ~5:45 PM MT, before the 6-8 PM MT tips
+  # Scheduling is done by cron-job.org: morning run, then pre-tip re-checks at 4:00 and 5:30 PM MT.
+  # GitHub's own schedule was removed Dec 22: it ran up to 6 hours late, once after midnight, which graded the
+  # night and posted the next day's projections at 12:03 AM.
   workflow_dispatch:
     inputs:
       date:
@@ -42,6 +40,7 @@ jobs:
           cp data/nba/proj_posted.txt /tmp/proj_posted_before 2>/dev/null || true
           TZ=America/Denver date +%F > data/nba/proj_posted.txt
           python nba/grade.py || echo "::warning::grading failed"
+          python tools/parlay_results.py || echo "::warning::parlay slips not settled"
           python tools/parlay_report.py >/dev/null || echo "::warning::parlay report failed"
           cp "data/nba/$(TZ=America/Denver date +%F)_projections.csv" /tmp/proj_before.csv 2>/dev/null || true
           python nba/daily.py ${{ inputs.date }}
@@ -62,7 +61,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/nba data/nba_lines_recheck data/paper_ledger_nba.csv reports/parlay_report.md reports/nba_today.md reports/nba_grading.md reports/nba_yesterday.md 2>/dev/null || git add data/nba reports/nba_today.md
+          git add data/nba data/nba_lines_recheck data/paper_ledger_nba.csv data/parlay_results.csv reports/parlay_report.md reports/nba_today.md reports/nba_grading.md reports/nba_yesterday.md 2>/dev/null || git add data/nba reports/nba_today.md
           if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
           git commit -m "nba projections $(date -u +%Y-%m-%dT%H:%MZ)"
           for i in 1 2 3; do

@@ -12,7 +12,7 @@ the model starts beating the market on a stat (or keeps losing).
 
     python nba/market_weights.py          # refits from graded lines, writes WEIGHTS_FILE
 """
-import glob, json, math, os, sys
+import glob, json, os, sys
 from datetime import date
 
 try:                        # the line bot only needs share_for(), which is stdlib-only (its workflow has no numpy/pandas)
@@ -71,7 +71,6 @@ def losses(d):
     """Decay-weighted total log loss for each market share in GRID. -> (array, effective line count)."""
     if not len(d):
         return np.zeros(len(GRID)), 0.0
-    grid = np.array(GRID)
     lm, lk, y = _logit(d.p_model.to_numpy()), _logit(d.p_mkt.to_numpy()), d.y.to_numpy()
     w = 0.5 ** (d.age_days.to_numpy() / HALF_LIFE_DAYS)
     out = []

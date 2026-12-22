@@ -421,9 +421,7 @@ def test_paper_trades_pick_and_settle():
 
 
 def test_paper_parlay_settles():
-    import pandas as pd, paper, os
-    sc = pd.DataFrame([dict(date="2026-12-16", home="DET", away="PHX", home_score=100, away_score=105),
-                       dict(date="2026-12-16", home="NO", away="NY", home_score=110, away_score=120)])
+    import paper
     assert paper._leg_result("DET", "DET", "PHX", "spread", 6.5, 100, 105) is True
     assert paper._leg_result("over", "NO", "NY", "total", 223.5, 110, 120) is True
     assert paper._leg_result("TOR", "TOR", "SA", "ml", 0, 99, 100) is False
@@ -438,19 +436,18 @@ def test_nhl_recheck_labels():
     assert lab(r(player_id="2", stat="goals", line=0.5)) == "Anytime goal"
 
 
-def test_paper_parlay_prop_legs():
-    import pandas as pd, paper, csv, io
-    box = pd.DataFrame([dict(pid="1", date="2026-12-16", points=12, assists=3, threes=2)])
-    sc = pd.DataFrame(columns=["date", "home", "away", "home_score", "away_score"])
-    old = paper.PARLAYS
-    open("/tmp/pp.csv", "w").write('date,sport,id,multiplier,model_prob,legs,note\n'
-                                   '2026-12-16,nba,x,2.34,0.5,"prop|1|points|9.5|A;prop|1|threes|0.5|A",t\n')
-    paper.PARLAYS = "/tmp/pp.csv"
-    try:
-        t, md = paper.settle_parlays("nba", sc, box)
-    finally:
-        paper.PARLAYS = old
-    assert t and t[0]["won"] and abs(t[0]["units"] - 1.34) < 1e-9 and "10+ (12)" in md[0]
+def test_paper_slips_settle_nba_nfl_voids():
+    import pandas as pd, paper
+    box = pd.DataFrame([dict(pid="1", date="2026-12-16", points=12, rebounds=1, assists=3, threes=2, tds=1)])
+    sc = pd.DataFrame([dict(date="2026-12-16", home="GB", away="MIA", home_score=28, away_score=7)])
+    slip = lambda legs, date="2026-12-16": dict(date=date, sport="nba", id="x", multiplier="2.34", model_prob="0.5", legs=legs, note="t")
+    run = lambda *a: paper.settle_slips([slip(*a)], sc, box)
+    r = run("prop|1|points|9.5|A Bee;prop|1|tds|0.5|A Bee;GB|GB|MIA|spread|-5.5")[0]
+    assert r["result"] == "won" and r["hit"] == 3 and abs(r["units"] - 1.34) < 1e-9 and "Bee TD" in r["hits"] and "10+ pts (12)" in r["hits"]
+    r = run("prop|1|pa|15.5|A Bee;prop|9|points|9.5|C Dee")[0]
+    assert r["result"] == "lost" and r["void"] == 1 and r["misses"] == "Bee 16+ p+a (15)"
+    assert run("prop|9|points|9.5|C Dee")[0]["result"] == "void" and run("prop|9|points|9.5|C Dee")[0]["units"] == 0
+    assert run("prop|1|points|9.5|A Bee", "2026-12-17") == []          # that day's games aren't in yet
 
 
 def test_parlay_report_esym_matches_brute_force():

@@ -10,7 +10,10 @@
 5. Lead-back override for NFL RBs (like data/overrides_qb.csv) — Bucky Irving/Sean Tucker case
 6. NHL saves calibration (60%+ picks hitting 29%) — pull toward market
 7. Range test: target 91–93% inside the 90% range (NBA REB/AST/3PM sit at 95–98%) — shadow first
-8. Schedules: NHL daily + NBA morning on cron-job.org (Rick adds jobs; token stays with him)
+8. Schedules (Rick adds the cron-job.org jobs; token stays with him)
+   - [x] NBA: late GitHub backup runs removed Dec 22
+   - [ ] NHL: once the three cron-job.org jobs work, delete the `schedule:` blocks in nhl.yml and nhl_recheck.yml
 9. Defense vs. position: backtest NFL first (allowed-vs-position, opponent-adjusted, shrunk);
    if it predicts misses, run as a shadow model; NBA (guards/wings/bigs) second
-10. NFL parlay grading hookup (p42, p43, p61–p66 waiting)
+10. [x] Parlay results: short phone report, one line per slip; NFL slips grade too — shipped Dec 22
+    - [ ] NFL player who played but recorded no stat at all is read as "didn't play" (void); check snap counts

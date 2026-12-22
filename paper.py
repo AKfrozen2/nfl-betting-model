@@ -7,8 +7,6 @@ One rule everywhere (the end-of-slate rundown and every sport's grader use these
 - game lines use the team/total model's % as logged (spreads and totals both sides; moneyline only the logged team)
 Real money stays NFL anytime-TD only; this ledger is paper for everything.
 """
-from collections import defaultdict
-
 from pricing import BIG_EV, CLEAR_EV, expected_value, two_sided_profits, profit_from_text
 
 
@@ -177,63 +175,63 @@ def _leg_result(pick, home, away, kind, line, hs, as_):
     return None if m + line == 0 else m + line > 0
 
 
-def settle_parlays(sport, scores, box=None):
-    """scores: DataFrame date,home,away,home_score,away_score. box: player box scores (pid, date, stat columns) for
-    prop legs 'prop|player_id|stat|line|name' (wins when the stat beats the line; didn't play = leg voided).
-    Pushed / voided legs drop out (multiplier kept as logged).
-    -> (trades, markdown lines)."""
-    import csv, os
-    if not os.path.exists(PARLAYS):
-        return [], []
+COMBO = {"pra": ("points", "rebounds", "assists"), "pr": ("points", "rebounds"), "pa": ("points", "assists"),
+         "ra": ("rebounds", "assists"), "stocks": ("steals", "blocks")}
+
+
+def _prop_leg(leg, date, box, days):
+    """-> (True/False/None = void/'wait', short text)."""
+    from compact import LOW, last_name
+    _, pid, stat, line, name = leg.split("|")
+    need = f"{float(line) + 0.5:g}+"
+    what = f"{last_name(name)} " + ("double-double" if stat == "dd" else "TD" if stat == "tds" and float(line) == 0.5
+                                   else f"{need} {LOW.get(stat, stat)}")
+    row = box.get((date, pid))
+    if row is None:
+        return (None, f"{what} (didn't play)") if date in days else ("wait", what)
+    if stat == "dd":                          # 10+ in two of points/rebounds/assists/steals/blocks
+        return sum(float(row.get(k) or 0) >= 10 for k in ("points", "rebounds", "assists", "steals", "blocks")) >= 2, what
+    act = sum(float(row[k]) for k in COMBO.get(stat, (stat,)))
+    return act > float(line), what if stat == "tds" and float(line) == 0.5 else f"{what} ({act:g})"
+
+
+def _game_leg(leg, date, scores):
+    pick, home, away, kind, line = leg.split("|")
+    what = f"{away}@{home} {'O' if pick == 'over' else 'U'}{line}" if kind == "total" else (
+        f"{pick} to win" if kind == "ml" else f"{pick} {float(line):+g}")
+    # schedule codes can differ (UTA/UTAH, WAS/WSH); match on either team
+    key = next((k for k in scores if k[0] == date and (home in k[1:] or away in k[1:]) and
+                {home[:2], away[:2]} <= {k[1][:2], k[2][:2]}), None)
+    if key is None:
+        return "wait", what
+    hs, as_ = scores[key]
+    if home[:2] != key[1][:2]:                # stored order flipped vs schedule
+        hs, as_ = as_, hs
+    return _leg_result(pick, home, away, kind, float(line or 0), hs, as_), what
+
+
+def settle_slips(slips, scores, box):
+    """slips: rows of data/paper_parlays.csv (one sport). scores: DataFrame date,home,away,home_score,away_score.
+    box: player box scores (pid, date, stat columns) for legs 'prop|player_id|stat|line|name' (didn't play = void).
+    Voided / pushed legs drop out; every leg void = the slip is void (0 units, not a win).
+    -> one dict per slip whose games are all final."""
     sc = {(str(r.date), r.home, r.away): (float(r.home_score), float(r.away_score)) for r in scores.itertuples()}
-    bx = {}
-    if box is not None and len(box):
-        for r in box.astype({"pid": str}).to_dict("records"):
-            bx[(str(r["date"]), r["pid"])] = r
-    trades, md = [], []
-    for p in csv.DictReader(open(PARLAYS)):
-        if p["sport"] != sport:
+    bx = {(str(r["date"]), str(r["pid"])): r for r in box.to_dict("records")} if box is not None and len(box) else {}
+    days = {d for d, _ in bx}
+    out = []
+    for p in slips:
+        legs = [_prop_leg(x, p["date"], bx, days) if x.startswith("prop|") else _game_leg(x, p["date"], sc)
+                for x in p["legs"].split(";")]
+        if any(r == "wait" for r, _ in legs):
             continue
-        res, waiting, rows = [], False, []
-        for leg in p["legs"].split(";"):
-            if leg.startswith("prop|"):
-                _, pid, stat, line, name = leg.split("|")
-                r0 = bx.get((p["date"], pid))
-                if r0 is None:
-                    if box is None or not any(k[0] == p["date"] for k in bx):
-                        waiting = True; rows.append(f"⏳ {name} {stat} {float(line) + 0.5:g}+"); continue
-                    res.append(None); rows.append(f"➖ {name} didn't play (void)"); continue
-                if stat == "dd":            # double-double: 10+ in two of points/rebounds/assists/steals/blocks
-                    act = sum(float(r0.get(k) or 0) >= 10 for k in ("points", "rebounds", "assists", "steals", "blocks"))
-                    r = act >= 2
-                    res.append(r); rows.append(("✅" if r else "❌") + f" {name} double-double"); continue
-                COMBO = {"pra": ("points", "rebounds", "assists"), "pr": ("points", "rebounds"), "pa": ("points", "assists"),
-                         "ra": ("rebounds", "assists"), "stocks": ("steals", "blocks")}
-                act = sum(float(r0[k]) for k in COMBO[stat]) if stat in COMBO else float(r0[stat])
-                r = act > float(line)
-                res.append(r); rows.append(("✅" if r else "❌") + f" {name} {stat} {float(line) + 0.5:g}+ ({act:g})")
-                continue
-            pick, home, away, kind, line = leg.split("|")
-            # schedule codes can differ (UTA/UTAH, WAS/WSH); match on either team
-            key = next((k for k in sc if k[0] == p["date"] and (home in k[1:] or away in k[1:]) and
-                        {home[:2], away[:2]} <= {k[1][:2], k[2][:2]}), None)
-            if key is None:
-                waiting = True; rows.append(f"⏳ {pick} {kind} {line}"); continue
-            hs, as_ = sc[key]
-            if home != key[1]:                         # stored order flipped vs schedule
-                hs, as_ = as_, hs
-            r = _leg_result(pick, home, away, kind, float(line or 0), hs, as_)
-            res.append(r)
-            rows.append(("✅" if r else "➖" if r is None else "❌") + f" {pick} {kind} {line}".rstrip())
-        name = f"{p['date']} {len(rows)}-leg @ {p['multiplier']}x"
-        if waiting:
-            md.append(f"⏳ {name}: waiting on scores"); continue
-        won = all(r is not False for r in res)
-        u = float(p["multiplier"]) - 1 if won else -1.0
-        trades.append(dict(date=p["date"], kind="parlay", bucket="parlay", won=won, units=u))
-        md.append(f"{'✅' if won else '❌'} **{name}** ({p.get('note','')}) → {u:+.1f}u · model said {float(p['model_prob']):.1%} · "
-                  + " · ".join(rows))
-    return trades, md
+        pick = lambda v: [t for r, t in legs if r is v]
+        hits, misses, voids = pick(True), pick(False), pick(None)
+        result = "lost" if misses else "won" if hits else "void"
+        m = float(p["multiplier"])
+        out.append(dict(date=p["date"], sport=p["sport"], id=p["id"], legs=len(legs), hit=len(hits), void=len(voids), mult=m,
+                        p=float(p["model_prob"]), result=result, units=dict(won=m - 1, lost=-1.0, void=0.0)[result],
+                        hits="; ".join(hits), misses="; ".join(misses), voids="; ".join(voids), note=p.get("note") or ""))
+    return out
 
 
 # ---------- ledger files (one per sport) -> cross-sport parlay research (tools/parlay_report.py) ----------

@@ -1,0 +1,69 @@
+date,sport,id,legs,hit,void,mult,p,result,units,hits,misses,voids,note
+2026-12-16,nba,p1,8,5,0,18.3,0.0416,lost,-1.0,CHA +7.5; IND +7.5; MEM +3.5; MIN +6.5; NY@NO O223.5,DET +6.5; ORL +7.5; TOR to win,,Rick's 8-leg parlay (not played)
+2026-12-16,nba,p2,3,2,0,2.34,0.559,lost,-1.0,Poeltl 10+ pts (24); Quickley 1+ 3pm (1),Barnes 4+ ast (3),,Rick's 3-leg TOR same-game combo (not played)
+2026-12-18,nba,p3,8,4,0,1173.48,0.00054,lost,-1.0,Towns 20+ pts (23); Powell 20+ pts (24); Porter 20+ pts (24); Curry 4+ reb (7),Markkanen 20+ pts (13); Dybantsa 4+ ast (2); Watson 4+ reb (3); Smith 4+ ast (0),,8-leg sportsbook parlay (not played); multiplier = legs multiplied
+2026-12-18,nba,p4,6,2,0,10.15,0.0538,lost,-1.0,DET to win; BOS to win,OKC to win; NY -6.5; SA to win; NO to win,,6-leg sportsbook favorites parlay (not played)
+2026-12-18,nba,p5,4,2,0,753.12,0.0026,lost,-1.0,Thompson 12+ reb (13); Doncic 6+ 3pm (6),Poeltl 4+ ast (0); Bane 6+ 3pm (2),,4-leg sportsbook long-shot parlay (not played)
+2026-12-18,nba,p6,12,5,2,32.71,0.0086,lost,-1.0,White 2+ 3pm (3); Williamson 20+ pts (20); Conwell 2+ 3pm (3); VanVleet 4+ ast (7); Wembanyama 10+ reb (13),Curry 20+ pts (19); Hartenstein 8+ reb (5); Mitchell 4+ ast (3); Bane 3+ 3pm (2); Hyland 2+ 3pm (1),Davis 10+ reb (didn't play); Herro 2+ 3pm (didn't play),12-leg sportsbook favorites props parlay (not played)
+2026-12-18,nba,p7,7,2,1,120.59,0.0043,lost,-1.0,LAL to win; HOU to win,George 2+ 3pm (0); Queta double-double; Mara 9+ pts (6); CLE to win,Davis double-double (didn't play),7-leg sportsbook parlay with 50% boost (not played); 80.7x unboosted
+2026-12-18,nba,p8,2,0,0,2.06,0.386,lost,-1.0,,Barrett 2+ 3pm (0); Lendeborg 6+ reb (2),,2-leg sportsbook same-game parlay (not played)
+2026-12-18,nba,p9,1,0,0,1.89,0.43,lost,-1.0,,Sengun 16+ r+a (12),,"Sengun 16+ reb+ast single, sportsbook (not played)"
+2026-12-18,nba,p10,1,0,0,1.76,0.5,lost,-1.0,,Lendeborg 12+ r+a (8),,"Lendeborg 12+ reb+ast single, sportsbook (not played)"
+2026-12-18,nba,p11,3,3,0,4.09,0.19,won,3.09,BKN +7.5; Randle 20+ pts (24); Brown 15+ pts (20),,,"3-leg same-game parlay, 50% boost (not played); 3.06x unboosted"
+2026-12-18,nba,p12,11,7,0,34.5,0.012,lost,-1.0,Gilgeous-Alexander 4+ ast (4); MIA to win; Garland 6+ ast (7); Murray 2+ ast (3); PHX to win; Thomas 8+ pts (16); BOS to win,OKC to win; Watson 4+ reb (3); NY to win; SA to win,,11-leg SGP+ (not played)
+2026-12-18,nba,p13,4,1,1,5.21,0.129,lost,-1.0,Jackson 1+ 3pm (1),Acuff 22+ pts (20); Kessler 10+ reb (8),Davis 21+ pts (didn't play),"4-leg sportsbook parlay (not played); JJJ not in projections, likely out"
+2026-12-18,nba,p14,6,2,0,17.47,0.046,lost,-1.0,Randle 9+ r+a (12); Harden 9+ r+a (14),Hartenstein 12+ r+a (9); Lendeborg 12+ r+a (8); Sengun 15+ r+a (12); LaVine 3+ reb (2),,"6-leg reb+ast parlay, 50% boost (not played); 11.98x unboosted"
+2026-12-18,nba,p15,1,0,0,1.28,0.747,lost,-1.0,,Lendeborg 10+ r+a (8),,Skams Lab card single (not played)
+2026-12-18,nba,p16,1,1,0,1.45,0.695,won,0.44999999999999996,Bridges 12+ pts (26),,,Skams Lab card single (not played)
+2026-12-18,nba,p17,1,1,0,1.5,0.637,won,0.5,Jones 13+ p+a (19),,,Skams Lab card single (not played)
+2026-12-18,nba,p18,1,0,0,1.59,0.669,lost,-1.0,,Mara 10+ pts (6),,Skams Lab card single (not played)
+2026-12-18,nba,p19,1,0,0,1.83,0.497,lost,-1.0,,Smith 20+ p+r (19),,Skams Lab card single (not played)
+2026-12-18,nba,p20,1,0,0,1.87,0.551,lost,-1.0,,Lopez 10+ pts (9),,Skams Lab card single (not played)
+2026-12-18,nba,p21,1,1,0,1.91,0.405,won,0.9099999999999999,Eason 9+ pts (15),,,Skams Lab card single (not played)
+2026-12-18,nba,p22,1,1,0,3.8,0.144,won,2.8,Eason 13+ pts (15),,,Skams Lab card single (not played)
+2026-12-18,nba,p23,1,0,0,1.36,0.688,lost,-1.0,,Hartenstein 8+ reb (5),,Skams Lab card single (not played)
+2026-12-18,nba,p24,1,0,0,1.38,0.706,lost,-1.0,,Ball 3+ 3pm (2),,Skams Lab card single (not played)
+2026-12-18,nba,p25,1,1,0,1.18,0.737,won,0.17999999999999994,Thompson 20+ pra (25),,,Skams Lab card single (not played)
+2026-12-18,nba,p26,1,1,0,1.58,0.542,won,0.5800000000000001,Thompson 25+ pra (25),,,Skams Lab card single (not played)
+2026-12-18,nba,p27,1,0,0,3.9,0.25,lost,-1.0,,Hartenstein double-double,,Skams Lab card single (not played)
+2026-12-18,nba,p28,1,1,0,2.45,0.505,won,1.4500000000000002,Curry 4+ reb (7),,,Mix: single (sportsbook price from slip p3)
+2026-12-18,nba,p29,3,2,0,8.13,0.179,lost,-1.0,Curry 4+ reb (7); DET to win,Hartenstein 12+ r+a (9),,Mix: steady 3-leg
+2026-12-18,nba,p30,2,1,0,39.68,0.041,lost,-1.0,Thompson 12+ reb (13),Poeltl 4+ ast (0),,Mix: upside 2-leg
+2026-12-18,nba,p31,1,0,0,6.2,0.228,lost,-1.0,,Poeltl 4+ ast (0),,Mix: single
+2026-12-18,nba,p32,1,1,0,6.4,0.182,won,5.4,Thompson 12+ reb (13),,,Mix: single
+2026-12-18,nba,p33,1,0,0,5.2,0.218,lost,-1.0,,Bane 6+ 3pm (2),,Mix: single
+2026-12-18,nba,p34,1,0,0,1.83,0.603,lost,-1.0,,Lendeborg 12+ r+a (8),,Mix: single
+2026-12-18,nba,p35,1,1,0,1.93,0.567,won,0.9299999999999999,DET to win,,,Mix: single
+2026-12-18,nba,p36,1,0,0,1.72,0.624,lost,-1.0,,Hartenstein 12+ r+a (9),,Mix: single
+2026-12-18,nba,p37,1,0,0,1.59,0.669,lost,-1.0,,Mara 10+ pts (6),,Mix: single
+2026-12-18,nba,p38,1,0,0,2.21,0.479,lost,-1.0,,Watson 4+ reb (3),,Mix: single
+2026-12-18,nba,p39,2,1,0,4.21,0.315,lost,-1.0,Curry 4+ reb (7),Hartenstein 12+ r+a (9),,Mix: steady 2-leg
+2026-12-18,nba,p40,3,2,0,7.53,0.192,lost,-1.0,Curry 4+ reb (7); DET to win,Mara 10+ pts (6),,Mix: steady 3-leg (alt)
+2026-12-18,nba,p41,3,1,0,206.3,0.009,lost,-1.0,Thompson 12+ reb (13),Poeltl 4+ ast (0); Bane 6+ 3pm (2),,Mix: upside 3-leg
+2026-12-19,nba,p44,6,5,0,25.33,0.025,lost,-1.0,White 4+ ast (4); Holiday 4+ ast (6); Flemings 6+ ast (6); Flagg 8+ ast (8); Flagg 7+ reb (7),Black 6+ ast (4),,"Outside slip: 6-leg SGP+ (POR@CHA, ORL@ATL, CHI@DAL)"
+2026-12-19,nba,p45,6,5,0,9.03,0.067,lost,-1.0,White 4+ ast (4); Holiday 3+ ast (6); Flagg 8+ ast (8); Flagg 6+ reb (7); Flemings 5+ ast (6),Black 5+ ast (4),,"Outside slip: 6-leg SGP+ alt (POR@CHA, CHI@DAL, ORL@ATL)"
+2026-12-19,nba,p46,1,0,0,1.602,0.68,lost,-1.0,,Holiday 10+ pts (9),,Skams: Holiday 10+ pts
+2026-12-19,nba,p47,1,1,0,2.0,0.533,won,1.0,Daniels 9+ reb (9),,,Skams: Daniels 9+ reb
+2026-12-19,nba,p48,1,1,0,1.98,0.503,won,0.98,Henderson 5+ r+a (6),,,Skams: Henderson 5+ RA
+2026-12-19,nba,p49,1,1,0,1.885,0.436,won,0.885,Morant 2+ 3pm (4),,,Skams: Morant 2+ threes
+2026-12-19,nba,p50,1,1,0,1.87,0.469,won,0.8700000000000001,Aldama 8+ r+a (12),,,Skams: Aldama 8+ RA
+2026-12-19,nba,p51,1,1,0,2.18,0.448,won,1.1800000000000002,Braun 3+ ast (4),,,Skams: Braun 3+ ast
+2026-12-19,nba,p52,1,0,0,1.73,0.621,lost,-1.0,,Holiday 2+ 3pm (1),,Skams: Holiday 2+ threes
+2026-12-19,nba,p53,1,0,0,3.04,0.384,lost,-1.0,,Holiday 3+ 3pm (1),,Skams: Holiday 3+ threes
+2026-12-19,nba,p54,1,0,0,3.28,0.337,lost,-1.0,,Okongwu 2+ blk (0),,Skams: Okongwu 2+ blk
+2026-12-19,nba,p55,1,1,0,2.92,0.389,won,1.92,Marshall 2+ stl (2),,,Skams: Marshall 2+ stl
+2026-12-19,nba,p56,1,0,0,10.2,0.05,lost,-1.0,,Aldama double-double,,Skams: Aldama double-double
+2026-12-19,nba,p57,1,1,0,1.236,0.865,won,0.236,Holiday 10+ p+a (15),,,Skams: Holiday 10+ PA
+2026-12-19,nba,p58,1,1,0,1.203,0.777,won,0.20300000000000007,Carter 13+ p+r (17),,,Skams: WCJ 13+ PR
+2026-12-19,nba,p59,1,1,0,1.41,0.669,won,0.4099999999999999,DAL to win,,,Skams: Mavs ML (priced at Underdog 1.41x)
+2026-12-19,nba,p60,15,15,0,18.43,0.0004,won,17.43,White 20+ pts (30); Morant 20+ pts (31); Reid 15+ pts (28); Henderson 15+ pts (18); Miller 15+ pts (18); Camara 10+ pts (23); Holiday 5+ pts (9); Avdija 6+ ast (9); Morant 4+ ast (7); Holiday 2+ ast (6); Allen 2+ ast (2); Avdija 8+ reb (12); Reid 8+ reb (8); Clingan 8+ reb (10); Diabate 6+ reb (9),,,Outside slip: 15-leg SGP (POR@CHA)
+2026-12-21,nba,p68,5,2,0,16.32,0.0349,lost,-1.0,Bane 4+ 3pm (7); Ball 33+ pra (50),Mitchell 28+ p+a (25); Avdija 36+ pra (24); Antetokounmpo 18+ r+a (13),,"Rick: FanDuel 5-leg NBA, 50% boost, 3% Bet Protect ($15.70)"
+2026-12-19,nfl,p42,4,2,0,24.7,0.034,lost,-1.0,Smith-Njigba TD; Burden TD,Charbonnet TD; Kincaid TD,,"Rick: 4-leg anytime TD (SEA@PHI, CHI@BUF)"
+2026-12-19,nfl,p43,2,0,0,2.4,0.352,lost,-1.0,,Charbonnet TD; Cook TD,,"Rick: 2-leg anytime TD (SEA@PHI, CHI@BUF)"
+2026-12-20,nfl,p61,5,2,0,128.07,0.0056,lost,-1.0,Richardson TD; Tucker TD,Williams TD; Concepcion TD; Brown TD,,Rick: FanDuel 5-leg ATTD (11am games)
+2026-12-20,nfl,p62,5,1,0,3.92,0.209,lost,-1.0,GB -5.5,CIN +7.5; WAS to win; HOU to win; TB to win,,Rick: FanDuel 5-leg favorites ($70)
+2026-12-20,nfl,p63,7,4,0,3.93,0.1679,lost,-1.0,Olave 40+ rec yds (104); Hubbard 50+ rush yds (100); McMillan 3+ rec (5); Freiermuth 2+ rec (5),Egbuka 25+ rec yds (21); Tate 40+ rec yds (21); Concepcion 3+ rec (2),,Rick: FanDuel 7-leg alt yards/receptions ($25)
+2026-12-20,nfl,p64,7,4,0,4.44,0.1479,lost,-1.0,Chase 60+ rec yds (121); Tremble 20+ rec yds (50); Fannin 25+ rec yds (114); Watson 40+ rec yds (56),Coker 30+ rec yds (18); Concepcion 40+ rec yds (36); Likely 25+ rec yds (20),,Rick: FanDuel 7-leg SGP+ alt yards
+2026-12-20,nfl,p65,6,5,0,165.04,0.00379,lost,-1.0,Wilson TD; Bryant TD; Coleman TD; Corum TD; Mumpfield TD,Allgeier TD,,Rick: FanDuel 6-leg ATTD SGP+ (late games)
+2026-12-20,nfl,p66,5,3,0,37.43,0.0255,lost,-1.0,Corum TD; Coleman TD; Bryant TD,Lamb TD; Williams TD,,Rick: Polymarket 5-leg TD combo (placed in Q1)
+2026-12-21,nfl,p67,6,5,0,10.91,0.0518,lost,-1.0,Walker TD; Kelce 30+ rec yds (62); Henry 20+ rec yds (40); Stevenson 3+ rec (4); Hollins 2+ rec (5),Walker 3+ rec (1),,"Rick: FanDuel 6-leg SGP NE@KC, 25% boost, 3% Bet Protect ($25)"

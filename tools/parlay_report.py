@@ -6,7 +6,8 @@ grades ALL combinations without listing them (elementary symmetric sums):
   payout if priced as the legs multiplied together = e_k(mult over won legs)
 Real Underdog parlay prices are lower than the product and only known at lock-in (data/paper_parlays.csv), so the
 "product price" ROI is an upper bound; the report also says what share of the product price a parlay must pay to
-break even. Writes reports/parlay_report.md and /tmp/parlay_report.md.
+break even.
+Writes reports/parlay_report.md (full, GitHub) and /tmp/parlay_report.md (short, phone / Discord).
 
 usage: python tools/parlay_report.py
 """
@@ -55,11 +56,11 @@ def table(stats, title):
     return md + [""]
 
 
-def favorites_section(d):
+def favorites_graded(d):
     """Grade data/favorites/{day}.csv against the paper ledgers (leg key = sport::label on that day)."""
     fs = sorted(glob.glob("data/favorites/*.csv"))
     if not fs or d.empty:
-        return []
+        return [], [], {}
     res = {(r.sport, str(r.day), r.label): bool(r.won) for r in d.itertuples()}
     graded_days = {(r.sport, str(r.day)) for r in d.itertuples()}
     singles, potd, parl = [], [], {}
@@ -81,6 +82,10 @@ def favorites_section(d):
                     potd.append(t)
             else:
                 parl.setdefault(int(r.rank), []).append(dict(won=won, pc=r.pc, need=r.need, product=r.mult))
+    return singles, potd, parl
+
+
+def favorites_section(singles, potd, parl):
     if not singles and not parl:
         return []
     row = lambda name, ts: (f"| {name} | {len(ts)} | {sum(t['won'] for t in ts)}–{sum(not t['won'] for t in ts)} | "
@@ -102,30 +107,105 @@ def favorites_section(d):
     return md + [""]
 
 
+SLIPS = "data/parlay_results.csv"
+ICON = dict(won="✅", lost="❌", void="➖")
+
+
+def record(rows):
+    """'2–28, -7.5 units' for slips/bets with .result and .units"""
+    w, l = (rows.result == "won").sum(), (rows.result == "lost").sum()
+    return f"{w}–{l}, {rows.units.sum():+.1f} units"
+
+
+def slip_line(r):
+    """One short line per slip: '❌ 5-leg @16.3x · 2 of 5 · missed Mitchell 28+ p+a (25), ...'"""
+    live = int(r.legs - r.void)
+    txt = lambda v: "" if v != v or not v else str(v).replace("; ", ", ")
+    if r.legs == 1:
+        return f"{ICON[r.result]} {txt(r.hits) or txt(r.misses) or txt(r.voids)} @{r.mult:.3g}x · {r.units:+.1f}u"
+    head = f"{ICON[r.result]} **{int(r.legs)}-leg @{r.mult:.3g}x** · {int(r.hit)} of {live}"
+    if r.result == "won":
+        return head + f" · {r.units:+.1f}u"
+    return head + (f" · missed {txt(r.misses)}" if r.result == "lost" else " · no action")
+
+
+def slips_md(full=False):
+    if not os.path.exists(SLIPS):
+        return []
+    s = pd.read_csv(SLIPS)
+    if s.empty:
+        return []
+    multi, one = s[s.legs > 1], s[s.legs == 1]
+    best = multi[multi.result == "won"].units.max() if (multi.result == "won").any() else 0
+    md = ["## 🎟️ Slips so far", f"Parlays: {record(multi)}", f"Singles: {record(one)}"]
+    near = ((multi.result == "lost") & (multi.legs - multi.void - multi.hit == 1)).sum()
+    md.append(f"One leg short: {near} of {(multi.result == 'lost').sum()} losing parlays")
+    if best > 5:
+        md.append(f"_One long shot paid {best:+.1f}u; without it parlays are {multi.units.sum() - best:+.1f}u._")
+    md.append("")
+    if full:
+        md += ["## Every slip", ""]
+        for day, g in sorted(s.groupby("date"), reverse=True):
+            md += [f"**{pd.Timestamp(day):%a %b %-d}**", ""] + [f"- {slip_line(r)}" for r in g.itertuples()] + [""]
+        return md
+    yday = str((pd.Timestamp.now(tz="America/Denver") - pd.Timedelta(days=1)).date())
+    y = s[s.date == yday]
+    top = [f"## Last night's slips ({pd.Timestamp(yday):%a %b %-d})"] + ([slip_line(r) for r in y.itertuples()] or ["_None logged._"]) + [""]
+    return top + md
+
+
+def favorites_short(singles, potd, parl):
+    if not singles and not parl:
+        return []
+    f = lambda ts: f"{sum(t['won'] for t in ts)}–{sum(not t['won'] for t in ts)}, {sum(t['units'] for t in ts):+.1f} units"
+    md = ["## ⭐ Favorites so far"]
+    if potd:
+        md.append(f"🏆 Play of the day: {f(potd)}")
+    if singles:
+        md.append(f"Top singles: {f(singles)}")
+    if parl:
+        n, h = sum(map(len, parl.values())), sum(t["won"] for ts in parl.values() for t in ts)
+        md.append(f"Suggested parlays: {h} of {n} hit (" + ", ".join(
+            f"{k}-leg {sum(t['won'] for t in parl[k])}/{len(parl[k])}" for k in sorted(parl)) + ")")
+    return md + [""]
+
+
+def short_table(stats):
+    """Phone width: hit % vs the model's % per parlay size."""
+    md = ["| legs | hit | model said |", "|---|---|---|"]
+    for k in range(1, MAXK + 1):
+        c, h, e = (sum(s[k][x] for s in stats) for x in ("combos", "hits", "exp"))
+        if c >= 1:
+            md.append(f"| {k} | {100 * h / c:.1f}% | {100 * e / c:.1f}% |")
+    return md
+
+
 def main():
     d = load()
-    md = ["# 🎟️ Parlay research", "",
-          "_Every 1–5 leg combination of each day's graded edges (NBA + NHL + NFL, props and game lines; ⚠️ excluded). "
-          "**model said** = average chance the model gave the combos (legs as independent). **ROI if paid legs ×** = profit "
-          "if Underdog paid the legs' multipliers multiplied together (an upper bound: real parlays pay less). "
-          "**needs ≥** = the share of that product a parlay must pay to break even. Paper only._", ""]
+    full, short = ["# 🎟️ Parlay research", ""] + slips_md(full=True), ["# 🎟️ Parlay results"] + slips_md()
     if d.empty:
-        md.append("_No graded edges yet._")
+        full.append("_No graded edges yet._")
     else:
+        fav = favorites_graded(d)
         days = sorted(d.day.unique())
         per = {day: day_stats(g) for day, g in d.groupby("day")}
         last = days[-1]
-        n_last = (d.day == last).sum()
-        md += table([per[last]], f"Last slate ({last} · {n_last} edges)")
-        md += table(list(per.values()), f"All graded ({len(days)} days · {len(d)} edges)")
-        md = md[:4] + favorites_section(d) + md[4:]
-        md += ["_Hit % well below **model said** means the model is overconfident on combos; real-price results "
-               "for parlays you lock in are in each sport's 🎟️ section._"]
-    out = "\n".join(md) + "\n"
+        short += favorites_short(*fav)
+        short += ["## Every possible combo of my edges", *short_table(list(per.values())),
+                  f"_{len(days)} days, {len(d)} edges. Hit below 'model said' = the model is too confident on parlays._", ""]
+        full += favorites_section(*fav)
+        full += ["## Every 1–5 leg combination of each day's edges", "",
+                 "_NBA + NHL + NFL, props and game lines; ⚠️ excluded. **model said** = average chance the model gave the "
+                 "combos (legs as independent). **ROI if paid legs ×** = profit if the legs' multipliers were multiplied "
+                 "together (an upper bound: real parlays pay less). **needs ≥** = the share of that product a parlay must "
+                 "pay to break even. Paper only._", ""]
+        full += table([per[last]], f"Last slate ({last} · {(d.day == last).sum()} edges)")
+        full += table(list(per.values()), f"All graded ({len(days)} days · {len(d)} edges)")
+    short.append("## More\n_Paper only. Every slip leg by leg: reports/parlay_report.md on GitHub._")
     os.makedirs("reports", exist_ok=True)
-    open("reports/parlay_report.md", "w").write(out)
-    open("/tmp/parlay_report.md", "w").write(out)
-    print(out)
+    for path, md in (("reports/parlay_report.md", full), ("/tmp/parlay_report.md", short)):
+        open(path, "w").write("\n".join(md) + "\n")
+    print("\n".join(short))
 
 
 if __name__ == "__main__":

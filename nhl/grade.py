@@ -7,7 +7,7 @@ goalie who didn't play, is void (Underdog voids those too). Game lines: data/nhl
 (shootout winner counted +1, as books do). Units = 1 unit at your multipliers on the side the version flags (EV > +5%).
 Tracking only: this is how we'll know whether NHL ever earns real money.
 """
-import glob, math, os, sys
+import glob, os, sys
 from datetime import datetime, timedelta, timezone
 
 import numpy as np

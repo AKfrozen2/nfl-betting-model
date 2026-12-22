@@ -8,7 +8,7 @@ Model: goals arrive as independent Poisson streams. The chance a given player sc
 with expected goals from tonight's NHL projections. Shootout goals don't count; no goal at all = every pick loses.
 Log: data/nhl_first_goal/{date}.csv. Grading appends to /tmp/nhl_results.md when it settles anything.
 """
-import csv, glob, gzip, json, math, os, re, sys, urllib.request
+import csv, glob, json, math, os, re, sys, urllib.request
 
 os.environ.setdefault("SPORT", "nhl")
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

@@ -103,7 +103,6 @@ NFL_SOURCES = {"ESPN": espn_nfl, "Sleeper": sleeper_nfl}
 
 def match_to_ours(df, ours):
     """ours: DataFrame(player_id, player, team). Keep rows whose (normalized name, team) we also project."""
-    import pandas as pd
     key = ours.assign(nk=ours.player.map(norm_name))[["player_id", "player", "team", "nk"]]
     df = df.assign(nk=df.name.map(norm_name))
     return df.merge(key, on=["nk", "team"], how="inner")[["source", "player_id", "player", "team", "stat", "proj"]]
