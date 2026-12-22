@@ -1,69 +1,69 @@
 {
- "updated": "2026-12-15",
+ "updated": "2026-12-22",
  "weights": {
   "_all": {
-   "market_share": 0.931,
-   "lines": 1546
+   "market_share": 0.959,
+   "lines": 2247
   },
   "completions": {
-   "market_share": 0.673,
-   "lines": 17,
-   "logloss_model": 0.627,
-   "logloss_market": 0.6625
+   "market_share": 0.742,
+   "lines": 49,
+   "logloss_model": 0.694,
+   "logloss_market": 0.6793
   },
   "ints": {
-   "market_share": 0.719,
+   "market_share": 0.731,
    "lines": 2,
    "logloss_model": 0.7474,
    "logloss_market": 0.5807
   },
   "pass_att": {
-   "market_share": 0.733,
+   "market_share": 0.743,
    "lines": 2,
    "logloss_model": 1.0125,
    "logloss_market": 0.7235
   },
   "pass_tds": {
-   "market_share": 0.668,
-   "lines": 78,
-   "logloss_model": 0.6754,
-   "logloss_market": 0.6837
+   "market_share": 0.714,
+   "lines": 110,
+   "logloss_model": 0.6771,
+   "logloss_market": 0.6766
   },
   "pass_yds": {
-   "market_share": 0.589,
-   "lines": 78,
-   "logloss_model": 0.6685,
-   "logloss_market": 0.693
+   "market_share": 0.665,
+   "lines": 110,
+   "logloss_model": 0.6906,
+   "logloss_market": 0.6965
   },
   "rec_yds": {
-   "market_share": 0.866,
-   "lines": 414,
-   "logloss_model": 0.7139,
-   "logloss_market": 0.6898
+   "market_share": 0.881,
+   "lines": 587,
+   "logloss_model": 0.7152,
+   "logloss_market": 0.6912
   },
   "receptions": {
-   "market_share": 0.847,
-   "lines": 308,
-   "logloss_model": 0.7109,
-   "logloss_market": 0.6826
+   "market_share": 0.934,
+   "lines": 480,
+   "logloss_model": 0.724,
+   "logloss_market": 0.6824
   },
   "rush_rec_yds": {
-   "market_share": 0.744,
-   "lines": 5,
-   "logloss_model": 0.906,
-   "logloss_market": 0.7514
+   "market_share": 0.756,
+   "lines": 7,
+   "logloss_model": 0.834,
+   "logloss_market": 0.7091
   },
   "rush_yds": {
    "market_share": 0.943,
-   "lines": 222,
-   "logloss_model": 0.7866,
-   "logloss_market": 0.6856
+   "lines": 313,
+   "logloss_model": 0.7746,
+   "logloss_market": 0.6868
   },
   "tds": {
-   "market_share": 0.773,
-   "lines": 420,
-   "logloss_model": 0.5833,
-   "logloss_market": 0.5741
+   "market_share": 0.78,
+   "lines": 587,
+   "logloss_model": 0.5769,
+   "logloss_market": 0.5674
   }
  },
  "history": [
@@ -94,6 +94,20 @@
    "rush_rec_yds": 0.744,
    "rush_yds": 0.943,
    "tds": 0.773
+  },
+  {
+   "date": "2026-12-22",
+   "_all": 0.959,
+   "completions": 0.742,
+   "ints": 0.731,
+   "pass_att": 0.743,
+   "pass_tds": 0.714,
+   "pass_yds": 0.665,
+   "rec_yds": 0.881,
+   "receptions": 0.934,
+   "rush_rec_yds": 0.756,
+   "rush_yds": 0.943,
+   "tds": 0.78
   }
  ]
 }

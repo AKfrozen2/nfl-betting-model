@@ -1,23 +1,28 @@
 day,date,kind,bucket,label,game,p,mult,won,units,sport
-2026-11-25,Week 12,game,main,CHI ml,DET,0.5961,1.83,True,0.8300000000000001,nfl
-2026-11-25,Week 12,game,main,CHI spread -1.5,DET,0.5446,1.93,True,0.9299999999999999,nfl
-2026-11-28,Week 12,game,main,NYG spread -5.5,IND,0.5635,1.9,False,-1.0,nfl
-2026-11-28,Week 12,game,main,NO ml,CIN,0.1906,5.56,False,-1.0,nfl
-2026-11-28,Week 12,game,main,MIA ml,MIA,0.359,2.98,False,-1.0,nfl
-2026-11-28,Week 12,game,main,LAC ml,LAC,0.5067,2.33,False,-1.0,nfl
+2026-11-25,Week 12,game,main,CHI to win,DET,0.5961,1.83,True,0.8300000000000001,nfl
+2026-11-25,Week 12,game,main,CHI -1.5,DET,0.5446,1.93,True,0.9299999999999999,nfl
+2026-11-28,Week 12,game,main,NYG -5.5,IND,0.5635,1.9,False,-1.0,nfl
+2026-11-28,Week 12,game,main,NO to win,CIN,0.1906,5.56,False,-1.0,nfl
+2026-11-28,Week 12,game,main,MIA to win,MIA,0.359,2.98,False,-1.0,nfl
+2026-11-28,Week 12,game,main,LAC to win,LAC,0.5067,2.33,False,-1.0,nfl
 2026-11-28,Week 12,game,main,NE@LAC O36.5,LAC,0.5401,2.13,True,1.13,nfl
 2026-11-28,Week 12,game,main,SEA@SF O40.5,SF,0.6659,1.72,False,-1.0,nfl
 2026-12-05,Week 13,game,main,DET@ATL U53.5,ATL,0.5758,1.94,True,0.94,nfl
-2026-12-05,Week 13,game,main,ATL ml,ATL,0.2973,3.58,False,-1.0,nfl
+2026-12-05,Week 13,game,main,ATL to win,ATL,0.2973,3.58,False,-1.0,nfl
 2026-12-05,Week 13,game,main,JAX@CHI O43.5,CHI,0.6009,1.87,False,-1.0,nfl
-2026-12-05,Week 13,game,main,WAS spread -3.5,TEN,0.5935,1.83,False,-1.0,nfl
+2026-12-05,Week 13,game,main,WAS -3.5,TEN,0.5935,1.83,False,-1.0,nfl
 2026-12-05,Week 13,game,main,WAS@TEN O42.5,TEN,0.6192,1.86,True,0.8600000000000001,nfl
-2026-12-12,Week 14,game,main,CHI spread -16.5,MIA,0.5614,1.94,False,-1.0,nfl
-2026-12-12,Week 14,game,main,vs ATL spread 3.5,CLE,0.5413,1.98,True,0.98,nfl
-2026-12-12,Week 14,game,main,NYG spread 9.5,SEA,0.5878,1.87,False,-1.0,nfl
-2026-12-12,Week 14,game,main,NYG ml,SEA,0.2607,4.41,False,-1.0,nfl
+2026-12-12,Week 14,game,main,CHI -16.5,MIA,0.5614,1.94,False,-1.0,nfl
+2026-12-12,Week 14,game,main,CLE -3.5,CLE,0.5413,1.98,True,0.98,nfl
+2026-12-12,Week 14,game,main,NYG +9.5,SEA,0.5878,1.87,False,-1.0,nfl
+2026-12-12,Week 14,game,main,NYG to win,SEA,0.2607,4.41,False,-1.0,nfl
 2026-12-12,Week 14,game,main,BUF@GB U50.5,GB,0.5506,1.92,False,-1.0,nfl
 2026-12-14,Week 14,game,main,PIT@JAX O37.5,JAX,0.5886,1.8,False,-1.0,nfl
+2026-12-20,Week 15,game,main,CLE@NYG U40.5,NYG,0.5439456054394561,1.94,True,0.94,nfl
+2026-12-20,Week 15,game,main,MIA@GB U44.5,GB,0.5734,1.9,True,0.8999999999999999,nfl
+2026-12-20,Week 15,game,main,IND +1.5,TEN,0.5637,1.88,False,-1.0,nfl
+2026-12-20,Week 15,game,main,JAX@HOU O41.5,HOU,0.5342,1.98,False,-1.0,nfl
+2026-12-20,Week 15,game,main,ATL@WAS U43.5,WAS,0.5708,1.87,True,0.8700000000000001,nfl
 2026-11-24,None,prop,main,Chase Brown rush_yds O44.5,CIN,0.6417358264173583,1.83,False,-1.0,nfl
 2026-11-24,None,prop,warn,Jayden Daniels rush_yds U41.5,WAS,0.7863,1.76,False,-1.0,nfl
 2026-11-24,None,prop,main,Samaje Perine rush_yds O20.5,CIN,0.6225,1.83,True,0.8300000000000001,nfl
@@ -442,3 +447,7 @@ day,date,kind,bucket,label,game,p,mult,won,units,sport
 2026-12-12,None,prop,main,Max Klare receptions U1.5,LA,0.6954,1.59,True,0.5900000000000001,nfl
 2026-12-12,None,prop,main,Emanuel Wilson tds O0.5,SEA,0.2314,5.43,False,-1.0,nfl
 2026-12-12,None,prop,main,Josh Allen tds U0.5,BUF,0.5516,2.0,False,-1.0,nfl
+2026-12-20,None,prop,main,Jonnu Smith receptions U1.5,GB,0.5502,1.98,False,-1.0,nfl
+2026-12-20,None,prop,main,Anthony Richardson pass_yds O199.5,IND,0.5741,1.9,False,-1.0,nfl
+2026-12-20,None,prop,main,Sean Tucker tds U0.5,TB,0.5673,1.95,False,-1.0,nfl
+2026-12-20,None,prop,main,Kedon Slovis pass_yds O199.5,ARI,0.63,1.77,False,-1.0,nfl

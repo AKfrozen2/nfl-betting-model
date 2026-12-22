@@ -1,16 +1,26 @@
 ## Your logged game lines
-_175 graded (0 pushes). Break-even at -110 is 52.4%._
+_239 graded (2 pushes). Break-even at -110 is 52.4%._
 
 |                      |   lines | model_hit_rate   |
 |:---------------------|--------:|:-----------------|
-| ('ml', '<55%')       |       2 | 0%               |
-| ('ml', '55–60%')     |       9 | 78%              |
-| ('ml', '60%+')       |      70 | 71%              |
-| ('spread', '<55%')   |      36 | 44%              |
-| ('spread', '55–60%') |      13 | 23%              |
+| ('ml', '<55%')       |       4 | 0%               |
+| ('ml', '55–60%')     |      11 | 82%              |
+| ('ml', '60%+')       |      96 | 67%              |
+| ('spread', '<55%')   |      50 | 42%              |
+| ('spread', '55–60%') |      15 | 20%              |
 | ('spread', '60%+')   |       3 | 67%              |
-| ('total', '<55%')    |      30 | 40%              |
-| ('total', '55–60%')  |       9 | 33%              |
+| ('total', '<55%')    |      42 | 43%              |
+| ('total', '55–60%')  |      13 | 46%              |
 | ('total', '60%+')    |       3 | 33%              |
 
-**Week 14:** ✅ MIN ML · ✅ NE ML · ❌ MIN -4.5 · ✅ MIN@NE over 39.5 · ❌ KC -1.5 · ❌ KC@CIN over 48.5 · ❌ KC ML · ❌ CIN ML · ✅ TEN +10.5 · ✅ TEN@DET over 53.5 · ✅ TEN ML · ✅ DET ML · ❌ CHI -16.5 · ✅ CHI@MIA over 40.5 · ✅ CHI ML · ✅ MIA ML · ✅ NO +5.5 · ❌ NO@CAR over 45.5 · ✅ NO ML · ✅ CAR ML · ✅ ATL +3.5 · ❌ ATL@CLE over 36.5 · ✅ ATL ML · ✅ CLE ML · ❌ DEN -2.5 · ❌ DEN@NYJ over 43.5 · ✅ DEN ML · ✅ NYJ ML · ✅ TB +2.5 · ❌ TB@BAL over 43.5 · ❌ TB ML · ❌ BAL ML · ❌ IND +2.5 · ✅ IND@PHI over 42.5 · ❌ IND ML · ❌ PHI ML · ✅ HOU -3.5 · ✅ HOU@WAS over 45.5 · ❌ HOU ML · ❌ WAS ML · ❌ LAC +3.5 · ✅ LAC@LV over 43.5 · ❌ LAC ML · ❌ LV ML · ✅ LA +5.5 · ❌ LA@SF over 46.5 · ✅ LA ML · ✅ SF ML · ❌ NYG +9.5 · ❌ NYG@SEA over 40.5 · ✅ NYG ML · ✅ SEA ML · ✅ BUF -2.5 · ❌ BUF@GB over 50.5 · ✅ BUF ML · ✅ GB ML · ✅ PIT +6.5 · ❌ PIT@JAX over 37.5 · ✅ PIT ML · ✅ JAX ML
+**Week 15:** ✅ SF ML · ✅ LAC ML · ❌ SF -10.5 · ✅ SF@LAC over 49.5 · ✅ SEA ML · ✅ PHI ML · ❌ SEA -10.5 · ❌ SEA@PHI over 39.5 · ✅ CHI ML · ✅ BUF ML · ❌ CHI +3.5 · ❌ CHI@BUF over 55.5 · ✅ CLE ML · ✅ NYG ML · ✅ CLE +2.5 · ✅ CLE@NYG over 40.5 · ❌ CIN ML · ❌ CAR ML · ❌ CIN -3.5 · ❌ CIN@CAR over 57.5 · ✅ MIA ML · ✅ GB ML · ✅ MIA +13.5 · ✅ MIA@GB over 44.5 · ❌ IND ML · ❌ TEN ML · ❌ IND +1.5 · ❌ IND@TEN over 46.5 · ❌ JAX ML · ❌ HOU ML · ✅ JAX +3.5 · ❌ JAX@HOU over 41.5 · ❌ ATL ML · ❌ WAS ML · ❌ ATL +5.5 · ✅ ATL@WAS over 43.5 · ➖ BAL ML · ➖ PIT ML · ❌ BAL +2.5 · ✅ BAL@PIT over 39.5 · ❌ NO ML · ❌ TB ML · ❌ NO +6.5 · ❌ NO@TB over 43.5 · ✅ DEN ML · ✅ LV ML · ❌ DEN -6.5 · ✅ DEN@LV over 44.5 · ✅ DAL ML · ✅ LA ML · ✅ DAL +3.5 · ✅ DAL@LA over 51.5 · ✅ NYJ ML · ✅ ARI ML · ❌ NYJ -4.5 · ❌ NYJ@ARI over 43.5 · ❌ DET ML · ❌ MIN ML · ✅ DET +3.5 · ✅ DET@MIN over 45.5 · ❌ NE ML · ❌ KC ML · ❌ NE +10.5 · ✅ NE@KC over 36.5
+
+**🧪 Shadow `game_market50`:** Game lines mixed 50/50 with Underdog's price (live = model alone) · started 2026-12-15
+
+| lines            | version   |   graded |   log loss |   bets |   units | per bet   |
+|:-----------------|:----------|---------:|-----------:|-------:|--------:|:----------|
+| since it started | live      |       32 |     0.7036 |      5 |     0.7 | +14.2%    |
+| since it started | shadow    |       32 |     0.6991 |      0 |     0   | –         |
+| all logged lines | live      |       88 |     0.7136 |     14 |    -2.5 | -17.9%    |
+| all logged lines | shadow    |       88 |     0.7047 |      0 |     0   | –         |
+_Lower log loss = more accurate. Earlier lines are re-scored from what was logged then; 'since it started' is the clean test. Promote only after a few hundred graded lines._
