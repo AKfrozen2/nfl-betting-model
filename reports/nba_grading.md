@@ -85,403 +85,403 @@ _Exponential weights over 5629 graded priced lines, recent lines count more; ove
 _Lower log loss = more accurate. Earlier lines are re-scored from what was logged then; 'since it started' is the clean test. Promote only after a few hundred graded lines._
 
 **Mon Dec 21 results:** model 227–170 · 🟢 100–49 · -9.18 units
-✅ Tyler Kolek PRA 21.5: model under 92% → 16  
-✅ Tyler Kolek AST 7.5: model under 87% → 2  
-✅ Tyler Kolek REB 3.5: model under 85% → 1  
-✅ Adem Bona REB 5.5: model under 82% → 3  
-✅ Kelly Oubre Jr. 3PM 2.5: model under 77% → 1  
-❌ Kevin Porter Jr. AST 3.5: model over 77% → 2  
-✅ Precious Achiuwa REB 7.5: model under 77% → 2  
-✅ Karl-Anthony Towns AST 3.5: model over 76% → 6  
-✅ Isaiah Stewart REB 6.5: model under 76% → 5  
-❌ Nikola Vucevic 3PM 1.5: model under 74% → 2  
-✅ Ivica Zubac REB 11.5: model under 74% → 9  
-✅ Pascal Siakam PRA 34.5: model under 74% → 29  
-✅ Dominick Barlow REB 4.5: model under 73% → 2  
-❌ Tyler Kolek 3PM 1.5: model under 72% → 3  
-✅ Isaiah Stewart PRA 19.5: model under 72% → 17  
-✅ Mikal Bridges 3PM 1.5: model over 72% → 2  
-✅ Matisse Thybulle 3PM 1.5: model under 71% → 1  
-✅ Ivica Zubac PRA 27.5: model under 71% → 17  
-❌ Dejounte Murray 3PM 0.5: model over 71% → 0  
-✅ Nikola Vucevic REB 8.5: model under 70% → 7  
-❌ Sam Merrill PRA 14.5: model under 70% → 30  
-✅ Kentavious Caldwell-Pope 3PM 0.5: model over 69% → 1  
-✅ Derik Queen 3PM 0.5: model under 69% → 0  
-✅ Donovan Mitchell PRA 34.5: model under 69% → 29  
-❌ Kevin Porter Jr. REB 3.5: model over 69% → 3  
-✅ Sam Merrill AST 2.5: model under 69% → 2  
-✅ Ivica Zubac AST 2.5: model under 69% → 0  
-✅ Cedric Coward PRA 33.5: model under 69% → 33  
-✅ Mikal Bridges PRA 22.5: model over 69% → 25  
-❌ Aaron Nesmith PTS 15.5: model under 69% → 23  
-✅ Tyrese Maxey PTS 25.5: model under 69% → 18  
-✅ Donovan Mitchell REB 4.5: model under 68% → 4  
-✅ Tristan da Silva 3PM 3.5: model under 68% → 3  
-✅ Karl-Anthony Towns 3PM 1.5: model over 68% → 2  
-❌ Mikal Bridges PTS 14.5: model over 68% → 14  
-❌ Aaron Nesmith PRA 21.5: model under 68% → 32  
-❌ Evan Mobley 3PM 1.5: model under 68% → 4  
-❌ Sam Merrill 3PM 2.5: model under 68% → 8  
-✅ Giannis Antetokounmpo PRA 47.5: model under 68% → 37  
-❌ Kevin Porter Jr. PRA 21.5: model over 67% → 17  
-✅ Giannis Antetokounmpo REB 12.5: model under 67% → 9  
-✅ Tyrese Maxey PRA 33.5: model under 67% → 22  
-❌ Jalen Suggs PTS 17.5: model under 67% → 22  
-✅ Karl-Anthony Towns PRA 40.5: model over 67% → 47  
-✅ Kelly Oubre Jr. PTS 14.5: model under 67% → 11  
-✅ James Harden PRA 29.5: model under 67% → 26  
-❌ Dylan Harper 3PM 1.5: model under 67% → 2  
-✅ Domantas Sabonis REB 11.5: model under 66% → 9  
-❌ James Harden AST 6.5: model under 66% → 7  
-✅ Zion Williamson 3PM 0.5: model under 66% → 0  
-❌ Jarrett Allen PRA 22.5: model under 66% → 27  
-❌ Josh Hart PRA 23.5: model over 66% → 21  
-✅ Deni Avdija REB 7.5: model under 66% → 6  
-✅ OG Anunoby 3PM 2.5: model over 66% → 3  
-✅ Giannis Antetokounmpo PTS 29.5: model under 66% → 24  
-✅ Jalen Suggs 3PM 2.5: model under 66% → 2  
-✅ Cam Spencer PRA 28.5: model under 66% → 24  
-✅ Jrue Holiday AST 3.5: model over 66% → 6  
-✅ Deni Avdija PRA 38.5: model under 65% → 24  
-❌ Dylan Harper AST 5.5: model under 65% → 7  
-✅ Brandon Ingram REB 5.5: model under 65% → 3  
-✅ Kris Murray PRA 9.5: model over 65% → 20  
-✅ Pascal Siakam REB 5.5: model under 65% → 5  
-❌ Pelle Larsson REB 3.5: model under 65% → 10  
-❌ Davion Mitchell PRA 25.5: model under 65% → 26  
-✅ Cam Spencer PTS 17.5: model under 65% → 14  
-❌ Ayo Dosunmu 3PM 1.5: model over 65% → 1  
-❌ Dylan Harper PRA 30.5: model under 65% → 42  
-✅ Andrew Nembhard PRA 25.5: model under 65% → 23  
-✅ Jrue Holiday REB 4.5: model under 65% → 3  
-✅ Tyrese Maxey 3PM 2.5: model under 65% → 1  
-✅ James Harden REB 4.5: model under 65% → 2  
-❌ Jalen Suggs PRA 28.5: model under 65% → 35  
-✅ Sam Merrill REB 2.5: model under 65% → 2  
-✅ Josh Hart 3PM 1.5: model over 65% → 2  
-❌ Jaylen Brown AST 2.5: model over 64% → 2  
-✅ Mikal Bridges AST 3.5: model over 64% → 5  
-✅ LeBron James REB 6.5: model under 64% → 5  
-✅ Coby White PRA 29.5: model under 64% → 22  
-✅ Cedric Coward PTS 20.5: model under 64% → 18  
-✅ Deni Avdija PTS 24.5: model under 64% → 12  
-❌ Danny Wolf AST 2.5: model under 64% → 3  
-❌ Aaron Nesmith AST 2.5: model under 64% → 5  
-✅ Brandon Miller AST 3.5: model under 64% → 3  
-❌ Evan Mobley PRA 26.5: model under 64% → 37  
-✅ Darius Acuff Jr. PRA 33.5: model under 64% → 24  
-✅ Rui Hachimura 3PM 1.5: model over 64% → 4  
-✅ Moussa Diabate REB 10.5: model under 64% → 7  
-✅ Darius Acuff Jr. PTS 23.5: model under 64% → 17  
-❌ Aaron Nesmith 3PM 2.5: model under 64% → 4  
-✅ Donovan Mitchell PTS 24.5: model under 64% → 18  
-✅ Moussa Diabate PRA 22.5: model under 64% → 14  
-✅ Ryan Rollins 3PM 1.5: model over 64% → 2  
-❌ Moussa Diabate AST 2.5: model under 64% → 4  
-❌ Davion Mitchell AST 8.5: model under 64% → 9  
-✅ Karl-Anthony Towns REB 12.5: model over 63% → 19  
-✅ Grant Williams 3PM 1.5: model under 63% → 0  
-✅ Bam Adebayo REB 9.5: model under 63% → 8  
-❌ OG Anunoby PTS 19.5: model over 63% → 15  
-❌ Jose Alvarado 3PM 1.5: model under 63% → 2  
-❌ Nic Claxton REB 6.5: model under 63% → 9  
-❌ Karl-Anthony Towns PTS 23.5: model over 63% → 22  
-✅ Saddiq Bey PTS 14.5: model under 63% → 13  
-✅ Kevin Porter Jr. 3PM 0.5: model over 63% → 1  
-✅ Julius Randle AST 4.5: model under 63% → 1  
-✅ Jrue Holiday 3PM 1.5: model over 63% → 3  
-✅ Jeremiah Fears 3PM 1.5: model under 63% → 0  
-✅ Donovan Clingan AST 2.5: model under 63% → 0  
-✅ Ivica Zubac PTS 13.5: model under 63% → 8  
-✅ Mikal Bridges REB 3.5: model over 63% → 6  
-✅ Josh Giddey AST 7.5: model over 63% → 14  
-✅ Bam Adebayo 3PM 1.5: model under 62% → 0  
-✅ Grayson Allen AST 2.5: model over 62% → 4  
-❌ OG Anunoby PRA 28.5: model over 62% → 23  
-✅ Cam Spencer AST 7.5: model under 62% → 7  
-✅ Miles Bridges REB 6.5: model under 62% → 4  
-❌ Jarrett Allen REB 7.5: model under 62% → 11  
-✅ Derik Queen PRA 21.5: model under 62% → 9  
-✅ Brandon Miller PTS 19.5: model under 62% → 14  
-❌ Devin Booker 3PM 2.5: model under 62% → 3  
-❌ Dylan Harper PTS 19.5: model under 62% → 30  
-✅ Brandon Ingram PRA 28.5: model under 62% → 9  
-❌ Evan Mobley REB 7.5: model under 62% → 12  
-✅ Isaac Okoro 3PM 1.5: model under 62% → 1  
-✅ Julius Randle PRA 33.5: model under 62% → 16  
-❌ Ayo Dosunmu AST 3.5: model over 62% → 1  
-❌ Evan Mobley PTS 15.5: model under 61% → 22  
-✅ Andrew Nembhard PTS 14.5: model under 61% → 12  
-✅ Ryan Rollins PRA 21.5: model over 61% → 29  
-✅ Toumani Camara PRA 20.5: model under 61% → 19  
-❌ VJ Edgecombe REB 5.5: model under 61% → 7  
-✅ Ja Morant REB 3.5: model under 61% → 1  
-✅ Naz Reid 3PM 2.5: model under 61% → 2  
-✅ Jake LaRavia 3PM 0.5: model over 61% → 1  
-✅ Austin Reaves REB 4.5: model under 61% → 2  
-✅ Jarrett Allen PTS 12.5: model under 61% → 11  
-✅ Julius Randle PTS 22.5: model under 61% → 10  
-✅ Brandon Miller PRA 27.5: model under 61% → 22  
-❌ Donovan Mitchell AST 4.5: model under 61% → 7  
-❌ Jonathan Kuminga PRA 22.5: model over 61% → 16  
-✅ Coby White PTS 20.5: model under 60% → 18  
-❌ Devin Booker PRA 36.5: model under 60% → 51  
-❌ Josh Hart AST 5.5: model over 60% → 4  
-❌ Rudy Gobert REB 11.5: model under 60% → 14  
-❌ Jalen Green AST 3.5: model under 60% → 5  
-❌ De'Andre Hunter REB 4.5: model under 60% → 5  
-✅ Pascal Siakam AST 3.5: model under 60% → 2  
-✅ Jeremiah Fears REB 4.5: model under 60% → 3  
-✅ Kobe Sanders 3PM 1.5: model under 60% → 0  
-❌ Norman Powell PTS 22.5: model under 60% → 40  
-✅ Zach LaVine AST 2.5: model under 60% → 2  
-❌ Dejounte Murray REB 4.5: model under 60% → 5  
-❌ Klay Thompson 3PM 3.5: model under 60% → 4  
-✅ Matas Buzelis REB 4.5: model over 60% → 8  
-❌ Devin Booker REB 3.5: model under 60% → 4  
-✅ Pelle Larsson 3PM 0.5: model over 60% → 2  
-❌ OG Anunoby REB 5.5: model over 60% → 5  
-✅ Cameron Johnson 3PM 1.5: model over 60% → 2  
-❌ Jake LaRavia REB 4.5: model under 60% → 5  
-✅ Keaton Wagler PRA 19.5: model under 60% → 14  
-✅ Kel'el Ware PRA 29.5: model under 59% → 24  
-✅ Danny Wolf PRA 14.5: model over 59% → 21  
-✅ Kris Dunn AST 2.5: model over 59% → 7  
-❌ Austin Reaves AST 5.5: model under 59% → 6  
-❌ Pelle Larsson PRA 17.5: model under 59% → 32  
-❌ Grayson Allen REB 3.5: model under 59% → 6  
-❌ Brayden Burries REB 5.5: model over 59% → 5  
-✅ Nikola Jokic 3PM 1.5: model under 59% → 1  
-✅ Zach LaVine PTS 17.5: model under 59% → 7  
-✅ James Harden PTS 17.5: model under 59% → 17  
-✅ Max Strus 3PM 2.5: model under 59% → 1  
-✅ LaMelo Ball AST 6.5: model over 59% → 7  
-✅ Coby White REB 3.5: model under 59% → 0  
-❌ Jaden McDaniels REB 5.5: model over 58% → 4  
-✅ Bam Adebayo AST 3.5: model under 58% → 0  
-✅ Donovan Clingan REB 10.5: model under 58% → 8  
-✅ VJ Edgecombe AST 3.5: model over 58% → 5  
-❌ Davion Mitchell PTS 13.5: model under 58% → 14  
-❌ Norman Powell REB 2.5: model over 58% → 2  
-✅ Austin Reaves PTS 23.5: model under 58% → 16  
-✅ Zion Williamson AST 3.5: model under 58% → 0  
-❌ LeBron James AST 6.5: model under 58% → 9  
-❌ Quentin Grimes AST 2.5: model over 58% → 0  
-✅ Jaylen Brown PRA 25.5: model over 58% → 30  
-❌ Jalen Suggs AST 5.5: model under 58% → 11  
-❌ Brayden Burries 3PM 1.5: model under 58% → 3  
-❌ Desmond Bane REB 3.5: model over 58% → 2  
-✅ Quentin Grimes REB 2.5: model over 58% → 3  
-✅ De'Andre Hunter 3PM 1.5: model over 58% → 2  
-✅ Kel'el Ware 3PM 1.5: model under 58% → 1  
-❌ Anfernee Simons 3PM 1.5: model over 58% → 1  
-✅ Giannis Antetokounmpo AST 5.5: model under 58% → 4  
-✅ LaMelo Ball 3PM 3.5: model over 58% → 6  
-✅ Josh Giddey REB 6.5: model over 58% → 10  
-✅ Keaton Wagler 3PM 1.5: model under 58% → 0  
-❌ Luka Doncic PTS 33.5: model under 58% → 39  
-❌ Cedric Coward REB 7.5: model under 57% → 9  
-❌ Klay Thompson PTS 13.5: model under 57% → 18  
-❌ Luka Doncic PRA 47.5: model under 57% → 52  
-✅ Toumani Camara PTS 13.5: model under 57% → 13  
-❌ Luka Doncic 3PM 4.5: model under 57% → 5  
-❌ Ayo Dosunmu PRA 26.5: model over 57% → 10  
-✅ Bam Adebayo PRA 32.5: model under 57% → 32  
-❌ Norman Powell PRA 27.5: model under 57% → 45  
-✅ Anthony Black 3PM 1.5: model under 57% → 1  
-✅ Isaac Okoro REB 3.5: model under 57% → 3  
-❌ Toumani Camara REB 4.5: model under 57% → 5  
-❌ Danny Wolf REB 5.5: model under 57% → 10  
-✅ Coby White AST 4.5: model under 57% → 4  
-✅ Nikola Jokic AST 8.5: model over 57% → 12  
-❌ Christian Braun PRA 18.5: model over 57% → 9  
-❌ Jamal Murray 3PM 2.5: model over 57% → 1  
-❌ Klay Thompson PRA 17.5: model under 57% → 21  
-❌ Miles Bridges PRA 24.5: model under 57% → 28  
-❌ Patrick Williams 3PM 1.5: model under 57% → 3  
-✅ Zach LaVine PRA 22.5: model under 57% → 10  
-❌ James Harden 3PM 2.5: model under 57% → 3  
-✅ Ryan Rollins PTS 13.5: model over 57% → 20  
-✅ Austin Reaves 3PM 2.5: model under 57% → 0  
-✅ Jalen Suggs REB 5.5: model under 57% → 2  
-❌ Dean Wade REB 3.5: model over 57% → 1  
-❌ Norman Powell AST 2.5: model under 57% → 3  
-✅ Christian Braun 3PM 1.5: model under 57% → 0  
-✅ Josh Giddey PRA 26.5: model over 57% → 38  
-❌ Andrew Nembhard AST 7.5: model under 57% → 9  
-✅ Saddiq Bey PRA 19.5: model under 57% → 18  
-❌ Cedric Coward AST 3.5: model under 57% → 6  
-❌ Wendell Carter Jr. 3PM 0.5: model over 57% → 0  
-✅ Jeremiah Fears PTS 13.5: model over 56% → 16  
-❌ Cam Spencer 3PM 2.5: model under 56% → 3  
-❌ Donovan Clingan 3PM 0.5: model over 56% → 0  
-✅ Yves Missi REB 5.5: model over 56% → 6  
-✅ Donovan Clingan PRA 23.5: model under 56% → 21  
-❌ Jaylen Wells REB 2.5: model over 56% → 2  
-✅ Austin Reaves PRA 32.5: model under 56% → 24  
-✅ Rui Hachimura REB 5.5: model under 56% → 4  
-✅ Tre Jones PRA 19.5: model over 56% → 21  
-✅ Julius Randle REB 6.5: model under 56% → 5  
-✅ Brandon Ingram PTS 18.5: model under 56% → 6  
-❌ Cedric Coward 3PM 2.5: model under 56% → 4  
-✅ Donovan Mitchell 3PM 2.5: model under 56% → 2  
-❌ Naz Reid PTS 16.5: model under 56% → 17  
-❌ Nikola Vucevic PRA 19.5: model under 56% → 28  
-✅ Keaton Wagler PTS 12.5: model under 56% → 7  
-❌ Kel'el Ware PTS 13.5: model over 56% → 12  
-❌ Aaron Nesmith REB 3.5: model under 56% → 4  
-❌ Quentin Grimes 3PM 1.5: model over 56% → 0  
-❌ Michael Porter Jr. REB 6.5: model under 56% → 10  
-✅ Kel'el Ware REB 9.5: model over 56% → 10  
-✅ Zach LaVine 3PM 2.5: model under 56% → 1  
-✅ Josh Hart REB 7.5: model over 56% → 8  
-❌ Jamal Murray AST 5.5: model over 56% → 5  
-✅ Matas Buzelis 3PM 2.5: model under 56% → 2  
-✅ Brandon Ingram 3PM 1.5: model under 56% → 1  
-✅ Cam Spencer REB 3.5: model under 56% → 3  
-✅ Anthony Black AST 4.5: model under 56% → 4  
-✅ Max Strus PRA 17.5: model under 56% → 10  
-✅ Derrick Jones Jr. REB 3.5: model over 56% → 11  
-❌ Ryan Conwell 3PM 1.5: model over 55% → 1  
-❌ Miles Bridges PTS 15.5: model under 55% → 23  
-✅ Andrew Nembhard REB 2.5: model under 55% → 2  
-❌ Quentin Grimes PRA 17.5: model over 55% → 6  
-✅ Julius Randle 3PM 1.5: model under 55% → 1  
-❌ Jaden McDaniels PTS 16.5: model over 55% → 13  
-✅ Domantas Sabonis PRA 27.5: model under 55% → 20  
-❌ Jrue Holiday PTS 13.5: model under 55% → 14  
-❌ Naz Reid REB 8.5: model under 55% → 16  
-❌ Michael Porter Jr. 3PM 2.5: model over 55% → 2  
-✅ Luka Doncic AST 7.5: model under 55% → 7  
-✅ Anthony Black PRA 23.5: model under 55% → 20  
-✅ Ryan Rollins AST 4.5: model over 55% → 6  
-❌ Bam Adebayo PTS 19.5: model under 55% → 24  
-❌ Rudy Gobert PRA 23.5: model under 55% → 33  
-❌ Josh Giddey 3PM 1.5: model under 55% → 2  
-❌ Patrick Williams REB 3.5: model under 55% → 4  
-❌ Naz Reid PRA 27.5: model under 55% → 36  
-✅ Grayson Allen PRA 19.5: model over 55% → 32  
-❌ Deni Avdija 3PM 1.5: model over 55% → 0  
-❌ Keaton Wagler REB 3.5: model under 55% → 5  
-✅ Darius Acuff Jr. 3PM 2.5: model under 55% → 2  
-❌ Jaden McDaniels PRA 26.5: model over 55% → 17  
-✅ Jeremiah Fears PRA 22.5: model over 55% → 24  
-✅ Luka Doncic REB 6.5: model under 54% → 6  
-✅ Matas Buzelis PRA 22.5: model over 54% → 26  
-❌ Nic Claxton PRA 17.5: model under 54% → 29  
-✅ Devin Booker AST 4.5: model over 54% → 7  
-✅ Rui Hachimura PRA 19.5: model over 54% → 29  
-✅ Jamal Murray REB 4.5: model under 54% → 3  
-❌ Dejounte Murray PRA 22.5: model under 54% → 28  
-✅ Tristan da Silva PTS 14.5: model under 54% → 13  
-✅ VJ Edgecombe PTS 13.5: model under 54% → 9  
-✅ Tristan da Silva REB 4.5: model under 54% → 4  
-✅ Ryan Rollins REB 4.5: model under 54% → 3  
-✅ Cameron Johnson AST 2.5: model under 54% → 1  
-❌ Naz Reid AST 2.5: model under 54% → 3  
-❌ Desmond Bane 3PM 3.5: model under 54% → 7  
-✅ Jaylen Wells PRA 14.5: model under 54% → 9  
-❌ Michael Porter Jr. PRA 26.5: model over 54% → 25  
-❌ Walker Kessler PRA 24.5: model under 54% → 40  
-✅ Grayson Allen 3PM 2.5: model over 54% → 5  
-❌ Tre Jones AST 4.5: model over 54% → 4  
-✅ Jonathan Kuminga REB 5.5: model over 54% → 6  
-✅ Ja Morant PRA 29.5: model under 54% → 17  
-❌ LeBron James 3PM 1.5: model under 54% → 5  
-✅ Ja Morant 3PM 1.5: model under 54% → 1  
-❌ Ayo Dosunmu PTS 18.5: model over 54% → 7  
-✅ Nikola Jokic REB 11.5: model under 54% → 8  
-✅ Jaylen Brown PTS 18.5: model over 54% → 25  
-❌ Jonathan Kuminga PTS 15.5: model over 54% → 7  
-❌ Pelle Larsson AST 2.5: model over 53% → 2  
-✅ Jaylen Brown 3PM 1.5: model under 53% → 1  
-✅ Brandon Ingram AST 3.5: model under 53% → 0  
-✅ Darius Acuff Jr. AST 6.5: model under 53% → 6  
-✅ Keaton Wagler AST 2.5: model under 53% → 2  
-❌ LaMelo Ball REB 4.5: model over 53% → 4  
-✅ Jake LaRavia PRA 12.5: model over 53% → 15  
-❌ Tre Jones PTS 12.5: model over 53% → 12  
-❌ Domantas Sabonis AST 3.5: model over 53% → 2  
-❌ Jaylen Brown REB 4.5: model over 53% → 3  
-✅ Andrew Nembhard 3PM 1.5: model over 53% → 2  
-❌ Brook Lopez PRA 17.5: model over 53% → 13  
-✅ VJ Edgecombe PRA 22.5: model under 53% → 21  
-❌ Jamal Murray PRA 34.5: model over 53% → 23  
-❌ Brook Lopez REB 4.5: model over 53% → 0  
-✅ Jaden McDaniels 3PM 1.5: model under 53% → 1  
-✅ Desmond Bane AST 3.5: model under 53% → 2  
-❌ Michael Porter Jr. PTS 18.5: model over 53% → 11  
-❌ Davion Mitchell REB 2.5: model under 53% → 3  
-✅ Ja Morant PTS 19.5: model under 53% → 11  
-❌ Brayden Burries PTS 14.5: model under 52% → 18  
-✅ Kris Murray REB 3.5: model over 52% → 7  
-✅ OG Anunoby AST 2.5: model over 52% → 3  
-❌ Christian Braun AST 2.5: model over 52% → 1  
-✅ Meleek Thomas 3PM 1.5: model under 52% → 1  
-❌ Dejounte Murray AST 4.5: model under 52% → 5  
-❌ Jaden McDaniels AST 3.5: model over 52% → 0  
-✅ Evan Mobley AST 2.5: model over 52% → 3  
-❌ Isaiah Stewart 3PM 0.5: model over 52% → 0  
-✅ Zion Williamson REB 5.5: model under 52% → 3  
-✅ Toumani Camara 3PM 2.5: model over 52% → 3  
-❌ Matas Buzelis PTS 15.5: model over 52% → 14  
-❌ Brandon Miller REB 4.5: model under 52% → 5  
-✅ Ja Morant AST 6.5: model under 52% → 5  
-❌ Jalen Green PRA 22.5: model under 52% → 25  
-❌ Jalen Green PTS 15.5: model under 52% → 16  
-✅ Deni Avdija AST 5.5: model over 52% → 6  
-❌ LeBron James PRA 29.5: model under 52% → 35  
-✅ Tristan da Silva PRA 20.5: model under 52% → 19  
-✅ Miles Bridges 3PM 1.5: model over 52% → 3  
-✅ Max Strus REB 4.5: model under 52% → 4  
-❌ Zion Williamson PRA 30.5: model over 52% → 11  
-✅ Davion Mitchell 3PM 1.5: model under 52% → 1  
-❌ Zion Williamson PTS 21.5: model over 52% → 8  
-✅ Jalen Green 3PM 1.5: model over 52% → 2  
-✅ Desmond Bane PTS 19.5: model over 52% → 30  
-✅ Anthony Black PTS 13.5: model under 52% → 11  
-✅ Tre Jones REB 2.5: model over 51% → 5  
-❌ Pascal Siakam PTS 19.5: model under 51% → 22  
-✅ Cameron Johnson REB 3.5: model under 51% → 3  
-❌ Jrue Holiday PRA 21.5: model under 51% → 23  
-✅ Ayo Dosunmu REB 4.5: model under 51% → 2  
-❌ LeBron James PTS 17.5: model under 51% → 21  
-✅ Saddiq Bey 3PM 1.5: model over 51% → 3  
-✅ Dylan Harper REB 4.5: model over 51% → 5  
-❌ Jonathan Kuminga 3PM 1.5: model over 51% → 0  
-❌ Jamal Murray PTS 24.5: model over 51% → 15  
-✅ De'Andre Hunter PRA 19.5: model over 51% → 24  
-❌ Wendell Carter Jr. REB 8.5: model over 51% → 7  
-❌ Danny Wolf 3PM 1.5: model under 51% → 2  
-❌ Nikola Jokic PRA 44.5: model over 51% → 33  
-❌ Tyrese Maxey AST 4.5: model over 51% → 3  
-❌ Pascal Siakam 3PM 1.5: model under 51% → 2  
-✅ Brayden Burries PRA 24.5: model under 51% → 24  
-❌ LaMelo Ball PTS 21.5: model under 51% → 39  
-❌ Brook Lopez 3PM 1.5: model under 51% → 4  
-✅ Anthony Black REB 4.5: model over 51% → 5  
-❌ Jaylen Wells 3PM 1.5: model over 51% → 1  
-❌ Rui Hachimura PTS 13.5: model under 51% → 23  
-❌ Jalen Green REB 3.5: model under 51% → 4  
-✅ Jeremiah Fears AST 4.5: model over 51% → 5  
-✅ Devin Booker PTS 24.5: model over 51% → 40  
-✅ Cameron Johnson PRA 18.5: model under 50% → 16  
-❌ Kris Murray 3PM 0.5: model under 50% → 1  
-❌ Max Strus AST 2.5: model over 50% → 1  
-❌ Norman Powell 3PM 2.5: model under 50% → 3  
-✅ Desmond Bane PRA 27.5: model over 50% → 34  
-✅ Brandon Miller 3PM 2.5: model under 50% → 2  
-❌ Brayden Burries AST 3.5: model over 50% → 1  
-❌ Isaac Okoro PRA 14.5: model over 50% → 7  
-✅ Wendell Carter Jr. PRA 22.5: model over 50% → 24  
-❌ Christian Braun REB 4.5: model over 50% → 4  
-✅ LaMelo Ball PRA 33.5: model over 50% → 50  
-✅ Coby White 3PM 2.5: model under 50% → 2  
-✅ Walker Kessler REB 10.5: model over 50% → 20  
-❌ VJ Edgecombe 3PM 1.5: model over 50% → 0  
-❌ De'Andre Hunter PTS 13.5: model under 50% → 18  
-❌ Nikola Jokic PTS 24.5: model over 50% → 13  
+✅ Kolek (NY) u21.5 pra · 92% → 16  
+✅ Kolek (NY) u7.5 ast · 87% → 2  
+✅ Kolek (NY) u3.5 reb · 85% → 1  
+✅ Bona (PHI) u5.5 reb · 82% → 3  
+✅ Oubre (IND) u2.5 3pm · 77% → 1  
+❌ Porter (ORL) o3.5 ast · 77% → 2  
+✅ Achiuwa (SAC) u7.5 reb · 77% → 2  
+✅ Towns (NY) o3.5 ast · 76% → 6  
+✅ Stewart (MEM) u6.5 reb · 76% → 5  
+❌ Vucevic (ORL) u1.5 3pm · 74% → 2  
+✅ Zubac (IND) u11.5 reb · 74% → 9  
+✅ Siakam (IND) u34.5 pra · 74% → 29  
+✅ Barlow (PHI) u4.5 reb · 73% → 2  
+❌ Kolek (NY) u1.5 3pm · 72% → 3  
+✅ Stewart (MEM) u19.5 pra · 72% → 17  
+✅ Bridges (NY) o1.5 3pm · 72% → 2  
+✅ Thybulle (LAL) u1.5 3pm · 71% → 1  
+✅ Zubac (IND) u27.5 pra · 71% → 17  
+❌ Murray (PHX) o0.5 3pm · 71% → 0  
+✅ Vucevic (ORL) u8.5 reb · 70% → 7  
+❌ Merrill (CLE) u14.5 pra · 70% → 30  
+✅ Caldwell-Pope (PHI) o0.5 3pm · 69% → 1  
+✅ Queen (NO) u0.5 3pm · 69% → 0  
+✅ Mitchell (CLE) u34.5 pra · 69% → 29  
+❌ Porter (ORL) o3.5 reb · 69% → 3  
+✅ Merrill (CLE) u2.5 ast · 69% → 2  
+✅ Zubac (IND) u2.5 ast · 69% → 0  
+✅ Coward (MEM) u33.5 pra · 69% → 33  
+✅ Bridges (NY) o22.5 pra · 69% → 25  
+❌ Nesmith (IND) u15.5 pts · 69% → 23  
+✅ Maxey (PHI) u25.5 pts · 69% → 18  
+✅ Mitchell (CLE) u4.5 reb · 68% → 4  
+✅ Silva (ORL) u3.5 3pm · 68% → 3  
+✅ Towns (NY) o1.5 3pm · 68% → 2  
+❌ Bridges (NY) o14.5 pts · 68% → 14  
+❌ Nesmith (IND) u21.5 pra · 68% → 32  
+❌ Mobley (CLE) u1.5 3pm · 68% → 4  
+❌ Merrill (CLE) u2.5 3pm · 68% → 8  
+✅ Antetokounmpo (MIA) u47.5 pra · 68% → 37  
+❌ Porter (ORL) o21.5 pra · 67% → 17  
+✅ Antetokounmpo (MIA) u12.5 reb · 67% → 9  
+✅ Maxey (PHI) u33.5 pra · 67% → 22  
+❌ Suggs (ORL) u17.5 pts · 67% → 22  
+✅ Towns (NY) o40.5 pra · 67% → 47  
+✅ Oubre (IND) u14.5 pts · 67% → 11  
+✅ Harden (CLE) u29.5 pra · 67% → 26  
+❌ Harper (SA) u1.5 3pm · 67% → 2  
+✅ Sabonis (SAC) u11.5 reb · 66% → 9  
+❌ Harden (CLE) u6.5 ast · 66% → 7  
+✅ Williamson (NO) u0.5 3pm · 66% → 0  
+❌ Allen (CLE) u22.5 pra · 66% → 27  
+❌ Hart (NY) o23.5 pra · 66% → 21  
+✅ Avdija (POR) u7.5 reb · 66% → 6  
+✅ Anunoby (NY) o2.5 3pm · 66% → 3  
+✅ Suggs (ORL) u2.5 3pm · 66% → 2  
+✅ Antetokounmpo (MIA) u29.5 pts · 66% → 24  
+✅ Spencer (MEM) u28.5 pra · 66% → 24  
+✅ Holiday (POR) o3.5 ast · 66% → 6  
+✅ Avdija (POR) u38.5 pra · 65% → 24  
+❌ Harper (SA) u5.5 ast · 65% → 7  
+✅ Ingram (LAC) u5.5 reb · 65% → 3  
+✅ Murray (MEM) o9.5 pra · 65% → 20  
+✅ Siakam (IND) u5.5 reb · 65% → 5  
+❌ Larsson (MIA) u3.5 reb · 65% → 10  
+❌ Mitchell (MIA) u25.5 pra · 65% → 26  
+✅ Spencer (MEM) u17.5 pts · 65% → 14  
+❌ Dosunmu (MIN) o1.5 3pm · 65% → 1  
+❌ Harper (SA) u30.5 pra · 65% → 42  
+✅ Nembhard (IND) u25.5 pra · 65% → 23  
+✅ Holiday (POR) u4.5 reb · 65% → 3  
+✅ Maxey (PHI) u2.5 3pm · 65% → 1  
+✅ Harden (CLE) u4.5 reb · 65% → 2  
+❌ Suggs (ORL) u28.5 pra · 65% → 35  
+✅ Merrill (CLE) u2.5 reb · 65% → 2  
+✅ Hart (NY) o1.5 3pm · 65% → 2  
+❌ Brown (PHI) o2.5 ast · 64% → 2  
+✅ Bridges (NY) o3.5 ast · 64% → 5  
+✅ James (PHI) u6.5 reb · 64% → 5  
+✅ White (CHA) u29.5 pra · 64% → 22  
+✅ Coward (MEM) u20.5 pts · 64% → 18  
+✅ Avdija (POR) u24.5 pts · 64% → 12  
+❌ Wolf (BKN) u2.5 ast · 64% → 3  
+❌ Nesmith (IND) u2.5 ast · 64% → 5  
+✅ Miller (CHA) u3.5 ast · 64% → 3  
+❌ Mobley (CLE) u26.5 pra · 64% → 37  
+✅ Acuff (SAC) u33.5 pra · 64% → 24  
+✅ Hachimura (DEN) o1.5 3pm · 64% → 4  
+✅ Diabate (CHA) u10.5 reb · 64% → 7  
+✅ Acuff (SAC) u23.5 pts · 64% → 17  
+❌ Nesmith (IND) u2.5 3pm · 64% → 4  
+✅ Mitchell (CLE) u24.5 pts · 64% → 18  
+✅ Diabate (CHA) u22.5 pra · 64% → 14  
+✅ Rollins (MIL) o1.5 3pm · 64% → 2  
+❌ Diabate (CHA) u2.5 ast · 64% → 4  
+❌ Mitchell (MIA) u8.5 ast · 64% → 9  
+✅ Towns (NY) o12.5 reb · 63% → 19  
+✅ Williams (CHA) u1.5 3pm · 63% → 0  
+✅ Adebayo (MIA) u9.5 reb · 63% → 8  
+❌ Anunoby (NY) o19.5 pts · 63% → 15  
+❌ Alvarado (NY) u1.5 3pm · 63% → 2  
+❌ Claxton (CHI) u6.5 reb · 63% → 9  
+❌ Towns (NY) o23.5 pts · 63% → 22  
+✅ Bey (NO) u14.5 pts · 63% → 13  
+✅ Randle (BKN) u4.5 ast · 63% → 1  
+✅ Porter (ORL) o0.5 3pm · 63% → 1  
+✅ Holiday (POR) o1.5 3pm · 63% → 3  
+✅ Fears (NO) u1.5 3pm · 63% → 0  
+✅ Clingan (POR) u2.5 ast · 63% → 0  
+✅ Zubac (IND) u13.5 pts · 63% → 8  
+✅ Bridges (NY) o3.5 reb · 63% → 6  
+✅ Giddey (CHI) o7.5 ast · 63% → 14  
+✅ Adebayo (MIA) u1.5 3pm · 62% → 0  
+✅ Allen (CHA) o2.5 ast · 62% → 4  
+❌ Anunoby (NY) o28.5 pra · 62% → 23  
+✅ Spencer (MEM) u7.5 ast · 62% → 7  
+✅ Bridges (PHX) u6.5 reb · 62% → 4  
+❌ Allen (CLE) u7.5 reb · 62% → 11  
+✅ Queen (NO) u21.5 pra · 62% → 9  
+✅ Miller (CHA) u19.5 pts · 62% → 14  
+❌ Booker (PHX) u2.5 3pm · 62% → 3  
+✅ Ingram (LAC) u28.5 pra · 62% → 9  
+❌ Harper (SA) u19.5 pts · 62% → 30  
+❌ Mobley (CLE) u7.5 reb · 62% → 12  
+✅ Okoro (CHI) u1.5 3pm · 62% → 1  
+✅ Randle (BKN) u33.5 pra · 62% → 16  
+❌ Dosunmu (MIN) o3.5 ast · 62% → 1  
+❌ Mobley (CLE) u15.5 pts · 61% → 22  
+✅ Nembhard (IND) u14.5 pts · 61% → 12  
+✅ Rollins (MIL) o21.5 pra · 61% → 29  
+✅ Camara (POR) u20.5 pra · 61% → 19  
+❌ Edgecombe (PHI) u5.5 reb · 61% → 7  
+✅ Morant (POR) u3.5 reb · 61% → 1  
+✅ Reid (CHA) u2.5 3pm · 61% → 2  
+✅ LaRavia (LAL) o0.5 3pm · 61% → 1  
+✅ Reaves (LAL) u4.5 reb · 61% → 2  
+✅ Allen (CLE) u12.5 pts · 61% → 11  
+✅ Randle (BKN) u22.5 pts · 61% → 10  
+✅ Miller (CHA) u27.5 pra · 61% → 22  
+❌ Mitchell (CLE) u4.5 ast · 61% → 7  
+❌ Kuminga (MIN) o22.5 pra · 61% → 16  
+✅ White (CHA) u20.5 pts · 60% → 18  
+❌ Booker (PHX) u36.5 pra · 60% → 51  
+❌ Hart (NY) o5.5 ast · 60% → 4  
+❌ Gobert (MIN) u11.5 reb · 60% → 14  
+❌ Green (NO) u3.5 ast · 60% → 5  
+❌ Hunter (SAC) u4.5 reb · 60% → 5  
+✅ Fears (NO) u4.5 reb · 60% → 3  
+✅ Siakam (IND) u3.5 ast · 60% → 2  
+✅ Sanders (LAC) u1.5 3pm · 60% → 0  
+❌ Powell (CHI) u22.5 pts · 60% → 40  
+✅ LaVine (SAC) u2.5 ast · 60% → 2  
+❌ Thompson (MIA) u3.5 3pm · 60% → 4  
+❌ Murray (PHX) u4.5 reb · 60% → 5  
+✅ Buzelis (CHI) o4.5 reb · 60% → 8  
+❌ Booker (PHX) u3.5 reb · 60% → 4  
+✅ Larsson (MIA) o0.5 3pm · 60% → 2  
+❌ Anunoby (NY) o5.5 reb · 60% → 5  
+✅ Johnson (DEN) o1.5 3pm · 60% → 2  
+❌ LaRavia (LAL) u4.5 reb · 60% → 5  
+✅ Wagler (LAC) u19.5 pra · 60% → 14  
+✅ Ware (MIL) u29.5 pra · 59% → 24  
+✅ Wolf (BKN) o14.5 pra · 59% → 21  
+✅ Dunn (LAC) o2.5 ast · 59% → 7  
+❌ Reaves (LAL) u5.5 ast · 59% → 6  
+❌ Larsson (MIA) u17.5 pra · 59% → 32  
+❌ Allen (CHA) u3.5 reb · 59% → 6  
+❌ Burries (MIL) o5.5 reb · 59% → 5  
+✅ Jokic (DEN) u1.5 3pm · 59% → 1  
+✅ LaVine (SAC) u17.5 pts · 59% → 7  
+✅ Harden (CLE) u17.5 pts · 59% → 17  
+✅ Strus (LAC) u2.5 3pm · 59% → 1  
+✅ Ball (MIN) o6.5 ast · 59% → 7  
+✅ White (CHA) u3.5 reb · 59% → 0  
+❌ McDaniels (MIN) o5.5 reb · 58% → 4  
+✅ Adebayo (MIA) u3.5 ast · 58% → 0  
+✅ Clingan (POR) u10.5 reb · 58% → 8  
+✅ Edgecombe (PHI) o3.5 ast · 58% → 5  
+❌ Mitchell (MIA) u13.5 pts · 58% → 14  
+❌ Powell (CHI) o2.5 reb · 58% → 2  
+✅ Williamson (NO) u3.5 ast · 58% → 0  
+✅ Reaves (LAL) u23.5 pts · 58% → 16  
+❌ James (PHI) u6.5 ast · 58% → 9  
+❌ Grimes (LAL) o2.5 ast · 58% → 0  
+✅ Brown (PHI) o25.5 pra · 58% → 30  
+❌ Suggs (ORL) u5.5 ast · 58% → 11  
+❌ Burries (MIL) u1.5 3pm · 58% → 3  
+❌ Bane (ORL) o3.5 reb · 58% → 2  
+✅ Grimes (LAL) o2.5 reb · 58% → 3  
+✅ Hunter (SAC) o1.5 3pm · 58% → 2  
+✅ Ware (MIL) u1.5 3pm · 58% → 1  
+✅ Antetokounmpo (MIA) u5.5 ast · 58% → 4  
+❌ Simons (PHI) o1.5 3pm · 58% → 1  
+✅ Ball (MIN) o3.5 3pm · 58% → 6  
+✅ Giddey (CHI) o6.5 reb · 58% → 10  
+✅ Wagler (LAC) u1.5 3pm · 58% → 0  
+❌ Doncic (LAL) u33.5 pts · 58% → 39  
+❌ Coward (MEM) u7.5 reb · 57% → 9  
+✅ Camara (POR) u13.5 pts · 57% → 13  
+❌ Thompson (MIA) u13.5 pts · 57% → 18  
+❌ Doncic (LAL) u4.5 3pm · 57% → 5  
+❌ Doncic (LAL) u47.5 pra · 57% → 52  
+❌ Dosunmu (MIN) o26.5 pra · 57% → 10  
+✅ Adebayo (MIA) u32.5 pra · 57% → 32  
+❌ Powell (CHI) u27.5 pra · 57% → 45  
+✅ Black (ORL) u1.5 3pm · 57% → 1  
+✅ Okoro (CHI) u3.5 reb · 57% → 3  
+❌ Camara (POR) u4.5 reb · 57% → 5  
+❌ Wolf (BKN) u5.5 reb · 57% → 10  
+✅ White (CHA) u4.5 ast · 57% → 4  
+✅ Jokic (DEN) o8.5 ast · 57% → 12  
+❌ Braun (DEN) o18.5 pra · 57% → 9  
+❌ Thompson (MIA) u17.5 pra · 57% → 21  
+❌ Bridges (PHX) u24.5 pra · 57% → 28  
+❌ Murray (DEN) o2.5 3pm · 57% → 1  
+❌ Williams (CHI) u1.5 3pm · 57% → 3  
+✅ LaVine (SAC) u22.5 pra · 57% → 10  
+❌ Harden (CLE) u2.5 3pm · 57% → 3  
+✅ Rollins (MIL) o13.5 pts · 57% → 20  
+✅ Reaves (LAL) u2.5 3pm · 57% → 0  
+✅ Suggs (ORL) u5.5 reb · 57% → 2  
+❌ Wade (PHI) o3.5 reb · 57% → 1  
+❌ Powell (CHI) u2.5 ast · 57% → 3  
+✅ Braun (DEN) u1.5 3pm · 57% → 0  
+✅ Giddey (CHI) o26.5 pra · 57% → 38  
+✅ Bey (NO) u19.5 pra · 57% → 18  
+❌ Nembhard (IND) u7.5 ast · 57% → 9  
+❌ Coward (MEM) u3.5 ast · 57% → 6  
+❌ Carter (ORL) o0.5 3pm · 57% → 0  
+✅ Fears (NO) o13.5 pts · 56% → 16  
+❌ Spencer (MEM) u2.5 3pm · 56% → 3  
+❌ Clingan (POR) o0.5 3pm · 56% → 0  
+✅ Missi (NO) o5.5 reb · 56% → 6  
+✅ Clingan (POR) u23.5 pra · 56% → 21  
+❌ Wells (MEM) o2.5 reb · 56% → 2  
+✅ Reaves (LAL) u32.5 pra · 56% → 24  
+✅ Hachimura (DEN) u5.5 reb · 56% → 4  
+✅ Randle (BKN) u6.5 reb · 56% → 5  
+✅ Jones (CHI) o19.5 pra · 56% → 21  
+✅ Ingram (LAC) u18.5 pts · 56% → 6  
+❌ Coward (MEM) u2.5 3pm · 56% → 4  
+✅ Mitchell (CLE) u2.5 3pm · 56% → 2  
+❌ Reid (CHA) u16.5 pts · 56% → 17  
+❌ Vucevic (ORL) u19.5 pra · 56% → 28  
+✅ Wagler (LAC) u12.5 pts · 56% → 7  
+❌ Ware (MIL) o13.5 pts · 56% → 12  
+❌ Nesmith (IND) u3.5 reb · 56% → 4  
+❌ Grimes (LAL) o1.5 3pm · 56% → 0  
+❌ Porter (NO) u6.5 reb · 56% → 10  
+✅ Ware (MIL) o9.5 reb · 56% → 10  
+✅ LaVine (SAC) u2.5 3pm · 56% → 1  
+✅ Hart (NY) o7.5 reb · 56% → 8  
+❌ Murray (DEN) o5.5 ast · 56% → 5  
+✅ Buzelis (CHI) u2.5 3pm · 56% → 2  
+✅ Ingram (LAC) u1.5 3pm · 56% → 1  
+✅ Spencer (MEM) u3.5 reb · 56% → 3  
+✅ Black (ORL) u4.5 ast · 56% → 4  
+✅ Strus (LAC) u17.5 pra · 56% → 10  
+✅ Jones (LAC) o3.5 reb · 56% → 11  
+❌ Conwell (MIA) o1.5 3pm · 55% → 1  
+❌ Bridges (PHX) u15.5 pts · 55% → 23  
+✅ Nembhard (IND) u2.5 reb · 55% → 2  
+❌ Grimes (LAL) o17.5 pra · 55% → 6  
+✅ Randle (BKN) u1.5 3pm · 55% → 1  
+❌ McDaniels (MIN) o16.5 pts · 55% → 13  
+✅ Sabonis (SAC) u27.5 pra · 55% → 20  
+❌ Holiday (POR) u13.5 pts · 55% → 14  
+❌ Reid (CHA) u8.5 reb · 55% → 16  
+❌ Porter (NO) o2.5 3pm · 55% → 2  
+✅ Doncic (LAL) u7.5 ast · 55% → 7  
+✅ Black (ORL) u23.5 pra · 55% → 20  
+✅ Rollins (MIL) o4.5 ast · 55% → 6  
+❌ Adebayo (MIA) u19.5 pts · 55% → 24  
+❌ Gobert (MIN) u23.5 pra · 55% → 33  
+❌ Giddey (CHI) u1.5 3pm · 55% → 2  
+❌ Williams (CHI) u3.5 reb · 55% → 4  
+❌ Reid (CHA) u27.5 pra · 55% → 36  
+✅ Allen (CHA) o19.5 pra · 55% → 32  
+❌ Avdija (POR) o1.5 3pm · 55% → 0  
+❌ Wagler (LAC) u3.5 reb · 55% → 5  
+✅ Acuff (SAC) u2.5 3pm · 55% → 2  
+❌ McDaniels (MIN) o26.5 pra · 55% → 17  
+✅ Fears (NO) o22.5 pra · 55% → 24  
+✅ Doncic (LAL) u6.5 reb · 54% → 6  
+✅ Buzelis (CHI) o22.5 pra · 54% → 26  
+❌ Claxton (CHI) u17.5 pra · 54% → 29  
+✅ Booker (PHX) o4.5 ast · 54% → 7  
+✅ Hachimura (DEN) o19.5 pra · 54% → 29  
+✅ Murray (DEN) u4.5 reb · 54% → 3  
+❌ Murray (PHX) u22.5 pra · 54% → 28  
+✅ Silva (ORL) u14.5 pts · 54% → 13  
+✅ Edgecombe (PHI) u13.5 pts · 54% → 9  
+✅ Silva (ORL) u4.5 reb · 54% → 4  
+✅ Rollins (MIL) u4.5 reb · 54% → 3  
+✅ Johnson (DEN) u2.5 ast · 54% → 1  
+❌ Reid (CHA) u2.5 ast · 54% → 3  
+❌ Bane (ORL) u3.5 3pm · 54% → 7  
+✅ Wells (MEM) u14.5 pra · 54% → 9  
+❌ Porter (NO) o26.5 pra · 54% → 25  
+❌ Kessler (LAL) u24.5 pra · 54% → 40  
+✅ Allen (CHA) o2.5 3pm · 54% → 5  
+❌ Jones (CHI) o4.5 ast · 54% → 4  
+✅ Kuminga (MIN) o5.5 reb · 54% → 6  
+✅ Morant (POR) u29.5 pra · 54% → 17  
+✅ Morant (POR) u1.5 3pm · 54% → 1  
+❌ James (PHI) u1.5 3pm · 54% → 5  
+❌ Dosunmu (MIN) o18.5 pts · 54% → 7  
+✅ Jokic (DEN) u11.5 reb · 54% → 8  
+✅ Brown (PHI) o18.5 pts · 54% → 25  
+❌ Kuminga (MIN) o15.5 pts · 54% → 7  
+❌ Larsson (MIA) o2.5 ast · 53% → 2  
+✅ Brown (PHI) u1.5 3pm · 53% → 1  
+✅ Ingram (LAC) u3.5 ast · 53% → 0  
+✅ Acuff (SAC) u6.5 ast · 53% → 6  
+✅ Wagler (LAC) u2.5 ast · 53% → 2  
+❌ Ball (MIN) o4.5 reb · 53% → 4  
+✅ LaRavia (LAL) o12.5 pra · 53% → 15  
+❌ Jones (CHI) o12.5 pts · 53% → 12  
+❌ Sabonis (SAC) o3.5 ast · 53% → 2  
+❌ Brown (PHI) o4.5 reb · 53% → 3  
+✅ Nembhard (IND) o1.5 3pm · 53% → 2  
+❌ Lopez (LAC) o17.5 pra · 53% → 13  
+✅ Edgecombe (PHI) u22.5 pra · 53% → 21  
+❌ Murray (DEN) o34.5 pra · 53% → 23  
+❌ Lopez (LAC) o4.5 reb · 53% → 0  
+✅ McDaniels (MIN) u1.5 3pm · 53% → 1  
+❌ Porter (NO) o18.5 pts · 53% → 11  
+✅ Bane (ORL) u3.5 ast · 53% → 2  
+❌ Mitchell (MIA) u2.5 reb · 53% → 3  
+✅ Morant (POR) u19.5 pts · 53% → 11  
+❌ Burries (MIL) u14.5 pts · 52% → 18  
+✅ Murray (MEM) o3.5 reb · 52% → 7  
+✅ Anunoby (NY) o2.5 ast · 52% → 3  
+❌ Braun (DEN) o2.5 ast · 52% → 1  
+✅ Thomas (CLE) u1.5 3pm · 52% → 1  
+❌ Murray (PHX) u4.5 ast · 52% → 5  
+❌ McDaniels (MIN) o3.5 ast · 52% → 0  
+✅ Mobley (CLE) o2.5 ast · 52% → 3  
+❌ Stewart (MEM) o0.5 3pm · 52% → 0  
+✅ Williamson (NO) u5.5 reb · 52% → 3  
+✅ Camara (POR) o2.5 3pm · 52% → 3  
+❌ Buzelis (CHI) o15.5 pts · 52% → 14  
+❌ Miller (CHA) u4.5 reb · 52% → 5  
+✅ Morant (POR) u6.5 ast · 52% → 5  
+❌ Green (NO) u22.5 pra · 52% → 25  
+❌ Green (NO) u15.5 pts · 52% → 16  
+✅ Avdija (POR) o5.5 ast · 52% → 6  
+❌ James (PHI) u29.5 pra · 52% → 35  
+✅ Silva (ORL) u20.5 pra · 52% → 19  
+✅ Bridges (PHX) o1.5 3pm · 52% → 3  
+❌ Williamson (NO) o30.5 pra · 52% → 11  
+✅ Mitchell (MIA) u1.5 3pm · 52% → 1  
+✅ Strus (LAC) u4.5 reb · 52% → 4  
+❌ Williamson (NO) o21.5 pts · 52% → 8  
+✅ Green (NO) o1.5 3pm · 52% → 2  
+✅ Bane (ORL) o19.5 pts · 52% → 30  
+✅ Black (ORL) u13.5 pts · 52% → 11  
+✅ Jones (CHI) o2.5 reb · 51% → 5  
+❌ Siakam (IND) u19.5 pts · 51% → 22  
+✅ Johnson (DEN) u3.5 reb · 51% → 3  
+❌ Holiday (POR) u21.5 pra · 51% → 23  
+✅ Dosunmu (MIN) u4.5 reb · 51% → 2  
+✅ Bey (NO) o1.5 3pm · 51% → 3  
+❌ James (PHI) u17.5 pts · 51% → 21  
+✅ Harper (SA) o4.5 reb · 51% → 5  
+❌ Kuminga (MIN) o1.5 3pm · 51% → 0  
+❌ Murray (DEN) o24.5 pts · 51% → 15  
+❌ Carter (ORL) o8.5 reb · 51% → 7  
+✅ Hunter (SAC) o19.5 pra · 51% → 24  
+❌ Wolf (BKN) u1.5 3pm · 51% → 2  
+❌ Jokic (DEN) o44.5 pra · 51% → 33  
+❌ Maxey (PHI) o4.5 ast · 51% → 3  
+❌ Siakam (IND) u1.5 3pm · 51% → 2  
+✅ Burries (MIL) u24.5 pra · 51% → 24  
+❌ Ball (MIN) u21.5 pts · 51% → 39  
+❌ Lopez (LAC) u1.5 3pm · 51% → 4  
+✅ Black (ORL) o4.5 reb · 51% → 5  
+❌ Wells (MEM) o1.5 3pm · 51% → 1  
+❌ Hachimura (DEN) u13.5 pts · 51% → 23  
+❌ Green (NO) u3.5 reb · 51% → 4  
+✅ Fears (NO) o4.5 ast · 51% → 5  
+✅ Booker (PHX) o24.5 pts · 51% → 40  
+❌ Murray (MEM) u0.5 3pm · 50% → 1  
+✅ Johnson (DEN) u18.5 pra · 50% → 16  
+❌ Strus (LAC) o2.5 ast · 50% → 1  
+✅ Bane (ORL) o27.5 pra · 50% → 34  
+❌ Powell (CHI) u2.5 3pm · 50% → 3  
+✅ Miller (CHA) u2.5 3pm · 50% → 2  
+❌ Burries (MIL) o3.5 ast · 50% → 1  
+❌ Okoro (CHI) o14.5 pra · 50% → 7  
+✅ Carter (ORL) o22.5 pra · 50% → 24  
+❌ Braun (DEN) o4.5 reb · 50% → 4  
+✅ Ball (MIN) o33.5 pra · 50% → 50  
+✅ White (CHA) u2.5 3pm · 50% → 2  
+✅ Kessler (LAL) o10.5 reb · 50% → 20  
+❌ Edgecombe (PHI) o1.5 3pm · 50% → 0  
+❌ Jokic (DEN) o24.5 pts · 50% → 13  
+❌ Hunter (SAC) u13.5 pts · 50% → 18  
 
 ### NBA game lines
 _468 graded · model's side on every line; edges are paper-traded below_
