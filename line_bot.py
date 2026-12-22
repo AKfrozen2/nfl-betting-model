@@ -358,7 +358,7 @@ def game_price_text(g, w, l_, other):
     return ""
 
 
-NFL_GAME_MARKET = 0.75     # share of Underdog's price in NFL game lines. 237 graded lines through Week 15: the more
+NFL_GAME_MARKET = 0.75     # share of Underdog's price in NFL game lines. 198 graded lines with both prices, through Week 15: the more
                            # market in the mix the smaller the error, on moneylines, spreads and totals alike.
 ML_PRICES = {}             # team -> moneyline profit in this batch, so both sides' prices can be de-vigged together
 

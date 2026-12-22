@@ -5,7 +5,7 @@
    - [x] Discord style A (one short line per pick, edges first, key pinned) — shipped Dec 21
    - [x] Morning results post: paper trades + favorites only (NBA, NHL) — Dec 22, nightly.py
    - [x] Nightly grading report: one page on top, appendix below (NBA, NHL) — Dec 22
-3. [x] NFL game lines lean 75% on the market price (237 graded lines) — Dec 22. Tuesday NFL grades stay as is.
+3. [x] NFL game lines lean 75% on the market price (198 graded lines with both prices) — Dec 22. Tuesday NFL grades stay as is.
 4. [x] NHL projection-miss table — Dec 22
 5. [x] Lead-back override: data/overrides_rb.csv — Dec 22
    - [ ] Warn automatically when a team's listed backs add up to too few carries (starter out, nobody promoted)
