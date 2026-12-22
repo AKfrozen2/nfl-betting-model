@@ -1,2 +1,9 @@
 type,rank,legs,pc,mult,need
-potd,1,nhl::STL to win,0.3789135148539852,2.93,
+potd,1,nhl::CGY to win,0.3859246429426212,2.89,
+single,2,nhl::STL to win,0.37891351485398533,2.93,
+single,3,nhl::CGY +1.5,0.5961691718680853,1.73,
+single,4,nhl::LAK@MIN O5.5,0.6012600546840375,1.71,
+single,5,nhl::WPG to win,0.43084945095005894,2.36,
+parlay,2,nhl::CGY to win | nhl::STL to win,0.14623206292615787,8.4677,6.838445550104599
+parlay,3,nhl::CGY to win | nhl::STL to win | nhl::LAK@MIN O5.5,0.0879234981515413,14.479767,11.373523813582137
+parlay,4,nhl::CGY to win | nhl::STL to win | nhl::LAK@MIN O5.5 | nhl::WPG to win,0.03788179090420009,34.17225012,26.39790717732742
