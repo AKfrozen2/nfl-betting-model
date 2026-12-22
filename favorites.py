@@ -90,14 +90,49 @@ def candidate(sport, kind, r, p, shrink):
                 ev=p["ev"], evc=pc * mult - 1)
 
 
+PROP_KEY, GAME_KEY = ("player_id", "stat", "line"), ("kind", "team", "home", "away", "line")
+
+
+def line_key(kind, r):
+    return "|".join([kind] + [str(r.get(k)) for k in (PROP_KEY if kind == "prop" else GAME_KEY)])
+
+
+def rechecked(day):
+    """{sport: {line key: state}} from today's re-checks (plays_update.py): the newest view of each logged line."""
+    out = {}
+    for s in ("nba", "nhl"):
+        try:
+            out[s] = json.load(open(f"data/plays_state/{day}_{s}.json"))
+        except (OSError, ValueError):
+            pass
+    return out
+
+
+def current_pick(kind, r, st):
+    """The play a re-check left on this line, as a pick dict, or None when it's no longer one."""
+    if not st["label"]:
+        return None
+    a, b = paper._prices(r.get("odds"))
+    if kind == "game" and r.get("kind") != "ml":
+        b = paper._prices(r.get("odds_other"))[0]
+    for side, pr in zip(("over", "under") if kind == "prop" else ("this", "other"), (a, b)):
+        p = dict(side=side, profit=pr, ev=st["ev"], p=(st["ev"] + 1) / (pr + 1)) if pr else None
+        if p and (paper.prop_label(r, p) if kind == "prop" else paper.game_label(r, p)) == st["label"]:
+            return p
+    return None
+
+
 def candidates(day, shrink):
     out = []
+    states = rechecked(day)
     for sport, kind, r in todays_rows(day):
         r = {k: (None if isinstance(v, float) and v != v else v) for k, v in r.items()}
-        p = paper.pick_prop(r) if kind == "prop" else paper.pick_game(r)
+        st = states.get(sport, {}).get(line_key(kind, r))
+        p = current_pick(kind, r, st) if st else paper.pick_prop(r) if kind == "prop" else paper.pick_game(r)
         if not p or p["ev"] > paper.BIG_EV:
             continue
-        out.append(candidate(sport, kind, r, p, shrink))
+        c = candidate(sport, kind, r, p, shrink)
+        out.append(dict(c, text=st["text"]) if st else c)
     return sorted(out, key=lambda c: -c["evc"])
 
 

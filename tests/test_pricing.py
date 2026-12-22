@@ -648,3 +648,13 @@ def test_nhl_back_to_back_and_empty_net():
                      columns=["game_id", "team", "date"]); g["date"] = pd.to_datetime(g.date)
     b = m.back_to_back(g)
     assert b[(2, "STL")] and not b[(2, "TBL")] and not b[(1, "STL")]
+
+
+def test_favorites_follow_the_latest_recheck():
+    import favorites as F
+    r = dict(kind="ml", team="CBJ", home="CBJ", away="MTL", line=None, odds="2.36x")
+    assert F.current_pick("game", r, dict(label="", ev=-.01, text="")) is None
+    p = F.current_pick("game", r, dict(label="CBJ to win", ev=.10, text="x"))
+    assert p["side"] == "this" and abs(p["p"] - 1.10 / 2.36) < 1e-9
+    s = dict(kind="spread", team="STL", home="TBL", away="STL", line=1.5, odds="1.68x", odds_other="2.09x")
+    assert F.current_pick("game", s, dict(label="TBL -1.5", ev=.07, text="x"))["profit"] == 2.09 - 1

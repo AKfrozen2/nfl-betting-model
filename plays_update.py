@@ -20,7 +20,7 @@ from pricing import BIG_EV, append_csv_rows, market_blend, price_distribution
 SPORT = lb.SPORT
 STATE_DIR, LATE, OUT_MD = "data/plays_state", "data/late_plays.csv", "/tmp/plays_update.md"
 MIN_EV_MOVE = 0.01             # 4.9% -> 5.1% isn't news
-PROP_KEY, GAME_KEY = ("player_id", "stat", "line"), ("kind", "team", "home", "away", "line")
+PROP_KEY, GAME_KEY = favorites.PROP_KEY, favorites.GAME_KEY
 
 
 def clean(r):
@@ -97,7 +97,7 @@ def compare(rows, D, G, state, shrink, now):
         start = start_of(r["team"], G)
         if start is None or start <= now:              # NFL refreshes and late NHL/NBA runs: that game is under way
             continue
-        key = "|".join([kind] + [str(r.get(k)) for k in (PROP_KEY if kind == "prop" else GAME_KEY)])
+        key = favorites.line_key(kind, r)
         first = play(kind, r, shrink)
         was = state.get(key) or dict(label=first["label"] if first else "", tag=tag(first), ev=best_ev(kind, r), text=first["text"] if first else "", out=False)
         cur = reprice(kind, r, D, G)
