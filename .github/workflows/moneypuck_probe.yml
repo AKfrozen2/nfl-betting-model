@@ -1,5 +1,5 @@
-name: Fetch MoneyPuck team data (test)
-# Manual, one request. Hands the trimmed file to the backtest as a short-lived artifact: nothing is committed.
+name: NHL shot-quality test (MoneyPuck)
+# Manual, one request. Runs the backtest here and prints the results: the data itself is never saved or committed.
 # Data: MoneyPuck.com, free for non-commercial use with credit.
 on: workflow_dispatch
 permissions:
@@ -11,5 +11,4 @@ jobs:
       - uses: actions/checkout@v4
       - run: pip install -q pandas
       - run: python3 tools/fetch_moneypuck.py /tmp/moneypuck_teams.csv.gz 2022
-      - uses: actions/upload-artifact@v4
-        with: {name: moneypuck, path: /tmp/moneypuck_teams.csv.gz, retention-days: 2}
+      - run: pip install -q -r requirements.txt && python3 tools/nhl_xg_backtest.py /tmp/moneypuck_teams.csv.gz
