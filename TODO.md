@@ -3,7 +3,7 @@
 1. Code check / cleanup (housekeeping first)
 2. Reports
    - [x] Discord style A (one short line per pick, edges first, key pinned) — shipped Dec 21
-   - [x] Morning results post: paper trades + favorites only (NBA, NHL) — Dec 22, nightly.py
+   - [x] Morning results post: every line, one short row with team (Rick changed his mind Dec 22); plays + parlays by sport, then mixed, in the parlays channel
    - [x] Nightly grading report: one page on top, appendix below (NBA, NHL) — Dec 22
 3. [x] NFL game lines lean 75% on the market price (198 graded lines with both prices) — Dec 22. Tuesday NFL grades stay as is.
 4. [x] NHL projection-miss table — Dec 22

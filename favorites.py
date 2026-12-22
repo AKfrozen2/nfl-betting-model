@@ -4,6 +4,7 @@ Built from every line logged today across NBA, NHL and NFL (same edge rule as th
 re-ranked by CORRECTED EV: the model's chance is shrunk by how overconfident it has been on graded paper trades
 (actual wins / chances the model gave, separately for props and game lines). ⚠️ edges (EV over +30%) are left out.
 
+Posted by sport (every edge, ⭐ = still worth it after the correction), then mixed parlays that span two or more sports.
 Parlays use the favorite singles only. Underdog's parlay price is only known at lock-in, so each parlay shows the
 multiplier it needs to be worth playing (1 / corrected chance of all legs hitting) next to the legs multiplied
 together. Saves data/favorites/{day}.csv (overwritten each run: the last run of the day is the final list), which
@@ -18,6 +19,7 @@ import pandas as pd
 ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ROOT)
 import paper  # noqa: E402
+from nightly import short  # noqa: E402
 
 MT = "America/Denver"
 OUT_DIR = "data/favorites"
@@ -92,12 +94,12 @@ def candidates(day, shrink):
     return sorted(out, key=lambda c: -c["evc"])
 
 
-def best_parlays(pool):
-    """Best combination per size: highest corrected value per leg (product of chance x multiplier)."""
+def best_parlays(pool, mixed=False):
+    """mixed=True: only combinations that use two or more sports. Best combination per size: highest corrected value per leg (product of chance x multiplier)."""
     out = {}
     ok = lambda c: len({(x["sport"], x["game"]) for x in c if x["kind"] == "game"}) == sum(x["kind"] == "game" for x in c)
     for k in range(2, min(5, len(pool)) + 1):
-        combos = [c for c in itertools.combinations(pool, k) if ok(c)]      # one game line per game
+        combos = [c for c in itertools.combinations(pool, k) if ok(c) and (not mixed or len({x["sport"] for x in c}) > 1)]      # one game line per game
         if not combos:
             break
         best = max(combos, key=lambda c: math.prod(x["pc"] * x["mult"] for x in c))
@@ -106,50 +108,56 @@ def best_parlays(pool):
     return out
 
 
-def tag(c):
-    return f"{c['sport'].upper()} {c['label']}"
+SPORTS = (("nba", "🏀 NBA"), ("nhl", "🏒 NHL"), ("nfl", "🏈 NFL"))
 
 
-def render(day, cands, singles, parlays, shrink, n):
-    md = [f"## ⭐ Favorite plays · {day}", ""]
-    if not cands:
-        return md + ["_No edges logged today yet._"]
-    if not singles:
-        return md + [f"_No favorites: after correcting for the model's overconfidence, none of today's {len(cands)} "
-                     "edges is still worth playing._"]
-    top = singles[0]
-    md += [f"🏆 **Play of the day:** {tag(top)} @{top['mult']:g}x · {top['pc']:.0%} (corrected) · EV {top['evc']:+.0%}", "",
-           f"**Top singles ({len(singles)})**"]
-    md += [f"{i}. {tag(c)} @{c['mult']:g}x · {c['pc']:.0%} · EV {c['evc']:+.0%}" for i, c in enumerate(singles, 1)]
-    if parlays:
-        md += ["", "**Suggested parlays** — _lock in only at the multiplier shown or better_"]
-        for k, pl in parlays.items():
-            md.append(f"- **{k} legs** · {pl['pc']:.0%} to hit · **worth it at ≥{pl['need']:.1f}x** "
-                      f"(legs multiplied {pl['product']:.1f}x): " + " + ".join(tag(c) for c in pl["legs"]))
-    md += ["", f"_Corrected % = model % × {shrink['prop']:.2f} for props, × {shrink['game']:.2f} for game lines "
-               f"(how often graded edges actually hit vs what the model said; {n.get('prop', 0)} props, "
-               f"{n.get('game', 0)} game lines graded). ⚠️ edges left out. Paper ledger: graded tomorrow._"]
-    return md
+def parlay_lines(parlays):
+    return [f"**{k}-leg** · {pl['pc']:.0%} · play at {pl['need']:.1f}x or better\n" + " + ".join(short(c["label"]) for c in pl["legs"])
+            for k, pl in parlays.items()]
 
 
-def save(day, singles, parlays):
+def render(day, cands, singles, groups, logged):
+    """groups: {'nba': {2: parlay, ...}, ..., 'mixed': {...}}; logged: sports with lines in today."""
+    fav = {(c["sport"], c["label"]) for c in singles}
+    md = [f"# 🎯 Plays · {pd.Timestamp(day):%a %b %-d}"]
+    if singles:
+        t = singles[0]
+        md.append(f"🏆 **Play of the day:** {short(t['label'])} ({t['sport'].upper()}) · {t['mult']:g}x · {t['pc']:.0%} corrected")
+    elif cands:
+        md.append("_No play of the day: nothing holds up after correcting for the model's overconfidence._")
+    for sp, name in SPORTS:
+        mine = sorted((c for c in cands if c["sport"] == sp), key=lambda c: ((sp, c["label"]) not in fav, -c["ev"]))
+        if sp == "nfl" and sp not in logged:
+            continue
+        md += [f"## {name}"]
+        if not mine:
+            md.append("_No edges today_" if sp in logged else "_Waiting on lines_"); continue
+        md += [f"{'⭐ ' if (sp, c['label']) in fav else ''}{short(c['label'])} · {c['mult']:g}x · {c['p']:.0%} · {c['ev']:+.0%}" for c in mine]
+        md += parlay_lines(groups.get(sp, {})) or ["_No parlay worth playing_"]
+    md += ["## 🔀 Mixed"] + (parlay_lines(groups.get("mixed", {})) or ["_Needs ⭐ plays from two sports_"])
+    return md + ["", "_⭐ = still worth it after correcting for overconfidence. Paper only; graded tomorrow._"]
+
+
+def save(day, singles, groups):
     os.makedirs(OUT_DIR, exist_ok=True)
     rows = [dict(type="potd" if i == 1 else "single", rank=i, legs=f"{c['sport']}::{c['label']}", pc=c["pc"],
                  mult=c["mult"], need=None) for i, c in enumerate(singles, 1)]
     rows += [dict(type="parlay", rank=k, legs=" | ".join(f"{c['sport']}::{c['label']}" for c in pl["legs"]),
-                  pc=pl["pc"], mult=pl["product"], need=pl["need"]) for k, pl in parlays.items()]
+                  pc=pl["pc"], mult=pl["product"], need=pl["need"]) for ps in groups.values() for k, pl in ps.items()]
     pd.DataFrame(rows, columns=["type", "rank", "legs", "pc", "mult", "need"]).to_csv(f"{OUT_DIR}/{day}.csv", index=False)
 
 
 def build(day=None):
     day = day or str(pd.Timestamp.now(tz=MT).date())
-    shrink, n = corrections()
+    shrink, _ = corrections()
     cands = candidates(day, shrink)
-    singles = [c for c in cands if c["evc"] > MIN_EVC][:MAX_SINGLES]
-    parlays = best_parlays(singles[:POOL]) if len(singles) >= 2 else {}
+    good = [c for c in cands if c["evc"] > MIN_EVC]
+    singles = good[:MAX_SINGLES]
+    groups = {sp: best_parlays([c for c in good if c["sport"] == sp][:POOL]) for sp, _ in SPORTS}
+    groups["mixed"] = best_parlays(good[:POOL], mixed=True)
     if cands:
-        save(day, singles, parlays)
-    return "\n".join(render(day, cands, singles, parlays, shrink, n))
+        save(day, singles, groups)
+    return "\n".join(render(day, cands, singles, groups, {r[0] for r in todays_rows(day)}))
 
 
 if __name__ == "__main__":

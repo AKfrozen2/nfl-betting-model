@@ -85,6 +85,7 @@ def money_table(d):
 
 
 PAPER = []
+LAST_NIGHT = []     # [day, headline, lines] for the morning Discord post
 
 
 def grade_projections(today, act):
@@ -139,13 +140,13 @@ def grade_props(today, act):
     last = d.date.max()
     y = g[g.date == last]
     uu = money_rows(y, True)
-    head = f"**🏒 {pd.Timestamp(last):%a %b %-d} NHL props:** {int(y.hit.sum())}–{int((~y.hit).sum())} on the bot's side"
+    head = f"**{pd.Timestamp(last):%a %b %-d} props:** model {int(y.hit.sum())}–{int((~y.hit).sum())}"
     if uu.notna().any():
         head += f" · edges {int((uu > 0).sum())}–{int((uu < 0).sum())}, {uu.sum():+.1f} units"
-    lines = []
-    for r, x in zip(y.itertuples(), uu):
-        if x == x:      # flagged edges only
-            lines.append(f"{'✅' if x > 0 else '❌'} {r.player} {r.stat} {r.line:g} → {r.actual:g}")
+    z = d[d.date == last].assign(p=lambda x: np.maximum(x.shown_over, 1 - x.shown_over)).sort_values("p", ascending=False)
+    lines = [nightly.result_line(r.player, r.team, r.stat, r.line, "over" if r.shown_over >= 0.5 else "under", r.p, r.actual, r.result)
+             for r in z.itertuples()]
+    LAST_NIGHT[:] = [last, head, lines]
     return md + [head] + [l + "  " for l in lines] + [""], [head] + lines
 
 
@@ -191,9 +192,9 @@ def main(today=None):
     if PAPER:
         paper_md = paper.report(PAPER, "NHL")
         paper.save_ledger(PAPER, "nhl")
-        post = nightly.morning("nhl", PAPER, today)
-        if post:
-            open("/tmp/nhl_results.md", "w").write(post)
+    post = nightly.results("nhl", *LAST_NIGHT, today) if LAST_NIGHT else None
+    if post:
+        open("/tmp/nhl_results.md", "w").write(post)
     md = nightly.one_page("nhl", proj_md, paper_md, detail)
     os.makedirs(os.path.join(ROOT, "reports"), exist_ok=True)
     open(os.path.join(ROOT, "reports/nhl_grading.md"), "w").write("\n".join(md) + "\n")

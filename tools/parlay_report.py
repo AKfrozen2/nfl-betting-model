@@ -11,8 +11,11 @@ Writes reports/parlay_report.md (full, GitHub) and /tmp/parlay_report.md (short,
 
 usage: python tools/parlay_report.py
 """
-import glob, os
+import glob, os, sys
 import pandas as pd
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from nightly import short  # noqa: E402
 
 MAXK = 5
 
@@ -180,9 +183,60 @@ def short_table(stats):
     return md
 
 
+SPORTS = (("nba", "🏀 NBA"), ("nhl", "🏒 NHL"), ("nfl", "🏈 NFL"))
+
+
+def group_of(legs):
+    sports = {x.split("::", 1)[0] for x in str(legs).split(" | ")}
+    return sports.pop() if len(sports) == 1 else "mixed"
+
+
+def plays_md(d, day):
+    """Last night's plays (every paper trade, ⭐ = favorite) and suggested parlays: by sport, then mixed."""
+    y = d[d.day.astype(str) == day]
+    path = f"data/favorites/{day}.csv"
+    F = pd.read_csv(path) if os.path.exists(path) else pd.DataFrame(columns=["type", "rank", "legs", "mult"])
+    fav = set(F[F.type != "parlay"].legs)
+    res = {f"{r.sport}::{r.label}": bool(r.won) for r in y.itertuples()}
+    done = set(y.sport)
+    par = {}
+    for r in F[F.type == "parlay"].itertuples():
+        legs = str(r.legs).split(" | ")
+        if {x.split("::")[0] for x in legs} - done:
+            continue                                        # one of its sports hasn't graded yet
+        outs = [(short(x.split("::", 1)[1]), res[x]) for x in legs if x in res]      # not in the ledger = void
+        if outs:
+            miss = [n for n, w in outs if not w]
+            par.setdefault(group_of(r.legs), []).append(
+                f"{'❌' if miss else '✅'} **{int(r.rank)}-leg** · {len(outs) - len(miss)} of {len(outs)}"
+                + (f" · missed {', '.join(miss)}" if miss else f" · {r.mult:.1f}x"))
+    md = []
+    for sp, name in SPORTS:
+        g = y[y.sport == sp]
+        if g.empty:
+            continue
+        g = g.assign(star=[f"{sp}::{x}" in fav for x in g.label]).sort_values(["won", "star", "units"], ascending=False)
+        w = int(g.won.sum())
+        md += [f"## {name}: {w}–{len(g) - w}, {g.units.sum():+.1f} units",
+               *[f"{'✅' if r.won else '❌'} {'⭐ ' if r.star else ''}{short(r.label)} · {r.mult:.3g}x" for r in g.itertuples()],
+               *par.get(sp, []), ""]
+    if par.get("mixed"):
+        md += ["## 🔀 Mixed", *par["mixed"], ""]
+    return md
+
+
+def season_md(d):
+    f = lambda g: f"{int(g.won.sum())}–{int((~g.won.astype(bool)).sum())}, {g.units.sum():+.1f} units"
+    return ["## 📈 Season so far", *[f"{name}: {f(d[d.sport == sp])}" for sp, name in SPORTS if (d.sport == sp).any()], ""]
+
+
 def main():
     d = load()
-    full, short = ["# 🎟️ Parlay research", ""] + slips_md(full=True), ["# 🎟️ Parlay results"] + slips_md()
+    yday = str((pd.Timestamp.now(tz="America/Denver") - pd.Timedelta(days=1)).date())
+    full, brief = ["# 🎟️ Parlay research", ""] + slips_md(full=True), [f"# 🎯 Play results · {pd.Timestamp(yday):%a %b %-d}"]
+    if not d.empty:
+        brief += plays_md(d, yday)
+    brief += slips_md()
     if d.empty:
         full.append("_No graded edges yet._")
     else:
@@ -190,8 +244,8 @@ def main():
         days = sorted(d.day.unique())
         per = {day: day_stats(g) for day, g in d.groupby("day")}
         last = days[-1]
-        short += favorites_short(*fav)
-        short += ["## Every possible combo of my edges", *short_table(list(per.values())),
+        brief += season_md(d) + favorites_short(*fav)
+        brief += ["## Every possible combo of my edges", *short_table(list(per.values())),
                   f"_{len(days)} days, {len(d)} edges. Hit below 'model said' = the model is too confident on parlays._", ""]
         full += favorites_section(*fav)
         full += ["## Every 1–5 leg combination of each day's edges", "",
@@ -201,11 +255,11 @@ def main():
                  "pay to break even. Paper only._", ""]
         full += table([per[last]], f"Last slate ({last} · {(d.day == last).sum()} edges)")
         full += table(list(per.values()), f"All graded ({len(days)} days · {len(d)} edges)")
-    short.append("## More\n_Paper only. Every slip leg by leg: reports/parlay_report.md on GitHub._")
+    brief.append("## More\n_Paper only. Every slip leg by leg: reports/parlay_report.md on GitHub._")
     os.makedirs("reports", exist_ok=True)
-    for path, md in (("reports/parlay_report.md", full), ("/tmp/parlay_report.md", short)):
+    for path, md in (("reports/parlay_report.md", full), ("/tmp/parlay_report.md", brief)):
         open(path, "w").write("\n".join(md) + "\n")
-    print("\n".join(short))
+    print("\n".join(brief))
 
 
 if __name__ == "__main__":

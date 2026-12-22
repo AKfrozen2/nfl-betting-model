@@ -285,12 +285,13 @@ def slate_summary(d, g, day):
     strong = yb[yb.conf >= STRONG]
     if len(strong): head += f" · 🟢 {int(strong.hit.sum())}–{int((~strong.hit).sum())}"
     if yb.units.notna().any(): head += f" · {yb.units.sum():+.2f} units"
-    lines = [f"{'➖' if r.result == 'push' else ('✅' if r.result == r.model_side else '❌')} {r.player} {LAB.get(r.stat, r.stat)} "
-             f"{r.line:g}: model {r.model_side} {r.conf:.0%} → {r.actual:g}" for r in y.itertuples()]
+    import nightly
+    lines = [nightly.result_line(r.player, r.team, r.stat, r.line, r.model_side, r.conf, r.actual, r.result) for r in y.itertuples()]
     return head, lines
 
 
 PAPER = []          # paper trades from props + game lines, reported once at the end
+LAST_NIGHT = []     # [day, headline, lines] for the morning Discord post
 
 
 def grade_logged_lines(line_files, box):
@@ -335,6 +336,7 @@ def grade_logged_lines(line_files, box):
     md += your_picks_line(g)
     last = d.date.max()
     head, lines = slate_summary(d, g, last)
+    LAST_NIGHT[:] = [last, head, lines]
     md += ["", head, *[l + "  " for l in lines]]
     return md
 
@@ -432,7 +434,7 @@ def main(today=None):
         paper_md = paper.report(PAPER, "NBA")
         paper.save_ledger(PAPER, "nba")
         import nightly
-        post = nightly.morning("nba", PAPER, today)
+        post = nightly.results("nba", *LAST_NIGHT, today) if LAST_NIGHT else None
         open(OUT_YESTERDAY, "w").write((paper.headline(PAPER, "NBA") or "") + "\n" if post else "")
     except Exception as e:
         print(f"::warning::paper report failed: {e}")

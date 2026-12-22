@@ -1,69 +1,42 @@
-"""Shared layout for the NBA + NHL results: the short morning Discord post and the one-page grading summary.
+"""Shared layout for the NBA + NHL results.
 
-morning():  paper trades + that sport's favorites from the last slate. Nothing about lines we wouldn't have bet.
+results():  the morning post in each sport's channel: every logged line, one short row each.
 one_page(): how far off the projections are, paper trades, and one line per shadow test; every full table goes in a
             fold-out appendix below it.
+Plays, parlays and the season record live in the parlays channel (tools/parlay_report.py).
 """
-import csv, os
 import pandas as pd
 import shadow
 
 NAMES = dict(nba=("🏀", "NBA"), nhl=("🏒", "NHL"))
-MAX_LINES = 30
 
 
-def _rec(ts):
-    w = sum(t["won"] for t in ts)
-    return f"{w}–{len(ts) - w}, {sum(t['units'] for t in ts):+.1f} units"
-
-
-def _short(label):
-    """'Domantas Sabonis rebounds U11.5' -> 'Sabonis u11.5 reb'; game labels stay as they are."""
+def short(label):
+    """'Domantas Sabonis rebounds U11.5' -> 'Sabonis u11.5 reb'; 'NY@CLE O219.5' -> 'NY@CLE o219.5'; 'LAC +3' as is."""
     from compact import LOW, last_name
     parts = label.rsplit(" ", 2)
     if len(parts) == 3 and parts[1] in LOW and parts[2][:1] in "OU":
         return f"{last_name(parts[0])} {parts[2].lower()} {LOW[parts[1]]}"
-    return label
+    game, _, side = label.rpartition(" ")
+    return f"{game} {side.lower()}" if "@" in game and side[:1] in "OU" else label
 
 
-def favorites_lines(sport, day, trades):
-    path = f"data/favorites/{day}.csv"
-    if not os.path.exists(path):
-        return []
-    res = {t["label"]: t for t in trades if t["day"] == day}
-    out = []
-    for r in csv.DictReader(open(path)):
-        s, _, label = r["legs"].partition("::")
-        if r["type"] == "parlay" or s != sport or label not in res:
-            continue
-        won = res[label]["won"]
-        out.append(f"{'✅' if won else '❌'} {'🏆 ' if r['type'] == 'potd' else ''}{_short(label)} @{float(r['mult']):g}x")
-    return out
+def result_line(player, team, stat, line, side, conf, actual, result):
+    """'✅ Kolek (NY) u21.5 pra · 92% → 16'"""
+    from compact import LOW, last_name
+    mark = "➖" if result == "push" else "✅" if result == side else "❌"
+    what = ("goal" if side == "over" else "no goal") if stat == "goals" and float(line) == 0.5 else f"{side[0]}{line:g} {LOW.get(stat, stat)}"
+    return f"{mark} {last_name(player)} ({team}) {what} · {conf:.0%} → {actual:g}"
 
 
-def morning(sport, trades, today=None):
-    """-> markdown for Discord, or None when last night had nothing graded."""
+def results(sport, day, head, lines, today=None):
+    """-> markdown for Discord, or None unless `day` was last night."""
     icon, name = NAMES[sport]
-    main = [t for t in trades if t["bucket"] == "main"]
     yday = str((pd.Timestamp(today) if today else pd.Timestamp.now(tz="America/Denver")).date() - pd.Timedelta(days=1))[:10]
-    y = [t for t in main if t["day"] == yday]
-    if not any(t["day"] == yday for t in trades):
+    if str(day) != yday or not lines:
         return None
-    md = [f"# {icon} {name} results · {pd.Timestamp(yday):%a %b %-d}", f"## 📒 Paper trades: {_rec(y)}" if y else "## 📒 Paper trades: none"]
-    for kind, lab in (("game", "Game lines"), ("prop", "Props")):
-        k = [t for t in y if t["kind"] == kind]
-        if k:
-            md.append(f"**{lab}: {_rec(k)}**")
-            k = sorted(k, key=lambda t: (not t["won"], -t["units"]))
-            md += [f"{'✅' if t['won'] else '❌'} {_short(t['label'])} @{t['mult']:.3g}x" for t in k[:MAX_LINES]]
-            if len(k) > MAX_LINES:
-                md.append(f"_+{len(k) - MAX_LINES} more on GitHub_")
-    fav = favorites_lines(sport, yday, trades)
-    if fav:
-        md += ["", f"## ⭐ Favorites: {sum(x[0] == '✅' for x in fav)}–{sum(x[0] == '❌' for x in fav)}", *fav]
-    md += ["", "## 📈 Season so far", _rec(main), f"Game lines {_rec([t for t in main if t['kind'] == 'game'])}",
-           f"Props {_rec([t for t in main if t['kind'] == 'prop'])}", f"_Paper only. Full grading: reports/{sport}_grading.md on GitHub._"]
-    return "\n".join(md) + "\n"
+    return "\n".join([f"# {icon} {name} results · {pd.Timestamp(yday):%a %b %-d}", head, "## Every line", *lines,
+                      "", "_Plays and parlays are in the parlays channel. Full grading is on GitHub._"]) + "\n"
 
 
 def one_page(sport, proj_md, paper_md, detail_md):

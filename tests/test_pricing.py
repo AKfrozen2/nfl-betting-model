@@ -548,14 +548,24 @@ def test_lead_back_override_shares():
     assert abs(Q.cs.sum() - .75 * 1.25) < 1e-9
 
 
-def test_morning_post_is_paper_trades_and_favorites(tmp_path, monkeypatch):
+def test_results_post_lines():
     import nightly
-    monkeypatch.chdir(tmp_path); (tmp_path / "data/favorites").mkdir(parents=True)
-    (tmp_path / "data/favorites/2026-12-21.csv").write_text("type,rank,legs,pc,mult,need\npotd,1,nba::LAC to win,0.3,3.5,\nsingle,2,nhl::VAN to win,0.3,3,\n")
-    t = lambda **k: dict(dict(day="2026-12-21", date="2026-12-21", bucket="main", kind="game", won=True, units=2.5, mult=3.5, label="LAC to win"), **k)
-    md = nightly.morning("nba", [t(), t(kind="prop", won=False, units=-1.0, mult=1.8, label="Domantas Sabonis rebounds U11.5")], "2026-12-22")
-    assert "1–1, +1.5 units" in md and "Sabonis u11.5 reb" in md and "✅ 🏆 LAC to win @3.5x" in md and "VAN" not in md
-    assert nightly.morning("nba", [t()], "2026-12-25") is None
+    l = nightly.result_line("Tyler Kolek", "NY", "pra", 21.5, "under", .92, 16, "under")
+    assert l == "✅ Kolek (NY) u21.5 pra · 92% → 16"
+    assert nightly.result_line("A Bee", "NY", "points", 20.0, "over", .6, 20, "push").startswith("➖")
+    assert nightly.short("NY@CLE O219.5") == "NY@CLE o219.5" and nightly.short("LAC to win") == "LAC to win"
+    assert l in nightly.results("nba", "2026-12-21", "head", [l], "2026-12-22")
+    assert nightly.results("nba", "2026-12-21", "head", [l], "2026-12-25") is None
+
+
+def test_plays_by_sport_then_mixed():
+    import favorites as F
+    c = lambda sp, lab, mult=2.2: dict(sport=sp, kind="game", label=lab, game=lab[:3], pc=0.5, p=.55, ev=.2, evc=.1, mult=mult)
+    good = [c("nba", "LAC to win"), c("nba", "CHI to win"), c("nhl", "VAN to win", 2.1)]
+    m = F.best_parlays(good, mixed=True)
+    assert all(len({x["sport"] for x in p["legs"]}) > 1 for p in m.values()) and set(m) == {2, 3}
+    md = "\n".join(F.render("2026-12-21", good, good, dict(nba=F.best_parlays(good[:2]), mixed=m), {"nba", "nhl"}))
+    assert md.index("NBA") < md.index("🏒 NHL") < md.index("🔀 Mixed") and "⭐ LAC to win · 2.2x" in md and "NFL" not in md
 
 
 def test_nba_dvp_shadow_logged_beside_live(monkeypatch):
