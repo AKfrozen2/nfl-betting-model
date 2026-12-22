@@ -12,7 +12,8 @@
 7. Range test: target 91–93% inside the 90% range (NBA REB/AST/3PM sit at 95–98%) — shadow first
 8. Schedules (Rick adds the cron-job.org jobs; token stays with him)
    - [x] NBA: late GitHub backup runs removed Dec 22
-   - [ ] NHL: once the three cron-job.org jobs work, delete the `schedule:` blocks in nhl.yml and nhl_recheck.yml
+   - [x] NHL morning: cron-job.org confirmed, late GitHub run removed Dec 22
+   - [ ] NHL re-checks (3:00, 4:40 PM): once both cron-job.org jobs are seen, delete `schedule:` in nhl_recheck.yml
 9. Defense vs. position: backtest NFL first (allowed-vs-position, opponent-adjusted, shrunk);
    if it predicts misses, run as a shadow model; NBA (guards/wings/bigs) second
 10. [x] Parlay results: short phone report, one line per slip; NFL slips grade too — shipped Dec 22

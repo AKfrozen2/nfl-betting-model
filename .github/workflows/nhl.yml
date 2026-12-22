@@ -2,8 +2,7 @@ name: NHL daily projections
 # Tops up box scores, then projects tonight's games (data/nhl/{date}_*, reports/nhl_today.md).
 # Grades earlier nights first (results -> hockey results channel). Tracking only until graded results show an edge.
 on:
-  schedule:
-    - cron: "15 17 * * *"      # ~10:15 MT (GitHub can run late; cron-job.org can dispatch instead)
+  # Scheduling is done by cron-job.org (daily 8:50 MT); GitHub's own schedule ran 3-6 hours late, removed Dec 22.
   workflow_dispatch:
     inputs:
       date: {description: "Date (YYYY-MM-DD, Mountain time). Blank = today", default: ""}
