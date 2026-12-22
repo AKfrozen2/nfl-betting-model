@@ -47,3 +47,8 @@
     - [ ] Decide after about 100 graded games
 17. Back pocket (Rick, Dec 22: not now): trust label per section in the morning results, like "🧪 121 of 400". Bar: 400+ graded plays (800+ for
     long shots), profit bigger than its margin of error, honest percentages, and beating Underdog's own odds.
+18. Outside models compared, Dec 22. NHL 2024-25: MoneyPuck log loss 0.658 / favorites 60.4%; ours live 0.672 / 57.1%; `nhl_defense` 0.665 / 59.5%.
+    Shadow candidates, waiting on Rick:
+    - [ ] NHL shot quality: MoneyPuck shot data (free for non-commercial use, credit MoneyPuck.com wherever shown; don't commit raw files). Backtest first.
+    - [ ] NFL second opinion: nfelo's spread next to ours; do picks do better when the two agree?
+    - Skipped: win record on top of `nhl_defense` (0.6732 vs 0.6738 over 3,212 games: too small). Market blend already runs (`game_market50`).
