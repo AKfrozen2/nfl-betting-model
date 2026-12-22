@@ -37,6 +37,9 @@
     After fees, 504 matched sides vs. Underdog (logged 0.5-2 h earlier): Polymarket better on 310, median +0.8%; NBA props +1.6 to +4.2%, NHL about even.
     No NHL shots; NBA points/PRA only at a few round numbers; if a player sits, it settles at the last fair price instead of voiding.
     - [ ] Price check in the rundown: show the better price per play (waiting on Rick's OK)
-16. [ ] NHL game model barely sees team defense. Projected goals = the team's own scorers x a damped shots-allowed factor; goals allowed and
-    the opposing goalie are left out. Example Dec 22, VGK@ANA: ANA 65% although VGK allow 2.86 a game and ANA 3.68; averaging each team's
-    scoring with the other's goals allowed (plus the back-to-back factors) gives about 52%. Backtest adding goals allowed / goalie before changing.
+16. [x] NHL game model + team defense, tested Dec 22 (tools/nhl_defense_backtest.py, 3,212 games 2024-26, weights fit on earlier seasons only).
+    Best version = own scorers + recent team scoring + opponent's goals allowed (40-game half-life), back-to-backs refit. The goalie added nothing.
+    Win/loss: a bit better, not certain (log loss 0.6759 -> 0.6738, range -5.2 to +1.0 per 1000; worse in 2025-26). Where the live model liked a team
+    6+ points more (822 games): live said 51%, new said 42%, actual 44%. Totals: clearly better (0.6891 -> 0.6840 at 5.5), mostly because live
+    overs run hot (62%+ overs at 5.5 hit 59%), but still barely better than guessing the average over rate.
+    - [ ] Rick to decide: run it as a shadow next to the live model, then switch if it holds up
