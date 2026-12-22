@@ -2,7 +2,7 @@
 
 Re-prices every line logged for games that haven't started (props AND game lines) with the newest projections, using the
 line bot's own math, and compares the plays with the last check. Writes /tmp/plays_update.md ONLY when something became
-a play, stopped being one, or a play's player is out. Prices are the ones you logged: Underdog's may have moved, so a new
+a play, earned a star, jumped over +30%, stopped being a play, or a play's player is out. Prices are the ones you logged: Underdog's may have moved, so a new
 play has to be checked in the app before betting. State: data/plays_state/{day or season_wk}_{sport}.json.
 New plays are saved to data/late_plays.csv, apart from the paper-trade record (which stays on the odds AND chance at logging).
 
@@ -75,6 +75,11 @@ def play(kind, r, shrink):
     return dict(favorites.candidate(SPORT, kind, r, p, shrink), warn=p["ev"] > BIG_EV) if p else None
 
 
+def tag(p):
+    """'' no play · 'play' · 'star' (survives the overconfidence correction) · 'warn' (over +30%)"""
+    return "" if not p else "warn" if p["warn"] else "star" if p["evc"] > favorites.MIN_EVC else "play"
+
+
 def best_ev(kind, r):
     """EV of the better side even when it's no play (to size the move)."""
     old, paper.CLEAR_EV = paper.CLEAR_EV, -9
@@ -94,22 +99,26 @@ def compare(rows, D, G, state, shrink, now):
             continue
         key = "|".join([kind] + [str(r.get(k)) for k in (PROP_KEY if kind == "prop" else GAME_KEY)])
         first = play(kind, r, shrink)
-        was = state.get(key) or dict(label=first["label"] if first else "", ev=best_ev(kind, r), text=first["text"] if first else "", out=False)
+        was = state.get(key) or dict(label=first["label"] if first else "", tag=tag(first), ev=best_ev(kind, r), text=first["text"] if first else "", out=False)
         cur = reprice(kind, r, D, G)
         if cur is None:
             if was["label"] and not was.get("out"):
                 out.append(was["text"])
-            st[key] = dict(was, label="", out=True); continue
+            st[key] = dict(was, label="", tag="", out=True); continue
         p, ev = play(kind, cur, shrink), best_ev(kind, cur)
         lab = p["label"] if p else ""
-        if lab == was["label"] or (was["ev"] is not None and ev is not None and abs(ev - was["ev"]) < MIN_EV_MOVE):
-            st[key] = dict(was, out=False) if lab != was["label"] else dict(label=lab, ev=ev, text=p["text"] if p else "", out=False)
-            continue
+        t, small = tag(p), was["ev"] is not None and ev is not None and abs(ev - was["ev"]) < MIN_EV_MOVE
+        upgraded = t in ("star", "warn") and t != was.get("tag", "")
+        here = dict(label=lab, tag=t, ev=ev, text=p["text"] if p else "", out=False)
+        if small and (lab != was["label"] or upgraded):
+            st[key] = dict(was, out=False); continue            # a hair over the line: wait for a real move
+        if lab == was["label"] and not upgraded:
+            st[key] = here; continue
         if p:
-            (warn if p["warn"] else new).append(dict(p, was=was["ev"], start=start))
+            (warn if p["warn"] else new).append(dict(p, was=was["ev"], start=start, star_only=lab == was["label"]))
         elif was["label"]:
             dropped.append(f"{was['text']} → now {ev:+.0%}")
-        st[key] = dict(label=lab, ev=ev, text=p["text"] if p else "", out=False)
+        st[key] = here
     return sorted(new, key=lambda c: -c["evc"]), warn, dropped, out, st
 
 
@@ -118,15 +127,19 @@ def render(new, warn, dropped, out, now):
     md = [f"# 🔔 {icon} play update · {now.tz_convert('America/Denver'):%-I:%M%p} MT"]
     was = lambda c: f" (was {c['was']:+.0%})" if c["was"] is not None else ""
     when = lambda c: f"{c['start'].tz_convert('America/Denver'):%-I:%M%p}".replace(":00", "")
+    up, new = [c for c in new if c.get("star_only")], [c for c in new if not c.get("star_only")]
+    if up:
+        md += [f"## Upgraded to ⭐ ({len(up)})"] + [f"✅ ⭐ {c['text']}{was(c)} · starts {when(c)}" for c in up]
     if new:
         md += [f"## New plays ({len(new)})"] + [f"✅ {'⭐ ' if c['evc'] > favorites.MIN_EVC else ''}{c['text']}{was(c)} · starts {when(c)}" for c in new]
-        md += ["_Priced at the multiplier you logged. Check it's still there before playing._"]
     if warn:
         md += ["## ⚠️ Over +30%: check the news first"] + [f"⚠️ {c['text']}{was(c)}" for c in warn]
     if dropped:
         md += [f"## No longer plays ({len(dropped)})"] + [f"❌ {t}" for t in dropped]
     if out:
         md += [f"## Player out ({len(out)})"] + [f"🚫 {t}" for t in out]
+    if up or new or warn:
+        md += ["", "_Priced at the multiplier you logged. Check it's still there before playing._"]
     return "\n".join(md) + "\n"
 
 
@@ -147,9 +160,10 @@ def main(now=None):
     os.makedirs(STATE_DIR, exist_ok=True)
     json.dump(st, open(path, "w"), separators=(",", ":"))
     print(f"{len(rows)} lines checked · {len(new)} new plays · {len(warn)} warned · {len(dropped)} dropped · {len(out)} out")
-    if new:
+    late = [c for c in new if not c["star_only"]]
+    if late:
         append_csv_rows(LATE, [dict(checked_at=now.isoformat(timespec="seconds"), slate=slate, sport=SPORT, label=c["label"], mult=c["mult"],
-                                    p=round(c["p"], 4), ev=round(c["ev"], 4), star=int(c["evc"] > favorites.MIN_EVC)) for c in new])
+                                    p=round(c["p"], 4), ev=round(c["ev"], 4), star=int(c["evc"] > favorites.MIN_EVC)) for c in late])
     if new or warn or dropped or out:
         md = render(new, warn, dropped, out, now)
         open(OUT_MD, "w").write(md); print(md)

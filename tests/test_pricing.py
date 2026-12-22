@@ -620,3 +620,8 @@ def test_plays_update_finds_new_dropped_and_out(monkeypatch):
     assert not any(again[:4])                                                              # nothing new: stays quiet
     assert not any(pu.compare(rows, D, G, {}, sh, pd.Timestamp("2026-12-23T04:00Z"))[:4])    # game under way: ignored
     assert "New plays (2)" in pu.render(new, warn, dropped, out, now)
+    # already a play, then it jumps past +30%: warn once, even though the pick is the same
+    dal = ("game", dict(kind="ml", team="DAL", home="GS", away="DAL", line=None, odds="2.2x", p_win=.5, p_lose=.5))
+    G["games"]["1"]["margin"] = [[-5, 5], [65, 35]]
+    _, w, _, _, st = pu.compare([dal], D, G, {}, sh, now)
+    assert len(w) == 1 and not any(pu.compare([dal], D, G, st, sh, now)[:4])

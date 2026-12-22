@@ -22,3 +22,6 @@
    Underdog on logged lines. Shadow `nba_dvp` runs from Dec 22. Decide after a few hundred lines.
 10. [x] Parlay results: short phone report, one line per slip; NFL slips grade too — shipped Dec 22
     - [ ] NFL player who played but recorded no stat at all is read as "didn't play" (void); check snap counts
+11. [x] Play updates (plays_update.py): after each later refresh, props + game lines are re-priced and the parlays channel hears about new, upgraded, dropped and out plays — Dec 22
+    - [ ] Rick: add a 7:45 PM MT nba.yml cron-job.org job (last check is 5:30; late tips are 8:30)
+    - [ ] Grade data/late_plays.csv on its own once there are enough
