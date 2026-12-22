@@ -2,8 +2,6 @@
 _Median (80% range) · minutes projected from recent games · injuries applied (ESPN) · (ankle sprain · DTD) = day-to-day, with the injury · 😴 B2B = 2nd night of a back-to-back (starters trimmed, bench bumped)_
 
 ## Last night
-**Mon Dec 21 results:** model 227–170 · 🟢 100–49 · -9.18 units
-
 **📒 Paper trades:** 13–11, -0.3 units last slate · -15.5 units all-time (730 bets)
 
 ## Top plays at a glance
