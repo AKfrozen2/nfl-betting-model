@@ -75,4 +75,4 @@ date,sport,id,multiplier,model_prob,legs,note
 2026-12-23,nba,p74,2.07,0.2978,"prop|5104157|points|24.5|Victor Wembanyama;prop|4845367|assists|5.5|Stephon Castle;prop|4433136|rebounds|9.5|Walker Kessler","Clay: 3-leg SGPMax, SA@BKN + Kessler"
 2026-12-23,nba,p75,2.2,0.3604,"prop|4684740|ra|11.5|Amen Thompson","Rochas: single"
 2026-12-23,nba,p76,1.83,0.5009,"prop|4845367|pa|24.5|Stephon Castle","Rochas: single"
-2026-12-23,nba,p77,27.05,0.0192,"prop|5104157|rebounds|10.5|Victor Wembanyama;prop|4065648|threes|2.5|Jayson Tatum;prop|4278073|points|29.5|Shai Gilgeous-Alexander;prop|3136193|points|29.5|Devin Booker;prop|4433136|rebounds|9.5|Walker Kessler;prop|4432816|threes|3.5|LaMelo Ball;MIN|MIL|MIN|ml|","Rick: 7-leg SGPx NBA, 50% boost ($19.42)"
+2026-12-23,nba,p77,27.05,0.0192,"prop|5104157|rebounds|10.5|Victor Wembanyama;prop|4065648|threes|2.5|Jayson Tatum;prop|4278073|points|29.5|Shai Gilgeous-Alexander;prop|3136193|points|29.5|Devin Booker;prop|4433136|rebounds|9.5|Walker Kessler;prop|4432816|threes|3.5|LaMelo Ball;MIN|MIL|MIN|ml|","millertime: 7-leg SGPx NBA, 50% boost ($19.42)"
