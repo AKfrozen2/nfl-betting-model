@@ -15,7 +15,7 @@
 8. Schedules (Rick adds the cron-job.org jobs; token stays with him)
    - [x] NBA: late GitHub backup runs removed Dec 22
    - [x] NHL morning: cron-job.org confirmed, late GitHub run removed Dec 22
-   - [ ] NHL re-checks (3:00, 4:40 PM): once both cron-job.org jobs are seen, delete `schedule:` in nhl_recheck.yml
+   - [ ] NHL re-checks (Rick's times: 4:30, 5:30 PM, maybe 7:00). Dec 22: his 4:30 job arrived but runs nhl.yml, not nhl_recheck.yml. Once the re-check jobs are seen, delete `schedule:` in nhl_recheck.yml
 9. [x] Defense vs. position, NFL: tested 2023-26, week 5 on (tools/dvp_backtest.py). Misses did not shrink for yards or catches;
    TE targets 0.4% better. Rick wants the live check anyway: shadow `nfl_dvp` from Week 16 (nfl_dvp.py, refreshed Tuesdays). 
    [x] NBA, tested 2023-26 (tools/nba_dvp_backtest.py): small but real for guards' assists and centers' points/PRA; no profit vs.
