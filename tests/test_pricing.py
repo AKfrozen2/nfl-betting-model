@@ -565,6 +565,24 @@ def test_nba_pool_drops_traded_players_old_team(monkeypatch):
     assert set(out[out.pid == 1].team) == {"PHX"}
 
 
+def test_nba_pool_moves_traded_player_after_one_game():
+    import pandas as pd, types, sys
+    sys.path.insert(0, "nba")
+    import daily
+    d = pd.date_range("2026-12-01", periods=12, freq="D")
+    rows = [dict(team=t, pid=p, name=n, game_date=x, game_id=f"{t}{i}", minutes=20.0)
+            for t, p, n in (("DEN", 1, "Stay"), ("LAC", 2, "Local")) for i, x in enumerate(d)]
+    rows += [dict(team="DEN", pid=3, name="Gordon", game_date=x, game_id=f"DEN{i}", minutes=22.0) for i, x in enumerate(d[:11])]
+    rows += [dict(team="LAC", pid=3, name="Gordon", game_date=d[11], game_id="LAC11", minutes=20.0)]
+    rows += [dict(team="LAC", pid=4, name="Jones", game_date=x, game_id=f"LAC{i}", minutes=21.0) for i, x in enumerate(d[:11])]
+    pb = pd.DataFrame(rows).assign(season=2027, pos="F")
+    bench = pd.DataFrame([dict(team="DEN", pid=4, name="Jones", game_date=d[11], game_id="DEN11", minutes=None, season=2027, pos="F")])
+    m = types.SimpleNamespace(pb=pb, pb_all=pd.concat([pb, bench]), season=2027)
+    games = pd.DataFrame(dict(game_id=[1, 2], game_date=["2026-12-20"] * 2, home=["LAL", "LAC"], away=["DEN", "GS"], t=["", ""]))
+    out = daily.player_pool(m, games, {}).groupby("team").name.apply(set)
+    assert out["LAC"] == {"Local", "Gordon"} and out["DEN"] == {"Stay", "Jones"}
+
+
 def test_nfl_game_lines_lean_on_price(monkeypatch):
     import line_bot as lb
     monkeypatch.setattr(lb, "SPORT", "nfl"); monkeypatch.setattr(lb, "ML_PRICES", {"KC": 0.8})

@@ -142,14 +142,46 @@ def team_rotation(tp):
     return last, games_played, season_min, tp[tp.pid.isin(keep)].drop_duplicates("pid", keep="last")
 
 
+def current_teams(m, pb, games):
+    """-> ({pid: team in his latest box score}, {pid: share of his last games he played} for recently traded players).
+    Box scores list the whole bench, so a traded player counts as moved from his first night there, even without playing."""
+    box = getattr(m, "pb_all", m.pb)
+    box = box[(box.season == m.season) & (box.game_date < pd.to_datetime(games.game_date).min())].sort_values("game_date")
+    cur = box.groupby("pid").team.last()
+    share = {}
+    for pid in box.groupby("pid").team.nunique().loc[lambda n: n > 1].index:
+        mine = box[box.pid == pid].tail(ROTATION_LOOKBACK)
+        if mine.team.nunique() > 1:
+            share[pid] = float((mine.minutes.fillna(0) > 0).mean())
+    return cur, share
+
+
+def apply_trades(pb, team, recent, season_min, cur, new_share):
+    """Drop players now on another team; add new arrivals who were in a rotation, counting their old team's games too."""
+    for r in recent[recent.pid.map(cur) != team].itertuples():
+        print(f"traded: dropping {r.name} from {team} (now {cur.get(r.pid)})")
+    recent = recent[recent.pid.map(cur) == team]
+    add = [p for p, sh in new_share.items() if cur.get(p) == team]
+    mpg = pb[pb.pid.isin(add)].groupby("pid").minutes.mean()
+    season_min = pd.concat([season_min.drop(mpg.index, errors="ignore"), mpg])
+    add = [p for p in mpg.index if p not in set(recent.pid)
+           and (new_share[p] * ROTATION_LOOKBACK >= ROTATION_MIN_GAMES or mpg[p] >= REGULAR_MPG)]
+    new = pb[pb.pid.isin(add)].drop_duplicates("pid", keep="last")
+    for r in new.itertuples():
+        print(f"traded: adding {r.name} to {team}")
+    return pd.concat([recent, new]), season_min
+
+
 def player_pool(m, games, inj):
     """Players who've played for each team recently. Those ruled Out stay in (out=True): projecting the team with
     and without them measures what their teammates absorb (see absorb_absences)."""
     pb = m.pb[m.pb.season == m.season].sort_values("game_date")
+    cur, new_share = current_teams(m, pb, games)
     rows = []
     for g in games.itertuples():
         for team in (g.home, g.away):
             last, games_played, season_min, recent = team_rotation(pb[pb.team == team])
+            recent, season_min = apply_trades(pb, team, recent, season_min, cur, new_share)
             for r in recent.itertuples():
                 status = (inj or {}).get(str(r.pid), "")
                 hurt = INJURY.get(str(r.pid), "")
@@ -159,19 +191,10 @@ def player_pool(m, games, inj):
                     NEWS.append(("out", f"{r.name} ({team}) — {with_injury(status, hurt)} · {mpg:.0f} min/g"))
                 elif status and mpg >= NEWS_MIN_MPG:
                     NEWS.append(("dtd", f"{r.name} ({team}) — {with_injury(status, hurt)} · {mpg:.0f} min/g"))
-                p_play = min(games_played.get(r.pid, 0) / max(len(last), 1), 1.0) if r.pid in games_played else P_PLAY_RETURNING
+                p_play = new_share[r.pid] if r.pid in new_share else min(games_played.get(r.pid, 0) / max(len(last), 1), 1.0) if r.pid in games_played else P_PLAY_RETURNING
                 rows.append(dict(game_id=g.game_id, game_date=pd.Timestamp(g.game_date), season=m.season, pid=r.pid, name=r.name,
                                  team=team, pos=r.pos, status=status, injury=hurt, tip=g.t, p_play=p_play, out=out))
-    df = pd.DataFrame(rows)
-    if df.empty:
-        return df
-    # a traded player shows up in both teams' recent rotations: keep only the team he played for most recently
-    cur = pb.groupby("pid").team.last()
-    dup = df.pid.duplicated(keep=False)
-    keep = ~dup | (df.team == df.pid.map(cur))
-    for r in df[~keep].itertuples():
-        print(f"traded: dropping {r.name} from {r.team} (now {cur.get(r.pid)})")
-    return df[keep].reset_index(drop=True)
+    return pd.DataFrame(rows)
 
 
 # ---------- projections and distributions
