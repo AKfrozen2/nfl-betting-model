@@ -54,3 +54,10 @@
       model adds anything (ours 49%, agree 48%); against the OPENING line, gap > 1.5: agree 279-244 (53%), disagree 86-115 (43%).
     - Skipped: win record on top of `nhl_defense` (too small). Market blend already runs (`game_market50`).
     - [ ] NFL spreads show no edge on closing lines: log lines early in the week if we want a chance, or stop playing them
+19. NBA game model + full team defense, tested Dec 23 (tools/nba_defense_backtest.py, 4,381 games 2023-24 to now, weights fit on earlier seasons only).
+    Live counts a team's own scoring fully, the opponent's defense at half, and never who's sitting out. Best version = offense and defense at full
+    weight, adjusted for opponents faced, + who's playing: win log loss 0.6196 -> 0.6024, winner right 65.7% -> 67.2%, margin miss 11.34 -> 11.08, better
+    all four seasons. Without who's playing: 0.6086. Where live likes a team 10+ points more (923 games): live said 47%, new said 33%, actual 33%.
+    But on the 126 games we logged (Dec 1-22) it's a tie on winners and worse on spreads (0.715 vs 0.681, 126 lines), so shadow first, don't promote.
+    "Who's playing" assumes the injury news is known before tip.
+    - [ ] Shadow `nba_defense` (waiting on Rick's OK)
