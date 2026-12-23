@@ -60,4 +60,6 @@
     all four seasons. Without who's playing: 0.6086. Where live likes a team 10+ points more (923 games): live said 47%, new said 33%, actual 33%.
     But on the 126 games we logged (Dec 1-22) it's a tie on winners and worse on spreads (0.715 vs 0.681, 126 lines), so shadow first, don't promote.
     "Who's playing" assumes the injury news is known before tip.
-    - [ ] Shadow `nba_defense` (waiting on Rick's OK)
+    [x] Shadow `nba_defense` runs from Dec 23 (nba/team_defense.py, weights frozen Dec 23). Tonight's lines were logged before it existed; its numbers
+    were added the same day, before tip.
+    - [ ] First look at ~100 games; decide after a few hundred lines. Watch spreads most.

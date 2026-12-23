@@ -272,6 +272,26 @@ def nhl_team_shadows(game_rows, games):
     return game_rows
 
 
+def nba_defense_shadow(game_rows, games):
+    """Add 'nba_defense' to each NBA game row's shadow JSON, from tonight's defense-aware margin and total (nba/team_defense.py)."""
+    cdf = lambda z: 0.5 * (1 + math.erf(z / math.sqrt(2)))
+    mus = {(g["home"], g["away"]): g for g in games.values() if g.get("def_margin") is not None}
+    for r in game_rows:
+        g = mus.get((r["home"], r["away"]))
+        if g is None:
+            continue
+        if r["kind"] == "total":
+            w = cdf((g["def_total"] - float(r["line"])) / g["def_tsd"])
+            w = 1 - w if r.get("pick") == "under" else w
+        else:
+            line = float(r["line"]) if r["kind"] == "spread" else 0.0
+            w = cdf(((g["def_margin"] if r["team"] == r["home"] else -g["def_margin"]) + line) / g["def_msd"])
+        sh = json.loads(r["shadow"]) if isinstance(r.get("shadow"), str) and r["shadow"] else {}
+        sh["nba_defense"] = [round(w, 4), round(1 - w, 4)]
+        r["shadow"] = json.dumps(sh, separators=(",", ":"))
+    return game_rows
+
+
 VERDICTS = []          # one plain line per shadow from the last compare() calls (nightly.one_page)
 
 SHADOWS = {
@@ -286,6 +306,9 @@ SHADOWS = {
     "nhl_xg": dict(kind="game", started="2026-12-22", fn=lambda r: None,
                    about="NHL game lines counting team defense AND shot quality: how good the 5-on-5 chances each team creates and "
                          "allows have been (built from MoneyPuck.com data)"),
+    "nba_defense": dict(kind="game", started="2026-12-23", fn=lambda r: None,
+                        about="NBA game lines counting team defense at full weight, adjusted for opponents faced, plus who's "
+                              "playing (live counts defense at half and ignores who's out)"),
     "nba_star_out": dict(kind="nba_prop", started="2026-12-15", fn=prop_star_out_mkt90,
                          about="NBA props when a teammate star has no Underdog line: 90% market instead of the learned mix",
                          only="star_out"),

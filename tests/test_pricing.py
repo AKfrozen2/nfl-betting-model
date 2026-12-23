@@ -509,6 +509,32 @@ def test_nhl_defense_shadow():
     assert rows[1]["shadow"] == ""                                              # no defense numbers for that game: no opinion
 
 
+def test_nba_defense_shadow():
+    import json, shadow
+    r = dict(home="AAA", away="BBB", shadow='{"game_market50":[0.5,0.5]}', pick="", line="")
+    rows = [dict(r, kind="ml", team="AAA"), dict(r, kind="ml", team="BBB"), dict(r, kind="spread", team="BBB", line=5.0),
+            dict(r, kind="total", team="", line=220.0), dict(r, kind="ml", team="CCC", home="CCC")]
+    shadow.nba_defense_shadow(rows, {"1": dict(home="AAA", away="BBB", def_margin=5.0, def_total=230.0, def_msd=14.0, def_tsd=18.6)})
+    p = [json.loads(x["shadow"]).get("nba_defense", [None])[0] for x in rows]
+    assert p[0] > 0.6 and abs(p[0] + p[1] - 1) < 1e-3 and abs(p[2] - 0.5) < 1e-6 and p[3] > 0.65 and p[4] is None
+    assert "game_market50" in rows[0]["shadow"]
+
+
+def test_nba_defense_ratings_adjust_for_opponents():
+    import numpy as np, pandas as pd
+    sys.path.insert(0, os.path.join(ROOT, "nba"))
+    import team_defense
+    rng = np.random.default_rng(0); off = dict(A=4, B=0, C=0, D=-4); dfn = dict(A=0, B=-6, C=6, D=0); rows = []
+    for i in range(400):
+        h, a = rng.choice(list("ABCD"), 2, replace=False)
+        for t, o, at in ((h, a, True), (a, h, False)):
+            rows.append(dict(game_date=pd.Timestamp("2026-10-01") + pd.Timedelta(days=i // 5), team=t, opp=o, home=at, off=110 + off[t] + dfn[o] + rng.normal(0, 3)))
+    t = pd.DataFrame(rows); day = pd.Timestamp("2026-12-25")
+    r = team_defense.ratings(t, day)
+    assert r["A"][0] > r["B"][0] > r["D"][0] and r["C"][1] > r["A"][1] > r["B"][1]
+    assert team_defense.ratings(t.assign(game_date=day), day) is None                  # never uses the day itself
+
+
 def test_nfl_nfelo_shadow(tmp_path):
     import shadow
     f = tmp_path / "nfelo.csv"; f.write_text("season,week,away,home,home_by\n2026,16,BUF,DEN,-4.5\n")

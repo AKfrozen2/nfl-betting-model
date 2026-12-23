@@ -12,6 +12,7 @@ import numpy as np, pandas as pd
 sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.path.dirname(os.path.dirname(os.path.abspath(__file__)))]
 from injury_text import describe, with_injury
 from pricing import shortest_range
+import team_defense
 from nba_model import NBA, STATS, COMBOS, ATTEMPTS
 
 MT = "America/Denver"
@@ -239,6 +240,11 @@ def project(m, games, pool):
         m.dvp = dvp_factors(hp[hp.season == m.season])
     except Exception as e:                  # a shadow must never stop the projections
         print(f"dvp shadow skipped: {e}"); m.dvp = {}
+    try:                                    # shadow: game margins/totals counting team defense, for game lines only
+        info = pool[["game_id", "pid", "p_play", "out"]]
+        m.def_games = team_defense.tonight(m, games, f.merge(info, on=["game_id", "pid"], how="left"))
+    except Exception as e:
+        print(f"::warning::NBA team-defense shadow skipped: {e!r}"); m.def_games = {}
     f = f[f.minutes.isna() & f.game_id.isin(games.game_id)]
     f = f.merge(pool[["game_id", "pid", "status", "injury", "tip", "p_play", "out"]], on=["game_id", "pid"], how="left")
     pr = live_minutes_cal(absorb_absences(m, f))
@@ -327,6 +333,9 @@ def simulate(m, pr, games, day):
         if alt:
             dist["players"][str(r.pid)]["dvp"] = alt
     dist["games"] = game_dists(pr, games, rng)
+    for gid, x in getattr(m, "def_games", {}).items():
+        if gid in dist["games"]:
+            dist["games"][gid].update(x)
     return dist
 
 

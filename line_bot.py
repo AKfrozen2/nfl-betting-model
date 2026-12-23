@@ -630,6 +630,12 @@ def main(body, comment_id="", author=""):
         out_lines.append(unreadable_help(bad))
     if prop_rows and SPORT == "nba":
         _flag_star_out(D, prop_rows)
+    if game_rows and SPORT == "nba":
+        try:
+            import shadow
+            shadow.nba_defense_shadow(game_rows, G["games"])
+        except Exception as e:
+            print(f"nba defense shadow skipped: {e}", file=sys.stderr)
     if game_rows and SPORT == "nhl":
         _nhl_goalie_shadow(game_rows, prop_rows, D, G)
         try:
