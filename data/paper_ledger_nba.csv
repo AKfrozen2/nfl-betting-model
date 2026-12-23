@@ -568,6 +568,7 @@ day,date,kind,bucket,label,game,p,mult,won,units,sport
 2026-12-21,2026-12-21,prop,main,Tyler Kolek assists U7.5,NY,0.6651,1.71,True,0.71,nba
 2026-12-21,2026-12-21,prop,main,Karl-Anthony Towns assists O3.5,NY,0.6055,1.77,True,0.77,nba
 2026-12-21,2026-12-21,prop,main,Adem Bona rebounds U5.5,PHI,0.6063,1.8,True,0.8,nba
+2026-12-22,2026-12-22,prop,main,John Collins rebounds U5.5,DET,0.4913,2.15,True,1.15,nba
 2026-12-01,2026-12-01,game,main,CHI +8.5,CHI,0.6436356364363565,1.84,True,0.8400000000000001,nba
 2026-12-01,2026-12-01,game,main,NY@CHI O220.5,CHI,0.6222,1.79,True,0.79,nba
 2026-12-01,2026-12-01,game,warn,CHI to win,CHI,0.4255,3.52,True,2.52,nba
@@ -776,3 +777,8 @@ day,date,kind,bucket,label,game,p,mult,won,units,sport
 2026-12-21,2026-12-21,game,main,IND +10.5,LAL,0.608,1.8,True,0.8,nba
 2026-12-21,2026-12-21,game,main,LAC to win,LAC,0.368,3.52,False,-1.0,nba
 2026-12-21,2026-12-21,game,main,LAC +10.5,LAC,0.6415,1.8,False,-1.0,nba
+2026-12-22,2026-12-22,game,main,TOR to win,WSH,0.5581,1.9,False,-1.0,nba
+2026-12-22,2026-12-22,game,main,TOR +1.5,WSH,0.5972,1.8,False,-1.0,nba
+2026-12-22,2026-12-22,game,main,DET@OKC O219.5,OKC,0.5933,1.87,True,0.8700000000000001,nba
+2026-12-22,2026-12-22,game,main,DAL to win,GS,0.49864986498649866,2.25,True,1.25,nba
+2026-12-22,2026-12-22,game,main,DAL +3.5,GS,0.5936,1.77,True,0.77,nba

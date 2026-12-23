@@ -1,12 +1,19 @@
 # 🎟️ Parlay research
 
 ## 🎟️ Slips so far
-Parlays: 2–28, -7.5 units
+Parlays: 2–32, -11.5 units
 Singles: 18–20, +0.9 units
-One leg short: 9 of 28 losing parlays
-_One long shot paid +17.4u; without it parlays are -24.9u._
+One leg short: 10 of 32 losing parlays
+_One long shot paid +17.4u; without it parlays are -28.9u._
 
 ## Every slip
+
+**Tue Dec 22**
+
+- ❌ **AlgoNate · 6-leg @17.8x** · 5 of 6 · missed TOR@WSH O212.5
+- ❌ **7-leg @26.4x** · 3 of 7 · missed Flagg 45+ pra (44), Young 15+ pts (12), Thompson 8+ reb (5), Gilgeous-Alexander 5+ ast (4)
+- ❌ **11-leg @9.28x** · 9 of 11 · missed Barrett 15+ pts (9), Davis 17+ pts (15)
+- ❌ **Breadwinner · 15-leg @22.9x** · 13 of 15 · missed Thompson 7+ reb (5), DET@OKC U240.5
 
 **Mon Dec 21**
 
@@ -111,23 +118,23 @@ _Locking in at exactly the 'worth it' price should break even if the corrected %
 
 _NBA + NHL + NFL, props and game lines; ⚠️ excluded. **model said** = average chance the model gave the combos (legs as independent). **ROI if paid legs ×** = profit if the legs' multipliers were multiplied together (an upper bound: real parlays pay less). **needs ≥** = the share of that product a parlay must pay to break even. Paper only._
 
-**Last slate (2026-12-21 · 30 edges)**
+**Last slate (2026-12-22 · 6 edges)**
 
 | legs | combos | hit | hit % | model said | ROI if paid legs × | needs ≥ |
 |---|---|---|---|---|---|---|
-| 1 | 30 | 17 | 56.7% | 56.4% | +8% | 93% |
-| 2 | 435 | 136 | 31.3% | 31.7% | +13% | 88% |
-| 3 | 4,060 | 680 | 16.7% | 17.9% | +15% | 87% |
-| 4 | 27,405 | 2,380 | 8.7% | 10.0% | +14% | 88% |
-| 5 | 142,506 | 6,188 | 4.3% | 5.6% | +8% | 93% |
+| 1 | 6 | 4 | 66.7% | 55.5% | +34% | 75% |
+| 2 | 15 | 6 | 40.0% | 30.8% | +61% | 62% |
+| 3 | 20 | 4 | 20.0% | 17.1% | +61% | 62% |
+| 4 | 15 | 1 | 6.7% | 9.4% | +7% | 94% |
+| 5 | 6 | 0 | 0.0% | 5.2% | -100% | never hit |
 
-**All graded (23 days · 1184 edges)**
+**All graded (24 days · 1190 edges)**
 
 | legs | combos | hit | hit % | model said | ROI if paid legs × | needs ≥ |
 |---|---|---|---|---|---|---|
-| 1 | 1,184 | 608 | 51.4% | 59.4% | -3% | 103% |
-| 2 | 51,328 | 14,103 | 27.5% | 36.1% | -2% | 102% |
-| 3 | 2,019,900 | 296,717 | 14.7% | 22.0% | -1% | 101% |
-| 4 | 68,465,975 | 5,241,187 | 7.7% | 13.5% | -2% | 102% |
-| 5 | 1,974,196,953 | 76,846,580 | 3.9% | 8.2% | -5% | 105% |
+| 1 | 1,190 | 612 | 51.4% | 59.4% | -3% | 103% |
+| 2 | 51,343 | 14,109 | 27.5% | 36.1% | -2% | 102% |
+| 3 | 2,019,920 | 296,721 | 14.7% | 22.0% | -1% | 101% |
+| 4 | 68,465,990 | 5,241,188 | 7.7% | 13.5% | -2% | 102% |
+| 5 | 1,974,196,959 | 76,846,580 | 3.9% | 8.2% | -5% | 105% |
 
