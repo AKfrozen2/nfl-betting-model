@@ -2,56 +2,56 @@
  "updated": "2026-12-24",
  "weights": {
   "_all": {
-   "market_share": 0.771,
-   "lines": 5762
+   "market_share": 0.765,
+   "lines": 6384
   },
   "assists": {
-   "market_share": 0.682,
-   "lines": 1074,
-   "logloss_model": 0.6637,
-   "logloss_market": 0.6583
+   "market_share": 0.744,
+   "lines": 1179,
+   "logloss_model": 0.6704,
+   "logloss_market": 0.6627
   },
   "points": {
-   "market_share": 0.798,
-   "lines": 872,
-   "logloss_model": 0.7004,
-   "logloss_market": 0.6883
+   "market_share": 0.777,
+   "lines": 974,
+   "logloss_model": 0.6989,
+   "logloss_market": 0.6884
   },
   "pra": {
-   "market_share": 0.833,
-   "lines": 1271,
-   "logloss_model": 0.705,
-   "logloss_market": 0.6859
+   "market_share": 0.804,
+   "lines": 1412,
+   "logloss_model": 0.7019,
+   "logloss_market": 0.6853
   },
   "ra": {
-   "market_share": 0.581,
+   "market_share": 0.578,
    "lines": 27,
    "logloss_model": 0.6032,
    "logloss_market": 0.6011
   },
   "rebounds": {
-   "market_share": 0.588,
-   "lines": 1318,
-   "logloss_model": 0.6854,
-   "logloss_market": 0.683
+   "market_share": 0.586,
+   "lines": 1456,
+   "logloss_model": 0.6843,
+   "logloss_market": 0.6819
   },
   "steals": {
-   "market_share": 0.633,
+   "market_share": 0.629,
    "lines": 17,
    "logloss_model": 0.6809,
    "logloss_market": 0.6268
   },
   "stocks": {
-   "market_share": 0.584,
+   "market_share": 0.581,
    "lines": 8,
    "logloss_model": 0.6473,
    "logloss_market": 0.6377
   },
   "threes": {
-   "market_share": 0.809,
-   "lines": 1175,
-   "logloss_model": 0.6831,
-   "logloss_market": 0.6761
+   "market_share": 0.82,
+   "lines": 1311,
+   "logloss_model": 0.6834,
+   "logloss_market": 0.6764
   }
  },
  "history": [
@@ -213,15 +213,15 @@
   },
   {
    "date": "2026-12-24",
-   "_all": 0.771,
-   "assists": 0.682,
-   "points": 0.798,
-   "pra": 0.833,
-   "ra": 0.581,
-   "rebounds": 0.588,
-   "steals": 0.633,
-   "stocks": 0.584,
-   "threes": 0.809
+   "_all": 0.765,
+   "assists": 0.744,
+   "points": 0.777,
+   "pra": 0.804,
+   "ra": 0.578,
+   "rebounds": 0.586,
+   "steals": 0.629,
+   "stocks": 0.581,
+   "threes": 0.82
   }
  ]
 }

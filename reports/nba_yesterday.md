@@ -1,1 +1,1 @@
-**📒 Paper trades:** 4–2, +2.0 units last slate · -13.4 units all-time (736 bets)
+**📒 Paper trades:** 12–11, +1.1 units last slate · -12.3 units all-time (759 bets)

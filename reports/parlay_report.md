@@ -1,12 +1,20 @@
 # 🎟️ Parlay research
 
 ## 🎟️ Slips so far
-Parlays: 2–32, -11.5 units
-Singles: 18–20, +0.9 units
-One leg short: 10 of 32 losing parlays
-_One long shot paid +17.4u; without it parlays are -28.9u._
+Parlays: 3–34, -12.4 units
+Singles: 18–22, -1.1 units
+One leg short: 11 of 34 losing parlays
+_One long shot paid +17.4u; without it parlays are -29.9u._
 
 ## Every slip
+
+**Wed Dec 23**
+
+- ✅ **760Fuego · 3-leg @2.03x** · 3 of 3 · +1.0u
+- ❌ **Clay · 3-leg @2.07x** · 2 of 3 · missed Kessler 10+ reb (4)
+- ❌ Rochas · Thompson 12+ r+a (7) @2.2x · -1.0u
+- ❌ Rochas · Castle 25+ p+a (21) @1.83x · -1.0u
+- ❌ **millertime · 7-leg @27.1x** · 2 of 7 · missed Tatum 3+ 3pm (2), Gilgeous-Alexander 30+ pts (20), Booker 30+ pts (26), Kessler 10+ reb (4), Ball 4+ 3pm (1)
 
 **Tue Dec 22**
 
@@ -102,15 +110,15 @@ _One long shot paid +17.4u; without it parlays are -28.9u._
 
 | | bets | W–L | units | per bet |
 |---|---|---|---|---|
-| 🏆 Play of the day | 6 | 3–3 | +1.0 | +16.0% |
-| Top singles (incl. play of the day) | 38 | 18–20 | -2.1 | -5.6% |
+| 🏆 Play of the day | 7 | 3–4 | -0.0 | -0.6% |
+| Top singles (incl. play of the day) | 46 | 22–24 | -2.2 | -4.7% |
 
 | parlay | played | hit | hit % | corrected % said | units if locked at the 'worth it' price | if paid legs × |
 |---|---|---|---|---|---|---|
-| 2 legs | 6 | 1 | 17% | 22% | -1.0 | +0.1 |
-| 3 legs | 6 | 0 | 0% | 11% | -6.0 | -6.0 |
-| 4 legs | 5 | 0 | 0% | 6% | -5.0 | -5.0 |
-| 5 legs | 4 | 0 | 0% | 3% | -4.0 | -4.0 |
+| 2 legs | 7 | 1 | 14% | 21% | -2.0 | -0.9 |
+| 3 legs | 7 | 0 | 0% | 11% | -7.0 | -7.0 |
+| 4 legs | 6 | 0 | 0% | 6% | -6.0 | -6.0 |
+| 5 legs | 5 | 0 | 0% | 3% | -5.0 | -5.0 |
 
 _Locking in at exactly the 'worth it' price should break even if the corrected % is right; above zero means the correction is too cautious, below means still too confident._
 
@@ -118,23 +126,23 @@ _Locking in at exactly the 'worth it' price should break even if the corrected %
 
 _NBA + NHL + NFL, props and game lines; ⚠️ excluded. **model said** = average chance the model gave the combos (legs as independent). **ROI if paid legs ×** = profit if the legs' multipliers were multiplied together (an upper bound: real parlays pay less). **needs ≥** = the share of that product a parlay must pay to break even. Paper only._
 
-**Last slate (2026-12-22 · 23 edges)**
+**Last slate (2026-12-23 · 23 edges)**
 
 | legs | combos | hit | hit % | model said | ROI if paid legs × | needs ≥ |
 |---|---|---|---|---|---|---|
-| 1 | 23 | 15 | 65.2% | 57.5% | +31% | 76% |
-| 2 | 253 | 105 | 41.5% | 33.0% | +67% | 60% |
-| 3 | 1,771 | 455 | 25.7% | 18.9% | +106% | 48% |
-| 4 | 8,855 | 1,365 | 15.4% | 10.8% | +147% | 41% |
-| 5 | 33,649 | 3,003 | 8.9% | 6.2% | +184% | 35% |
+| 1 | 23 | 12 | 52.2% | 53.9% | +5% | 95% |
+| 2 | 253 | 66 | 26.1% | 29.0% | +5% | 95% |
+| 3 | 1,771 | 220 | 12.4% | 15.6% | -1% | 101% |
+| 4 | 8,855 | 495 | 5.6% | 8.3% | -11% | 113% |
+| 5 | 33,649 | 792 | 2.4% | 4.5% | -26% | 135% |
 
-**All graded (24 days · 1207 edges)**
+**All graded (25 days · 1230 edges)**
 
 | legs | combos | hit | hit % | model said | ROI if paid legs × | needs ≥ |
 |---|---|---|---|---|---|---|
-| 1 | 1,207 | 623 | 51.6% | 59.3% | -2% | 103% |
-| 2 | 51,581 | 14,208 | 27.5% | 36.1% | -2% | 102% |
-| 3 | 2,021,671 | 297,172 | 14.7% | 22.0% | -1% | 101% |
-| 4 | 68,474,830 | 5,242,552 | 7.7% | 13.5% | -2% | 102% |
-| 5 | 1,974,230,602 | 76,849,583 | 3.9% | 8.2% | -5% | 105% |
+| 1 | 1,230 | 635 | 51.6% | 59.2% | -2% | 102% |
+| 2 | 51,834 | 14,274 | 27.5% | 36.0% | -2% | 102% |
+| 3 | 2,023,442 | 297,392 | 14.7% | 22.0% | -1% | 101% |
+| 4 | 68,483,685 | 5,243,047 | 7.7% | 13.5% | -2% | 102% |
+| 5 | 1,974,264,251 | 76,850,375 | 3.9% | 8.2% | -5% | 105% |
 
