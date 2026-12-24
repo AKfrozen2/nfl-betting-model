@@ -380,12 +380,13 @@ class Props:
         report, so being listed means they've been activated; roster data can lag)."""
         injw = self.inj[(self.inj.season == season) & (self.inj.week == week)]
         ruled_out = injw.report_status.isin(OUT_STATUSES)
-        act_ids = set(rw[rw.status == "ACT"].gsis_id) | set(injw[~ruled_out].gsis_id)
+        self.rb_override = _override_rbs(rw, season, week)
+        act_ids = set(rw[rw.status == "ACT"].gsis_id) | set(injw[~ruled_out].gsis_id) \
+            | set(self.rb_override)              # a practice-squad call-up we named by hand plays
         active = (pd.concat([rw[["gsis_id", "team"]], injw[["gsis_id", "team"]]]).drop_duplicates("gsis_id", keep="last")
                   .query("gsis_id in @act_ids").rename(columns={"gsis_id": "player_id"}))
         out_ids = set(injw[ruled_out].gsis_id) | _override_outs(rw, season, week)
         self.qb_override = _override_qbs(rw, season, week)
-        self.rb_override = _override_rbs(rw, season, week)
         q_ids = set(injw[injw.report_status == "Questionable"].gsis_id)
         self.news = []
         if self.c.get("ESPN_NEWS", True):

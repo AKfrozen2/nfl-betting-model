@@ -743,3 +743,15 @@ def test_favorites_follow_the_latest_recheck():
     assert p["side"] == "this" and abs(p["p"] - 1.10 / 2.36) < 1e-9
     s = dict(kind="spread", team="STL", home="TBL", away="STL", line=1.5, odds="1.68x", odds_other="2.09x")
     assert F.current_pick("game", s, dict(label="TBL -1.5", ev=.07, text="x"))["profit"] == 2.09 - 1
+
+
+def test_named_back_on_practice_squad_counts_as_active(monkeypatch):
+    import pandas as pd, props
+    m = props.Props.__new__(props.Props); m.c = {"ESPN_NEWS": False}
+    m.inj = pd.DataFrame(columns=["season", "week", "gsis_id", "team", "report_status"])
+    rw = pd.DataFrame([dict(gsis_id="a", team="HOU", status="ACT", full_name="A"), dict(gsis_id="b", team="HOU", status="DEV", full_name="B"),
+                       dict(gsis_id="c", team="HOU", status="DEV", full_name="C")])
+    monkeypatch.setattr(props, "_override_outs", lambda *a: set()); monkeypatch.setattr(props, "_override_qbs", lambda *a: {})
+    monkeypatch.setattr(props, "_override_rbs", lambda *a: {"b": 0.4})
+    active, _, _ = m._availability(rw, None, 2026, 16)
+    assert set(active.player_id) == {"a", "b"}
