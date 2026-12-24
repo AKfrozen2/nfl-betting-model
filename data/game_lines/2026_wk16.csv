@@ -1,0 +1,5 @@
+logged_at,season,week,kind,team,home,away,line,pick,p_win,p_lose,odds,odds_other,comment_id,p_win_raw,p_lose_raw,shadow
+2026-12-24T15:05:03+00:00,2026,16,ml,HOU,PHI,HOU,,,0.7289,0.2711,1.3x,,0,0.7368,0.2632,
+2026-12-24T15:05:03+00:00,2026,16,ml,PHI,PHI,HOU,,,0.2711,0.7289,3.45x,,0,0.2632,0.7368,
+2026-12-24T15:05:03+00:00,2026,16,spread,HOU,PHI,HOU,-6.5,,0.524,0.476,1.8x,1.94x,0,0.54,0.46,"{""game_market50"":[0.5294,0.4706],""nfl_nfelo"":[0.5187,0.4813]}"
+2026-12-24T15:05:03+00:00,2026,16,total,HOU,PHI,HOU,35.5,,0.5158,0.4842,1.83x,1.9x,0,0.535,0.4651,"{""game_market50"":[0.5222,0.4779]}"
