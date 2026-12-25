@@ -1,8 +1,8 @@
 """Price a slip from tonight's projections and, with --log, add it to data/paper_parlays.csv (graded in the morning).
-usage: python tools/price_slip.py nba MULTIPLIER "Name: title" "leg;leg;..." [--log]
+usage: python tools/price_slip.py nba|nhl|nfl MULTIPLIER "Name: title" "leg;leg;..." [--log]
 legs: prop|player_id|stat|line|name (over) · TEAM|HOME|AWAY|spread|+pts · over|HOME|AWAY|total|line
 Two numbers per leg: the model, and the model mixed 50/50 with tonight's logged price. Legs are treated as independent."""
-import csv, glob, gzip, json, math, os, sys
+import csv, datetime, glob, gzip, json, math, os, sys, zoneinfo
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, ROOT); os.chdir(ROOT)
 import pandas as pd
 from pricing import market_blend, profit_from_text
@@ -40,8 +40,14 @@ def leg(x, D, props, games):
 
 if __name__ == "__main__":
     sport, mult, note, legs = sys.argv[1], float(sys.argv[2]), sys.argv[3], sys.argv[4]
-    path = sorted(glob.glob(f"data/{sport}/*_dist.json.gz"))[-1]; D = json.load(gzip.open(path, "rt")); day = D["date"]
-    props = pd.read_csv(f"data/{sport}_lines/{day}.csv", dtype={"player_id": str}); games = pd.read_csv(f"data/{sport}_game_lines/{day}.csv")
+    if sport == "nfl":                      # a week's file, not a day's: the slip is dated today (Mountain time)
+        path = sorted(glob.glob("data/props/*_dist.json.gz"))[-1]; wk = os.path.basename(path).replace("_dist.json.gz", "")
+        D = json.load(gzip.open(path, "rt")); D["games"] = json.load(gzip.open(f"data/games/{wk}_dist.json.gz", "rt"))["games"]
+        day = datetime.datetime.now(zoneinfo.ZoneInfo("America/Denver")).date().isoformat()
+        props = pd.read_csv(f"data/prop_lines/{wk}.csv", dtype={"player_id": str}); games = pd.read_csv(f"data/game_lines/{wk}.csv")
+    else:
+        path = sorted(glob.glob(f"data/{sport}/*_dist.json.gz"))[-1]; D = json.load(gzip.open(path, "rt")); day = D["date"]
+        props = pd.read_csv(f"data/{sport}_lines/{day}.csv", dtype={"player_id": str}); games = pd.read_csv(f"data/{sport}_game_lines/{day}.csv")
     a = b = 1.0
     for x in legs.split(";"):
         n, p, q = leg(x, D, props, games); a *= p; b *= q; print(f"{n:40} model {p:.1%} · with price {q:.1%}")
