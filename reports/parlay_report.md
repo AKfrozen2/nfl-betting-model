@@ -1,12 +1,16 @@
 # 🎟️ Parlay research
 
 ## 🎟️ Slips so far
-Parlays: 3–34, -12.4 units
+Parlays: 4–34, -9.3 units
 Singles: 18–22, -1.1 units
 One leg short: 11 of 34 losing parlays
-_One long shot paid +17.4u; without it parlays are -29.9u._
+_One long shot paid +17.4u; without it parlays are -26.8u._
 
 ## Every slip
+
+**Thu Dec 24**
+
+- ✅ **6-leg @4.1x** · 6 of 6 · +3.1u
 
 **Wed Dec 23**
 
