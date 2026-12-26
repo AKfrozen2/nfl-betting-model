@@ -114,13 +114,13 @@ _One long shot paid +17.4u; without it parlays are -26.8u._
 
 | | bets | W–L | units | per bet |
 |---|---|---|---|---|
-| 🏆 Play of the day | 7 | 3–4 | -0.0 | -0.6% |
-| Top singles (incl. play of the day) | 46 | 22–24 | -2.2 | -4.7% |
+| 🏆 Play of the day | 8 | 3–5 | -1.0 | -13.0% |
+| Top singles (incl. play of the day) | 52 | 24–28 | -4.4 | -8.4% |
 
 | parlay | played | hit | hit % | corrected % said | units if locked at the 'worth it' price | if paid legs × |
 |---|---|---|---|---|---|---|
-| 2 legs | 7 | 1 | 14% | 21% | -2.0 | -0.9 |
-| 3 legs | 7 | 0 | 0% | 11% | -7.0 | -7.0 |
+| 2 legs | 8 | 1 | 12% | 23% | -3.0 | -1.9 |
+| 3 legs | 8 | 0 | 0% | 12% | -8.0 | -8.0 |
 | 4 legs | 6 | 0 | 0% | 6% | -6.0 | -6.0 |
 | 5 legs | 5 | 0 | 0% | 3% | -5.0 | -5.0 |
 
@@ -130,23 +130,23 @@ _Locking in at exactly the 'worth it' price should break even if the corrected %
 
 _NBA + NHL + NFL, props and game lines; ⚠️ excluded. **model said** = average chance the model gave the combos (legs as independent). **ROI if paid legs ×** = profit if the legs' multipliers were multiplied together (an upper bound: real parlays pay less). **needs ≥** = the share of that product a parlay must pay to break even. Paper only._
 
-**Last slate (2026-12-23 · 23 edges)**
+**Last slate (2026-12-25 · 12 edges)**
 
 | legs | combos | hit | hit % | model said | ROI if paid legs × | needs ≥ |
 |---|---|---|---|---|---|---|
-| 1 | 23 | 12 | 52.2% | 53.9% | +5% | 95% |
-| 2 | 253 | 66 | 26.1% | 29.0% | +5% | 95% |
-| 3 | 1,771 | 220 | 12.4% | 15.6% | -1% | 101% |
-| 4 | 8,855 | 495 | 5.6% | 8.3% | -11% | 113% |
-| 5 | 33,649 | 792 | 2.4% | 4.5% | -26% | 135% |
+| 1 | 12 | 5 | 41.7% | 57.7% | -19% | 123% |
+| 2 | 66 | 10 | 15.2% | 33.3% | -42% | 174% |
+| 3 | 220 | 10 | 4.5% | 19.2% | -66% | 298% |
+| 4 | 495 | 5 | 1.0% | 11.0% | -86% | 693% |
+| 5 | 792 | 1 | 0.1% | 6.3% | -97% | 2872% |
 
-**All graded (25 days · 1230 edges)**
+**All graded (26 days · 1242 edges)**
 
 | legs | combos | hit | hit % | model said | ROI if paid legs × | needs ≥ |
 |---|---|---|---|---|---|---|
-| 1 | 1,230 | 635 | 51.6% | 59.2% | -2% | 102% |
-| 2 | 51,834 | 14,274 | 27.5% | 36.0% | -2% | 102% |
-| 3 | 2,023,442 | 297,392 | 14.7% | 22.0% | -1% | 101% |
-| 4 | 68,483,685 | 5,243,047 | 7.7% | 13.5% | -2% | 102% |
-| 5 | 1,974,264,251 | 76,850,375 | 3.9% | 8.2% | -5% | 105% |
+| 1 | 1,242 | 640 | 51.5% | 59.2% | -2% | 103% |
+| 2 | 51,900 | 14,284 | 27.5% | 36.0% | -2% | 102% |
+| 3 | 2,023,662 | 297,402 | 14.7% | 22.0% | -1% | 101% |
+| 4 | 68,484,180 | 5,243,052 | 7.7% | 13.5% | -2% | 102% |
+| 5 | 1,974,265,043 | 76,850,376 | 3.9% | 8.2% | -5% | 105% |
 

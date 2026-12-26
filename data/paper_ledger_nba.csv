@@ -573,6 +573,7 @@ day,date,kind,bucket,label,game,p,mult,won,units,sport
 2026-12-23,2026-12-23,prop,main,Kevin Porter Jr. assists O3.5,ORL,0.5224,2.15,False,-1.0,nba
 2026-12-23,2026-12-23,prop,main,Adem Bona rebounds U6.5,PHI,0.672,1.65,True,0.6499999999999999,nba
 2026-12-23,2026-12-23,prop,main,Precious Achiuwa rebounds U7.5,SAC,0.6186,1.76,True,0.76,nba
+2026-12-25,2026-12-25,prop,main,Adem Bona rebounds U5.5,PHI,0.6144,1.8,True,0.8,nba
 2026-12-01,2026-12-01,game,main,CHI +8.5,CHI,0.6436356364363565,1.84,True,0.8400000000000001,nba
 2026-12-01,2026-12-01,game,main,NY@CHI O220.5,CHI,0.6222,1.79,True,0.79,nba
 2026-12-01,2026-12-01,game,warn,CHI to win,CHI,0.4255,3.52,True,2.52,nba
@@ -807,3 +808,14 @@ day,date,kind,bucket,label,game,p,mult,won,units,sport
 2026-12-23,2026-12-23,game,main,LAC +4.5,LAC,0.642,1.83,True,0.8300000000000001,nba
 2026-12-23,2026-12-23,game,main,SAC to win,SAC,0.377,3.02,False,-1.0,nba
 2026-12-23,2026-12-23,game,main,SAC +7.5,SAC,0.5766,1.86,True,0.8600000000000001,nba
+2026-12-25,2026-12-25,game,main,NY to win,NY,0.4738,2.42,False,-1.0,nba
+2026-12-25,2026-12-25,game,main,NY +4.5,NY,0.5946,1.88,True,0.8799999999999999,nba
+2026-12-25,2026-12-25,game,main,SA@NY O212.5,NY,0.6522,1.9,False,-1.0,nba
+2026-12-25,2026-12-25,game,main,LAL to win,LAL,0.677,1.87,False,-1.0,nba
+2026-12-25,2026-12-25,game,main,LAL -1.5,LAL,0.6396360363963605,1.87,False,-1.0,nba
+2026-12-25,2026-12-25,game,main,PHI@LAL O219.5,LAL,0.6126,1.78,True,0.78,nba
+2026-12-25,2026-12-25,game,main,OKC to win,MIN,0.456,2.36,True,1.3599999999999999,nba
+2026-12-25,2026-12-25,game,main,OKC@MIN O223.5,MIN,0.581,1.83,False,-1.0,nba
+2026-12-25,2026-12-25,game,main,GS to win,GS,0.4491,2.39,False,-1.0,nba
+2026-12-25,2026-12-25,game,main,GS +5.5,GS,0.5971,1.8,False,-1.0,nba
+2026-12-25,2026-12-25,game,main,DEN@GS U235.5,GS,0.5818,1.94,True,0.94,nba
