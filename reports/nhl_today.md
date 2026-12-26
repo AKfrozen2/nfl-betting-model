@@ -1,10 +1,10 @@
 # NHL Sat Dec 26 projections
 _Expected per player: shots on goal · points · assists · chance to score · ice time. Top 8 skaters per team; everyone is priceable. Goalie saves are *if he starts*; start % is the model's guess (the NHL doesn't name starters early; Underdog's saves line usually shows who)._
 
-**Lineup changes since each team's last game** · Brandon Hagel (TBL) back in · Jeffrey Viel (TBL) assumed to sit · Ilya Sorokin (NYI, goalie) out · Ukko-Pekka Luukkonen (BUF, goalie) out · Cody Glass (NJD) out · Stefan Noesen (NJD) fills in · Gabriel Vilardi (WPG) out · Cole Koepke (WPG) out · Nico Daws (WPG, goalie) out · Jordan Kyrou (WSH) out · Ethen Frank (WSH) fills in · Darcy Kuemper (LAK, goalie) out · Michael Misa (SJS) out · Ivar Stenberg (SJS) fills in · Yaroslav Askarov (SJS, goalie) out
+**Lineup changes since each team's last game** · Sandis Vilmanis (FLA) out · Bokondji Imama (FLA) fills in · Brandon Hagel (TBL) back in · Jeffrey Viel (TBL) assumed to sit · Ilya Sorokin (NYI, goalie) out · Ukko-Pekka Luukkonen (BUF, goalie) out · Cody Glass (NJD) out · Stefan Noesen (NJD) fills in · Gabriel Vilardi (WPG) out · Cole Koepke (WPG) out · Nico Daws (WPG, goalie) out · Jordan Kyrou (WSH) out · Ethen Frank (WSH) fills in · Dmitri Voronkov (CBJ) out · Ryan Lomberg (CBJ) fills in · Darcy Kuemper (LAK, goalie) out · Michael Misa (SJS) out · Ivar Stenberg (SJS) fills in · Yaroslav Askarov (SJS, goalie) out
 
 ## TBL @ FLA · 4:00PM MT
-**TBL 3.4 – 3.5 FLA** · total 6.9  
+**TBL 3.4 – 3.4 FLA** · total 6.8  
 **TBL**  
 G **Dennis Hildeby** · 25 saves if he starts · 52% start chance  
 G **Andrei Vasilevskiy** · 25 saves if he starts · 48% start chance  
@@ -178,7 +178,7 @@ R **Maxim Shabanov** · 1.6 SOG · 0.56 pts · 0.31 ast · goal 22% · 15 min
 D **Brock Faber** · 2.4 SOG · 0.54 pts · 0.40 ast · goal 13% · 26 min  
 
 ## CBJ @ WSH · 6:00PM MT
-**CBJ 2.8 – 3.2 WSH** · total 6.0  
+**CBJ 2.7 – 3.2 WSH** · total 5.9  
 **CBJ**  
 G **Cam Talbot** · 23 saves if he starts · 52% start chance  
 G **Jet Greaves** · 24 saves if he starts · 48% start chance  
