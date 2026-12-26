@@ -4,7 +4,7 @@
 
 Needs the NHL API (GitHub Actions can reach it; the dev workspace can't) and box scores topped up by nhl/fetch.py.
 
-Skaters: the players who dressed in their team's last game and are still on its roster. Each gets one "next game" row
+Skaters: the players who dressed in their team's last game, minus anyone listed out, plus fill-ins (nhl/injuries.py). Each gets one "next game" row
 appended to the history, so the model projects it exactly like the backtest did (only earlier games are used).
 Goalies: the NHL doesn't name starters before the game. Every goalie with a recent start gets a saves projection
 *if he starts* (Underdog voids a saves prop when its goalie doesn't play), plus a start chance from his recent
@@ -20,6 +20,7 @@ import pandas as pd
 sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.path.dirname(os.path.dirname(os.path.abspath(__file__)))]
 import shadow  # noqa: E402
 import defense  # noqa: E402
+import injuries  # noqa: E402
 from model import NHL, SK_STATS, back_to_back  # noqa: E402
 
 API = "https://api-web.nhle.com/v1/"
@@ -102,20 +103,25 @@ def main(day=None):
     sk, go = m.sk, m.go
     rows, grows = [], []
     rosters = {}
+    inj, ovr, notes, holes = injuries.espn(), injuries.overrides(day), [], {}
     for g in games:
         for team, opp, home in ((g["home"], g["away"], 1), (g["away"], g["home"], 0)):
             ros = rosters.setdefault(team, roster(team))
             past = sk[sk.team == team]
             if past.empty:
                 continue
-            last_gid = past.game_id.iloc[-1]
-            dressed = past[(past.game_id == last_gid) & past.player_id.isin(ros)]
+            ids, why, holes[(g["game_id"], team)] = injuries.lineup(past, ros, team, day, inj, ovr)
+            notes += why
+            dressed = past[past.player_id.isin(ids)].drop_duplicates("player_id", keep="last")
             for _, p in dressed.iterrows():
                 rows.append(dict(game_id=g["game_id"], date=pd.Timestamp(day), team=team, opp=opp, home=home,
                                  player_id=p.player_id, name=ros[p.player_id]["name"], pos=p.pos, toi=0, goals=0, assists=0, points=0, sog=0,
                                  season=p.season, pg=p.pg))
             gl = go[(go.team == team) & (go.starter == 1)]
-            for pid in set(gl.player_id.tail(20)) & set(ros):
+            pool = set(gl.player_id.tail(20)) & set(ros)
+            healthy = {p for p in pool if not injuries.is_out(ros[p]["name"], "G", team, inj, ovr)}
+            notes += [f"{ros[p]['name']} ({team}, goalie) out" for p in pool - healthy] if healthy else []
+            for pid in healthy or pool:
                 last = gl[gl.player_id == pid].iloc[-1]
                 grows.append(dict(game_id=g["game_id"], date=pd.Timestamp(day), team=team, opp=opp, home=home,
                                   player_id=pid, name=ros[pid]["name"], starter=1, toi=0, shots_against=0, saves=0, season=last.season))
@@ -154,6 +160,8 @@ def main(day=None):
     for g in games:
         mu_h = f[(f.game_id == g["game_id"]) & (f.team == g["home"])].mu_goals.sum()
         mu_a = f[(f.game_id == g["game_id"]) & (f.team == g["away"])].mu_goals.sum()
+        spare = lambda t: sum(n * injuries.SPARE_GOALS[p] for p, n in holes.get((g["game_id"], t), {}).items())
+        mu_h, mu_a = mu_h + spare(g["home"]), mu_a + spare(g["away"])
         k = shadow.empty_net_scale(mu_h, mu_a)            # the late goals added below are already in the averages
         h, a = RNG.poisson(mu_h * k, N_SIMS), RNG.poisson(mu_a * k, N_SIMS)
         tie, late = h == a, RNG.random(N_SIMS) < shadow.EMPTY_NET
@@ -192,7 +200,7 @@ def main(day=None):
         json.dump(dict(sport="nhl", date=day, season=int(f.season.max()), n_sims=N_SIMS, players=players, games=gd), fh, separators=(",", ":"))
     json.dump(dict(sport="nhl", date=day, dist=dist), open(f"{OUT}/current.json", "w"))
     b2b = back_to_back(m.sk)
-    report(day, games, f, gf, gd, {t for (gid, t), tired in b2b.items() if tired and gid in today_ids})
+    report(day, games, f, gf, gd, {t for (gid, t), tired in b2b.items() if tired and gid in today_ids}, notes)
 
 
 def _label(games, gid):
@@ -200,10 +208,12 @@ def _label(games, gid):
     return f"{g['away']} @ {g['home']}"
 
 
-def report(day, games, f, gf, gd, tired=()):
+def report(day, games, f, gf, gd, tired=(), notes=()):
     md = [f"# NHL {pd.Timestamp(day):%a %b %-d} projections", "_Expected per player: shots on goal · points · assists · chance to score · ice time. Top 8 skaters per team; "
           "everyone is priceable. Goalie saves are *if he starts*; start % is the model's guess (the NHL doesn't name starters "
           "early; Underdog's saves line usually shows who)._", ""]
+    if notes:
+        md += ["**Lineup changes since each team's last game** · " + " · ".join(notes), ""]
     for g in sorted(games, key=lambda x: x["start_utc"]):
         G = gd[str(g["game_id"])]
         h, a = G["proj_home"], G["proj_away"]
