@@ -1,21 +1,21 @@
 # NHL Sat Dec 26 projections
 _Expected per player: shots on goal · points · assists · chance to score · ice time. Top 8 skaters per team; everyone is priceable. Goalie saves are *if he starts*; start % is the model's guess (the NHL doesn't name starters early; Underdog's saves line usually shows who)._
 
-**Lineup changes since each team's last game** · Ilya Sorokin (NYI, goalie) out · Ukko-Pekka Luukkonen (BUF, goalie) out · Cody Glass (NJD) out · Stefan Noesen (NJD) fills in · Gabriel Vilardi (WPG) out · Cole Koepke (WPG) out · Nico Daws (WPG, goalie) out · Jordan Kyrou (WSH) out · Ethen Frank (WSH) fills in · Darcy Kuemper (LAK, goalie) out · Yaroslav Askarov (SJS, goalie) out
+**Lineup changes since each team's last game** · Brandon Hagel (TBL) back in · Jeffrey Viel (TBL) assumed to sit · Ilya Sorokin (NYI, goalie) out · Ukko-Pekka Luukkonen (BUF, goalie) out · Cody Glass (NJD) out · Stefan Noesen (NJD) fills in · Gabriel Vilardi (WPG) out · Cole Koepke (WPG) out · Nico Daws (WPG, goalie) out · Jordan Kyrou (WSH) out · Ethen Frank (WSH) fills in · Darcy Kuemper (LAK, goalie) out · Michael Misa (SJS) out · Ivar Stenberg (SJS) fills in · Yaroslav Askarov (SJS, goalie) out
 
 ## TBL @ FLA · 4:00PM MT
-**TBL 3.0 – 3.5 FLA** · total 6.6  
+**TBL 3.4 – 3.5 FLA** · total 6.9  
 **TBL**  
 G **Dennis Hildeby** · 25 saves if he starts · 52% start chance  
 G **Andrei Vasilevskiy** · 25 saves if he starts · 48% start chance  
 R **Nikita Kucherov** · 3.0 SOG · 1.24 pts · 0.80 ast · goal 36% · 21 min  
 C **Jake Guentzel** · 2.6 SOG · 0.95 pts · 0.51 ast · goal 36% · 22 min  
+L **Brandon Hagel** · 3.0 SOG · 0.92 pts · 0.49 ast · goal 36% · 20 min  
 C **Brayden Point** · 2.2 SOG · 0.74 pts · 0.48 ast · goal 23% · 19 min  
 C **Anthony Cirelli** · 1.5 SOG · 0.63 pts · 0.36 ast · goal 24% · 17 min  
 D **John Carlson** · 2.1 SOG · 0.61 pts · 0.47 ast · goal 14% · 20 min  
 R **Ilya Mikheyev** · 1.6 SOG · 0.49 pts · 0.27 ast · goal 20% · 17 min  
 C **Gage Goncalves** · 1.3 SOG · 0.43 pts · 0.26 ast · goal 16% · 15 min  
-R **Sam O'Reilly** · 1.4 SOG · 0.43 pts · 0.21 ast · goal 20% · 14 min  
 **FLA**  
 G **Jacob Markstrom** · 22 saves if he starts · 75% start chance  
 G **Akira Schmid** · 22 saves if he starts · 25% start chance  
@@ -253,7 +253,7 @@ L **Erik Haula** · 1.6 SOG · 0.47 pts · 0.28 ast · goal 17% · 16 min
 L **Trevor Moore** · 2.0 SOG · 0.43 pts · 0.22 ast · goal 18% · 15 min  
 
 ## VGK @ SJS · 8:00PM MT
-**VGK 3.0 – 2.9 SJS** · total 5.9  
+**VGK 3.0 – 3.1 SJS** · total 6.1  
 **VGK**  
 G **Adin Hill** · 26 saves if he starts · 70% start chance  
 G **Carter Hart** · 26 saves if he starts · 30% start chance  
@@ -268,12 +268,12 @@ D **Shea Theodore** · 1.7 SOG · 0.42 pts · 0.30 ast · goal 12% · 22 min
 **SJS**  
 G **Alex Nedeljkovic** · 23 saves if he starts · 100% start chance  
 C **Macklin Celebrini** · 3.3 SOG · 1.17 pts · 0.76 ast · goal 34% · 21 min  
+L **Ivar Stenberg** · 1.8 SOG · 0.76 pts · 0.41 ast · goal 30% · 18 min  
 C **Will Smith** · 2.2 SOG · 0.75 pts · 0.41 ast · goal 29% · 18 min  
 C **Alexander Wennberg** · 1.4 SOG · 0.58 pts · 0.37 ast · goal 19% · 20 min  
 L **Mason Marchment** · 1.7 SOG · 0.55 pts · 0.31 ast · goal 22% · 16 min  
 C **Tyler Toffoli** · 1.8 SOG · 0.50 pts · 0.28 ast · goal 20% · 13 min  
 L **Kiefer Sherwood** · 2.0 SOG · 0.48 pts · 0.24 ast · goal 22% · 16 min  
-C **Michael Misa** · 1.5 SOG · 0.46 pts · 0.26 ast · goal 17% · 15 min  
 R **Collin Graf** · 1.3 SOG · 0.44 pts · 0.27 ast · goal 15% · 16 min  
 
 _Tracking only until graded results show an edge. Reply with Underdog lines to price and log them._
