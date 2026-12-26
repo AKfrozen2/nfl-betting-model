@@ -1,6 +1,8 @@
 # NHL Sat Dec 26 projections
 _Expected per player: shots on goal · points · assists · chance to score · ice time. Top 8 skaters per team; everyone is priceable. Goalie saves are *if he starts*; start % is the model's guess (the NHL doesn't name starters early; Underdog's saves line usually shows who)._
 
+**Lineup changes since each team's last game** · Ilya Sorokin (NYI, goalie) out · Ukko-Pekka Luukkonen (BUF, goalie) out · Cody Glass (NJD) out · Stefan Noesen (NJD) fills in · Gabriel Vilardi (WPG) out · Cole Koepke (WPG) out · Nico Daws (WPG, goalie) out · Jordan Kyrou (WSH) out · Ethen Frank (WSH) fills in · Darcy Kuemper (LAK, goalie) out · Yaroslav Askarov (SJS, goalie) out
+
 ## TBL @ FLA · 4:00PM MT
 **TBL 3.0 – 3.5 FLA** · total 6.6  
 **TBL**  
@@ -29,8 +31,7 @@ L **Brad Marchand** · 1.9 SOG · 0.62 pts · 0.36 ast · goal 23% · 14 min
 ## NYI @ BOS · 5:00PM MT
 **NYI 2.8 – 3.2 BOS** · total 6.0  
 **NYI**  
-G **Ilya Sorokin** · 25 saves if he starts · 76% start chance  
-G **Semyon Varlamov** · 25 saves if he starts · 24% start chance  
+G **Semyon Varlamov** · 25 saves if he starts · 100% start chance  
 D **Matthew Schaefer** · 3.3 SOG · 0.79 pts · 0.51 ast · goal 26% · 28 min  
 C **Mathew Barzal** · 2.2 SOG · 0.73 pts · 0.51 ast · goal 20% · 19 min  
 R **Simon Holmstrom** · 1.8 SOG · 0.64 pts · 0.35 ast · goal 25% · 19 min  
@@ -65,9 +66,8 @@ R **Luke Evangelista** · 2.1 SOG · 0.67 pts · 0.45 ast · goal 19% · 17 min
 L **Jesper Bratt** · 1.7 SOG · 0.66 pts · 0.47 ast · goal 17% · 16 min  
 D **Luke Hughes** · 2.3 SOG · 0.64 pts · 0.42 ast · goal 21% · 25 min  
 **BUF**  
-G **Ukko-Pekka Luukkonen** · 24 saves if he starts · 52% start chance  
-G **Colten Ellis** · 24 saves if he starts · 37% start chance  
-G **Alex Lyon** · 24 saves if he starts · 11% start chance  
+G **Colten Ellis** · 24 saves if he starts · 77% start chance  
+G **Alex Lyon** · 24 saves if he starts · 23% start chance  
 L **Zach Benson** · 2.4 SOG · 0.95 pts · 0.59 ast · goal 31% · 21 min  
 C **Tage Thompson** · 3.1 SOG · 0.95 pts · 0.48 ast · goal 38% · 21 min  
 D **Rasmus Dahlin** · 2.4 SOG · 0.87 pts · 0.64 ast · goal 22% · 25 min  
@@ -154,18 +154,17 @@ C **Alexander Kerfoot** · 1.0 SOG · 0.44 pts · 0.27 ast · goal 15% · 15 min
 D **Adam Wilsby** · 1.2 SOG · 0.40 pts · 0.32 ast · goal 7% · 21 min  
 
 ## WPG @ MIN · 5:00PM MT
-**WPG 3.1 – 3.6 MIN** · total 6.7  
+**WPG 2.9 – 3.6 MIN** · total 6.6  
 **WPG**  
-G **Stuart Skinner** · 24 saves if he starts · 71% start chance  
-G **Nico Daws** · 24 saves if he starts · 29% start chance  
+G **Stuart Skinner** · 24 saves if he starts · 100% start chance  
 L **Kyle Connor** · 3.4 SOG · 1.00 pts · 0.51 ast · goal 40% · 22 min  
 C **Mark Scheifele** · 2.0 SOG · 1.00 pts · 0.65 ast · goal 29% · 22 min  
-C **Gabriel Vilardi** · 1.6 SOG · 0.67 pts · 0.42 ast · goal 22% · 18 min  
 C **Cole Perfetti** · 2.0 SOG · 0.59 pts · 0.35 ast · goal 21% · 17 min  
 D **Josh Morrissey** · 1.9 SOG · 0.56 pts · 0.44 ast · goal 12% · 24 min  
 C **Morgan Barron** · 1.9 SOG · 0.51 pts · 0.25 ast · goal 23% · 16 min  
 C **Dawson Mercer** · 1.5 SOG · 0.47 pts · 0.28 ast · goal 18% · 17 min  
 C **Viggo Björck** · 1.2 SOG · 0.43 pts · 0.28 ast · goal 14% · 16 min  
+C **Adam Lowry** · 1.1 SOG · 0.41 pts · 0.22 ast · goal 17% · 16 min  
 **MIN**  
 G **Jesper Wallstedt** · 25 saves if he starts · 75% start chance  
 G **Filip Gustavsson** · 25 saves if he starts · 25% start chance  
@@ -179,7 +178,7 @@ R **Maxim Shabanov** · 1.6 SOG · 0.56 pts · 0.31 ast · goal 22% · 15 min
 D **Brock Faber** · 2.4 SOG · 0.54 pts · 0.40 ast · goal 13% · 26 min  
 
 ## CBJ @ WSH · 6:00PM MT
-**CBJ 2.8 – 3.3 WSH** · total 6.1  
+**CBJ 2.8 – 3.2 WSH** · total 6.0  
 **CBJ**  
 G **Cam Talbot** · 23 saves if he starts · 52% start chance  
 G **Jet Greaves** · 24 saves if he starts · 48% start chance  
@@ -200,8 +199,8 @@ R **Ryan Leonard** · 2.5 SOG · 0.67 pts · 0.36 ast · goal 28% · 15 min
 C **Dylan Strome** · 1.7 SOG · 0.63 pts · 0.40 ast · goal 20% · 15 min  
 C **Pierre-Luc Dubois** · 1.6 SOG · 0.62 pts · 0.38 ast · goal 21% · 16 min  
 L **Aliaksei Protas** · 2.0 SOG · 0.59 pts · 0.37 ast · goal 20% · 17 min  
-R **Jordan Kyrou** · 1.9 SOG · 0.59 pts · 0.35 ast · goal 21% · 14 min  
 L **Ilya Protas** · 1.3 SOG · 0.56 pts · 0.35 ast · goal 20% · 15 min  
+R **Tom Wilson** · 1.8 SOG · 0.56 pts · 0.32 ast · goal 22% · 18 min  
 
 ## VAN @ CGY · 8:00PM MT
 **VAN 2.5 – 2.7 CGY** · total 5.3  
@@ -242,9 +241,8 @@ C **Vincent Trocheck** · 1.8 SOG · 0.61 pts · 0.36 ast · goal 22% · 19 min
 L **Anders Lee** · 1.9 SOG · 0.48 pts · 0.28 ast · goal 18% · 14 min  
 R **Kailer Yamamoto** · 1.4 SOG · 0.46 pts · 0.28 ast · goal 16% · 15 min  
 **LAK**  
-G **Darcy Kuemper** · 22 saves if he starts · 57% start chance  
-G **Anton Forsberg** · 23 saves if he starts · 27% start chance  
-G **Carter George** · 23 saves if he starts · 16% start chance  
+G **Anton Forsberg** · 23 saves if he starts · 62% start chance  
+G **Carter George** · 23 saves if he starts · 38% start chance  
 L **Artemi Panarin** · 2.6 SOG · 1.04 pts · 0.69 ast · goal 31% · 20 min  
 R **Adrian Kempe** · 2.8 SOG · 0.86 pts · 0.47 ast · goal 33% · 19 min  
 R **Alex Laferriere** · 3.0 SOG · 0.81 pts · 0.45 ast · goal 31% · 20 min  
@@ -268,8 +266,7 @@ L **Ivan Barbashev** · 1.5 SOG · 0.62 pts · 0.39 ast · goal 20% · 16 min
 C **William Karlsson** · 2.2 SOG · 0.59 pts · 0.30 ast · goal 25% · 18 min  
 D **Shea Theodore** · 1.7 SOG · 0.42 pts · 0.30 ast · goal 12% · 22 min  
 **SJS**  
-G **Yaroslav Askarov** · 23 saves if he starts · 76% start chance  
-G **Alex Nedeljkovic** · 23 saves if he starts · 24% start chance  
+G **Alex Nedeljkovic** · 23 saves if he starts · 100% start chance  
 C **Macklin Celebrini** · 3.3 SOG · 1.17 pts · 0.76 ast · goal 34% · 21 min  
 C **Will Smith** · 2.2 SOG · 0.75 pts · 0.41 ast · goal 29% · 18 min  
 C **Alexander Wennberg** · 1.4 SOG · 0.58 pts · 0.37 ast · goal 19% · 20 min  
