@@ -1,5 +1,5 @@
 # Line moves: Week 16
-_Updated Sat 1:21PM MT · picks lines from Tue 9:02AM → latest snapshot (closing line once a game kicks off)_
+_Updated Sat 5:39PM MT · picks lines from Tue 9:02AM → latest snapshot (closing line once a game kicks off)_
 
 ## Your bets vs. the market
 **TEN @ LV: Under 51.5 (-103)** → now 51.5 (-105)  
@@ -8,7 +8,7 @@ _Updated Sat 1:21PM MT · picks lines from Tue 9:02AM → latest snapshot (closi
 **JAX @ DAL: Under 55 (-110)** → now 55 (-110)  
 ➖ same line
 
-**CIN @ IND: Under 53.5 (-105)** → now 53.5 (-109)  
+**CIN @ IND: Under 53.5 (-105)** → now 53.5 (-109) · closed  
 ✅ same number, better price
 
 **LAC @ MIA: Under 41 (-105)** → now 41.5 (-110)  
@@ -25,17 +25,17 @@ _Updated Sat 1:21PM MT · picks lines from Tue 9:02AM → latest snapshot (closi
 ## Every game (biggest moves first)
 _Home spread · total. ⚡ = moved 1.5+ points, often injury or QB news_
 
-⚡ **CIN @ IND** Sat 2:30PM · IND +7 → +9.5 · O/U 53.5  
+⚡ **CIN @ IND** Sat 2:30PM · closed · IND +7 → +9.5 · O/U 53.5  
 ⚡ **TB @ ATL** Sun 11AM · ATL +3 · O/U 42.5 → 41  
 **WAS @ MIN** Sat 6PM · MIN -7 · O/U 42.5 → 42  
-**CLE @ BAL** Sun 11AM · BAL -2.5 → -3 · O/U 41  
+**CLE @ BAL** Sun 11AM · BAL -2.5 → -3 · O/U 41 → 41.5  
 **NE @ NYJ** Sun 11AM · NYJ -2 → -2.5 · O/U 40.5 → 41  
 **CAR @ PIT** Sun 11AM · PIT +3 · O/U 42.5 → 43  
 **ARI @ NO** Sun 11AM · NO -6 → -6.5 · O/U 44.5 → 45  
 **LAC @ MIA** Sun 11AM · MIA +4 · O/U 41 → 41.5  
 **TEN @ LV** Sun 2:05PM · LV -2.5 → -3 · O/U 51.5  
 **SF @ KC** Sun 2:25PM · KC +3 → +2.5 · O/U 47  
-**JAX @ DAL** Sun 6:20PM · DAL +4 · O/U 54.5 → 55  
+**JAX @ DAL** Sun 6:20PM · DAL +4 → +3.5 · O/U 54.5 → 55  
 **HOU @ PHI** Thu 6:15PM · closed · PHI +7 · O/U 36.5  
 **GB @ CHI** Fri 11AM · closed · CHI -3.5 · O/U 49.5  
 **BUF @ DEN** Fri 2:30PM · closed · DEN +3 · O/U 52.5  
