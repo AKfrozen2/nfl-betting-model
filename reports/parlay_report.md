@@ -119,14 +119,14 @@ _One long shot paid +17.4u; without it parlays are -27.8u._
 | | bets | W–L | units | per bet |
 |---|---|---|---|---|
 | 🏆 Play of the day | 9 | 4–5 | -0.2 | -2.7% |
-| Top singles (incl. play of the day) | 58 | 26–32 | -6.6 | -11.4% |
+| Top singles (incl. play of the day) | 60 | 27–33 | -6.8 | -11.2% |
 
 | parlay | played | hit | hit % | corrected % said | units if locked at the 'worth it' price | if paid legs × |
 |---|---|---|---|---|---|---|
-| 2 legs | 9 | 1 | 11% | 24% | -4.0 | -2.9 |
-| 3 legs | 9 | 0 | 0% | 12% | -9.0 | -9.0 |
-| 4 legs | 7 | 0 | 0% | 7% | -7.0 | -7.0 |
-| 5 legs | 6 | 0 | 0% | 3% | -6.0 | -6.0 |
+| 2 legs | 11 | 2 | 18% | 26% | -3.4 | -1.5 |
+| 3 legs | 11 | 0 | 0% | 13% | -11.0 | -11.0 |
+| 4 legs | 9 | 0 | 0% | 7% | -9.0 | -9.0 |
+| 5 legs | 7 | 0 | 0% | 4% | -7.0 | -7.0 |
 
 _Locking in at exactly the 'worth it' price should break even if the corrected % is right; above zero means the correction is too cautious, below means still too confident._
 
@@ -134,23 +134,23 @@ _Locking in at exactly the 'worth it' price should break even if the corrected %
 
 _NBA + NHL + NFL, props and game lines; ⚠️ excluded. **model said** = average chance the model gave the combos (legs as independent). **ROI if paid legs ×** = profit if the legs' multipliers were multiplied together (an upper bound: real parlays pay less). **needs ≥** = the share of that product a parlay must pay to break even. Paper only._
 
-**Last slate (2026-12-26 · 21 edges)**
+**Last slate (2026-12-26 · 36 edges)**
 
 | legs | combos | hit | hit % | model said | ROI if paid legs × | needs ≥ |
 |---|---|---|---|---|---|---|
-| 1 | 21 | 11 | 52.4% | 59.9% | +2% | 98% |
-| 2 | 210 | 55 | 26.2% | 35.8% | -0% | 100% |
-| 3 | 1,330 | 165 | 12.4% | 21.4% | -8% | 109% |
-| 4 | 5,985 | 330 | 5.5% | 12.8% | -21% | 126% |
-| 5 | 20,349 | 462 | 2.3% | 7.7% | -36% | 157% |
+| 1 | 36 | 18 | 50.0% | 57.7% | +1% | 99% |
+| 2 | 630 | 153 | 24.3% | 33.3% | -1% | 101% |
+| 3 | 7,140 | 816 | 11.4% | 19.2% | -6% | 106% |
+| 4 | 58,905 | 3,060 | 5.2% | 11.0% | -14% | 116% |
+| 5 | 376,992 | 8,568 | 2.3% | 6.3% | -24% | 132% |
 
-**All graded (27 days · 1263 edges)**
+**All graded (27 days · 1278 edges)**
 
 | legs | combos | hit | hit % | model said | ROI if paid legs × | needs ≥ |
 |---|---|---|---|---|---|---|
-| 1 | 1,263 | 651 | 51.5% | 59.2% | -2% | 102% |
-| 2 | 52,110 | 14,339 | 27.5% | 36.0% | -2% | 102% |
-| 3 | 2,024,992 | 297,567 | 14.7% | 22.0% | -1% | 101% |
-| 4 | 68,490,165 | 5,243,382 | 7.7% | 13.5% | -2% | 102% |
-| 5 | 1,974,285,392 | 76,850,838 | 3.9% | 8.2% | -5% | 105% |
+| 1 | 1,278 | 658 | 51.5% | 59.2% | -2% | 102% |
+| 2 | 52,530 | 14,437 | 27.5% | 36.0% | -2% | 102% |
+| 3 | 2,030,802 | 298,218 | 14.7% | 22.0% | -1% | 101% |
+| 4 | 68,543,085 | 5,246,112 | 7.7% | 13.5% | -2% | 102% |
+| 5 | 1,974,642,035 | 76,858,944 | 3.9% | 8.2% | -5% | 105% |
 
