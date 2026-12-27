@@ -1,7 +1,7 @@
 # NHL Sat Dec 26 projections
 _Expected per player: shots on goal · points · assists · chance to score · ice time. Top 8 skaters per team; everyone is priceable. Goalie saves are *if he starts*; start % is the model's guess (the NHL doesn't name starters early; Underdog's saves line usually shows who)._
 
-**Lineup changes since each team's last game** · Sandis Vilmanis (FLA) out · Bokondji Imama (FLA) fills in · Brandon Hagel (TBL) back in · Jeffrey Viel (TBL) assumed to sit · Ilya Sorokin (NYI, goalie) out · Ukko-Pekka Luukkonen (BUF, goalie) out · Cody Glass (NJD) out · Stefan Noesen (NJD) fills in · Gabriel Vilardi (WPG) out · Cole Koepke (WPG) out · Nico Daws (WPG, goalie) out · Jordan Kyrou (WSH) out · Ethen Frank (WSH) fills in · Dmitri Voronkov (CBJ) out · Ryan Lomberg (CBJ) fills in · Darcy Kuemper (LAK, goalie) out · Michael Misa (SJS) out · Ivar Stenberg (SJS) fills in · Yaroslav Askarov (SJS, goalie) out
+**Lineup changes since each team's last game** · Sandis Vilmanis (FLA) out · Bokondji Imama (FLA) fills in · Brandon Hagel (TBL) back in · Jeffrey Viel (TBL) assumed to sit · Jeremy Swayman (BOS, goalie) out · Ilya Sorokin (NYI, goalie) out · Ukko-Pekka Luukkonen (BUF, goalie) out · Cody Glass (NJD) out · Stefan Noesen (NJD) fills in · Viktor Arvidsson (DET) out · Michael Rasmussen (DET) fills in · Gabriel Vilardi (WPG) out · Cole Koepke (WPG) out · Nico Daws (WPG, goalie) out · Jordan Kyrou (WSH) out · Ethen Frank (WSH) fills in · Dmitri Voronkov (CBJ) out · Ryan Lomberg (CBJ) fills in · Darcy Kuemper (LAK, goalie) out · Michael Misa (SJS) out · Ivar Stenberg (SJS) fills in · Yaroslav Askarov (SJS, goalie) out
 
 ## TBL @ FLA · 4:00PM MT
 **TBL 3.4 – 3.4 FLA** · total 6.8  
@@ -41,8 +41,7 @@ L **Matias Maccelli** · 1.4 SOG · 0.51 pts · 0.33 ast · goal 16% · 15 min
 L **Quinn Finley** · 1.5 SOG · 0.49 pts · 0.26 ast · goal 22% · 13 min  
 C **Jean-Gabriel Pageau** · 1.4 SOG · 0.45 pts · 0.26 ast · goal 17% · 16 min  
 **BOS**  
-G **Jeremy Swayman** · 25 saves if he starts · 75% start chance  
-G **Michael DiPietro** · 25 saves if he starts · 25% start chance  
+G **Michael DiPietro** · 25 saves if he starts · 100% start chance  
 R **David Pastrnak** · 3.1 SOG · 1.03 pts · 0.71 ast · goal 28% · 20 min  
 C **Pavel Zacha** · 1.8 SOG · 0.78 pts · 0.47 ast · goal 27% · 19 min  
 C **Morgan Geekie** · 2.2 SOG · 0.76 pts · 0.42 ast · goal 29% · 17 min  
@@ -128,19 +127,19 @@ L **Taylor Hall** · 1.9 SOG · 0.63 pts · 0.41 ast · goal 19% · 15 min
 D **Shayne Gostisbehere** · 1.7 SOG · 0.61 pts · 0.48 ast · goal 13% · 18 min  
 
 ## DET @ NSH · 5:00PM MT
-**DET 3.0 – 3.2 NSH** · total 6.2  
+**DET 2.8 – 3.2 NSH** · total 6.0  
 **DET**  
 G **Michal Postava** · 26 saves if he starts · 48% start chance  
 G **John Gibson** · 26 saves if he starts · 31% start chance  
 G **Daniil Tarasov** · 26 saves if he starts · 21% start chance  
 L **Lucas Raymond** · 2.4 SOG · 0.86 pts · 0.53 ast · goal 28% · 19 min  
 R **Alex DeBrincat** · 3.2 SOG · 0.77 pts · 0.40 ast · goal 31% · 18 min  
-L **Viktor Arvidsson** · 2.4 SOG · 0.69 pts · 0.40 ast · goal 25% · 17 min  
 C **Andrew Copp** · 1.6 SOG · 0.61 pts · 0.39 ast · goal 20% · 19 min  
 D **Moritz Seider** · 2.2 SOG · 0.59 pts · 0.52 ast · goal 7% · 25 min  
 C **Emmitt Finnie** · 1.8 SOG · 0.53 pts · 0.27 ast · goal 22% · 18 min  
 L **J.T. Compher** · 1.2 SOG · 0.48 pts · 0.27 ast · goal 19% · 16 min  
 D **Justin Faulk** · 1.8 SOG · 0.44 pts · 0.29 ast · goal 15% · 22 min  
+R **Michael Brandsegg-Nygård** · 1.7 SOG · 0.42 pts · 0.25 ast · goal 15% · 15 min  
 **NSH**  
 G **Juuse Saros** · 22 saves if he starts · 77% start chance  
 G **Justus Annunen** · 22 saves if he starts · 23% start chance  
