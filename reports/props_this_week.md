@@ -1,5 +1,5 @@
 # NFL Week 16 player projections
-_Updated Sun 9:58AM MT · median (80% range) · TD = chance of any rush/rec TD · (Q) = questionable_
+_Updated Sun 10:02AM MT · median (80% range) · TD = chance of any rush/rec TD · (Q) = questionable_
 
 ## Top plays at a glance
 **Receiving yds:** CeeDee Lamb 81 · Brock Bowers 72 · Chris Olave 69 · George Pickens 67 · Parker Washington 65
