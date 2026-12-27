@@ -1,7 +1,7 @@
 # NHL Sat Dec 26 projections
 _Expected per player: shots on goal · points · assists · chance to score · ice time. Top 8 skaters per team; everyone is priceable. Goalie saves are *if he starts*; start % is the model's guess (the NHL doesn't name starters early; Underdog's saves line usually shows who)._
 
-**Lineup changes since each team's last game** · Sandis Vilmanis (FLA) out · Bokondji Imama (FLA) fills in · Brandon Hagel (TBL) back in · Jeffrey Viel (TBL) assumed to sit · Jeremy Swayman (BOS, goalie) out · Ilya Sorokin (NYI, goalie) out · Ukko-Pekka Luukkonen (BUF, goalie) out · Cody Glass (NJD) out · Stefan Noesen (NJD) fills in · Viktor Arvidsson (DET) out · Michael Rasmussen (DET) fills in · Gabriel Vilardi (WPG) out · Cole Koepke (WPG) out · Nico Daws (WPG, goalie) out · Jordan Kyrou (WSH) out · Ethen Frank (WSH) fills in · Dmitri Voronkov (CBJ) out · Ryan Lomberg (CBJ) fills in · Darcy Kuemper (LAK, goalie) out · Michael Misa (SJS) out · Ivar Stenberg (SJS) fills in · Yaroslav Askarov (SJS, goalie) out
+**Lineup changes since each team's last game** · Sandis Vilmanis (FLA) out · Bokondji Imama (FLA) fills in · Brandon Hagel (TBL) back in · Jeffrey Viel (TBL) assumed to sit · Jeremy Swayman (BOS, goalie) out · Ilya Sorokin (NYI, goalie) out · Ukko-Pekka Luukkonen (BUF, goalie) out · Cody Glass (NJD) out · Stefan Noesen (NJD) fills in · Viktor Arvidsson (DET) out · Michael Rasmussen (DET) fills in · Gabriel Vilardi (WPG) out · Cole Koepke (WPG) out · Nico Daws (WPG, goalie) out · Jordan Kyrou (WSH) out · Ethen Frank (WSH) fills in · Dmitri Voronkov (CBJ) out · Ryan Lomberg (CBJ) fills in · Kevin Fiala (LAK) back in · Alex Turcotte (LAK) assumed to sit · Darcy Kuemper (LAK, goalie) out · Michael Misa (SJS) out · Ivar Stenberg (SJS) back in · Yaroslav Askarov (SJS, goalie) out
 
 ## TBL @ FLA · 4:00PM MT
 **TBL 3.4 – 3.4 FLA** · total 6.8  
@@ -227,7 +227,7 @@ C **Yegor Sharangovich** · 1.9 SOG · 0.50 pts · 0.27 ast · goal 20% · 17 mi
 C **Ryan Strome** · 1.5 SOG · 0.45 pts · 0.29 ast · goal 14% · 14 min  
 
 ## UTA @ LAK · 8:00PM MT
-**UTA 3.4 – 3.2 LAK** · total 6.6  
+**UTA 3.4 – 3.3 LAK** · total 6.7  
 **UTA**  
 G **Karel Vejmelka** · 25 saves if he starts · 73% start chance  
 G **Sebastian Cossa** · 25 saves if he starts · 27% start chance  
@@ -247,9 +247,9 @@ R **Adrian Kempe** · 2.8 SOG · 0.86 pts · 0.47 ast · goal 33% · 19 min
 R **Alex Laferriere** · 3.0 SOG · 0.81 pts · 0.45 ast · goal 31% · 20 min  
 R **Mats Zuccarello** · 1.7 SOG · 0.63 pts · 0.40 ast · goal 21% · 17 min  
 R **Quinton Byfield** · 2.3 SOG · 0.62 pts · 0.28 ast · goal 29% · 20 min  
+L **Kevin Fiala** · 2.2 SOG · 0.61 pts · 0.34 ast · goal 24% · 17 min  
 D **Brandt Clarke** · 1.9 SOG · 0.47 pts · 0.40 ast · goal 7% · 21 min  
 L **Erik Haula** · 1.6 SOG · 0.47 pts · 0.28 ast · goal 17% · 16 min  
-L **Trevor Moore** · 2.0 SOG · 0.43 pts · 0.22 ast · goal 18% · 15 min  
 
 ## VGK @ SJS · 8:00PM MT
 **VGK 3.0 – 3.1 SJS** · total 6.1  
