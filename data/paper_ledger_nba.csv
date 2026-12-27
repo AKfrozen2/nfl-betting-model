@@ -574,6 +574,14 @@ day,date,kind,bucket,label,game,p,mult,won,units,sport
 2026-12-23,2026-12-23,prop,main,Adem Bona rebounds U6.5,PHI,0.672,1.65,True,0.6499999999999999,nba
 2026-12-23,2026-12-23,prop,main,Precious Achiuwa rebounds U7.5,SAC,0.6186,1.76,True,0.76,nba
 2026-12-25,2026-12-25,prop,main,Adem Bona rebounds U5.5,PHI,0.6144,1.8,True,0.8,nba
+2026-12-26,2026-12-26,prop,main,Robert Williams III rebounds U7.5,POR,0.664,1.69,False,-1.0,nba
+2026-12-26,2026-12-26,prop,main,AJ Dybantsa rebounds O6.5,WSH,0.6677,1.58,False,-1.0,nba
+2026-12-26,2026-12-26,prop,main,Jayson Kent rebounds U2.5,POR,0.5486,1.99,True,0.99,nba
+2026-12-26,2026-12-26,prop,main,Naz Reid rebounds O9.5,CHA,0.4888,2.2,True,1.2000000000000002,nba
+2026-12-26,2026-12-26,prop,main,Morez Johnson Jr. rebounds U7.5,DAL,0.599,1.77,False,-1.0,nba
+2026-12-26,2026-12-26,prop,main,Zach Edey rebounds U7.5,MEM,0.5944,1.78,True,0.78,nba
+2026-12-26,2026-12-26,prop,main,Brook Lopez rebounds O3.5,LAC,0.6479,1.68,False,-1.0,nba
+2026-12-26,2026-12-26,prop,main,Kevin Porter Jr. assists O2.5,ORL,0.6099,1.74,False,-1.0,nba
 2026-12-01,2026-12-01,game,main,CHI +8.5,CHI,0.6436356364363565,1.84,True,0.8400000000000001,nba
 2026-12-01,2026-12-01,game,main,NY@CHI O220.5,CHI,0.6222,1.79,True,0.79,nba
 2026-12-01,2026-12-01,game,warn,CHI to win,CHI,0.4255,3.52,True,2.52,nba
@@ -819,3 +827,19 @@ day,date,kind,bucket,label,game,p,mult,won,units,sport
 2026-12-25,2026-12-25,game,main,GS to win,GS,0.4491,2.39,False,-1.0,nba
 2026-12-25,2026-12-25,game,main,GS +5.5,GS,0.5971,1.8,False,-1.0,nba
 2026-12-25,2026-12-25,game,main,DEN@GS U235.5,GS,0.5818,1.94,True,0.94,nba
+2026-12-26,2026-12-26,game,warn,WSH to win,WSH,0.495,3.11,True,2.11,nba
+2026-12-26,2026-12-26,game,main,WSH +8.5,WSH,0.7101710171017102,1.8,True,0.8,nba
+2026-12-26,2026-12-26,game,main,CHA to win,ATL,0.4271,2.61,True,1.6099999999999999,nba
+2026-12-26,2026-12-26,game,main,CHA +5.5,ATL,0.5766,1.9,True,0.8999999999999999,nba
+2026-12-26,2026-12-26,game,warn,CHA@ATL O212.5,ATL,0.7009700970097009,1.9,True,0.8999999999999999,nba
+2026-12-26,2026-12-26,game,main,IND@UTAH U233.5,UTAH,0.5685,1.87,True,0.8700000000000001,nba
+2026-12-26,2026-12-26,game,main,NO@BKN U225.5,BKN,0.5618561856185618,1.88,True,0.8799999999999999,nba
+2026-12-26,2026-12-26,game,main,TOR@ORL O215.5,ORL,0.6503,1.87,False,-1.0,nba
+2026-12-26,2026-12-26,game,main,DAL to win,DAL,0.6455,1.68,True,0.6799999999999999,nba
+2026-12-26,2026-12-26,game,main,PHX@DAL O222.5,DAL,0.6129,1.94,True,0.94,nba
+2026-12-26,2026-12-26,game,main,CHI to win,CHI,0.5393,2.28,False,-1.0,nba
+2026-12-26,2026-12-26,game,main,CHI +4.5,CHI,0.6528,1.85,False,-1.0,nba
+2026-12-26,2026-12-26,game,main,DET@CHI O224.5,CHI,0.5715,1.84,False,-1.0,nba
+2026-12-26,2026-12-26,game,warn,LAC to win,LAC,0.4154,3.36,False,-1.0,nba
+2026-12-26,2026-12-26,game,main,LAC +9.5,LAC,0.6614,1.83,False,-1.0,nba
+2026-12-26,2026-12-26,game,main,MEM@LAC O220.5,LAC,0.5761,1.83,True,0.8300000000000001,nba
