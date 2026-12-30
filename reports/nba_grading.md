@@ -5,11 +5,11 @@ _Targets: over median ≈ 50%, inside 80% range ≈ 80%, inside 90% range ≈ 90
 
 | stat   |   players | over_median   | inside_80   | inside_90   | old_90   |   avg_miss |
 |:-------|----------:|:--------------|:------------|:------------|:---------|-----------:|
-| PTS    |      2934 | 46%           | 81%         | 90%         | 89%      |        5.1 |
-| REB    |      2934 | 49%           | 89%         | 93%         | 96%      |        2   |
-| AST    |      2934 | 47%           | 91%         | 94%         | 96%      |        1.5 |
-| 3PM    |      2934 | 48%           | 94%         | 96%         | 98%      |        1   |
-| PRA    |      2934 | 47%           | 82%         | 91%         | 91%      |        6.4 |
+| PTS    |      3080 | 47%           | 81%         | 90%         | 89%      |        5.1 |
+| REB    |      3080 | 49%           | 89%         | 93%         | 96%      |        2   |
+| AST    |      3080 | 47%           | 91%         | 94%         | 96%      |        1.5 |
+| 3PM    |      3080 | 48%           | 94%         | 95%         | 98%      |        1   |
+| PRA    |      3080 | 47%           | 82%         | 91%         | 91%      |        6.4 |
 
 ### 📒 NBA paper trades
 _Every edge the model agrees with (best side over +5% EV), props and game lines, 1 unit each at your multiplier. Paper only._
@@ -25,7 +25,7 @@ _Every edge the model agrees with (best side over +5% EV), props and game lines,
 | ⚠️ EV over +30% (not in totals) | 52 | 27–25 | +11.9 | +23.0% |
 
 ### 🧪 Shadow tests
-- `nba_star_out`: about even after 252 lines (error 0.683 vs 0.684 live)
+- `nba_star_out`: about even after 252 lines (error 0.682 vs 0.682 live)
 - `nba_dvp`: behind live after 188 lines (error 0.706 vs 0.703 live)
 - `game_market50`: about even after 168 lines (error 0.684 vs 0.683 live)
 - `nba_defense`: about even after 112 lines (error 0.666 vs 0.666 live)
@@ -40,7 +40,7 @@ _6965 graded · 314 void (didn't play) · pushes excluded · units = 1 unit on t
 |:---------|--------:|:------------|--------:|---------:|
 | ⚪ <55%   |    2363 | 50%         | -244.08 |     2362 |
 | 🟡 55–60% |    1958 | 54%         | -145.35 |     1956 |
-| 🟢 60%+   |    2644 | 60%         | -120.28 |     2550 |
+| 🟢 60%+   |    2644 | 60%         | -118.63 |     2550 |
 
 #### Model alone vs. market-adjusted (50/50 mix)
 _Market-adjusted = half model, half Underdog's no-vig price, as a fixed yardstick (the line bot now uses the learned mix below). NBA props stay tracking only until one of these makes money over a few weeks._
@@ -49,8 +49,8 @@ _Market-adjusted = half model, half Underdog's no-vig price, as a fixed yardstic
 
 | flag      |   bets | hit   |   units | per_bet   |
 |:----------|-------:|:------|--------:|:----------|
-| EV > 0    |   3251 | 53%   | -168.9  | -5.2%     |
-| EV > +5%  |   2076 | 54%   |  -68.45 | -3.3%     |
+| EV > 0    |   3251 | 54%   | -167.25 | -5.1%     |
+| EV > +5%  |   2076 | 54%   |  -66.8  | -3.2%     |
 | EV > +10% |   1225 | 52%   |  -66.71 | -5.4%     |
 
 **Market-adjusted**
@@ -70,7 +70,7 @@ _Exponential weights over 6965 graded priced lines, recent lines count more; ove
 | points   |    1062 | 77%      | 23%     | 0.698 / 0.688             |
 | pra      |    1544 | 77%      | 23%     | 0.700 / 0.685             |
 | ra       |      27 | 57%      | 43%     | 0.603 / 0.601             |
-| rebounds |    1593 | 55%      | 45%     | 0.685 / 0.684             |
+| rebounds |    1593 | 54%      | 46%     | 0.685 / 0.684             |
 | steals   |      17 | 62%      | 38%     | 0.681 / 0.627             |
 | stocks   |       8 | 57%      | 43%     | 0.647 / 0.638             |
 | threes   |    1444 | 81%      | 19%     | 0.682 / 0.676             |
@@ -80,10 +80,10 @@ _Exponential weights over 6965 graded priced lines, recent lines count more; ove
 
 | lines            | version   |   graded |   log loss |   bets |   units | per bet   |
 |:-----------------|:----------|---------:|-----------:|-------:|--------:|:----------|
-| since it started | live      |      252 |     0.6839 |      5 |    -1   | -20.6%    |
-| since it started | shadow    |      252 |     0.6834 |      0 |     0   | –         |
-| all logged lines | live      |      565 |     0.6746 |     14 |     3.4 | +24.5%    |
-| all logged lines | shadow    |      565 |     0.6749 |      0 |     0   | –         |
+| since it started | live      |      252 |     0.6824 |      5 |    -1   | -20.6%    |
+| since it started | shadow    |      252 |     0.6823 |      0 |     0   | –         |
+| all logged lines | live      |      565 |     0.6739 |     14 |     3.4 | +24.5%    |
+| all logged lines | shadow    |      565 |     0.6744 |      0 |     0   | –         |
 _Lower log loss = more accurate. Earlier lines are re-scored from what was logged then; 'since it started' is the clean test. Promote only after a few hundred graded lines._
 
 **🧪 Shadow `nba_dvp`:** NBA defense vs. position: guards' assists and centers' points / PRA scaled by what this defense has allowed that position vs. our projections (live: team-wide defense only). Both before Underdog's price is mixed in · started 2026-12-22
@@ -96,7 +96,7 @@ _Lower log loss = more accurate. Earlier lines are re-scored from what was logge
 | all logged lines | shadow    |      188 |     0.7061 |     73 |    -7.9 | -10.9%    |
 _Lower log loss = more accurate. Earlier lines are re-scored from what was logged then; 'since it started' is the clean test. Promote only after a few hundred graded lines._
 
-**Sat Dec 26 results:** model 214–150 · 🟢 74–41 · +1.37 units
+**Sat Dec 26 results:** model 215–149 · 🟢 75–40 · +3.02 units
 ❌ Porter (ORL) o2.5 ast · 84% → 0  
 ✅ Sarr (WSH) o18.5 pra · 80% → 34  
 ✅ Sarr (WSH) o5.5 reb · 80% → 10  
@@ -137,8 +137,8 @@ _Lower log loss = more accurate. Earlier lines are re-scored from what was logge
 ✅ Robinson (DET) o14.5 pra · 68% → 20  
 ❌ Williamson (NO) u0.5 3pm · 68% → 1  
 ✅ Dybantsa (WSH) o28.5 pra · 68% → 33  
-✅ Coward (MEM) u19.5 pts · 68% → 15  
 ✅ Grant (MEM) u11.5 pts · 68% → 7  
+✅ Coward (MEM) u19.5 pts · 68% → 15  
 ❌ Cissoko (POR) o0.5 3pm · 67% → 0  
 ✅ Gafford (DAL) u0.5 3pm · 67% → 0  
 ✅ Markkanen (UTAH) u3.5 3pm · 67% → 3  
@@ -164,25 +164,25 @@ _Lower log loss = more accurate. Earlier lines are re-scored from what was logge
 ❌ Joe (DET) u15.5 pts · 65% → 28  
 ❌ Spencer (MEM) u26.5 pra · 65% → 35  
 ✅ Gordon (LAC) o2.5 ast · 65% → 3  
-❌ Buzelis (CHI) u5.5 reb · 65% → 7  
+❌ Buzelis (CHI) u5.5 reb · 65% → 8  
 ✅ Suggs (ORL) u17.5 pts · 65% → 8  
 ❌ Ingram (LAC) o3.5 ast · 65% → 0  
 ✅ Collins (DET) u21.5 pra · 64% → 0  
 ✅ Johnson (DAL) u2.5 ast · 64% → 2  
 ✅ Miller (CHA) o4.5 reb · 64% → 5  
-❌ Giddey (CHI) u7.5 reb · 64% → 8  
+✅ Giddey (CHI) u7.5 reb · 64% → 7  
 ❌ Walter (TOR) o1.5 3pm · 64% → 1  
 ❌ Schroder (CHA) u18.5 pra · 64% → 27  
 ✅ Randle (BKN) u4.5 ast · 63% → 3  
 ❌ Randle (BKN) u33.5 pra · 63% → 45  
 ✅ Collins (DET) u14.5 pts · 63% → 0  
-✅ Avdija (POR) u38.5 pra · 63% → 19  
 ✅ Dybantsa (WSH) o17.5 pts · 63% → 25  
+✅ Avdija (POR) u38.5 pra · 63% → 19  
 ✅ Quickley (TOR) o5.5 ast · 63% → 6  
 ❌ Jenkins (DET) u3.5 reb · 63% → 4  
 ✅ Kalkbrenner (CHA) u18.5 pra · 63% → 12  
-✅ Jenkins (DET) u2.5 3pm · 63% → 0  
 ✅ Sharpe (BKN) u9.5 reb · 63% → 8  
+✅ Jenkins (DET) u2.5 3pm · 63% → 0  
 ❌ George (UTAH) u7.5 ast · 63% → 8  
 ✅ Fears (NO) u1.5 3pm · 63% → 0  
 ❌ Markkanen (UTAH) u6.5 reb · 63% → 8  
@@ -228,7 +228,7 @@ _Lower log loss = more accurate. Earlier lines are re-scored from what was logge
 ✅ Carter (ORL) o7.5 reb · 59% → 12  
 ✅ Toppin (IND) u4.5 reb · 59% → 2  
 ❌ Williamson (NO) u22.5 pts · 59% → 29  
-❌ Giddey (CHI) u26.5 pra · 59% → 28  
+❌ Giddey (CHI) u26.5 pra · 59% → 27  
 ✅ Green (NO) u16.5 pts · 59% → 11  
 ❌ Ighodaro (PHX) o12.5 pra · 59% → 7  
 ✅ Jenkins (DET) u15.5 pts · 59% → 9  
@@ -243,8 +243,8 @@ _Lower log loss = more accurate. Earlier lines are re-scored from what was logge
 ✅ Morant (POR) o5.5 ast · 58% → 9  
 ✅ Demin (BKN) u2.5 ast · 58% → 2  
 ✅ Morant (POR) o2.5 reb · 58% → 8  
-❌ Morant (POR) u19.5 pts · 58% → 35  
 ❌ Martin (DAL) u1.5 3pm · 58% → 2  
+❌ Morant (POR) u19.5 pts · 58% → 35  
 ❌ Flagg (DAL) u45.5 pra · 58% → 63  
 ❌ Toppin (IND) o1.5 3pm · 58% → 1  
 ❌ Booker (PHX) u38.5 pra · 58% → 40  
@@ -262,8 +262,8 @@ _Lower log loss = more accurate. Earlier lines are re-scored from what was logge
 ✅ Murray-Boyles (TOR) u13.5 pts · 57% → 12  
 ✅ Thompson (DET) u5.5 ast · 57% → 5  
 ❌ Graves (TOR) u5.5 reb · 57% → 7  
-✅ Bey (NO) o16.5 pra · 57% → 27  
 ❌ Murray (PHX) o3.5 reb · 57% → 0  
+✅ Bey (NO) o16.5 pra · 57% → 27  
 ✅ Suggs (ORL) o4.5 reb · 57% → 7  
 ❌ Jenkins (DET) u23.5 pra · 57% → 26  
 ❌ Booker (PHX) u29.5 pts · 57% → 31  
@@ -299,7 +299,7 @@ _Lower log loss = more accurate. Earlier lines are re-scored from what was logge
 ❌ Huerter (DET) o2.5 reb · 56% → 1  
 ❌ Flagg (DAL) u29.5 pts · 56% → 41  
 ❌ Camara (POR) u13.5 pts · 56% → 16  
-❌ Buzelis (CHI) u21.5 pra · 56% → 28  
+❌ Buzelis (CHI) u21.5 pra · 56% → 29  
 ✅ Coward (MEM) u2.5 3pm · 56% → 2  
 ❌ Clingan (POR) o0.5 3pm · 56% → 0  
 ❌ Porter (NO) u6.5 reb · 56% → 9  
@@ -321,21 +321,21 @@ _Lower log loss = more accurate. Earlier lines are re-scored from what was logge
 ✅ Flemings (ATL) u12.5 pts · 55% → 12  
 ❌ Siakam (IND) u31.5 pra · 55% → 33  
 ❌ Avdija (POR) o1.5 3pm · 55% → 0  
-✅ Nembhard (IND) u14.5 pts · 55% → 10  
 ✅ Wagler (LAC) u22.5 pra · 55% → 12  
+✅ Nembhard (IND) u14.5 pts · 55% → 10  
 ❌ Schroder (CHA) u4.5 ast · 55% → 5  
 ✅ Black (ORL) u1.5 3pm · 55% → 1  
 ✅ Reid (CHA) o18.5 pts · 55% → 31  
 ✅ Sensabaugh (UTAH) u19.5 pra · 55% → 11  
-✅ Murphy (BKN) o2.5 ast · 55% → 3  
 ✅ Nembhard (IND) u25.5 pra · 55% → 20  
+✅ Murphy (BKN) o2.5 ast · 55% → 3  
 ❌ Bailey (UTAH) u4.5 reb · 55% → 9  
 ❌ Martin (DAL) u15.5 pra · 55% → 20  
 ❌ Nembhard (IND) o7.5 ast · 55% → 6  
 ✅ Miller (CHA) o30.5 pra · 55% → 31  
 ❌ Morant (POR) u1.5 3pm · 55% → 3  
-❌ Zubac (IND) u25.5 pra · 54% → 30  
 ❌ Spencer (MEM) u6.5 ast · 54% → 11  
+❌ Zubac (IND) u25.5 pra · 54% → 30  
 ❌ Vucevic (ORL) u7.5 reb · 54% → 12  
 ❌ Sharpe (BKN) u3.5 ast · 54% → 5  
 ✅ Henderson (POR) u12.5 pts · 54% → 9  
@@ -347,8 +347,8 @@ _Lower log loss = more accurate. Earlier lines are re-scored from what was logge
 ✅ Gordon (LAC) o5.5 reb · 54% → 6  
 ❌ Ighodaro (PHX) o4.5 reb · 54% → 1  
 ✅ Holiday (POR) o3.5 reb · 54% → 4  
-✅ Dunn (PHX) o0.5 3pm · 54% → 1  
 ❌ Dort (ATL) u17.5 pra · 54% → 21  
+✅ Dunn (PHX) o0.5 3pm · 54% → 1  
 ❌ Gordon (LAC) o13.5 pts · 54% → 10  
 ❌ Kispert (ATL) o18.5 pra · 54% → 4  
 ❌ Bane (ORL) u3.5 ast · 54% → 6  
@@ -363,17 +363,17 @@ _Lower log loss = more accurate. Earlier lines are re-scored from what was logge
 ✅ Ingram (LAC) u5.5 reb · 53% → 1  
 ❌ Nesmith (IND) u2.5 3pm · 53% → 4  
 ✅ Okongwu (ATL) o15.5 pts · 53% → 29  
-✅ Jenkins (DET) o4.5 ast · 53% → 13  
 ❌ Daniels (ATL) u8.5 reb · 53% → 14  
+✅ Jenkins (DET) o4.5 ast · 53% → 13  
 ✅ Sensabaugh (UTAH) u3.5 reb · 53% → 1  
 ✅ Miller (LAC) o15.5 pra · 53% → 20  
 ✅ Risacher (DAL) u17.5 pra · 53% → 6  
 ✅ Fears (NO) u24.5 pra · 53% → 24  
-✅ Bridges (PHX) u25.5 pra · 53% → 25  
 ❌ Markkanen (UTAH) u27.5 pra · 53% → 29  
+✅ Bridges (PHX) u25.5 pra · 53% → 25  
 ✅ Markkanen (UTAH) u19.5 pts · 53% → 19  
-✅ Silva (ORL) o2.5 3pm · 53% → 3  
 ✅ Barrett (TOR) o5.5 reb · 53% → 9  
+✅ Silva (ORL) o2.5 3pm · 53% → 3  
 ✅ Risacher (DAL) u4.5 reb · 53% → 2  
 ✅ Goodwin (PHX) u4.5 reb · 53% → 3  
 ❌ Claxton (CHI) u16.5 pra · 53% → 34  
@@ -381,8 +381,8 @@ _Lower log loss = more accurate. Earlier lines are re-scored from what was logge
 ✅ Brown (BKN) o2.5 3pm · 53% → 5  
 ✅ Robinson (DET) o2.5 3pm · 53% → 4  
 ❌ Bridges (PHX) o5.5 reb · 53% → 5  
-✅ Nembhard (IND) o2.5 reb · 53% → 4  
 ✅ Bey (NO) o1.5 3pm · 53% → 2  
+✅ Nembhard (IND) o2.5 reb · 53% → 4  
 ❌ Miller (LAC) u4.5 reb · 53% → 10  
 ✅ Quickley (TOR) u28.5 pra · 52% → 28  
 ✅ Maluach (PHX) o15.5 pra · 52% → 16  
@@ -390,23 +390,23 @@ _Lower log loss = more accurate. Earlier lines are re-scored from what was logge
 ✅ Murphy (BKN) o2.5 3pm · 52% → 4  
 ❌ Jackson (UTAH) u19.5 pra · 52% → 20  
 ❌ Camara (POR) u4.5 reb · 52% → 7  
-❌ Henderson (POR) o2.5 ast · 52% → 0  
 ✅ Murray (MEM) u3.5 reb · 52% → 3  
+❌ Henderson (POR) o2.5 ast · 52% → 0  
 ❌ Toppin (IND) o17.5 pra · 52% → 9  
 ❌ Dort (ATL) o3.5 reb · 52% → 2  
 ✅ Robinson (DET) u2.5 ast · 52% → 2  
 ❌ Flemings (ATL) o21.5 pra · 52% → 21  
-❌ Sarr (WSH) u1.5 3pm · 52% → 4  
 ✅ Huerter (DET) u3.5 ast · 52% → 3  
+❌ Sarr (WSH) u1.5 3pm · 52% → 4  
 ❌ Green (NO) o1.5 3pm · 52% → 1  
-✅ Oubre (IND) o1.5 3pm · 52% → 2  
 ✅ Salaun (CHA) o3.5 reb · 52% → 4  
+✅ Oubre (IND) o1.5 3pm · 52% → 2  
 ✅ Bailey (UTAH) u14.5 pts · 52% → 13  
 ❌ Flemings (ATL) u6.5 ast · 52% → 8  
-✅ Miller (CHA) o3.5 ast · 52% → 7  
 ✅ Aldama (DAL) u4.5 reb · 52% → 3  
-✅ George (UTAH) u19.5 pts · 52% → 17  
+✅ Miller (CHA) o3.5 ast · 52% → 7  
 ✅ Bey (NO) o3.5 reb · 52% → 8  
+✅ George (UTAH) u19.5 pts · 52% → 17  
 ✅ Wagler (LAC) u1.5 3pm · 52% → 0  
 ✅ Huerter (DET) u16.5 pra · 52% → 11  
 ✅ Suggs (ORL) u5.5 ast · 52% → 3  
@@ -429,8 +429,8 @@ _Lower log loss = more accurate. Earlier lines are re-scored from what was logge
 ❌ Giddey (CHI) u7.5 ast · 51% → 9  
 ✅ Miller (CHA) u22.5 pts · 51% → 19  
 ✅ Okongwu (ATL) o7.5 reb · 51% → 8  
-✅ Bane (ORL) u3.5 3pm · 51% → 3  
 ❌ Nesmith (IND) o3.5 reb · 51% → 1  
+✅ Bane (ORL) u3.5 3pm · 51% → 3  
 ✅ Kispert (ATL) u13.5 pts · 51% → 0  
 ❌ Flagg (DAL) o1.5 3pm · 51% → 0  
 ❌ Daniels (ATL) o6.5 ast · 51% → 4  
@@ -449,8 +449,8 @@ _Lower log loss = more accurate. Earlier lines are re-scored from what was logge
 ✅ Jackson (UTAH) o13.5 pts · 50% → 15  
 ❌ Reed (DET) o18.5 pra · 50% → 16  
 ❌ Murray (MEM) o0.5 3pm · 50% → 0  
-✅ Murphy (BKN) o4.5 reb · 50% → 5  
 ❌ Joe (DET) u2.5 3pm · 50% → 7  
+✅ Murphy (BKN) o4.5 reb · 50% → 5  
 ❌ Dybantsa (WSH) u3.5 ast · 50% → 5  
 ❌ Boozer (MEM) o12.5 pts · 50% → 11  
 ✅ Bridges (PHX) o2.5 ast · 50% → 4  
@@ -459,8 +459,8 @@ _Lower log loss = more accurate. Earlier lines are re-scored from what was logge
 ✅ Walter (TOR) u3.5 reb · 50% → 1  
 ✅ Carter (ORL) o22.5 pra · 50% → 23  
 ❌ Bailey (UTAH) u20.5 pra · 50% → 24  
-❌ Holiday (POR) o21.5 pra · 50% → 21  
 ✅ Gafford (DAL) u12.5 pts · 50% → 11  
+❌ Holiday (POR) o21.5 pra · 50% → 21  
 
 ### NBA game lines
 _592 graded · model's side on every line; edges are paper-traded below_

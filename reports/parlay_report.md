@@ -1,16 +1,17 @@
 # 🎟️ Parlay research
 
 ## 🎟️ Slips so far
-Parlays: 4–35, -10.3 units
+Parlays: 4–36, -11.3 units
 Singles: 18–22, -1.1 units
-One leg short: 11 of 35 losing parlays
-_One long shot paid +17.4u; without it parlays are -27.8u._
+One leg short: 12 of 36 losing parlays
+_One long shot paid +17.4u; without it parlays are -28.8u._
 
 ## Every slip
 
 **Sat Dec 26**
 
 - ❌ **8-leg @58.6x** · 5 of 8 · missed Alexander-Walker 25+ pra (20), ATL to win, Bailey 15+ pts (13)
+- ❌ **5-leg @29.1x** · 4 of 5 · missed Virginia ML (lost 14-20)
 
 **Thu Dec 24**
 

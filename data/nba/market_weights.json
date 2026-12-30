@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-27",
+ "updated": "2026-12-30",
  "weights": {
   "_all": {
-   "market_share": 0.741,
+   "market_share": 0.739,
    "lines": 6965
   },
   "assists": {
@@ -24,16 +24,16 @@
    "logloss_market": 0.6853
   },
   "ra": {
-   "market_share": 0.571,
+   "market_share": 0.57,
    "lines": 27,
    "logloss_model": 0.6032,
    "logloss_market": 0.6011
   },
   "rebounds": {
-   "market_share": 0.549,
+   "market_share": 0.542,
    "lines": 1593,
-   "logloss_model": 0.6851,
-   "logloss_market": 0.6841
+   "logloss_model": 0.6846,
+   "logloss_market": 0.6839
   },
   "steals": {
    "market_share": 0.618,
@@ -255,6 +255,18 @@
    "pra": 0.774,
    "ra": 0.571,
    "rebounds": 0.549,
+   "steals": 0.618,
+   "stocks": 0.573,
+   "threes": 0.808
+  },
+  {
+   "date": "2026-12-30",
+   "_all": 0.739,
+   "assists": 0.748,
+   "points": 0.769,
+   "pra": 0.774,
+   "ra": 0.57,
+   "rebounds": 0.542,
    "steals": 0.618,
    "stocks": 0.573,
    "threes": 0.808
