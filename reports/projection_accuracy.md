@@ -1,43 +1,43 @@
 ## Projections vs. box scores
-_Weeks 11–15 · players who played · targets: over median ≈ 50%, inside 80% range ≈ 80%, inside 90% range ≈ 90% (85% at least) · avg miss: lower is better_
+_Weeks 11–16 · players who played · targets: over median ≈ 50%, inside 80% range ≈ 80%, inside 90% range ≈ 90% (85% at least) · avg miss: lower is better_
 
 | stat         |   players | over_median   | inside_80   | inside_90   |   avg_miss |
 |:-------------|----------:|:--------------|:------------|:------------|-----------:|
-| Pass yds     |       146 | 55%           | 87%         | 93% (87)    |       54.6 |
-| Completions  |       146 | 45%           | 82%         | 93% (87)    |        4.5 |
-| Targets      |      1134 | 52%           | 88%         | 96% (668)   |        1.7 |
-| Receptions   |      1032 | 52%           | 90%         | 97% (616)   |        1.4 |
-| Rec yds      |      1018 | 55%           | 86%         | 94% (606)   |       18.9 |
-| Carries      |       499 | 48%           | 77%         | 89% (283)   |        3   |
-| Rush yds     |       474 | 47%           | 82%         | 90% (271)   |       18.9 |
-| Rush+Rec yds |      1265 | 52%           | 83%         | 93% (750)   |       21.1 |
+| Pass yds     |       175 | 51%           | 85%         | 90% (116)   |       54.4 |
+| Completions  |       175 | 45%           | 83%         | 92% (116)   |        4.5 |
+| Targets      |      1363 | 53%           | 88%         | 96% (897)   |        1.7 |
+| Receptions   |      1243 | 53%           | 90%         | 97% (827)   |        1.4 |
+| Rec yds      |      1225 | 54%           | 86%         | 94% (813)   |       18.8 |
+| Carries      |       597 | 49%           | 78%         | 90% (381)   |        3.1 |
+| Rush yds     |       567 | 47%           | 83%         | 91% (364)   |       19.1 |
+| Rush+Rec yds |      1525 | 51%           | 83%         | 92% (1010)  |       21.1 |
 
 ## Model vs. other sites
 _Same players for every source · lower avg miss is better · over_proj near 50% means no lean_
 
 | stat         | source   |   players |   avg_miss | over_proj   |
 |:-------------|:---------|----------:|-----------:|:------------|
-| Carries      | Sleeper  |       265 |        2.9 | 44%         |
-| Carries      | ESPN     |       265 |        3   | 42%         |
-| Carries      | Model    |       265 |        3.3 | 52%         |
-| Completions  | Sleeper  |        85 |        4.2 | 46%         |
-| Completions  | ESPN     |        85 |        4.3 | 46%         |
-| Completions  | Model    |        85 |        4.3 | 44%         |
-| Pass yds     | ESPN     |        85 |       53.4 | 49%         |
-| Pass yds     | Model    |        85 |       54.6 | 55%         |
-| Pass yds     | Sleeper  |        85 |       58.1 | 56%         |
-| Rec yds      | ESPN     |       587 |       19.2 | 44%         |
-| Rec yds      | Model    |       587 |       19.6 | 58%         |
-| Rec yds      | Sleeper  |       587 |       19.6 | 46%         |
-| Receptions   | ESPN     |       597 |        1.3 | 48%         |
-| Receptions   | Model    |       597 |        1.3 | 57%         |
-| Receptions   | Sleeper  |       597 |        1.3 | 51%         |
-| Rush yds     | Sleeper  |       259 |       19   | 42%         |
-| Rush yds     | ESPN     |       259 |       19.7 | 40%         |
-| Rush yds     | Model    |       259 |       20.2 | 52%         |
-| Rush+Rec yds | ESPN     |       717 |       21   | 45%         |
-| Rush+Rec yds | Sleeper  |       717 |       21.2 | 46%         |
-| Rush+Rec yds | Model    |       717 |       21.8 | 56%         |
-| Targets      | ESPN     |       641 |        1.7 | 46%         |
-| Targets      | Model    |       641 |        1.7 | 56%         |
-| Targets      | Sleeper  |       641 |        1.7 | 50%         |
+| Carries      | Sleeper  |       358 |        3   | 46%         |
+| Carries      | ESPN     |       358 |        3.1 | 43%         |
+| Carries      | Model    |       358 |        3.4 | 53%         |
+| Completions  | Sleeper  |       114 |        4.2 | 45%         |
+| Completions  | Model    |       114 |        4.3 | 45%         |
+| Completions  | ESPN     |       114 |        4.4 | 46%         |
+| Pass yds     | Model    |       114 |       54.4 | 50%         |
+| Pass yds     | ESPN     |       114 |       55.5 | 43%         |
+| Pass yds     | Sleeper  |       114 |       58.9 | 49%         |
+| Rec yds      | Model    |       790 |       19.2 | 57%         |
+| Rec yds      | ESPN     |       790 |       19.3 | 42%         |
+| Rec yds      | Sleeper  |       790 |       19.5 | 44%         |
+| Receptions   | ESPN     |       803 |        1.3 | 47%         |
+| Receptions   | Model    |       803 |        1.4 | 56%         |
+| Receptions   | Sleeper  |       803 |        1.4 | 50%         |
+| Rush yds     | Sleeper  |       348 |       19.4 | 42%         |
+| Rush yds     | ESPN     |       348 |       19.7 | 40%         |
+| Rush yds     | Model    |       348 |       20.3 | 52%         |
+| Rush+Rec yds | ESPN     |       969 |       21.3 | 44%         |
+| Rush+Rec yds | Sleeper  |       969 |       21.4 | 44%         |
+| Rush+Rec yds | Model    |       969 |       21.6 | 54%         |
+| Targets      | ESPN     |       860 |        1.7 | 47%         |
+| Targets      | Model    |       860 |        1.7 | 56%         |
+| Targets      | Sleeper  |       860 |        1.7 | 50%         |

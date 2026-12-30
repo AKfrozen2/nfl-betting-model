@@ -1,74 +1,83 @@
-# NFL Week 16 picks
-_Lines as of Tue 9:02AM MT · best price at regulated books_
+# NFL Week 17 picks
+_Lines as of Wed 1:23PM MT · best price at regulated books_
 
-## Bets (4)
-**CIN @ IND: Under 53.5** (-105, DraftKings)  
-Sat 2:30PM · model 55% to win · edge +7%
+## Bets (2)
+**IND @ CLE: Under 40.5** (+100, FanDuel)  
+Sun 11:01AM · model 53% to win · edge +6%
 
-**JAX @ DAL: Under 55** (-110, BetMGM)  
-Sun 6:20PM · model 54% to win · edge +6%
-
-**TEN @ LV: Under 51.5** (-103, DraftKings)  
-Sun 2:05PM · model 53% to win · edge +4%
-
-**LAC @ MIA: Under 41** (-105, BetMGM)  
-Sun 11AM · model 51% to win · edge +3%
+**BAL @ CIN: Under 52** (-110, BetMGM)  
+Thu 6:16PM · model 53% to win · edge +4%
 
 
 _Edge = expected profit per $1 if the model is right. Backtest says treat as small stakes / paper until CLV proves an edge._
 
 ## Watching (tracked, not bet)
-**CIN @ IND: IND ML** (+300, FanDuel)  
-Sat 2:30PM · model 27% to win · edge +6%
+**BUF @ MIA: MIA ML** (+1100, FanDuel)  
+Sun 11:01AM · model 9% to win · edge +8%
+
+**KC @ LAC: LAC ML** (+330, FanDuel)  
+Sat 6:01PM · model 25% to win · edge +7%
+
+**BUF @ MIA: BUF -15.5** (-113, DraftKings)  
+Sun 11:01AM · model 56% to win · edge +5%
+
+**PIT @ TEN: PIT ML** (-135, BetMGM)  
+Sun 11:01AM · model 60% to win · edge +5%
+
+**IND @ CLE: IND ML** (+240, FanDuel)  
+Sun 11:01AM · model 31% to win · edge +4%
+
+**PHI @ SF: SF -16.5** (-114, DraftKings)  
+Sun 2:26PM · model 55% to win · edge +3%
 
 
 ## Every game: projected winner
 _Winner & win % · projected score · market spread & total · where the model differs by 1+ pt_
 
-**HOU @ PHI** Thu 6:15PM  
-**HOU 74%** · HOU 22–15 PHI · PHI +7 · O/U 36.5 · _Over by 1.1_
+**BAL @ CIN** Thu 6:16PM  
+**CIN 83%** · BAL 20–31 CIN · CIN -10.5 · O/U 51.5
 
-**GB @ CHI** Fri 11AM  
-**CHI 63%** · GB 23–27 CHI · CHI -3.5 · O/U 49.5
+**WAS @ JAX** Sat 2:31PM  
+**JAX 72%** · WAS 18–26 JAX · JAX -6.5 · O/U 43.5
 
-**BUF @ DEN** Fri 2:30PM  
-**BUF 62%** · BUF 28–25 DEN · DEN +3 · O/U 52.5
+**KC @ LAC** Sat 6:01PM  
+**KC 75%** · KC 26–18 LAC · LAC +7.5 · O/U 43.5 · _Over by 1.0_
 
-**LA @ SEA** Fri 6:15PM  
-**SEA 63%** · LA 19–23 SEA · SEA -3.5 · O/U 40.5 · _Over by 1.3_
+**LA @ TB** Sun 11:01AM  
+**LA 64%** · LA 23–19 TB · TB +3.5 · O/U 40.5 · _Over by 1.2_
 
-**CIN @ IND** Sat 2:30PM  
-**CIN 73%** · CIN 30–23 IND · IND +7 · O/U 53.5
+**SEA @ CAR** Sun 11:01AM  
+**SEA 64%** · SEA 25–21 CAR · CAR +3.5 · O/U 45.5
 
-**WAS @ MIN** Sat 6PM  
-**MIN 74%** · WAS 18–25 MIN · MIN -7 · O/U 42.5 · _Over by 1.0_
+**MIN @ NYJ** Sun 11:01AM  
+**MIN 66%** · MIN 22–17 NYJ · NYJ +4.5 · O/U 38.5
 
-**CLE @ BAL** Sun 11AM  
-**BAL 59%** · CLE 19–22 BAL · BAL -2.5 · O/U 41
+**NYG @ DAL** Sun 11:01AM  
+**DAL 62%** · NYG 25–28 DAL · DAL -3 · O/U 53.5
 
-**NE @ NYJ** Sun 11AM  
-**NYJ 57%** · NE 19–21 NYJ · NYJ -2 · O/U 40.5
+**PIT @ TEN** Sun 11:01AM  
+**PIT 60%** · PIT 20–18 TEN · TEN +2.5 · O/U 38
 
-**CAR @ PIT** Sun 11AM  
-**CAR 62%** · CAR 23–20 PIT · PIT +3 · O/U 42.5
+**BUF @ MIA** Sun 11:01AM  
+**BUF 91%** · BUF 30–14 MIA · MIA +16 · O/U 43.5
 
-**ARI @ NO** Sun 11AM  
-**NO 71%** · ARI 19–26 NO · NO -6 · O/U 44.5
+**NO @ ATL** Sun 11:01AM  
+**NO 60%** · NO 24–21 ATL · ATL +2.5 · O/U 45
 
-**TB @ ATL** Sun 11AM  
-**TB 62%** · TB 23–20 ATL · ATL +3 · O/U 42.5
+**IND @ CLE** Sun 11:01AM  
+**CLE 69%** · IND 17–23 CLE · CLE -5.5 · O/U 40.5
 
-**LAC @ MIA** Sun 11AM  
-**LAC 65%** · LAC 23–18 MIA · MIA +4 · O/U 41
+**LV @ ARI** Sun 2:06PM  
+**LV 70%** · LV 26–21 ARI · ARI +5.5 · O/U 47
 
-**TEN @ LV** Sun 2:05PM  
-**LV 59%** · TEN 24–27 LV · LV -2.5 · O/U 51.5
+**DET @ CHI** Sun 2:26PM  
+**CHI 69%** · DET 22–28 CHI · CHI -5.5 · O/U 49.5
 
-**SF @ KC** Sun 2:25PM  
-**SF 62%** · SF 26–23 KC · KC +3 · O/U 47 · _Over by 1.1_
+**PHI @ SF** Sun 2:26PM  
+**SF 92%** · PHI 12–30 SF · SF -17 · O/U 41.5 · _Over by 1.0_
 
-**JAX @ DAL** Sun 6:20PM  
-**JAX 64%** · JAX 29–25 DAL · DAL +4 · O/U 54.5
+**DEN @ NE** Sun 6:21PM  
+**DEN 60%** · DEN 21–18 NE · NE +2.5 · O/U 38.5
 
-**NYG @ DET** Mon 6:15PM  
-**DET 71%** · NYG 22–29 DET · DET -6 · O/U 50 · _Over by 1.0_
+**HOU @ GB** Mon 6:16PM  
+**GB 63%** · HOU 19–23 GB · GB -3.5 · O/U 41.5 · _Over by 1.1_
