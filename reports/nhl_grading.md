@@ -5,11 +5,11 @@ _Skaters who played, goalies who started. avg miss: lower is better. Goals, assi
 
 | stat          |   players |   avg_projected |   avg_actual |   avg_miss | inside_80   | inside_90   |
 |:--------------|----------:|----------------:|-------------:|-----------:|:------------|:------------|
-| Shots on goal |      2612 |            1.56 |         1.59 |       1.01 | 94%         | 97%         |
-| Goals         |      2612 |            0.18 |         0.17 |       0.27 | 97%         | 98%         |
-| Assists       |      2612 |            0.3  |         0.29 |       0.41 | 97%         | 98%         |
-| Points        |      2612 |            0.48 |         0.46 |       0.53 | 96%         | 98%         |
-| Saves         |       146 |           23.79 |        24.42 |       5.61 | 82%         | 90%         |
+| Shots on goal |      2854 |            1.55 |         1.58 |       1    | 94%         | 97%         |
+| Goals         |      2854 |            0.18 |         0.17 |       0.27 | 97%         | 98%         |
+| Assists       |      2854 |            0.3  |         0.29 |       0.41 | 97%         | 98%         |
+| Points        |      2854 |            0.48 |         0.46 |       0.53 | 96%         | 98%         |
+| Saves         |       160 |           23.76 |        24.34 |       5.49 | 83%         | 91%         |
 
 ### 📒 NHL paper trades
 _Every edge the model agrees with (best side over +5% EV), props and game lines, 1 unit each at your multiplier. Paper only._
