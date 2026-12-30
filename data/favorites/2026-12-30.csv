@@ -1,8 +1,13 @@
 type,rank,legs,pc,mult,need
-potd,1,nba::WSH to win,0.3518546840812121,3.14,
-single,2,nba::NO to win,0.2757632711108752,3.87,
-single,3,nba::NO@DET O218.5,0.5299158545285042,1.97,
-single,4,nba::WSH +8.5,0.5541597772768097,1.85,
-single,5,nba::UTAH to win,0.4124190903475782,2.45,
-parlay,2,nba::WSH to win | nba::NO to win,0.09702859863791863,12.151800000000001,10.306239748259143
-parlay,3,nba::WSH to win | nba::NO to win | nba::UTAH to win,0.04001644638795066,29.771910000000005,24.98972523210131
+potd,1,nba::GS +8.5,0.6204446596972703,1.83,
+single,2,nba::WSH to win,0.3518546840812121,3.14,
+single,3,nba::NO to win,0.2757632711108752,3.87,
+single,4,nba::HOU@GS O222.5,0.5642043306773441,1.87,
+single,5,nba::NO@DET O218.5,0.5299158545285042,1.97,
+single,6,nba::Adem Bona rebounds U6.5,0.5065104688044951,2.04,
+single,7,nba::WSH +8.5,0.5541597772768097,1.85,
+single,8,nba::UTAH to win,0.4124190903475782,2.45,
+parlay,2,nba::GS +8.5 | nba::WSH to win,0.2183063597276582,5.746200000000001,4.580718588535493
+parlay,3,nba::GS +8.5 | nba::WSH to win | nba::NO to win,0.060200875862806445,22.237794000000005,16.611054003249546
+parlay,4,nba::GS +8.5 | nba::WSH to win | nba::NO to win | nba::Adem Bona rebounds U6.5,0.030492373855711307,45.36509976000001,32.79508524760847
+parlay,5,nba::GS +8.5 | nba::WSH to win | nba::NO to win | nba::Adem Bona rebounds U6.5 | nba::UTAH to win,0.012575637088110733,111.14449441200003,79.51883415476586
