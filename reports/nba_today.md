@@ -4,7 +4,7 @@ _Median (90% range) · minutes projected from recent games · injuries applied (
 ## Top plays at a glance
 **Points:** Zion Williamson 26 · Devin Booker 26 · Alperen Sengun 26 · Trae Young 25 · Jalen Brunson 24
 **Rebounds:** Karl-Anthony Towns 12 · Alperen Sengun 9 · AJ Dybantsa 9 · Alex Sarr 9 · Yaxel Lendeborg 8
-**Assists:** Trae Young 11 · Josh Giddey 8 · Alperen Sengun 8 · Jamal Shead 7 · Keyonte George 7
+**Assists:** Trae Young 11 · Josh Giddey 8 · Alperen Sengun 8 · Keyonte George 7 · Jamal Shead 7
 **PRA:** Alperen Sengun 43 · Trae Young 41 · Jayson Tatum 38 · Yaxel Lendeborg 37 · Zion Williamson 37
 
 ## NO @ DET · 5PM MT
@@ -109,7 +109,7 @@ _Median (90% range) · minutes projected from recent games · injuries applied (
   _shots: FGA 5 · 3PA 3 · FTA 1_  
 
 ## PHI @ PHX · 7PM MT · 😴 B2B: PHI
-**PHX 62%** · PHI 110–114 PHX · total 224 _(team model: tracking only)_  
+**PHX 61%** · PHI 110–114 PHX · total 224 _(team model: tracking only)_  
 **Tyrese Maxey** PHI · 36 min · PTS 23 (6–40) · REB 3 (0–6) · AST 5 (1–10) · 3PM 2 (0–5) · PRA 32 (13–52)  
   _shots: FGA 17 · 3PA 6 · FTA 6_  
 **Jaylen Brown** PHI · 33 min · PTS 21 (5–36) · REB 5 (1–10) · AST 4 (0–7) · 3PM 1 (0–3) · PRA 30 (11–49)  
@@ -157,52 +157,52 @@ _Median (90% range) · minutes projected from recent games · injuries applied (
   _shots: FGA 12 · 3PA 6 · FTA 1_  
 **Landry Shamet** NY · 29 min · PTS 10 (2–19) · REB 2 (0–5) · AST 2 (0–4) · 3PM 2 (0–5) · PRA 15 (5–25)  
   _shots: FGA 8 · 3PA 6 · FTA 2_  
-**Keyonte George** UTAH · 34 min · PTS 18 (4–32) · REB 3 (0–6) · AST 7 (2–12) · 3PM 2 (0–5) · PRA 29 (11–47)  
-  _shots: FGA 14 · 3PA 7 · FTA 5_  
-**Lauri Markkanen** UTAH · 32 min · PTS 19 (6–34) · REB 6 (1–11) · AST 2 (0–4) · 3PM 3 (0–6) · PRA 27 (9–44)  
-  _shots: FGA 14 · 3PA 8 · FTA 4_  
-**Ace Bailey** UTAH · 31 min · PTS 14 (3–25) · REB 5 (1–9) · AST 2 (0–4) · 3PM 2 (0–4) · PRA 21 (7–34)  
-  _shots: FGA 12 · 3PA 6 · FTA 1_  
-**Jaren Jackson Jr.** UTAH · 23 min · PTS 13 (4–24) · REB 4 (1–8) · AST 1 (0–3) · 3PM 1 (0–3) · PRA 19 (6–31)  
-  _shots: FGA 10 · 3PA 3 · FTA 3_  
-**Brice Sensabaugh** UTAH · 22 min · PTS 12 (3–21) · REB 3 (0–6) · AST 2 (0–4) · 3PM 2 (0–4) · PRA 17 (6–28)  
-  _shots: FGA 9 · 3PA 5 · FTA 2_  
-**Jaxson Hayes** (knee · DTD) UTAH · 23 min · PTS 9 (1–16) · REB 5 (1–10) · AST 1 (0–3) · 3PM 0 (0–0) · PRA 16 (5–27)  
-  _shots: FGA 5 · 3PA 0 · FTA 3_  
-**Svi Mykhailiuk** UTAH · 23 min · PTS 8 (1–14) · REB 2 (0–5) · AST 2 (0–4) · 3PM 2 (0–4) · PRA 12 (3–20)  
-  _shots: FGA 6 · 3PA 5 · FTA 1_  
+**Keyonte George** UTAH · 38 min · PTS 21 (5–36) · REB 4 (0–7) · AST 7 (2–13) · 3PM 2 (0–5) · PRA 32 (12–52)  
+  _shots: FGA 16 · 3PA 7 · FTA 6_  
+**Lauri Markkanen** UTAH · 36 min · PTS 21 (5–37) · REB 7 (1–12) · AST 2 (0–4) · 3PM 3 (0–7) · PRA 31 (11–49)  
+  _shots: FGA 16 · 3PA 9 · FTA 5_  
+**Ace Bailey** UTAH · 34 min · PTS 16 (3–27) · REB 5 (1–10) · AST 2 (0–4) · 3PM 2 (0–5) · PRA 23 (8–38)  
+  _shots: FGA 13 · 3PA 6 · FTA 2_  
+**Jaren Jackson Jr.** UTAH · 25 min · PTS 15 (4–26) · REB 5 (1–9) · AST 2 (0–4) · 3PM 1 (0–3) · PRA 21 (8–35)  
+  _shots: FGA 12 · 3PA 4 · FTA 4_  
+**Brice Sensabaugh** UTAH · 25 min · PTS 13 (3–23) · REB 4 (0–7) · AST 2 (0–4) · 3PM 2 (0–5) · PRA 19 (5–30)  
+  _shots: FGA 10 · 3PA 6 · FTA 2_  
+**Cam Thomas** UTAH · 20 min · PTS 11 (2–20) · REB 2 (0–4) · AST 2 (0–5) · 3PM 1 (0–3) · PRA 16 (5–27)  
+  _shots: FGA 9 · 3PA 4 · FTA 3_  
+**Svi Mykhailiuk** UTAH · 26 min · PTS 9 (1–16) · REB 2 (0–5) · AST 2 (0–4) · 3PM 2 (0–5) · PRA 13 (3–22)  
+  _shots: FGA 7 · 3PA 5 · FTA 1_  
 
 ## HOU @ GS · 8PM MT · 😴 B2B: HOU
 **HOU 54%** · HOU 115–114 GS · total 228 _(team model: tracking only)_  
-**Alperen Sengun** (hand · DTD) HOU · 39 min · PTS 26 (8–45) · REB 9 (2–16) · AST 8 (2–14) · 3PM 1 (0–2) · PRA 43 (18–70)  
+**Alperen Sengun** (hand · DTD) HOU · 39 min · PTS 26 (8–45) · REB 9 (2–16) · AST 8 (2–14) · 3PM 1 (0–2) · PRA 43 (17–69)  
   _shots: FGA 18 · 3PA 3 · FTA 7_  
-**Amen Thompson** HOU · 39 min · PTS 19 (5–33) · REB 7 (1–12) · AST 5 (0–8) · 3PM 0 (0–2) · PRA 31 (11–49)  
+**Amen Thompson** HOU · 39 min · PTS 19 (4–32) · REB 7 (1–12) · AST 5 (0–8) · 3PM 0 (0–2) · PRA 31 (12–50)  
   _shots: FGA 13 · 3PA 2 · FTA 5_  
-**Jabari Smith Jr.** HOU · 35 min · PTS 16 (4–28) · REB 6 (1–11) · AST 2 (0–4) · 3PM 2 (0–5) · PRA 24 (9–39)  
+**Jabari Smith Jr.** HOU · 35 min · PTS 16 (4–28) · REB 6 (1–11) · AST 2 (0–4) · 3PM 2 (0–5) · PRA 24 (8–39)  
   _shots: FGA 12 · 3PA 7 · FTA 3_  
-**Tari Eason** (left thigh · DTD) HOU · 30 min · PTS 13 (3–23) · REB 6 (1–11) · AST 2 (0–4) · 3PM 2 (0–4) · PRA 21 (8–35)  
+**Tari Eason** (left thigh · DTD) HOU · 30 min · PTS 13 (2–22) · REB 6 (1–11) · AST 2 (0–4) · 3PM 2 (0–4) · PRA 21 (8–35)  
   _shots: FGA 10 · 3PA 5 · FTA 2_  
-**Reed Sheppard** HOU · 25 min · PTS 12 (2–21) · REB 2 (0–4) · AST 3 (0–6) · 3PM 3 (0–6) · PRA 17 (6–28)  
+**Reed Sheppard** HOU · 25 min · PTS 12 (3–21) · REB 2 (0–4) · AST 3 (0–6) · 3PM 3 (0–6) · PRA 17 (6–28)  
   _shots: FGA 10 · 3PA 7 · FTA 1_  
-**Marcus Smart** HOU · 28 min · PTS 9 (1–16) · REB 2 (0–5) · AST 4 (0–7) · 3PM 1 (0–4) · PRA 15 (5–26)  
+**Marcus Smart** HOU · 28 min · PTS 9 (1–16) · REB 2 (0–5) · AST 4 (0–7) · 3PM 1 (0–4) · PRA 15 (4–25)  
   _shots: FGA 8 · 3PA 5 · FTA 2_  
 **Steven Adams** HOU · 18 min · PTS 5 (0–9) · REB 6 (0–10) · AST 1 (0–3) · 3PM 0 (0–0) · PRA 12 (3–20)  
   _shots: FGA 3 · 3PA 0 · FTA 2_  
-**Yaxel Lendeborg** GS · 40 min · PTS 23 (5–39) · REB 8 (2–14) · AST 6 (1–11) · 3PM 2 (0–5) · PRA 37 (16–61)  
+**Yaxel Lendeborg** GS · 40 min · PTS 23 (5–39) · REB 8 (2–14) · AST 6 (1–11) · 3PM 2 (0–5) · PRA 37 (15–60)  
   _shots: FGA 19 · 3PA 7 · FTA 5_  
-**Brandin Podziemski** GS · 40 min · PTS 22 (6–38) · REB 6 (1–10) · AST 5 (1–10) · 3PM 4 (0–7) · PRA 33 (13–53)  
+**Brandin Podziemski** GS · 40 min · PTS 22 (6–38) · REB 6 (1–10) · AST 5 (0–9) · 3PM 4 (0–7) · PRA 33 (13–53)  
   _shots: FGA 16 · 3PA 9 · FTA 4_  
 **Gui Santos** GS · 32 min · PTS 14 (3–24) · REB 5 (0–9) · AST 4 (0–7) · 3PM 2 (0–4) · PRA 23 (9–38)  
   _shots: FGA 10 · 3PA 5 · FTA 3_  
-**Charles Bassey** GS · 24 min · PTS 11 (2–20) · REB 8 (2–14) · AST 2 (0–4) · 3PM 0 (0–0) · PRA 21 (8–35)  
+**Charles Bassey** GS · 24 min · PTS 11 (2–20) · REB 8 (2–14) · AST 2 (0–4) · 3PM 0 (0–0) · PRA 21 (7–35)  
   _shots: FGA 8 · 3PA 0 · FTA 2_  
-**Brandon Williams** GS · 22 min · PTS 14 (4–26) · REB 3 (0–5) · AST 4 (0–7) · 3PM 1 (0–2) · PRA 21 (7–34)  
+**Brandon Williams** GS · 22 min · PTS 14 (3–25) · REB 3 (0–5) · AST 4 (0–7) · 3PM 1 (0–2) · PRA 21 (7–34)  
   _shots: FGA 11 · 3PA 3 · FTA 5_  
 **Al Horford** GS · 21 min · PTS 7 (1–13) · REB 4 (0–8) · AST 2 (0–5) · 3PM 1 (0–3) · PRA 14 (4–23)  
   _shots: FGA 7 · 3PA 4 · FTA 1_  
 **Georges Niang** GS · 21 min · PTS 9 (2–16) · REB 3 (0–5) · AST 1 (0–4) · 3PM 2 (0–4) · PRA 13 (4–22)  
   _shots: FGA 8 · 3PA 5 · FTA 1_  
-**Will Richard** (back · DTD) GS · 20 min · PTS 6 (1–11) · REB 2 (0–5) · AST 1 (0–3) · 3PM 1 (0–3) · PRA 10 (2–17)  
+**Will Richard** GS · 20 min · PTS 6 (1–11) · REB 2 (0–5) · AST 1 (0–3) · 3PM 1 (0–3) · PRA 10 (3–17)  
   _shots: FGA 5 · 3PA 3 · FTA 1_  
 
 **Check & log your lines:** reply to this post, e.g. `Tatum pts 27.5`, `Jokic pra 52.5 1.83x 1.76x`, or send screenshots. Stats: pts, reb, ast, 3pm, pra, pr, pa, ra, stl, blk, stocks, to.
