@@ -54,6 +54,23 @@ def save_distributions(m, players, season):
     print("saved", path, round(os.path.getsize(path) / 1e6, 2), "MB")
 
 
+THIN_BACKFIELD = 14          # a team's RBs combined; teams really run 13+ RB carries 95% of the time, median 22
+
+
+def thin_backfields(p):
+    """Teams whose listed backs add up to too few carries: usually the starter is out and nobody was moved up, so his work
+    went nowhere. Weeks 13-17 (154 team-weeks): 8 flagged, and 7 of those teams really ran 16-34 times with their backs.
+    Fix by naming the lead back in data/overrides_rb.csv. p: one row per player (team, pos, player, carries)."""
+    out = []
+    for team, g in p.groupby("team"):
+        rb = g[g.pos.isin(["RB", "FB"])].sort_values("carries", ascending=False)
+        tot = rb.carries.sum()
+        if tot < THIN_BACKFIELD:
+            who = ", ".join(f"{r.player} {r.carries:.0f}" for r in rb.head(3).itertuples()) or "no backs listed"
+            out.append(f"{team} backs: only {tot:.0f} carries projected ({who})")
+    return out
+
+
 def main():
     season = current_season()
     m = Props(season).load()
@@ -74,8 +91,13 @@ def main():
     md = [f"# NFL Week {m.week} player projections",
           f"_Updated {now:%a %-I:%M%p} MT · median (80% range) · TD = chance of any rush/rec TD · (Q) = questionable_", ""]
     news = getattr(m, "news", None) or []
-    _news_alert(m.season, m.week, news)       # injury news goes to the news channel only, not this post
+    thin = thin_backfields(p)
+    for x in thin:
+        print("::warning::thin backfield:", x)
+    _news_alert(m.season, m.week, news, thin)       # injury news goes to the news channel only, not this post
     games = _game_dists()
+    if thin:
+        md += ["**⚠️ Backfield check:** " + " · ".join(thin) + ". Skip these teams' rushing lines until a lead back is set.", ""]
     md += ["## Top plays at a glance"]
     for stat, lab in [("rec_yds", "Receiving yds"), ("rush_yds", "Rushing yds"), ("anytime_td", "Anytime TD")]:
         t = p[p.pos != "QB"].sort_values(stat, ascending=False).head(5)
@@ -121,22 +143,27 @@ def _split_news(news):
     return [x for x in news if not x.endswith(QUEST_TAG)], [x[:-len(QUEST_TAG)] for x in news if x.endswith(QUEST_TAG)]
 
 
-def _news_alert(season, week, news):
-    """Write /tmp/news_alert.md only when ESPN shows players out that we haven't alerted on yet this week."""
+def _news_alert(season, week, news, thin=()):
+    """Write /tmp/news_alert.md only when ESPN shows players out, or a backfield looks too thin, that we haven't alerted on
+    yet this week."""
     import json, os
     path = "data/props/news_seen.json"
     seen = json.load(open(path)) if os.path.exists(path) else {}
     key = f"{season}_wk{week:02d}"
     new = [x for x in news if x not in seen.get(key, [])]
-    if not new:
+    tag = lambda x: "thin: " + x.split(" backs:")[0]          # once per team a week, not every time a number moves
+    new_thin = [x for x in thin if tag(x) not in seen.get(key, [])]
+    if not new and not new_thin:
         return
-    seen[key] = seen.get(key, []) + new
+    seen[key] = seen.get(key, []) + new + [tag(x) for x in new_thin]
     json.dump(seen, open(path, "w"), indent=1)
     now = pd.Timestamp.now(tz="America/Denver")
     out, quest = _split_news(new)
     md = [f"# 📰 Injury/news update · {now:%a %-I:%M%p} MT", ""]
     if out: md += ["## Out (removed from projections)"] + [f"- {x}" for x in out] + [""]
     if quest: md += ["## Questionable (still projected, check before kickoff)"] + [f"- {x}" for x in quest] + [""]
+    if new_thin: md += ["## ⚠️ Backfield check (too few carries)"] + [f"- {x}" for x in new_thin] + \
+                       ["_Usually the starter is out and nobody was moved up. Skip that team's rushing lines until a lead back is set._", ""]
     md.append("_Projections refreshed: teammates pick up the share. Lines you log now are priced on the new numbers._")
     open("/tmp/news_alert.md", "w").write("\n".join(md) + "\n")
 

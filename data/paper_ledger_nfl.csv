@@ -37,7 +37,9 @@ day,date,kind,bucket,label,game,p,mult,won,units,sport
 2026-11-24,None,prop,main,Matthew Golden rec_yds U74.5,GB,0.6231,1.86,True,0.8600000000000001,nfl
 2026-11-24,None,prop,main,Tucker Kraft rec_yds U39.5,GB,0.6623,1.79,True,0.79,nfl
 2026-11-24,None,prop,main,Konata Mumpfield rec_yds U35.5,LA,0.7222722272227222,1.79,False,-1.0,nfl
+2026-11-24,None,prop,main,Tutu Atwell rec_yds U24.5,LA,0.6724,1.81,True,0.81,nfl
 2026-11-24,None,prop,main,Colby Parkinson rec_yds O20.5,LA,0.5883,1.83,False,-1.0,nfl
+2026-11-24,None,prop,warn,CJ Daniels rec_yds U19.5,LA,0.8654134586541347,1.9,True,0.8999999999999999,nfl
 2026-11-24,None,prop,main,Matthew Golden receptions U5.5,GB,0.6131,1.9,True,0.8999999999999999,nfl
 2026-11-24,None,prop,main,Christian Watson receptions U4.5,GB,0.5896,2.05,True,1.0499999999999998,nfl
 2026-11-24,None,prop,main,Kyren Williams receptions O3.5,LA,0.5545,2.01,True,1.0099999999999998,nfl
@@ -409,9 +411,11 @@ day,date,kind,bucket,label,game,p,mult,won,units,sport
 2026-12-07,None,prop,main,Dak Prescott pass_tds U1.5,DAL,0.597,1.85,True,0.8500000000000001,nfl
 2026-12-07,None,prop,main,George Pickens rec_yds O59.5,DAL,0.6054394560543946,1.76,False,-1.0,nfl
 2026-12-07,None,prop,main,Cooper Kupp rec_yds O24.5,SEA,0.6053394660533947,1.74,False,-1.0,nfl
+2026-12-07,None,prop,main,Tory Horton rec_yds O9.5,SEA,0.5451,2.3,False,-1.0,nfl
 2026-12-07,None,prop,main,CeeDee Lamb receptions O7.5,DAL,0.5558,2.04,False,-1.0,nfl
 2026-12-07,None,prop,main,George Pickens receptions O4.5,DAL,0.7238,1.65,False,-1.0,nfl
 2026-12-07,None,prop,main,Brevyn Spann-Ford receptions U1.5,DAL,0.5089,2.3,False,-1.0,nfl
+2026-12-07,None,prop,main,Tory Horton receptions O0.5,SEA,0.7295270472952705,1.65,False,-1.0,nfl
 2026-12-07,None,prop,warn,Javonte Williams rush_yds O59.5,DAL,0.7211721172117211,1.9,False,-1.0,nfl
 2026-12-07,None,prop,main,Sam Darnold rush_yds O5.5,SEA,0.6679,1.8,True,0.8,nfl
 2026-12-07,None,prop,main,Javonte Williams rush_rec_yds O59.5,DAL,0.8319,1.37,False,-1.0,nfl
@@ -438,6 +442,7 @@ day,date,kind,bucket,label,game,p,mult,won,units,sport
 2026-12-12,None,prop,main,Jaylen Wright receptions U1.5,MIA,0.6243,1.77,False,-1.0,nfl
 2026-12-12,None,prop,main,Stephen Carlson receptions U1.5,CHI,0.6242,1.77,True,0.77,nfl
 2026-12-12,None,prop,main,Sam Roush receptions U1.5,CHI,0.5499,1.94,True,0.94,nfl
+2026-12-12,None,prop,main,Zavion Thomas receptions U1.5,CHI,0.5625,1.87,True,0.8700000000000001,nfl
 2026-12-12,None,prop,main,Spencer Rattler completions O18.5,NO,0.5958,1.8,True,0.8,nfl
 2026-12-12,None,prop,main,Jonathan Taylor receptions O3.5,IND,0.3826,2.81,True,1.81,nfl
 2026-12-12,None,prop,main,Anthony Gould receptions U2.5,IND,0.7113,1.6,False,-1.0,nfl

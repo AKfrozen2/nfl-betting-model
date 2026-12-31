@@ -1,69 +1,69 @@
 {
- "updated": "2026-12-30",
+ "updated": "2026-12-31",
  "weights": {
   "_all": {
-   "market_share": 0.961,
-   "lines": 2614
+   "market_share": 0.954,
+   "lines": 2656
   },
   "completions": {
-   "market_share": 0.693,
+   "market_share": 0.687,
    "lines": 66,
    "logloss_model": 0.679,
    "logloss_market": 0.6829
   },
   "ints": {
-   "market_share": 0.727,
+   "market_share": 0.72,
    "lines": 2,
    "logloss_model": 0.7474,
    "logloss_market": 0.5807
   },
   "pass_att": {
-   "market_share": 0.737,
+   "market_share": 0.731,
    "lines": 2,
    "logloss_model": 1.0125,
    "logloss_market": 0.7235
   },
   "pass_tds": {
-   "market_share": 0.691,
+   "market_share": 0.685,
    "lines": 127,
    "logloss_model": 0.6606,
    "logloss_market": 0.6638
   },
   "pass_yds": {
-   "market_share": 0.64,
+   "market_share": 0.634,
    "lines": 127,
    "logloss_model": 0.6877,
    "logloss_market": 0.6973
   },
   "rec_yds": {
-   "market_share": 0.895,
-   "lines": 678,
-   "logloss_model": 0.7174,
-   "logloss_market": 0.6911
+   "market_share": 0.875,
+   "lines": 699,
+   "logloss_model": 0.7134,
+   "logloss_market": 0.6902
   },
   "receptions": {
-   "market_share": 0.941,
-   "lines": 573,
-   "logloss_model": 0.7209,
-   "logloss_market": 0.6782
+   "market_share": 0.937,
+   "lines": 585,
+   "logloss_model": 0.7184,
+   "logloss_market": 0.6774
   },
   "rush_rec_yds": {
-   "market_share": 0.749,
+   "market_share": 0.744,
    "lines": 7,
    "logloss_model": 0.834,
    "logloss_market": 0.7091
   },
   "rush_yds": {
-   "market_share": 0.941,
-   "lines": 365,
-   "logloss_model": 0.7692,
-   "logloss_market": 0.6899
+   "market_share": 0.944,
+   "lines": 367,
+   "logloss_model": 0.7718,
+   "logloss_market": 0.6905
   },
   "tds": {
-   "market_share": 0.797,
-   "lines": 667,
-   "logloss_model": 0.5862,
-   "logloss_market": 0.5757
+   "market_share": 0.785,
+   "lines": 674,
+   "logloss_model": 0.5821,
+   "logloss_market": 0.5724
   }
  },
  "history": [
@@ -122,6 +122,20 @@
    "rush_rec_yds": 0.749,
    "rush_yds": 0.941,
    "tds": 0.797
+  },
+  {
+   "date": "2026-12-31",
+   "_all": 0.954,
+   "completions": 0.687,
+   "ints": 0.72,
+   "pass_att": 0.731,
+   "pass_tds": 0.685,
+   "pass_yds": 0.634,
+   "rec_yds": 0.875,
+   "receptions": 0.937,
+   "rush_rec_yds": 0.744,
+   "rush_yds": 0.944,
+   "tds": 0.785
   }
  ]
 }

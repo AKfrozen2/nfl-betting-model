@@ -10,7 +10,7 @@ Beating the close over 100+ bets is the most reliable sign of a real edge; resul
 import glob, os
 import numpy as np, pandas as pd
 import nflreadpy as nfl
-from nfl_data import load_schedules
+from nfl_data import load_schedules, add_zero_games
 from nflmodel import american_to_profit, TEAM_FIX
 from pricing import LEAN_PCT, STRONG_LEAN_PCT
 
@@ -114,7 +114,7 @@ def grade_projection_accuracy():
     if not files: return
     P = pd.concat([pd.read_csv(f).assign(season=int(os.path.basename(f)[:4]), week=int(f.split("_wk")[1][:2])) for f in files],
                   ignore_index=True)
-    ps = nfl.load_player_stats(sorted(P.season.unique().tolist())).to_pandas()
+    ps = add_zero_games(nfl.load_player_stats(sorted(P.season.unique().tolist())).to_pandas())
     ps["rush_rec_yds"] = ps.rushing_yards + ps.receiving_yards
     ps = ps.rename(columns={v: k for k, v in PROP_ACTUAL.items()})
     ps = ps.rename(columns={"player_display_name": "player"})
@@ -187,7 +187,7 @@ def grade_prop_lines():
     if not files: return
     L = pd.concat([pd.read_csv(f) for f in files], ignore_index=True)
     L = L.sort_values("logged_at").drop_duplicates(["season", "week", "player_id", "stat"], keep="last")
-    ps = nfl.load_player_stats(sorted(L.season.unique().tolist())).to_pandas()
+    ps = add_zero_games(nfl.load_player_stats(sorted(L.season.unique().tolist())).to_pandas())
     ps["rush_rec_yds"] = ps.rushing_yards + ps.receiving_yards
     ps["tds"] = ps.rushing_tds + ps.receiving_tds
     ps = ps.rename(columns={v: k for k, v in PROP_ACTUAL.items()})

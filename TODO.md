@@ -8,7 +8,7 @@
 3. [x] NFL game lines lean 75% on the market price (198 graded lines with both prices) — Dec 22. Tuesday NFL grades stay as is.
 4. [x] NHL projection-miss table — Dec 22
 5. [x] Lead-back override: data/overrides_rb.csv — Dec 22
-   - [ ] Warn automatically when a team's listed backs add up to too few carries (starter out, nobody promoted)
+   - [x] Warn when a team's listed backs add up to under 14 carries: top of the props post + NFL news channel, once per team a week — Dec 31
 6. [x] NHL saves lean 75% on the market (was 50%) — Dec 22. Only 40 lines graded; recheck around 150.
 7. Range test: replayed on 2,506 graded NBA players Dec 22. The shortest range holding 90% is narrower AND closer to target
    (REB 96->93%, AST 96->95%, 3PM 98->96%, PTS 90->91%). [x] Live Dec 22; the daily post shows it (it showed the 80% range before).
@@ -21,7 +21,7 @@
    [x] NBA, tested 2023-26 (tools/nba_dvp_backtest.py): small but real for guards' assists and centers' points/PRA; no profit vs.
    Underdog on logged lines. Shadow `nba_dvp` runs from Dec 22. Decide after a few hundred lines.
 10. [x] Parlay results: short phone report, one line per slip; NFL slips grade too — shipped Dec 22
-    - [ ] NFL player who played but recorded no stat at all is read as "didn't play" (void); check snap counts
+    - [x] NFL player who played but recorded no stat at all was read as "didn't play" (void); now zeros from snap counts (nfl_data.add_zero_games) — Dec 31
 11. [x] Play updates (plays_update.py): after each later refresh, props + game lines are re-priced and the parlays channel hears about new, upgraded, dropped and out plays — Dec 22
     - [ ] Rick: add a 7:45 PM MT nba.yml cron-job.org job (last check is 5:30; late tips are 8:30)
     - [ ] Grade data/late_plays.csv on its own once there are enough

@@ -1,5 +1,5 @@
 # CLV & results report
-_Updated 2026-12-30 20:23 UTC · 86 games with a closing snapshot._
+_Updated 2026-12-31 17:26 UTC · 86 games with a closing snapshot._
 
 **How to read:** `avg_clv_ev` > 0 means your Tuesday prices beat the closing line on average. Over 100+ bets, that is the strongest evidence of a real edge. `units`/`roi` need thousands of bets to mean much.
 

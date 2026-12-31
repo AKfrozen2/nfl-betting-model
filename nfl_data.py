@@ -71,3 +71,38 @@ def load_injuries(seasons):
     if not frames:
         raise RuntimeError("could not load NFL injuries from any source")
     return pl.from_pandas(pd.concat(frames, ignore_index=True))
+
+
+def add_zero_games(ps, snaps=None, ids=None):
+    """Box scores leave out anyone who played but never got a target, carry or pass (30-50 a week), so his lines looked
+    like "didn't play". Adds a row of zeros for each QB/RB/WR/TE with an offensive snap and no box-score row, only for
+    teams whose box score is in. ps: load_player_stats as pandas; snaps / ids are loaded when not given (tests pass them).
+    If snap counts can't be loaded, ps comes back unchanged."""
+    if ps.empty:
+        return ps
+    try:
+        if snaps is None:
+            snaps = nfl.load_snap_counts(sorted(int(s) for s in ps.season.unique())).to_pandas()
+        if ids is None:
+            ids = nfl.load_players().to_pandas()
+    except Exception as e:
+        print("::warning::snap counts unavailable, players with no stats stay void:", str(e)[:120])
+        return ps
+    fix = lambda t: t.replace({"LAR": "LA"})
+    ids = ids[["gsis_id", "pfr_id"]].dropna().drop_duplicates("pfr_id")
+    z = snaps[(snaps.offense_snaps > 0) & snaps.position.isin(["QB", "RB", "FB", "WR", "TE"])]
+    z = z.merge(ids, left_on="pfr_player_id", right_on="pfr_id")
+    z = z.assign(team=fix(z.team))
+    have = set(zip(ps.player_id, ps.season, ps.week))
+    done = set(zip(fix(ps.team), ps.season, ps.week))
+    keep = [(p, s, w) not in have and (t, s, w) in done for p, s, w, t in zip(z.gsis_id, z.season, z.week, z.team)]
+    z = z[keep].drop_duplicates(["gsis_id", "season", "week"])
+    if z.empty:
+        return ps
+    new = pd.DataFrame({"player_id": z.gsis_id, "player_display_name": z.player, "position": z.position, "team": z.team,
+                        "season": z.season, "week": z.week})
+    new = new[[c for c in new if c in ps]]
+    for c in ps.select_dtypes("number"):
+        if c not in new:
+            new[c] = 0
+    return pd.concat([ps, new], ignore_index=True)

@@ -63,6 +63,7 @@ logged_at,season,week,player_id,player,team,stat,line,pick,p_over,p_under,median
 2026-11-21T23:29:24+00:00,2026,11,00-0039064,Zay Flowers,BAL,rec_yds,68.5,,0.2802,0.7198,46,7070793687,,,,,,,97.0,over,under,0.7198
 2026-11-21T23:29:24+00:00,2026,11,00-0040124,Tetairoa McMillan,CAR,rec_yds,59.5,,0.3796,0.6203,48,7070793687,,,,,,,71.0,over,under,0.6203
 2026-11-21T23:29:24+00:00,2026,11,00-0039491,Jalen Coker,CAR,rec_yds,39.5,,0.41,0.59,33,7070793687,,,,,,,47.0,over,under,0.59
+2026-11-21T23:29:24+00:00,2026,11,00-0040870,Ja'Kobi Lane,BAL,rec_yds,39.5,,0.2316,0.7684,19,7070793687,,,,,,,0.0,under,under,0.7684
 2026-11-21T23:29:24+00:00,2026,11,00-0031610,Darren Waller,CAR,receptions,2.5,,0.48,0.52,2,7070793687,,,,,,,3.0,over,under,0.52
 2026-11-21T23:29:24+00:00,2026,11,00-0036555,Chuba Hubbard,CAR,rush_yds,69.5,,0.4756,0.5244,67,7070793687,,,,,,,120.0,over,under,0.5244
 2026-11-21T23:29:24+00:00,2026,11,00-0032764,Derrick Henry,BAL,rush_yds,59.5,,0.6271,0.3729,70,7070793687,,,,,,,94.0,over,over,0.6271
@@ -131,8 +132,10 @@ logged_at,season,week,player_id,player,team,stat,line,pick,p_over,p_under,median
 2026-11-24T16:55:16+00:00,2026,12,00-0038996,Tucker Kraft,GB,rec_yds,39.5,,0.3377,0.6623,29,,o1.97x/u1.79x,,,,,,24.0,under,under,0.6623
 2026-11-24T16:55:16+00:00,2026,12,00-0040590,Konata Mumpfield,LA,rec_yds,35.5,,0.2777,0.7222,20,,o1.79x/u1.79x,,,,,,69.0,over,under,0.7222
 2026-11-24T16:55:16+00:00,2026,12,00-0033110,Tyler Higbee,LA,rec_yds,29.5,,0.4995,0.5005,29,,o1.76x/u1.97x,,,,,,14.0,under,under,0.5005
+2026-11-24T16:55:16+00:00,2026,12,00-0036849,Tutu Atwell,LA,rec_yds,24.5,,0.3276,0.6724,14,,o1.9x/u1.81x,,,,,,0.0,under,under,0.6724
 2026-11-24T16:55:16+00:00,2026,12,00-0037840,Kyren Williams,LA,rec_yds,20.5,,0.5601,0.4399,24,,o1.83x/u1.76x,,,,,,19.0,under,over,0.5601
 2026-11-24T16:55:16+00:00,2026,12,00-0036244,Colby Parkinson,LA,rec_yds,20.5,,0.5883,0.4117,25,,o1.83x/u1.76x,,,,,,-1.0,under,over,0.5883
+2026-11-24T16:55:16+00:00,2026,12,00-0041399,CJ Daniels,LA,rec_yds,19.5,,0.1346,0.8655,0,,o1.79x/u1.9x,,,,,,0.0,under,under,0.8655
 2026-11-24T16:55:16+00:00,2026,12,00-0040667,Matthew Golden,GB,receptions,5.5,,0.3869,0.6131,5,,o1.83x/u1.9x,,,,,,1.0,under,under,0.6131
 2026-11-24T16:55:16+00:00,2026,12,00-0038124,Christian Watson,GB,receptions,4.5,,0.4104,0.5896,4,,o1.73x/u2.05x,,,,,,4.0,under,under,0.5896
 2026-11-24T16:55:16+00:00,2026,12,00-0037840,Kyren Williams,LA,receptions,3.5,,0.5545,0.4455,4,,o2.01x/u1.62x,,,,,,4.0,over,over,0.5545
@@ -159,6 +162,7 @@ logged_at,season,week,player_id,player,team,stat,line,pick,p_over,p_under,median
 2026-11-24T16:55:16+00:00,2026,12,00-0036244,Colby Parkinson,LA,tds,0.5,,0.2291,0.7709,0,,o3.66x/u1.26x,,,,,,0.0,under,under,0.7709
 2026-11-24T16:55:16+00:00,2026,12,00-0033110,Tyler Higbee,LA,tds,0.5,,0.2586,0.7414,0,,o3.8x/u1.25x,,,,,,0.0,under,under,0.7414
 2026-11-24T16:55:16+00:00,2026,12,00-0040590,Konata Mumpfield,LA,tds,0.5,,0.1352,0.8648,0,,o4.31x/u1.2x,,,,,,0.0,under,under,0.8648
+2026-11-24T16:55:16+00:00,2026,12,00-0036849,Tutu Atwell,LA,tds,0.5,,0.11,0.8901,0,,o5.24x/u1.14x,,,,,,0.0,under,under,0.8901
 2026-11-25T16:36:35+00:00,2026,12,00-0036963,Amon-Ra St. Brown,DET,tds,0.5,,0.4411,0.5589,0,chidet_wk12,o1.65x/u1.97x,,,,,,0.0,under,under,0.5589
 2026-11-25T16:36:35+00:00,2026,12,00-0036275,D'Andre Swift,CHI,tds,0.5,,0.537,0.4631,1,chidet_wk12,o1.76x/u1.93x,,,,,,1.0,over,over,0.537
 2026-11-25T16:36:35+00:00,2026,12,00-0040735,Luther Burden III,CHI,tds,0.5,,0.3755,0.6246,0,chidet_wk12,o2.29x/u1.57x,,,,,,0.0,under,under,0.6246
@@ -203,6 +207,7 @@ logged_at,season,week,player_id,player,team,stat,line,pick,p_over,p_under,median
 2026-11-25T16:37:24+00:00,2026,12,00-0036358,CeeDee Lamb,DAL,tds,0.5,,0.4395,0.5605,0,phidal_wk12,o1.6x/u2.09x,,,,,,0.0,under,under,0.5605
 2026-11-25T16:37:24+00:00,2026,12,00-0037247,George Pickens,DAL,tds,0.5,,0.4123,0.5877,0,phidal_wk12,o1.83x/u1.7x,,,,,,0.0,under,under,0.5877
 2026-11-25T16:37:24+00:00,2026,12,00-0036912,DeVonta Smith,PHI,tds,0.5,,0.2509,0.7491,0,phidal_wk12,o2.81x/u1.4x,,,,,,2.0,over,under,0.7491
+2026-11-25T16:37:24+00:00,2026,12,00-0039410,Ryan Flournoy,DAL,tds,0.5,,0.2033,0.7967,0,phidal_wk12,o3.52x/u1.28x,,,,,,0.0,under,under,0.7967
 2026-11-25T16:37:24+00:00,2026,12,00-0039398,Joe Milton III,PHI,tds,0.5,,0.1479,0.8521,0,phidal_wk12,o3.52x/u1.28x,,,,,,1.0,over,under,0.8521
 2026-11-25T16:37:24+00:00,2026,12,00-0034351,Dallas Goedert,PHI,tds,0.5,,0.1875,0.8125,0,phidal_wk12,o3.91x/u1.23x,,,,,,0.0,under,under,0.8125
 2026-11-25T16:37:24+00:00,2026,12,00-0039530,Brevyn Spann-Ford,DAL,tds,0.5,,0.1174,0.8826,0,phidal_wk12,o4.43x/u1.19x,,,,,,0.0,under,under,0.8826
@@ -218,6 +223,7 @@ logged_at,season,week,player_id,player,team,stat,line,pick,p_over,p_under,median
 2026-11-25T16:37:24+00:00,2026,12,00-0036912,DeVonta Smith,PHI,rec_yds,64.5,,0.4592,0.5407,60,phidal_wk12,o1.83x/u1.79x,,,,,,200.0,over,under,0.5407
 2026-11-25T16:37:24+00:00,2026,12,00-0037247,George Pickens,DAL,rec_yds,59.5,,0.5544,0.4456,65,phidal_wk12,o1.6x/u2.24x,,,,,,67.0,over,over,0.5544
 2026-11-25T16:37:24+00:00,2026,12,00-0034351,Dallas Goedert,PHI,rec_yds,29.5,,0.5401,0.4599,32,phidal_wk12,o1.79x/u1.9x,,,,,,9.0,under,over,0.5401
+2026-11-25T16:37:24+00:00,2026,12,00-0039410,Ryan Flournoy,DAL,rec_yds,29.5,,0.4875,0.5124,29,phidal_wk12,o1.86x/u1.9x,,,,,,0.0,under,under,0.5124
 2026-11-25T16:37:24+00:00,2026,12,00-0040024,Darius Cooper,PHI,rec_yds,29.5,,0.4029,0.597,23,phidal_wk12,o2.01x/u1.76x,,,,,,14.0,under,under,0.597
 2026-11-25T16:37:24+00:00,2026,12,00-0040867,Makai Lemon,PHI,rec_yds,29.5,,0.5716,0.4284,35,phidal_wk12,o1.86x/u1.86x,,,,,,51.0,over,over,0.5716
 2026-11-25T16:37:24+00:00,2026,12,00-0039530,Brevyn Spann-Ford,DAL,rec_yds,13.5,,0.4301,0.5698,11,phidal_wk12,o1.83x/u1.76x,,,,,,15.0,over,under,0.5698
@@ -281,6 +287,7 @@ logged_at,season,week,player_id,player,team,stat,line,pick,p_over,p_under,median
 2026-11-27T03:07:39+00:00,2026,12,00-0041496,Jonah Coleman,DEN,rec_yds,21.5,,0.3655,0.6345,15,denpit_wk12,o1.83x/u1.76x,,,,,,46.0,over,under,0.6345
 2026-11-27T03:07:39+00:00,2026,12,00-0036894,Pat Freiermuth,PIT,rec_yds,19.5,,0.5729,0.4271,23,denpit_wk12,o1.72x/u1.98x,,,,,,1.0,under,over,0.5729
 2026-11-27T03:07:39+00:00,2026,12,00-0037228,Jaylen Warren,PIT,rec_yds,18.5,,0.4656,0.5344,17,denpit_wk12,o1.79x/u1.79x,,,,,,0.0,under,under,0.5344
+2026-11-27T03:07:39+00:00,2026,12,00-0038558,Darnell Washington,PIT,rec_yds,17.5,,0.5389,0.4611,19,denpit_wk12,o1.83x/u1.76x,,,,,,0.0,under,over,0.5389
 2026-11-27T03:07:39+00:00,2026,12,00-0036139,Rico Dowdle,PIT,rec_yds,9.5,,0.5797,0.4203,12,denpit_wk12,o2.01x/u1.73x,,,,,,3.0,under,over,0.5797
 2026-11-27T03:07:39+00:00,2026,12,00-0041496,Jonah Coleman,DEN,rush_yds,75.5,,0.4231,0.5769,69,denpit_wk12,o1.83x/u1.79x,,,,,,26.0,under,under,0.5769
 2026-11-27T03:07:39+00:00,2026,12,00-0037228,Jaylen Warren,PIT,rush_yds,59.5,,0.5342,0.4658,62,denpit_wk12,o1.74x/u1.98x,,,,,,46.0,under,over,0.5342
@@ -389,6 +396,7 @@ logged_at,season,week,player_id,player,team,stat,line,pick,p_over,p_under,median
 2026-11-28T20:24:00+00:00,2026,12,00-0037525,Jordan Mason,MIN,rush_yds,57.5,,0.3876,0.6123,49,sun11_wk12,o1.83x/u1.76x,,,,,,58.0,over,under,0.6123
 2026-11-28T20:24:00+00:00,2026,12,00-0033293,Aaron Jones,MIN,rush_yds,37.5,,0.6993,0.3008,52,sun11_wk12,o1.83x/u1.76x,,,,,,40.0,over,over,0.6993
 2026-11-28T20:24:00+00:00,2026,12,00-0039917,Michael Penix Jr.,ATL,rush_yds,9.5,,0.58,0.4199,12,sun11_wk12,o2.19x/u1.65x,,,,,,17.0,over,over,0.58
+2026-11-28T20:24:00+00:00,2026,12,00-0036906,Khalil Herbert,ATL,rush_yds,4.5,,0.7393,0.2607,13,sun11_wk12,o1.38x/u2.46x,,,,,,0.0,under,over,0.7393
 2026-11-28T20:24:00+00:00,2026,12,00-0029604,Kirk Cousins,MIN,rush_yds,0.5,,0.7012,0.2989,7,sun11_wk12,o1.79x/u1.79x,,,,,,-2.0,under,over,0.7012
 2026-11-28T20:24:00+00:00,2026,12,00-0040715,Cam Skattebo,NYG,rush_yds,79.5,,0.3203,0.6797,64,sun11_wk12,o2.05x/u1.67x,,,,,,53.0,under,under,0.6797
 2026-11-28T20:24:00+00:00,2026,12,00-0036223,Jonathan Taylor,IND,rush_yds,69.5,,0.5223,0.4777,71,sun11_wk12,o1.88x/u1.86x,,,,,,133.0,over,over,0.5223
@@ -438,7 +446,9 @@ logged_at,season,week,player_id,player,team,stat,line,pick,p_over,p_under,median
 2026-11-28T20:25:11+00:00,2026,12,00-0039849,Marvin Harrison Jr.,HOU,rec_yds,24.5,,0.4689,0.5311,23,sun11b_wk12,o1.73x/u2.01x,,,,,,63.0,over,under,0.5311
 2026-11-28T20:25:11+00:00,2026,12,00-0034383,Dalton Schultz,HOU,rec_yds,24.5,,0.536,0.464,27,sun11b_wk12,o1.73x/u1.93x,,,,,,26.0,over,over,0.536
 2026-11-28T20:25:11+00:00,2026,12,00-0034753,Mark Andrews,BAL,rec_yds,22.5,,0.573,0.4269,26,sun11b_wk12,o1.83x/u1.76x,,,,,,20.0,under,over,0.573
+2026-11-28T20:25:11+00:00,2026,12,00-0040870,Ja'Kobi Lane,BAL,rec_yds,22.5,,0.4402,0.5598,19,sun11b_wk12,o1.83x/u1.76x,,,,,,0.0,under,under,0.5598
 2026-11-28T20:25:11+00:00,2026,12,00-0034975,Justice Hill,BAL,rec_yds,19.5,,0.4493,0.5507,17,sun11b_wk12,o2.05x/u1.73x,,,,,,24.0,over,under,0.5507
+2026-11-28T20:25:11+00:00,2026,12,00-0040887,Josh Cuevas,BAL,rec_yds,14.5,,0.4017,0.5982,10,sun11b_wk12,o2.31x/u1.53x,,,,,,0.0,under,under,0.5982
 2026-11-28T20:25:11+00:00,2026,12,00-0037740,Garrett Wilson,NYJ,rec_yds,59.5,,0.4414,0.5586,54,sun11b_wk12,o1.97x/u1.7x,,,,,,94.0,over,under,0.5586
 2026-11-28T20:25:11+00:00,2026,12,00-0041523,Caleb Douglas,MIA,rec_yds,44.5,,0.4565,0.5435,41,sun11b_wk12,o1.83x/u1.76x,,,,,,49.0,over,under,0.5435
 2026-11-28T20:25:11+00:00,2026,12,00-0039890,Adonai Mitchell,NYJ,rec_yds,39.5,,0.4389,0.5611,34,sun11b_wk12,o1.97x/u1.76x,,,,,,65.0,over,under,0.5611
@@ -519,6 +529,7 @@ logged_at,season,week,player_id,player,team,stat,line,pick,p_over,p_under,median
 2026-11-28T20:30:15+00:00,2026,12,00-0038544,Quentin Johnston,LAC,rec_yds,18.5,,0.569,0.431,23,sun2_wk12,o1.83x/u1.79x,,,,,,22.0,over,over,0.569
 2026-11-28T20:30:15+00:00,2026,12,00-0041395,Eli Raridon,NE,rec_yds,14.5,,0.5059,0.4941,15,sun2_wk12,o1.67x/u2.03x,,,,,,69.0,over,over,0.5059
 2026-11-28T20:30:15+00:00,2026,12,00-0036875,Rhamondre Stevenson,NE,rec_yds,13.5,,0.4521,0.5479,12,sun2_wk12,o1.83x/u1.76x,,,,,,31.0,over,under,0.5479
+2026-11-28T20:30:15+00:00,2026,12,00-0040563,Efton Chism III,NE,rec_yds,13.5,,0.4239,0.5762,10,sun2_wk12,o1.83x/u1.76x,,,,,,0.0,under,under,0.5762
 2026-11-28T20:30:15+00:00,2026,12,00-0039391,Kimani Vidal,LAC,rec_yds,9.5,,0.4204,0.5796,7,sun2_wk12,o1.97x/u1.73x,,,,,,20.0,over,under,0.5796
 2026-11-28T20:30:15+00:00,2026,12,00-0040131,Kyle Williams,NE,rec_yds,9.5,,0.3513,0.6487,3,sun2_wk12,o1.73x/u1.93x,,,,,,0.0,under,under,0.6487
 2026-11-28T20:30:15+00:00,2026,12,00-0038543,Jaxon Smith-Njigba,SEA,rec_yds,99.5,,0.4189,0.581,89,sun2_wk12,o1.97x/u1.79x,,,,,,138.0,over,under,0.581
@@ -822,6 +833,7 @@ logged_at,season,week,player_id,player,team,stat,line,pick,p_over,p_under,median
 2026-12-05T22:53:51+00:00,2026,13,00-0037742,Treylon Burks,WAS,rec_yds,23.5,,0.5786,0.4214,29,nfl_wk13_sun4,o1.8x/u1.74x,,,,,,76.0,over,over,0.5786
 2026-12-05T22:53:51+00:00,2026,13,00-0040584,Gunnar Helm,TEN,rec_yds,19.5,,0.5966,0.4034,25,nfl_wk13_sun4,o1.82x/u1.85x,,,,,,0.0,under,over,0.5966
 2026-12-05T22:53:51+00:00,2026,13,00-0035261,Tony Pollard,TEN,rec_yds,17.5,,0.4994,0.5007,17,nfl_wk13_sun4,o1.8x/u1.74x,,,,,,2.0,under,under,0.5007
+2026-12-05T22:53:51+00:00,2026,13,00-0034837,Calvin Ridley,TEN,rec_yds,17.5,,0.5419,0.4581,20,nfl_wk13_sun4,o1.77x/u1.77x,,,,,,0.0,under,over,0.5419
 2026-12-05T22:53:51+00:00,2026,13,00-0040522,Xavier Restrepo,TEN,rec_yds,12.5,,0.4324,0.5676,9,nfl_wk13_sun4,o1.83x/u1.71x,,,,,,49.0,over,under,0.5676
 2026-12-05T22:53:51+00:00,2026,13,00-0033699,Austin Ekeler,WAS,rec_yds,11.5,,0.5875,0.4125,15,nfl_wk13_sun4,o1.77x/u1.77x,,,,,,27.0,over,over,0.5875
 2026-12-05T22:53:51+00:00,2026,13,00-0040667,Matthew Golden,GB,receptions,5.5,,0.2957,0.7043,4,nfl_wk13_sun4,o1.9x/u1.65x,,,,,,6.0,over,under,0.7043
@@ -843,6 +855,7 @@ logged_at,season,week,player_id,player,team,stat,line,pick,p_over,p_under,median
 2026-12-05T22:53:51+00:00,2026,13,00-0040584,Gunnar Helm,TEN,receptions,2.5,,0.5655,0.4345,3,nfl_wk13_sun4,o1.84x/u1.8x,,,,,,0.0,under,over,0.5655
 2026-12-05T22:53:51+00:00,2026,13,00-0037742,Treylon Burks,WAS,receptions,2.5,,0.3803,0.6197,2,nfl_wk13_sun4,o2.41x/u1.51x,,,,,,2.0,under,under,0.6197
 2026-12-05T22:53:51+00:00,2026,13,00-0033699,Austin Ekeler,WAS,receptions,1.5,,0.6904,0.3096,2,nfl_wk13_sun4,o1.58x/u2.24x,,,,,,2.0,over,over,0.6904
+2026-12-05T22:53:51+00:00,2026,13,00-0034837,Calvin Ridley,TEN,receptions,1.5,,0.5744,0.4256,2,nfl_wk13_sun4,o1.74x/u1.95x,,,,,,0.0,under,over,0.5744
 2026-12-05T22:53:51+00:00,2026,13,00-0040242,Jacory Croskey-Merritt,WAS,receptions,1.5,,0.4414,0.5586,1,nfl_wk13_sun4,o2.01x/u1.69x,,,,,,1.0,under,under,0.5586
 2026-12-05T22:53:51+00:00,2026,13,00-0038115,Daniel Bellinger,TEN,receptions,1.5,,0.4752,0.5248,1,nfl_wk13_sun4,o2.17x/u1.6x,,,,,,3.0,over,under,0.5248
 2026-12-05T22:53:51+00:00,2026,13,00-0035700,Josh Jacobs,GB,rush_yds,49.5,,0.192,0.8081,29,nfl_wk13_sun4,o1.51x/u2.11x,,,,,,69.0,over,under,0.8081
@@ -891,12 +904,14 @@ logged_at,season,week,player_id,player,team,stat,line,pick,p_over,p_under,median
 2026-12-05T23:21:09+00:00,2026,13,00-0039398,Joe Milton III,PHI,tds,0.5,,0.2181,0.7819,0,nfl_wk13_aft,o3.22x/u1.3x,,,,,,0.0,under,under,0.7819
 2026-12-05T23:21:09+00:00,2026,13,00-0040867,Makai Lemon,PHI,tds,0.5,,0.2069,0.7931,0,nfl_wk13_aft,o3.65x/u1.23x,,,,,,0.0,under,under,0.7931
 2026-12-05T23:21:09+00:00,2026,13,00-0040024,Darius Cooper,PHI,tds,0.5,,0.1328,0.8672,0,nfl_wk13_aft,o4.67x/u1.16x,,,,,,1.0,over,under,0.8672
+2026-12-05T23:21:09+00:00,2026,13,00-0030061,Zach Ertz,PHI,tds,0.5,,0.1283,0.8717,0,nfl_wk13_aft,o4.9x/u1.15x,,,,,,0.0,under,under,0.8717
 2026-12-05T23:21:09+00:00,2026,13,00-0036646,Simi Fehoko,ARI,tds,0.5,,0.1313,0.8688,0,nfl_wk13_aft,o4.91x/u1.15x,,,,,,0.0,under,under,0.8688
 2026-12-05T23:21:09+00:00,2026,13,00-0039746,Will Shipley,PHI,tds,0.5,,0.2303,0.7698,0,nfl_wk13_aft,o5.9x/u1.15x,,,,,,0.0,under,under,0.7698
 2026-12-05T23:21:09+00:00,2026,13,00-0041368,Harrison Wallace III,ARI,tds,0.5,,0.1705,0.8295,0,nfl_wk13_aft,o5.95x/u1.1x,,,,,,0.0,under,under,0.8295
 2026-12-05T23:21:09+00:00,2026,13,00-0041496,Jonah Coleman,DEN,tds,0.5,,0.6596,0.3404,1,nfl_wk13_aft,o1.39x/u2.44x,,,,,,1.0,over,over,0.6596
 2026-12-05T23:21:09+00:00,2026,13,00-0040198,Ollie Gordon II,MIA,tds,0.5,,0.1562,0.8438,0,nfl_wk13_aft,o3.02x/u1.3x,,,,,,0.0,under,under,0.8438
 2026-12-05T23:21:09+00:00,2026,13,00-0036613,Jaylen Waddle,DEN,tds,0.5,,0.2143,0.7857,0,nfl_wk13_aft,o3.33x/u1.28x,,,,,,0.0,under,under,0.7857
+2026-12-05T23:21:09+00:00,2026,13,00-0034348,Courtland Sutton,DEN,tds,0.5,,0.2089,0.7912,0,nfl_wk13_aft,o3.58x/u1.25x,,,,,,0.0,under,under,0.7912
 2026-12-05T23:21:09+00:00,2026,13,00-0040730,RJ Harvey,DEN,tds,0.5,,0.3054,0.6946,0,nfl_wk13_aft,o3.58x/u1.18x,,,,,,1.0,over,under,0.6946
 2026-12-05T23:21:09+00:00,2026,13,00-0039732,Bo Nix,DEN,tds,0.5,,0.1827,0.8173,0,nfl_wk13_aft,o4.41x/u1.18x,,,,,,0.0,under,under,0.8173
 2026-12-05T23:21:09+00:00,2026,13,00-0040134,Pat Bryant,DEN,tds,0.5,,0.1596,0.8404,0,nfl_wk13_aft,o4.63x/u1.17x,,,,,,2.0,over,under,0.8404
@@ -947,6 +962,7 @@ logged_at,season,week,player_id,player,team,stat,line,pick,p_over,p_under,median
 2026-12-05T23:21:09+00:00,2026,13,00-0040024,Darius Cooper,PHI,rec_yds,24.5,,0.4718,0.5282,23,nfl_wk13_aft,o1.84x/u1.81x,,,,,,30.0,over,under,0.5282
 2026-12-05T23:21:09+00:00,2026,13,00-0041368,Harrison Wallace III,ARI,rec_yds,24.5,,0.7038,0.2962,40,nfl_wk13_aft,o1.86x/u1.81x,,,,,,114.0,over,over,0.7038
 2026-12-05T23:21:09+00:00,2026,13,00-0037263,Tyler Allgeier,ARI,rec_yds,14.5,,0.3815,0.6186,10,nfl_wk13_aft,o2.56x/u1.44x,,,,,,7.0,under,under,0.6186
+2026-12-05T23:21:09+00:00,2026,13,00-0036980,Elijah Moore,PHI,rec_yds,9.5,,0.4744,0.5256,8,nfl_wk13_aft,o1.91x/u1.74x,,,,,,0.0,under,under,0.5256
 2026-12-05T23:21:09+00:00,2026,13,00-0039041,Elijah Higgins,ARI,rec_yds,8.5,,0.6385,0.3615,14,nfl_wk13_aft,o1.77x/u1.77x,,,,,,0.0,under,over,0.6385
 2026-12-05T23:21:09+00:00,2026,13,00-0041483,Eli Stowers,PHI,rec_yds,8.5,,0.3514,0.6486,0,nfl_wk13_aft,o1.77x/u1.77x,,,,,,17.0,over,under,0.6486
 2026-12-05T23:21:09+00:00,2026,13,00-0039746,Will Shipley,PHI,rec_yds,5.5,,0.364,0.636,1,nfl_wk13_aft,o1.8x/u1.74x,,,,,,0.0,under,under,0.636
@@ -954,6 +970,7 @@ logged_at,season,week,player_id,player,team,stat,line,pick,p_over,p_under,median
 2026-12-05T23:21:09+00:00,2026,13,00-0041523,Caleb Douglas,MIA,rec_yds,39.5,,0.5462,0.4538,43,nfl_wk13_aft,o1.91x/u1.74x,,,,,,70.0,over,over,0.5462
 2026-12-05T23:21:09+00:00,2026,13,00-0040134,Pat Bryant,DEN,rec_yds,25.5,,0.4182,0.5818,21,nfl_wk13_aft,o1.8x/u1.74x,,,,,,115.0,over,under,0.5818
 2026-12-05T23:21:09+00:00,2026,13,00-0037252,Greg Dulcich,MIA,rec_yds,24.5,,0.5107,0.4894,25,nfl_wk13_aft,o1.97x/u1.72x,,,,,,20.0,under,over,0.5107
+2026-12-05T23:21:09+00:00,2026,13,00-0034348,Courtland Sutton,DEN,rec_yds,22.5,,0.5194,0.4805,24,nfl_wk13_aft,o1.83x/u1.76x,,,,,,0.0,under,over,0.5194
 2026-12-05T23:21:09+00:00,2026,13,00-0040730,RJ Harvey,DEN,rec_yds,19.5,,0.5381,0.4619,21,nfl_wk13_aft,o1.83x/u1.74x,,,,,,49.0,over,over,0.5381
 2026-12-05T23:21:09+00:00,2026,13,00-0041525,Chris Bell,MIA,rec_yds,19.5,,0.4451,0.555,16,nfl_wk13_aft,o1.94x/u1.74x,,,,,,33.0,over,under,0.555
 2026-12-05T23:21:09+00:00,2026,13,00-0033881,Evan Engram,DEN,rec_yds,16.5,,0.5243,0.4757,18,nfl_wk13_aft,o1.8x/u1.74x,,,,,,0.0,under,over,0.5243
@@ -987,12 +1004,14 @@ logged_at,season,week,player_id,player,team,stat,line,pick,p_over,p_under,median
 2026-12-05T23:21:09+00:00,2026,13,00-0036646,Simi Fehoko,ARI,receptions,2.5,,0.2017,0.7983,1,nfl_wk13_aft,o1.98x/u1.74x,,,,,,1.0,under,under,0.7983
 2026-12-05T23:21:09+00:00,2026,13,00-0041368,Harrison Wallace III,ARI,receptions,2.5,,0.6472,0.3528,3,nfl_wk13_aft,o1.86x/u1.83x,,,,,,10.0,over,over,0.6472
 2026-12-05T23:21:09+00:00,2026,13,00-0037263,Tyler Allgeier,ARI,receptions,1.5,,0.5271,0.4729,2,nfl_wk13_aft,o1.71x/u2.02x,,,,,,1.0,under,over,0.5271
+2026-12-05T23:21:09+00:00,2026,13,00-0036980,Elijah Moore,PHI,receptions,1.5,,0.2862,0.7138,1,nfl_wk13_aft,o2.79x/u1.38x,,,,,,0.0,under,under,0.7138
 2026-12-05T23:21:09+00:00,2026,13,00-0039746,Will Shipley,PHI,receptions,1.5,,0.1953,0.8046,1,nfl_wk13_aft,o2.56x/u1.44x,,,,,,0.0,under,under,0.8046
 2026-12-05T23:21:09+00:00,2026,13,00-0039041,Elijah Higgins,ARI,receptions,1.5,,0.5119,0.4881,2,nfl_wk13_aft,o2.31x/u1.53x,,,,,,0.0,under,over,0.5119
 2026-12-05T23:21:09+00:00,2026,13,00-0040024,Darius Cooper,PHI,receptions,1.5,,0.5635,0.4365,2,nfl_wk13_aft,o1.52x/u2.36x,,,,,,2.0,over,over,0.5635
 2026-12-05T23:21:09+00:00,2026,13,00-0034844,Saquon Barkley,PHI,receptions,1.5,,0.2625,0.7376,1,nfl_wk13_aft,o2.42x/u1.51x,,,,,,1.0,under,under,0.7376
 2026-12-05T23:21:09+00:00,2026,13,00-0036613,Jaylen Waddle,DEN,receptions,3.5,,0.3307,0.6693,3,nfl_wk13_aft,o2.06x/u1.67x,,,,,,5.0,over,under,0.6693
 2026-12-05T23:21:09+00:00,2026,13,00-0041523,Caleb Douglas,MIA,receptions,3.5,,0.5256,0.4743,4,nfl_wk13_aft,o2.09x/u1.64x,,,,,,4.0,over,over,0.5256
+2026-12-05T23:21:09+00:00,2026,13,00-0034348,Courtland Sutton,DEN,receptions,2.5,,0.4074,0.5926,2,nfl_wk13_aft,o2.01x/u1.69x,,,,,,0.0,under,under,0.5926
 2026-12-05T23:21:09+00:00,2026,13,00-0040730,RJ Harvey,DEN,receptions,2.5,,0.5597,0.4403,3,nfl_wk13_aft,o1.63x/u1.94x,,,,,,5.0,over,over,0.5597
 2026-12-05T23:21:09+00:00,2026,13,00-0040198,Ollie Gordon II,MIA,receptions,2.5,,0.3816,0.6184,2,nfl_wk13_aft,o1.68x/u2.06x,,,,,,2.0,under,under,0.6184
 2026-12-05T23:21:09+00:00,2026,13,00-0040134,Pat Bryant,DEN,receptions,2.5,,0.3337,0.6663,2,nfl_wk13_aft,o2.18x/u1.6x,,,,,,8.0,over,under,0.6663
@@ -1049,6 +1068,7 @@ logged_at,season,week,player_id,player,team,stat,line,pick,p_over,p_under,median
 2026-12-07T14:46:26+00:00,2026,13,00-0039530,Brevyn Spann-Ford,DAL,rec_yds,13.5,,0.4368,0.5633,11,nfl_wk13_mnf,o1.8x/u1.74x,14.9,,,,,25.0,over,under,0.5633
 2026-12-07T14:46:26+00:00,2026,13,00-0039165,Zach Charbonnet,SEA,rec_yds,12.5,,0.4295,0.5705,10,nfl_wk13_mnf,o1.77x/u1.77x,14.0,,,,,14.0,over,under,0.5705
 2026-12-07T14:46:26+00:00,2026,13,00-0036997,Javonte Williams,DAL,rec_yds,10.5,,0.4925,0.5074,10,nfl_wk13_mnf,o1.77x/u1.77x,9.6,,,,,14.0,over,under,0.5074
+2026-12-07T14:46:26+00:00,2026,13,00-0040648,Tory Horton,SEA,rec_yds,9.5,,0.5451,0.4549,12,nfl_wk13_mnf,o2.3x/u1.54x,11.6,,,,,0.0,under,over,0.5451
 2026-12-07T14:46:26+00:00,2026,13,00-0036358,CeeDee Lamb,DAL,receptions,7.5,,0.5558,0.4442,8,nfl_wk13_mnf,o2.04x/u1.68x,6.9,,,,,5.0,under,over,0.5558
 2026-12-07T14:46:26+00:00,2026,13,00-0038543,Jaxon Smith-Njigba,SEA,receptions,7.5,,0.5395,0.4605,8,nfl_wk13_mnf,o1.77x/u1.94x,7.5,,,,,2.0,under,over,0.5395
 2026-12-07T14:46:26+00:00,2026,13,00-0037247,George Pickens,DAL,receptions,4.5,,0.7238,0.2762,6,nfl_wk13_mnf,o1.65x/u2.11x,5.1,,,,,3.0,under,over,0.7238
@@ -1059,6 +1079,7 @@ logged_at,season,week,player_id,player,team,stat,line,pick,p_over,p_under,median
 2026-12-07T14:46:26+00:00,2026,13,00-0039165,Zach Charbonnet,SEA,receptions,1.5,,0.5595,0.4405,2,nfl_wk13_mnf,o1.53x/u2.36x,1.9,,,,,2.0,over,over,0.5595
 2026-12-07T14:46:26+00:00,2026,13,00-0037545,Rashid Shaheed,SEA,receptions,1.5,,0.6371,0.3629,2,nfl_wk13_mnf,o1.51x/u2.35x,2.0,,,,,2.0,over,over,0.6371
 2026-12-07T14:46:26+00:00,2026,13,00-0039530,Brevyn Spann-Ford,DAL,receptions,1.5,,0.4911,0.5089,1,nfl_wk13_mnf,o1.55x/u2.3x,2.0,,,,,2.0,over,under,0.5089
+2026-12-07T14:46:26+00:00,2026,13,00-0040648,Tory Horton,SEA,receptions,0.5,,0.7296,0.2705,1,nfl_wk13_mnf,o1.65x/u2.07x,0.8,,,,,0.0,under,over,0.7296
 2026-12-07T14:46:26+00:00,2026,13,00-0039165,Zach Charbonnet,SEA,rush_yds,79.5,,0.5426,0.4574,84,nfl_wk13_mnf,o1.83x/u1.85x,88.3,,,,,111.0,over,over,0.5426
 2026-12-07T14:46:26+00:00,2026,13,00-0036997,Javonte Williams,DAL,rush_yds,59.5,,0.7211,0.2788,80,nfl_wk13_mnf,o1.9x/u1.8x,59.4,,,,,32.0,under,over,0.7211
 2026-12-07T14:46:26+00:00,2026,13,00-0033077,Dak Prescott,DAL,rush_yds,7.5,,0.5602,0.4399,9,nfl_wk13_mnf,o1.8x/u1.74x,11.0,,,,,21.0,over,over,0.5602
@@ -1073,6 +1094,7 @@ logged_at,season,week,player_id,player,team,stat,line,pick,p_over,p_under,median
 2026-12-10T16:25:24+00:00,2026,14,00-0038994,Jordan Addison,MIN,tds,0.5,,0.1767,0.8234,0,0,o3.47x/u1.24x,0.189,,,,,0.0,under,under,0.8234
 2026-12-10T16:25:24+00:00,2026,14,00-0033555,Mack Hollins,NE,tds,0.5,,0.1474,0.8526,0,0,o4.75x/u1.15x,0.161,,,,,0.0,under,under,0.8526
 2026-12-10T16:25:24+00:00,2026,14,00-0033090,Hunter Henry,NE,tds,0.5,,0.1366,0.8635,0,0,o4.87x/u1.16x,0.135,,,,,0.0,under,under,0.8635
+2026-12-10T16:25:24+00:00,2026,14,00-0041395,Eli Raridon,NE,tds,0.5,,0.1164,0.8836,0,0,o5.43x/u1.13x,0.173,,,,,0.0,under,under,0.8836
 2026-12-10T16:25:24+00:00,2026,14,00-0038621,DeMario Douglas,NE,tds,0.5,,0.1444,0.8556,0,0,o5.76x/u1.11x,0.169,,,,,0.0,under,under,0.8556
 2026-12-10T16:25:24+00:00,2026,14,00-0037816,Romeo Doubs,NE,tds,0.5,,0.1449,0.8551,0,0,o6.14x/u1.1x,0.233,,,,,0.0,under,under,0.8551
 2026-12-10T16:25:24+00:00,2026,14,00-0029604,Kirk Cousins,MIN,pass_yds,236.5,,0.3959,0.6041,217,0,o1.8x/u1.74x,261.1,,,,,266.0,over,under,0.6041
@@ -1089,6 +1111,7 @@ logged_at,season,week,player_id,player,team,stat,line,pick,p_over,p_under,median
 2026-12-10T16:25:24+00:00,2026,14,00-0033090,Hunter Henry,NE,rec_yds,22.5,,0.4044,0.5956,17,0,o1.8x/u1.77x,32.0,,,,,43.0,over,under,0.5956
 2026-12-10T16:25:24+00:00,2026,14,00-0036875,Rhamondre Stevenson,NE,rec_yds,19.5,,0.3348,0.6652,11,0,o1.8x/u1.88x,24.6,,,,,1.0,under,under,0.6652
 2026-12-10T16:25:24+00:00,2026,14,00-0037816,Romeo Doubs,NE,rec_yds,19.5,,0.4783,0.5218,18,0,o1.74x/u1.98x,36.1,,,,,54.0,over,under,0.5218
+2026-12-10T16:25:24+00:00,2026,14,00-0041395,Eli Raridon,NE,rec_yds,18.5,,0.4355,0.5645,15,0,o1.83x/u1.74x,27.2,,,,,0.0,under,under,0.5645
 2026-12-10T16:25:24+00:00,2026,14,00-0033293,Aaron Jones,MIN,rec_yds,11.5,,0.4081,0.5919,8,0,o1.8x/u1.74x,16.3,,,,,33.0,over,under,0.5919
 2026-12-10T16:25:24+00:00,2026,14,00-0040154,Tai Felton,MIN,rec_yds,9.5,,0.5187,0.4813,10,0,o2.11x/u1.63x,15.3,,,,,0.0,under,over,0.5187
 2026-12-10T16:25:24+00:00,2026,14,00-0036322,Justin Jefferson,MIN,receptions,7.5,,0.313,0.6869,6,0,o2.09x/u1.65x,6.6,,,,,7.0,under,under,0.6869
@@ -1100,6 +1123,7 @@ logged_at,season,week,player_id,player,team,stat,line,pick,p_over,p_under,median
 2026-12-10T16:25:24+00:00,2026,14,00-0033555,Mack Hollins,NE,receptions,2.5,,0.5575,0.4425,3,0,o1.6x/u2.2x,3.6,,,,,2.0,under,over,0.5575
 2026-12-10T16:25:24+00:00,2026,14,00-0033293,Aaron Jones,MIN,receptions,1.5,,0.4758,0.5242,1,0,o1.58x/u2.2x,2.2,,,,,3.0,over,under,0.5242
 2026-12-10T16:25:24+00:00,2026,14,00-0037816,Romeo Doubs,NE,receptions,1.5,,0.5982,0.4018,2,0,o1.58x/u2.2x,2.5,,,,,4.0,over,over,0.5982
+2026-12-10T16:25:24+00:00,2026,14,00-0041395,Eli Raridon,NE,receptions,1.5,,0.5466,0.4533,2,0,o1.58x/u2.2x,2.2,,,,,0.0,under,over,0.5466
 2026-12-10T16:25:24+00:00,2026,14,00-0037525,Jordan Mason,MIN,receptions,0.5,,0.457,0.543,0,0,o1.6x/u2.15x,1.1,,,,,1.0,over,under,0.543
 2026-12-10T16:25:24+00:00,2026,14,00-0036875,Rhamondre Stevenson,NE,rush_yds,56.5,,0.5133,0.4867,58,0,o1.77x/u1.77x,65.3,,,,,34.0,under,over,0.5133
 2026-12-10T16:25:24+00:00,2026,14,00-0037525,Jordan Mason,MIN,rush_yds,50.5,,0.437,0.5629,45,0,o1.8x/u1.74x,54.4,,,,,38.0,under,under,0.5629
@@ -1130,6 +1154,7 @@ logged_at,season,week,player_id,player,team,stat,line,pick,p_over,p_under,median
 2026-12-12T15:53:36+00:00,2026,14,00-0038597,Chase Brown,CIN,rec_yds,24.5,,0.3783,0.6217,18,0,o2.2x/u1.57x,19.0,0.4058,0.5942,,,30.0,over,under,0.6217
 2026-12-12T15:53:36+00:00,2026,14,00-0039894,Xavier Worthy,KC,rec_yds,19.5,,0.533,0.467,22,0,o1.87x/u1.83x,29.1,0.5052,0.4948,,,0.0,under,over,0.533
 2026-12-12T15:53:36+00:00,2026,14,00-0034829,Mike Gesicki,CIN,rec_yds,18.5,,0.3874,0.6127,13,0,o1.8x/u1.74x,26.6,0.4623,0.5377,,,39.0,over,under,0.6127
+2026-12-12T15:53:36+00:00,2026,14,00-0038619,Andrei Iosivas,CIN,rec_yds,17.5,,0.4632,0.5368,15,0,o1.8x/u1.74x,25.4,0.4837,0.5163,,,0.0,under,under,0.5368
 2026-12-12T15:53:36+00:00,2026,14,00-0038134,Kenneth Walker III,KC,rec_yds,16.5,,0.4632,0.5368,15,0,o1.8x/u1.74x,26.4,0.4837,0.5163,,,16.0,under,under,0.5368
 2026-12-12T15:53:36+00:00,2026,14,00-0041013,Emmett Johnson,KC,rec_yds,15.5,,0.4882,0.5118,15,0,o1.8x/u1.74x,19.4,0.4906,0.5094,,,0.0,under,under,0.5118
 2026-12-12T15:53:36+00:00,2026,14,00-0036900,Ja'Marr Chase,CIN,receptions,6.5,,0.4248,0.5752,6,0,o1.63x/u2.02x,6.5,0.512,0.488,,,7.0,over,under,0.5752
@@ -1142,6 +1167,7 @@ logged_at,season,week,player_id,player,team,stat,line,pick,p_over,p_under,median
 2026-12-12T15:53:36+00:00,2026,14,00-0041013,Emmett Johnson,KC,receptions,2.5,,0.385,0.615,2,0,o2.11x/u1.63x,1.9,0.4192,0.5808,,,0.0,under,under,0.615
 2026-12-12T15:53:36+00:00,2026,14,00-0039894,Xavier Worthy,KC,receptions,1.5,,0.6246,0.3755,2,0,o1.71x/u2.02x,2.3,0.5688,0.4312,,,0.0,under,over,0.6246
 2026-12-12T15:53:36+00:00,2026,14,00-0034829,Mike Gesicki,CIN,receptions,1.5,,0.48,0.52,1,0,o1.73x/u1.95x,2.5,0.5139,0.4861,,,2.0,over,under,0.52
+2026-12-12T15:53:36+00:00,2026,14,00-0038619,Andrei Iosivas,CIN,receptions,1.5,,0.5218,0.4783,2,0,o1.82x/u1.85x,2.0,0.5098,0.4902,,,0.0,under,over,0.5218
 2026-12-12T15:53:36+00:00,2026,14,00-0038134,Kenneth Walker III,KC,rush_yds,82.5,,0.3173,0.6827,63,0,o1.8x/u1.74x,99.2,0.4709,0.5291,,,59.0,under,under,0.6827
 2026-12-12T15:53:36+00:00,2026,14,00-0038597,Chase Brown,CIN,rush_yds,29.5,,0.4337,0.5663,25,0,o1.94x/u1.76x,36.5,0.4709,0.5291,,,80.0,over,under,0.5663
 2026-12-12T15:53:36+00:00,2026,14,00-0033526,Samaje Perine,CIN,rush_yds,29.5,,0.4842,0.5159,28,0,o1.63x/u1.99x,32.5,0.5424,0.4576,,,14.0,under,under,0.5159
@@ -1190,6 +1216,7 @@ logged_at,season,week,player_id,player,team,stat,line,pick,p_over,p_under,median
 2026-12-12T15:53:37+00:00,2026,14,00-0040735,Luther Burden III,CHI,rec_yds,56.5,,0.4022,0.5978,47,0,o1.8x/u1.74x,57.0,0.4666,0.5334,,,61.0,over,under,0.5978
 2026-12-12T15:53:37+00:00,2026,14,00-0039919,Rome Odunze,CHI,rec_yds,52.5,,0.5198,0.4802,55,0,o1.8x/u1.74x,61.2,0.4993,0.5007,,,63.0,over,over,0.5198
 2026-12-12T15:53:37+00:00,2026,14,00-0032464,Kalif Raymond,CHI,rec_yds,19.5,,0.5171,0.4829,21,0,o1.81x/u1.83x,28.9,0.5067,0.4933,,,55.0,over,over,0.5171
+2026-12-12T15:53:37+00:00,2026,14,00-0041051,Zavion Thomas,CHI,rec_yds,17.5,,0.3229,0.6772,7,0,o1.8x/u1.74x,19.1,0.443,0.557,,,0.0,under,under,0.6772
 2026-12-12T15:53:37+00:00,2026,14,00-0041558,Sam Roush,CHI,rec_yds,13.5,,0.3332,0.6668,6,0,o1.8x/u1.77x,21.3,0.4493,0.5507,,,28.0,over,under,0.6668
 2026-12-12T15:53:37+00:00,2026,14,00-0035039,Stephen Carlson,CHI,rec_yds,9.5,,0.3132,0.6867,0,0,o1.71x/u1.87x,18.2,0.4621,0.5379,,,0.0,under,under,0.6867
 2026-12-12T15:53:37+00:00,2026,14,00-0040236,Kyle Monangai,CHI,rec_yds,5.5,,0.4575,0.5425,4,0,o1.8x/u1.74x,9.0,0.4821,0.5179,,,10.0,over,under,0.5425
@@ -1200,6 +1227,7 @@ logged_at,season,week,player_id,player,team,stat,line,pick,p_over,p_under,median
 2026-12-12T15:53:37+00:00,2026,14,00-0039874,Jaylen Wright,MIA,receptions,1.5,,0.1935,0.8065,0,0,o1.9x/u1.77x,1.7,0.3757,0.6243,0.02,,3.0,over,under,0.8065
 2026-12-12T15:53:37+00:00,2026,14,00-0035039,Stephen Carlson,CHI,receptions,1.5,,0.1955,0.8045,0,0,o1.91x/u1.77x,1.6,0.3758,0.6242,0.02,,0.0,under,under,0.8045
 2026-12-12T15:53:37+00:00,2026,14,00-0041558,Sam Roush,CHI,receptions,1.5,,0.3067,0.6933,1,0,o1.77x/u1.94x,2.0,0.4501,0.5499,0.0178,,1.0,under,under,0.6933
+2026-12-12T15:53:37+00:00,2026,14,00-0041051,Zavion Thomas,CHI,receptions,1.5,,0.2899,0.7101,1,0,o1.77x/u1.87x,1.4,0.4375,0.5625,0.0149,,0.0,under,under,0.7101
 2026-12-12T15:53:37+00:00,2026,14,00-0040236,Kyle Monangai,CHI,receptions,0.5,,0.6267,0.3734,1,0,o1.37x/u2.42x,1.0,0.6347,0.3653,,,1.0,over,over,0.6267
 2026-12-12T15:53:37+00:00,2026,14,00-0040236,Kyle Monangai,CHI,rush_yds,59.5,,0.2473,0.7527,35,0,o1.71x/u1.9x,50.6,0.4919,0.5081,,,82.0,over,under,0.7527
 2026-12-12T15:53:37+00:00,2026,14,00-0039874,Jaylen Wright,MIA,rush_yds,26.5,,0.1797,0.8203,9,0,o1.8x/u1.74x,38.3,0.4498,0.5502,,,21.0,under,under,0.8203
@@ -1426,6 +1454,7 @@ logged_at,season,week,player_id,player,team,stat,line,pick,p_over,p_under,median
 2026-12-12T16:05:57+00:00,2026,14,00-0038618,Xavier Hutchinson,HOU,rec_yds,29.5,,0.526,0.4741,31,0,o1.71x/u1.94x,39.1,0.53,0.47,,,47.0,over,over,0.526
 2026-12-12T16:05:57+00:00,2026,14,00-0039849,Marvin Harrison Jr.,HOU,rec_yds,24.5,,0.4996,0.5003,24,0,o1.61x/u2.15x,37.4,0.5521,0.4479,,,38.0,over,under,0.5003
 2026-12-12T16:05:57+00:00,2026,14,00-0034383,Dalton Schultz,HOU,rec_yds,20.5,,0.5109,0.4891,21,0,o1.8x/u1.74x,27.2,0.4969,0.5031,,,31.0,over,over,0.5109
+2026-12-12T16:05:57+00:00,2026,14,00-0036626,Dyami Brown,WAS,rec_yds,19.5,,0.2954,0.7046,7,0,o2.05x/u1.63x,20.9,0.3999,0.6001,,,0.0,under,under,0.7046
 2026-12-12T16:05:57+00:00,2026,14,00-0040583,Woody Marks,HOU,rec_yds,14.5,,0.4063,0.5937,10,0,o1.77x/u1.87x,15.1,0.4838,0.5162,,,15.0,over,under,0.5937
 2026-12-12T16:05:57+00:00,2026,14,00-0033699,Austin Ekeler,WAS,rec_yds,12.5,,0.4557,0.5443,11,0,o1.8x/u1.74x,16.4,0.4816,0.5184,,,2.0,under,under,0.5443
 2026-12-12T16:05:57+00:00,2026,14,00-0036554,Nico Collins,HOU,receptions,4.5,,0.4269,0.5731,4,0,o1.65x/u2.09x,4.7,0.5164,0.4836,,,7.0,over,under,0.5731
@@ -1438,6 +1467,7 @@ logged_at,season,week,player_id,player,team,stat,line,pick,p_over,p_under,median
 2026-12-12T16:05:57+00:00,2026,14,00-0038618,Xavier Hutchinson,HOU,receptions,2.5,,0.5153,0.4847,3,0,o1.65x/u2.07x,2.6,0.5433,0.4567,,,6.0,over,over,0.5153
 2026-12-12T16:05:57+00:00,2026,14,00-0037742,Treylon Burks,WAS,receptions,2.5,,0.3297,0.6703,2,0,o2.18x/u1.59x,2.3,0.3912,0.6088,,,0.0,under,under,0.6703
 2026-12-12T16:05:57+00:00,2026,14,00-0038977,Tank Dell,HOU,receptions,2.5,,0.5702,0.4298,3,0,o1.55x/u2.02x,3.0,0.5672,0.4328,,,3.0,over,over,0.5702
+2026-12-12T16:05:57+00:00,2026,14,00-0036626,Dyami Brown,WAS,receptions,1.5,,0.3327,0.6673,1,0,o1.8x/u1.83x,1.5,0.447,0.553,,,0.0,under,under,0.6673
 2026-12-12T16:05:57+00:00,2026,14,00-0040583,Woody Marks,HOU,rush_yds,49.5,,0.5841,0.4159,57,0,o1.71x/u1.94x,52.8,0.5375,0.4625,,,40.0,under,over,0.5841
 2026-12-12T16:05:57+00:00,2026,14,00-0040242,Jacory Croskey-Merritt,WAS,rush_yds,47.5,,0.3782,0.6218,38,0,o1.8x/u1.77x,44.6,0.4822,0.5178,,,130.0,over,under,0.6218
 2026-12-12T16:05:57+00:00,2026,14,00-0039910,Jayden Daniels,WAS,rush_yds,28.5,,0.2576,0.7424,17,0,o1.8x/u1.74x,34.7,0.4626,0.5374,,,75.0,over,under,0.7424
@@ -1603,6 +1633,7 @@ logged_at,season,week,player_id,player,team,stat,line,pick,p_over,p_under,median
 2026-12-12T16:28:11+00:00,2026,14,00-0037248,James Cook,BUF,rush_yds,89.5,,0.4985,0.5014,89,0,o1.71x/u1.95x,99.5,0.5289,0.4711,,,96.0,over,under,0.5014
 2026-12-12T16:28:11+00:00,2026,14,00-0035700,Josh Jacobs,GB,rush_yds,54.5,,0.2021,0.7979,28,0,o1.8x/u1.74x,53.7,0.4538,0.5462,,,76.0,over,under,0.7979
 2026-12-12T16:28:11+00:00,2026,14,00-0034857,Josh Allen,BUF,rush_yds,29.5,,0.4496,0.5504,27,0,o1.71x/u1.94x,32.0,0.5223,0.4777,,,49.0,over,under,0.5504
+2026-12-12T16:28:11+00:00,2026,14,00-0040142,Kaleb Johnson,GB,rush_yds,6.5,,0.7341,0.2658,16,0,o1.8x/u1.77x,7.9,0.5249,0.4751,,,0.0,under,over,0.7341
 2026-12-12T16:28:11+00:00,2026,14,00-0039875,Ray Davis,BUF,rush_yds,4.5,,0.3416,0.6584,0,0,o1.91x/u1.77x,6.4,0.4646,0.5354,,,6.0,over,under,0.6584
 2026-12-12T16:28:11+00:00,2026,14,00-0036264,Jordan Love,GB,rush_yds,2.5,,0.2681,0.7319,0,0,o1.8x/u1.74x,8.8,0.4642,0.5358,,,0.0,under,under,0.7319
 2026-12-12T16:28:11+00:00,2026,14,00-0035537,Ty Johnson,BUF,rush_yds,2.5,,0.2901,0.7099,0,0,o1.83x/u1.71x,5.3,0.4598,0.5402,,,1.0,under,under,0.7099
@@ -2449,6 +2480,7 @@ logged_at,season,week,player_id,player,team,stat,line,pick,p_over,p_under,median
 2026-12-24T15:39:26+00:00,2026,16,00-0039901,Keon Coleman,BUF,rec_yds,19.5,,0.502,0.498,20,0,o1.94x/u1.74x,30.3,0.4763,0.5237,,"{""nfl_consensus_veto"":[0.4763,0.5237]}",12.0,under,over,0.502
 2026-12-24T15:39:26+00:00,2026,16,00-0035537,Ty Johnson,BUF,rec_yds,19.5,,0.3058,0.6942,10,0,o2.25x/u1.53x,17.9,0.3924,0.6076,,"{""nfl_consensus_veto"":[0.3924,0.6076]}",15.0,under,under,0.6942
 2026-12-24T15:39:26+00:00,2026,16,00-0033881,Evan Engram,DEN,rec_yds,15.5,,0.4884,0.5115,15,0,o1.83x/u1.74x,22.1,0.4875,0.5125,,"{""nfl_dvp"":[0.495,0.505],""nfl_consensus_veto"":[0.4875,0.5125]}",0.0,under,under,0.5115
+2026-12-24T15:39:26+00:00,2026,16,00-0035689,Dawson Knox,BUF,rec_yds,9.5,,0.4788,0.5212,9,0,o1.83x/u1.77x,12.8,0.4901,0.5099,,"{""nfl_dvp"":[0.4853,0.5148],""nfl_consensus_veto"":[0.4917,0.5083]}",0.0,under,under,0.5212
 2026-12-24T15:39:26+00:00,2026,16,00-0038543,Jaxon Smith-Njigba,SEA,rec_yds,99.5,,0.4279,0.5721,89,0,o1.9x/u1.74x,103.3,0.472,0.528,,"{""nfl_consensus_veto"":[0.478,0.522]}",121.0,over,under,0.5721
 2026-12-24T15:39:26+00:00,2026,16,00-0040590,Konata Mumpfield,LA,rec_yds,43.5,,0.3636,0.6363,31,0,o1.8x/u1.74x,47.7,0.4759,0.5241,,"{""nfl_consensus_veto"":[0.4915,0.5084]}",73.0,over,under,0.6363
 2026-12-24T15:39:26+00:00,2026,16,00-0036244,Colby Parkinson,LA,rec_yds,29.5,,0.5566,0.4434,33,0,o1.71x/u1.94x,28.0,0.5345,0.4655,,"{""nfl_dvp"":[0.5542,0.4459],""nfl_consensus_veto"":[0.5315,0.4685]}",30.0,over,over,0.5566
@@ -2481,6 +2513,7 @@ logged_at,season,week,player_id,player,team,stat,line,pick,p_over,p_under,median
 2026-12-24T15:39:26+00:00,2026,16,00-0037248,James Cook,BUF,receptions,1.5,,0.3589,0.6411,1,0,o1.98x/u1.63x,1.4,0.4452,0.5548,,"{""nfl_dvp"":[0.3607,0.6393],""nfl_consensus_veto"":[0.4452,0.5548]}",4.0,over,under,0.6411
 2026-12-24T15:39:26+00:00,2026,16,00-0039901,Keon Coleman,BUF,receptions,1.5,,0.6101,0.3899,2,0,o1.8x/u1.84x,2.0,0.5125,0.4875,,"{""nfl_dvp"":[0.6029,0.3971],""nfl_consensus_veto"":[0.5125,0.4875]}",1.0,under,over,0.6101
 2026-12-24T15:39:26+00:00,2026,16,00-0033881,Evan Engram,DEN,receptions,1.5,,0.5106,0.4894,2,0,o1.63x/u2.06x,1.8,0.5551,0.4449,,"{""nfl_dvp"":[0.5108,0.4892],""nfl_consensus_veto"":[0.5583,0.4417]}",0.0,under,over,0.5106
+2026-12-24T15:39:26+00:00,2026,16,00-0035689,Dawson Knox,BUF,receptions,1.5,,0.4006,0.5995,1,0,o2.11x/u1.58x,1.3,0.4263,0.5737,,"{""nfl_dvp"":[0.406,0.594],""nfl_consensus_veto"":[0.4263,0.5737]}",0.0,under,under,0.5995
 2026-12-24T15:39:26+00:00,2026,16,00-0038543,Jaxon Smith-Njigba,SEA,receptions,6.5,,0.4636,0.5364,6,0,o1.74x/u1.94x,6.6,0.523,0.477,,"{""nfl_dvp"":[0.4537,0.5463],""nfl_consensus_veto"":[0.5272,0.4728]}",9.0,over,under,0.5364
 2026-12-24T15:39:26+00:00,2026,16,00-0036244,Colby Parkinson,LA,receptions,4.5,,0.4346,0.5654,4,0,o2.31x/u1.47x,3.8,0.3919,0.6081,,"{""nfl_dvp"":[0.4377,0.5623],""nfl_consensus_veto"":[0.3889,0.6111]}",4.0,under,under,0.5654
 2026-12-24T15:39:26+00:00,2026,16,00-0040590,Konata Mumpfield,LA,receptions,3.5,,0.4264,0.5736,3,0,o1.8x/u1.77x,3.6,0.4912,0.5088,,"{""nfl_dvp"":[0.4129,0.587],""nfl_consensus_veto"":[0.4958,0.5042]}",6.0,over,under,0.5736
@@ -2542,6 +2575,7 @@ logged_at,season,week,player_id,player,team,stat,line,pick,p_over,p_under,median
 2026-12-26T16:46:37+00:00,2026,16,00-0036223,Jonathan Taylor,IND,rec_yds,24.5,,0.5638,0.4361,28,0,o1.87x/u1.87x,23.6,0.5076,0.4924,,"{""nfl_consensus_veto"":[0.5,0.5]}",3.0,under,over,0.5638
 2026-12-26T16:46:37+00:00,2026,16,00-0034829,Mike Gesicki,CIN,rec_yds,22.5,,0.3765,0.6234,15,0,o1.87x/u1.87x,29.3,0.485,0.515,,"{""nfl_dvp"":[0.3701,0.6299],""nfl_consensus_veto"":[0.5,0.5]}",11.0,under,under,0.6234
 2026-12-26T16:46:37+00:00,2026,16,00-0035021,Ashton Dulin,IND,rec_yds,14.5,,0.4809,0.5191,13,0,o1.77x/u1.84x,23.8,0.5063,0.4937,,"{""nfl_consensus_veto"":[0.5097,0.4903]}",23.0,over,under,0.5191
+2026-12-26T16:46:37+00:00,2026,16,00-0038619,Andrei Iosivas,CIN,rec_yds,10.5,,0.5508,0.4491,13,0,o1.87x/u1.87x,19.3,0.5061,0.4939,,"{""nfl_consensus_veto"":[0.5061,0.4939]}",0.0,under,over,0.5508
 2026-12-26T16:46:37+00:00,2026,16,00-0041116,Jack Endries,CIN,rec_yds,10.5,,0.3952,0.6048,6,0,o1.87x/u1.87x,10.6,0.4873,0.5127,,"{""nfl_dvp"":[0.3911,0.6089],""nfl_consensus_veto"":[0.5,0.5]}",12.0,over,under,0.6048
 2026-12-26T16:46:37+00:00,2026,16,00-0036900,Ja'Marr Chase,CIN,receptions,6.5,,0.5038,0.4963,7,0,o1.5x/u1.99x,6.5,0.5659,0.4341,,"{""nfl_dvp"":[0.49,0.51],""nfl_consensus_veto"":[0.5659,0.4341]}",5.0,under,over,0.5038
 2026-12-26T16:46:37+00:00,2026,16,00-0036410,Tee Higgins,CIN,receptions,4.5,,0.3971,0.6029,4,0,o1.68x/u2.01x,5.0,0.5349,0.4651,,"{""nfl_dvp"":[0.3852,0.6148],""nfl_consensus_veto"":[0.5447,0.4553]}",1.0,under,under,0.6029
@@ -2550,6 +2584,7 @@ logged_at,season,week,player_id,player,team,stat,line,pick,p_over,p_under,median
 2026-12-26T16:46:37+00:00,2026,16,00-0039816,Anthony Gould,IND,receptions,2.5,,0.265,0.735,1,0,o1.87x/u1.87x,2.3,0.4832,0.5168,,"{""nfl_dvp"":[0.2592,0.7408],""nfl_consensus_veto"":[0.4832,0.5168]}",5.0,over,under,0.735
 2026-12-26T16:46:37+00:00,2026,16,00-0032951,Laquon Treadwell,IND,receptions,2.5,,0.4156,0.5844,2,0,o1.94x/u1.71x,2.3,0.465,0.535,,"{""nfl_dvp"":[0.4084,0.5916],""nfl_consensus_veto"":[0.465,0.535]}",2.0,under,under,0.5844
 2026-12-26T16:46:37+00:00,2026,16,00-0034829,Mike Gesicki,CIN,receptions,1.5,,0.4793,0.5207,1,0,o1.54x/u2.13x,2.3,0.5738,0.4262,,"{""nfl_dvp"":[0.4739,0.5261],""nfl_consensus_veto"":[0.5804,0.4196]}",1.0,under,under,0.5207
+2026-12-26T16:46:37+00:00,2026,16,00-0038619,Andrei Iosivas,CIN,receptions,1.5,,0.4321,0.5679,1,0,o2.14x/u1.43x,1.3,0.4026,0.5974,,"{""nfl_dvp"":[0.4259,0.5742],""nfl_consensus_veto"":[0.4006,0.5994]}",0.0,under,under,0.5679
 2026-12-26T16:46:37+00:00,2026,16,00-0033526,Samaje Perine,CIN,receptions,1.5,,0.2764,0.7236,1,0,o2.11x/u1.61x,1.4,0.4216,0.5784,,"{""nfl_dvp"":[0.2757,0.7244],""nfl_consensus_veto"":[0.4216,0.5784]}",3.0,over,under,0.7236
 2026-12-26T16:46:37+00:00,2026,16,00-0035631,Drew Sample,CIN,receptions,1.5,,0.2535,0.7466,1,0,o1.96x/u1.52x,1.5,0.4234,0.5766,,"{""nfl_dvp"":[0.2502,0.7498],""nfl_consensus_veto"":[0.4234,0.5766]}",2.0,over,under,0.7466
 2026-12-26T16:46:37+00:00,2026,16,00-0036900,Ja'Marr Chase,CIN,tds,0.5,,0.4784,0.5216,0,0,o1.42x/u2.37x,0.475,0.594,0.406,,"{""nfl_attd_mkt25"":[0.5158,0.4842],""nfl_attd_mkt50"":[0.553,0.447],""nfl_consensus_veto"":[0.594,0.406]}",1.0,over,under,0.5216
@@ -2585,6 +2620,7 @@ logged_at,season,week,player_id,player,team,stat,line,pick,p_over,p_under,median
 2026-12-26T16:48:46+00:00,2026,16,00-0040506,Myles Price,MIN,rec_yds,13.5,,0.4054,0.5946,8,0,o1.83x/u1.71x,10.0,0.4737,0.5263,,"{""nfl_consensus_veto"":[0.4737,0.5263]}",23.0,over,under,0.5946
 2026-12-26T16:48:46+00:00,2026,16,00-0035891,Cody White,MIN,rec_yds,9.5,,0.2644,0.7356,0,0,o2.86x/u1.37x,5.3,0.3164,0.6836,,"{""nfl_consensus_veto"":[0.3164,0.6836]}",23.0,over,under,0.7356
 2026-12-26T16:48:46+00:00,2026,16,00-0040509,Ben Yurosek,MIN,rec_yds,9.5,,0.2374,0.7625,0,0,o2.25x/u1.55x,5.8,0.3853,0.6147,,"{""nfl_dvp"":[0.242,0.758],""nfl_consensus_veto"":[0.3853,0.6147]}",0.0,under,under,0.7625
+2026-12-26T16:48:46+00:00,2026,16,00-0036415,Van Jefferson,WAS,rec_yds,8.5,,0.4518,0.5482,6,0,o1.8x/u1.74x,17.8,0.4868,0.5132,,"{""nfl_consensus_veto"":[0.4915,0.5085]}",0.0,under,under,0.5482
 2026-12-26T16:48:46+00:00,2026,16,00-0036322,Justin Jefferson,MIN,receptions,6.5,,0.44,0.56,6,0,o1.62x/u2.04x,6.5,0.5497,0.4503,,"{""nfl_dvp"":[0.4521,0.5479],""nfl_consensus_veto"":[0.5497,0.4503]}",6.0,under,under,0.56
 2026-12-26T16:48:46+00:00,2026,16,00-0035229,T.J. Hockenson,MIN,receptions,4.5,,0.371,0.629,4,0,o1.87x/u1.87x,4.9,0.4913,0.5087,,"{""nfl_dvp"":[0.3802,0.6198],""nfl_consensus_veto"":[0.5,0.5]}",6.0,over,under,0.629
 2026-12-26T16:48:46+00:00,2026,16,00-0031588,Stefon Diggs,WAS,receptions,3.5,,0.5731,0.4269,4,0,o1.61x/u2.02x,4.4,0.5576,0.4424,,"{""nfl_dvp"":[0.5652,0.4349],""nfl_consensus_veto"":[0.5576,0.4424]}",1.0,under,over,0.5731
@@ -2642,11 +2678,13 @@ logged_at,season,week,player_id,player,team,stat,line,pick,p_over,p_under,median
 2026-12-27T16:59:25+00:00,2026,16,00-0039150,Bryce Young,CAR,rush_yds,4.5,,0.3693,0.6307,0,0,o2.18x/u1.55x,10.4,0.4129,0.5871,,"{""nfl_consensus_veto"":[0.4155,0.5845]}",24.0,over,under,0.6307
 2026-12-27T16:59:25+00:00,2026,16,00-0037740,Garrett Wilson,NYJ,rec_yds,54.5,,0.4732,0.5268,52,0,o1.77x/u1.77x,64.4,0.4968,0.5032,,"{""nfl_consensus_veto"":[0.5,0.5]}",126.0,over,under,0.5268
 2026-12-27T16:59:25+00:00,2026,16,00-0033090,Hunter Henry,NE,rec_yds,33.5,,0.3357,0.6643,23,0,o1.8x/u1.74x,34.6,0.4723,0.5277,,"{""nfl_dvp"":[0.3413,0.6587],""nfl_consensus_veto"":[0.4915,0.5085]}",17.0,under,under,0.6643
+2026-12-27T16:59:25+00:00,2026,16,00-0033555,Mack Hollins,NE,rec_yds,33.5,,0.4153,0.5847,27,0,o1.8x/u1.74x,39.8,0.4824,0.5176,,"{""nfl_consensus_veto"":[0.4915,0.5085]}",0.0,under,under,0.5847
 2026-12-27T16:59:25+00:00,2026,16,00-0037816,Romeo Doubs,NE,rec_yds,29.5,,0.4023,0.5977,22,0,o1.86x/u1.81x,39.4,0.4822,0.5178,,"{""nfl_consensus_veto"":[0.4932,0.5068]}",7.0,under,under,0.5977
 2026-12-27T16:59:25+00:00,2026,16,00-0039890,Adonai Mitchell,NYJ,rec_yds,29.5,,0.4931,0.5069,29,0,o1.8x/u1.88x,44.0,0.5088,0.4912,,"{""nfl_consensus_veto"":[0.5109,0.4891]}",0.0,under,under,0.5069
 2026-12-27T16:59:25+00:00,2026,16,00-0041511,Omar Cooper Jr.,NYJ,rec_yds,29.5,,0.326,0.674,17,0,o1.98x/u1.72x,40.2,0.4476,0.5524,,"{""nfl_consensus_veto"":[0.4649,0.5351]}",62.0,over,under,0.674
 2026-12-27T16:59:25+00:00,2026,16,00-0038621,DeMario Douglas,NE,rec_yds,24.5,,0.4852,0.5148,23,0,o1.77x/u1.94x,36.7,0.5184,0.4816,,"{""nfl_consensus_veto"":[0.5229,0.4771]}",3.0,under,under,0.5148
 2026-12-27T16:59:25+00:00,2026,16,00-0040736,Mason Taylor,NYJ,rec_yds,24.5,,0.4464,0.5536,21,0,o1.9x/u1.8x,28.3,0.4817,0.5183,,"{""nfl_dvp"":[0.4355,0.5645],""nfl_consensus_veto"":[0.4865,0.5135]}",15.0,under,under,0.5536
+2026-12-27T16:59:25+00:00,2026,16,00-0041395,Eli Raridon,NE,rec_yds,24.5,,0.399,0.601,19,0,o1.94x/u1.74x,30.7,0.4639,0.5361,,"{""nfl_dvp"":[0.4026,0.5975],""nfl_consensus_veto"":[0.4728,0.5272]}",0.0,under,under,0.601
 2026-12-27T16:59:25+00:00,2026,16,00-0041032,Kenyon Sadiq,NYJ,rec_yds,20.5,,0.3915,0.6085,15,0,o1.8x/u1.74x,23.2,0.4794,0.5206,,"{""nfl_dvp"":[0.3822,0.6178],""nfl_consensus_veto"":[0.4915,0.5085]}",30.0,over,under,0.6085
 2026-12-27T16:59:25+00:00,2026,16,00-0036875,Rhamondre Stevenson,NE,rec_yds,19.5,,0.4092,0.5908,15,0,o1.68x/u1.87x,26.0,0.5127,0.4873,,"{""nfl_consensus_veto"":[0.5268,0.4732]}",19.0,under,under,0.5908
 2026-12-27T16:59:25+00:00,2026,16,00-0039064,Zay Flowers,BAL,rec_yds,68.5,,0.4627,0.5373,64,0,o1.8x/u1.74x,78.7,0.4881,0.5119,,"{""nfl_consensus_veto"":[0.4915,0.5085]}",59.0,under,under,0.5373
@@ -2668,10 +2706,12 @@ logged_at,season,week,player_id,player,team,stat,line,pick,p_over,p_under,median
 2026-12-27T16:59:25+00:00,2026,16,00-0038558,Darnell Washington,PIT,rec_yds,21.5,,0.3638,0.6362,14,0,o1.8x/u1.74x,31.9,0.4759,0.5241,,"{""nfl_dvp"":[0.3642,0.6358],""nfl_consensus_veto"":[0.4915,0.5085]}",29.0,over,under,0.6362
 2026-12-27T16:59:25+00:00,2026,16,00-0036555,Chuba Hubbard,CAR,rec_yds,19.5,,0.4298,0.5703,16,0,o1.8x/u1.87x,22.8,0.5,0.5,,"{""nfl_consensus_veto"":[0.5096,0.4905]}",13.0,under,under,0.5703
 2026-12-27T16:59:25+00:00,2026,16,00-0037228,Jaylen Warren,PIT,rec_yds,17.5,,0.4483,0.5517,15,0,o1.8x/u1.74x,19.9,0.4864,0.5136,,"{""nfl_consensus_veto"":[0.4915,0.5085]}",8.0,under,under,0.5517
+2026-12-27T16:59:25+00:00,2026,16,00-0040187,Mitchell Evans,CAR,rec_yds,15.5,,0.3866,0.6135,10,0,o1.8x/u1.74x,16.4,0.4788,0.5212,,"{""nfl_dvp"":[0.3815,0.6185],""nfl_consensus_veto"":[0.4916,0.5085]}",0.0,under,under,0.6135
 2026-12-27T16:59:25+00:00,2026,16,00-0037614,John Metchie III,CAR,rec_yds,10.5,,0.5307,0.4693,12,0,o1.87x/u1.87x,15.2,0.5037,0.4963,,"{""nfl_consensus_veto"":[0.5037,0.4963]}",0.0,under,over,0.5307
 2026-12-27T16:59:25+00:00,2026,16,00-0036139,Rico Dowdle,PIT,rec_yds,8.5,,0.5471,0.453,10,0,o1.8x/u1.74x,10.4,0.4981,0.5019,,"{""nfl_consensus_veto"":[0.4981,0.5019]}",11.0,over,over,0.5471
 2026-12-27T16:59:25+00:00,2026,16,00-0037740,Garrett Wilson,NYJ,receptions,4.5,,0.4421,0.5578,4,0,o1.8x/u1.88x,4.5,0.5063,0.4937,,"{""nfl_dvp"":[0.4493,0.5507],""nfl_consensus_veto"":[0.5063,0.4937]}",7.0,over,under,0.5578
 2026-12-27T16:59:25+00:00,2026,16,00-0033090,Hunter Henry,NE,receptions,3.5,,0.3789,0.6211,3,0,o2.15x/u1.59x,3.5,0.422,0.578,,"{""nfl_dvp"":[0.3813,0.6187],""nfl_consensus_veto"":[0.422,0.578]}",2.0,under,under,0.6211
+2026-12-27T16:59:25+00:00,2026,16,00-0033555,Mack Hollins,NE,receptions,3.5,,0.443,0.5569,3,0,o2.05x/u1.67x,3.4,0.4485,0.5515,,"{""nfl_dvp"":[0.434,0.5661],""nfl_consensus_veto"":[0.4485,0.5515]}",0.0,under,under,0.5569
 2026-12-27T16:59:25+00:00,2026,16,00-0038120,Breece Hall,NYJ,receptions,2.5,,0.3617,0.6383,2,0,o2.09x/u1.64x,2.4,0.4344,0.5656,,"{""nfl_dvp"":[0.3613,0.6387],""nfl_consensus_veto"":[0.4344,0.5656]}",2.0,under,under,0.6383
 2026-12-27T16:59:25+00:00,2026,16,00-0036875,Rhamondre Stevenson,NE,receptions,2.5,,0.5577,0.4423,3,0,o1.44x/u2.2x,3.6,0.6014,0.3986,,"{""nfl_dvp"":[0.5565,0.4435],""nfl_consensus_veto"":[0.6044,0.3956]}",4.0,over,over,0.5577
 2026-12-27T16:59:25+00:00,2026,16,00-0037816,Romeo Doubs,NE,receptions,2.5,,0.4326,0.5674,2,0,o2.15x/u1.61x,2.6,0.4285,0.5715,,"{""nfl_dvp"":[0.4256,0.5744],""nfl_consensus_veto"":[0.4285,0.5715]}",1.0,under,under,0.5674
@@ -2679,6 +2719,7 @@ logged_at,season,week,player_id,player,team,stat,line,pick,p_over,p_under,median
 2026-12-27T16:59:25+00:00,2026,16,00-0040736,Mason Taylor,NYJ,receptions,2.5,,0.4414,0.5586,2,0,o1.94x/u1.74x,2.8,0.4707,0.5293,,"{""nfl_dvp"":[0.4283,0.5717],""nfl_consensus_veto"":[0.4728,0.5272]}",2.0,under,under,0.5586
 2026-12-27T16:59:25+00:00,2026,16,00-0039890,Adonai Mitchell,NYJ,receptions,2.5,,0.4334,0.5666,2,0,o2.15x/u1.61x,2.4,0.4285,0.5715,,"{""nfl_dvp"":[0.4385,0.5615],""nfl_consensus_veto"":[0.4282,0.5718]}",0.0,under,under,0.5666
 2026-12-27T16:59:25+00:00,2026,16,00-0041511,Omar Cooper Jr.,NYJ,receptions,2.5,,0.3186,0.6814,2,0,o2.02x/u1.71x,3.0,0.4487,0.5513,,"{""nfl_dvp"":[0.324,0.676],""nfl_consensus_veto"":[0.4584,0.5416]}",4.0,over,under,0.6814
+2026-12-27T16:59:25+00:00,2026,16,00-0041395,Eli Raridon,NE,receptions,2.5,,0.3392,0.6607,2,0,o2.09x/u1.61x,2.2,0.4286,0.5714,,"{""nfl_dvp"":[0.3413,0.6587],""nfl_consensus_veto"":[0.4286,0.5714]}",0.0,under,under,0.6607
 2026-12-27T16:59:25+00:00,2026,16,00-0039064,Zay Flowers,BAL,receptions,5.5,,0.44,0.5601,5,0,o1.8x/u1.88x,5.4,0.5062,0.4938,,"{""nfl_dvp"":[0.4333,0.5667],""nfl_consensus_veto"":[0.5062,0.4938]}",5.0,under,under,0.5601
 2026-12-27T16:59:25+00:00,2026,16,00-0040663,Harold Fannin Jr.,CLE,receptions,4.5,,0.5064,0.4936,5,0,o1.6x/u2.16x,4.9,0.57,0.43,,"{""nfl_dvp"":[0.5132,0.4868],""nfl_consensus_veto"":[0.5745,0.4255]}",5.0,over,over,0.5064
 2026-12-27T16:59:25+00:00,2026,16,00-0041547,KC Concepcion,CLE,receptions,4.5,,0.3364,0.6636,4,0,o2.18x/u1.6x,4.5,0.4173,0.5827,,"{""nfl_dvp"":[0.3387,0.6613],""nfl_consensus_veto"":[0.4173,0.5827]}",3.0,under,under,0.6636
@@ -2706,6 +2747,8 @@ logged_at,season,week,player_id,player,team,stat,line,pick,p_over,p_under,median
 2026-12-27T16:59:25+00:00,2026,16,00-0038120,Breece Hall,NYJ,tds,0.5,,0.2868,0.7131,0,0,o2.44x/u1.46x,0.381,0.3541,0.6459,,"{""nfl_attd_mkt25"":[0.3075,0.6924],""nfl_attd_mkt50"":[0.3291,0.6708],""nfl_consensus_veto"":[0.3743,0.6256]}",0.0,under,under,0.7131
 2026-12-27T16:59:25+00:00,2026,16,00-0037740,Garrett Wilson,NYJ,tds,0.5,,0.302,0.698,0,0,o2.76x/u1.39x,0.326,0.3275,0.6725,,"{""nfl_attd_mkt25"":[0.3101,0.6899],""nfl_attd_mkt50"":[0.3182,0.6818],""nfl_consensus_veto"":[0.3275,0.6725]}",1.0,over,under,0.698
 2026-12-27T16:59:25+00:00,2026,16,00-0033090,Hunter Henry,NE,tds,0.5,,0.1972,0.8028,0,0,o3.87x/u1.22x,0.209,0.2298,0.7702,,"{""nfl_attd_mkt25"":[0.2073,0.7927],""nfl_attd_mkt50"":[0.2177,0.7823],""nfl_consensus_veto"":[0.2298,0.7702]}",0.0,under,under,0.8028
+2026-12-27T16:59:25+00:00,2026,16,00-0033555,Mack Hollins,NE,tds,0.5,,0.1923,0.8077,0,0,o4.04x/u1.21x,0.213,0.2216,0.7784,,"{""nfl_attd_mkt25"":[0.2014,0.7986],""nfl_attd_mkt50"":[0.2108,0.7892],""nfl_consensus_veto"":[0.2216,0.7784]}",0.0,under,under,0.8077
+2026-12-27T16:59:25+00:00,2026,16,00-0041395,Eli Raridon,NE,tds,0.5,,0.1648,0.8353,0,0,o4.13x/u1.17x,0.213,0.2074,0.7926,,"{""nfl_attd_mkt25"":[0.1776,0.8225],""nfl_attd_mkt50"":[0.1912,0.8089],""nfl_consensus_veto"":[0.2074,0.7926]}",0.0,under,under,0.8353
 2026-12-27T16:59:25+00:00,2026,16,00-0032764,Derrick Henry,BAL,tds,0.5,,0.5091,0.4909,1,0,o1.58x/u2.03x,0.573,0.5507,0.4493,,"{""nfl_attd_mkt25"":[0.5225,0.4775],""nfl_attd_mkt50"":[0.5358,0.4642],""nfl_consensus_veto"":[0.5623,0.4377]}",0.0,under,over,0.5091
 2026-12-27T16:59:25+00:00,2026,16,00-0040784,Quinshon Judkins,CLE,tds,0.5,,0.261,0.739,0,0,o2.38x/u1.49x,0.381,0.3557,0.6443,,"{""nfl_attd_mkt25"":[0.2895,0.7105],""nfl_attd_mkt50"":[0.3198,0.6802],""nfl_consensus_veto"":[0.3557,0.6443]}",0.0,under,under,0.739
 2026-12-27T16:59:25+00:00,2026,16,00-0039064,Zay Flowers,BAL,tds,0.5,,0.3555,0.6445,0,0,o2.56x/u1.42x,0.237,0.3565,0.6435,,"{""nfl_attd_mkt25"":[0.3558,0.6442],""nfl_attd_mkt50"":[0.3561,0.6439],""nfl_consensus_veto"":[0.3565,0.6435]}",0.0,under,under,0.6445

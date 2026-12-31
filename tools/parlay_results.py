@@ -23,12 +23,12 @@ def nba_data(dates):
 
 def nfl_data_(dates):
     import nflreadpy as nfl
-    from nfl_data import load_schedules
+    from nfl_data import load_schedules, add_zero_games
     seasons = sorted({int(d[:4]) - (int(d[5:7]) < 3) for d in dates})
     s = load_schedules(seasons).to_pandas()
     s = s[s.home_score.notna() & s.gameday.astype(str).isin(dates)]
     scores = s.rename(columns=dict(gameday="date", home_team="home", away_team="away"))[["date", "home", "away", "home_score", "away_score"]]
-    ps = nfl.load_player_stats(seasons).to_pandas().rename(columns=NFL_STATS)
+    ps = add_zero_games(nfl.load_player_stats(seasons).to_pandas()).rename(columns=NFL_STATS)
     ps["tds"] = ps[["rushing_tds", "receiving_tds"]].fillna(0).sum(axis=1)
     ps["rush_rec_yds"] = ps[["rush_yds", "rec_yds"]].fillna(0).sum(axis=1)
     day = {(r.season, r.week, t): str(r.gameday) for r in s.itertuples() for t in (r.home_team, r.away_team)}

@@ -1,20 +1,20 @@
 ## Your logged prop lines
-_2721 graded lines (0 pushes) · weeks [11, 12, 13, 14, 15, 16]_
+_2764 graded lines (0 pushes) · weeks [11, 12, 13, 14, 15, 16]_
 
 **Model's side hit rate by confidence** (Underdog break-even is roughly 55–58% per pick, depending on entry type):
 
 | bucket   |   lines | model_hit_rate   | avg_model_conf   |
 |:---------|--------:|:-----------------|:-----------------|
-| <55%     |     629 | 52%              | 52%              |
-| 55–60%   |     614 | 51%              | 57%              |
-| 60%+     |    1478 | 61%              | 71%              |
+| <55%     |     640 | 52%              | 52%              |
+| 55–60%   |     625 | 51%              | 57%              |
+| 60%+     |    1499 | 62%              | 71%              |
 
 **Money test at your multipliers** (bets the version would flag, EV over +5%; this is what matters, not hit rate):
 
 | version                   |   bets | hit   |   units | per_bet   |
 |:--------------------------|-------:|:------|--------:|:----------|
-| Model alone               |   1075 | 49%   |  -100.9 | -9.4%     |
-| Market-adjusted (learned) |      7 | 14%   |    -5.9 | -83.7%    |
+| Model alone               |   1086 | 50%   |   -97.8 | -9.0%     |
+| Market-adjusted (learned) |      9 | 33%   |    -4.3 | -47.3%    |
 
 **💵 Real money: anytime TD edges only** (1 unit per bet). _As shown_ = the % the bot showed you when you logged it. _Re-scored_ = every TD line run through today's learned mix, including weeks before the bot showed it (a what-if, not bets you saw):
 
@@ -28,40 +28,40 @@ _2721 graded lines (0 pushes) · weeks [11, 12, 13, 14, 15, 16]_
 
 | lines            | version   |   graded |   log loss |   bets |   units | per bet   |
 |:-----------------|:----------|---------:|-----------:|-------:|--------:|:----------|
-| since it started | live      |      153 |     0.7238 |     76 |   -12.1 | -15.9%    |
-| since it started | shadow    |      153 |     0.7208 |     77 |   -13.1 | -17.0%    |
-| all logged lines | live      |      153 |     0.7238 |     76 |   -12.1 | -15.9%    |
-| all logged lines | shadow    |      153 |     0.7208 |     77 |   -13.1 | -17.0%    |
+| since it started | live      |      160 |     0.7154 |     78 |   -10.8 | -13.8%    |
+| since it started | shadow    |      160 |     0.7125 |     79 |   -11.8 | -14.9%    |
+| all logged lines | live      |      160 |     0.7154 |     78 |   -10.8 | -13.8%    |
+| all logged lines | shadow    |      160 |     0.7125 |     79 |   -11.8 | -14.9%    |
 _Lower log loss = more accurate. Earlier lines are re-scored from what was logged then; 'since it started' is the clean test. Promote only after a few hundred graded lines._
 
 **🧪 Shadow `nfl_attd_mkt25`:** NFL anytime TD trusting the model more: 25% market (live: learned, 77% after Week 14) · started 2026-12-15
 
 | lines            | version   |   graded |   log loss |   bets |   units | per bet   |
 |:-----------------|:----------|---------:|-----------:|-------:|--------:|:----------|
-| since it started | live      |      246 |     0.5757 |      1 |    -1   | -100.0%   |
-| since it started | shadow    |      246 |     0.5821 |     36 |     4.9 | +13.7%    |
-| all logged lines | live      |      664 |     0.5772 |      6 |    -3.7 | -61.3%    |
-| all logged lines | shadow    |      664 |     0.5808 |     83 |    11.2 | +13.5%    |
+| since it started | live      |      248 |     0.573  |      1 |    -1   | -100.0%   |
+| since it started | shadow    |      248 |     0.5791 |     36 |     4.9 | +13.7%    |
+| all logged lines | live      |      671 |     0.5737 |      6 |    -3.7 | -61.3%    |
+| all logged lines | shadow    |      671 |     0.5767 |     83 |    11.2 | +13.5%    |
 _Lower log loss = more accurate. Earlier lines are re-scored from what was logged then; 'since it started' is the clean test. Promote only after a few hundred graded lines._
 
 **🧪 Shadow `nfl_attd_mkt50`:** NFL anytime TD at a fixed 50% market (live: learned, 77% after Week 14) · started 2026-12-15
 
 | lines            | version   |   graded |   log loss |   bets |   units | per bet   |
 |:-----------------|:----------|---------:|-----------:|-------:|--------:|:----------|
-| since it started | live      |      246 |     0.5757 |      1 |    -1   | -100.0%   |
-| since it started | shadow    |      246 |     0.5778 |     11 |    -1.2 | -10.6%    |
-| all logged lines | live      |      664 |     0.5772 |      6 |    -3.7 | -61.3%    |
-| all logged lines | shadow    |      664 |     0.5773 |     31 |    -1.3 | -4.2%     |
+| since it started | live      |      248 |     0.573  |      1 |    -1   | -100.0%   |
+| since it started | shadow    |      248 |     0.5749 |     11 |    -1.2 | -10.6%    |
+| all logged lines | live      |      671 |     0.5737 |      6 |    -3.7 | -61.3%    |
+| all logged lines | shadow    |      671 |     0.5735 |     31 |    -1.3 | -4.2%     |
 _Lower log loss = more accurate. Earlier lines are re-scored from what was logged then; 'since it started' is the clean test. Promote only after a few hundred graded lines._
 
 **🧪 Shadow `nfl_consensus_veto`:** NFL props: no edge when ESPN/Sleeper disagree with the model's side · started 2026-12-15
 
 | lines            | version   |   graded |   log loss |   bets |   units | per bet   |
 |:-----------------|:----------|---------:|-----------:|-------:|--------:|:----------|
-| since it started | live      |     1067 |     0.6601 |      4 |    -4   | -100.0%   |
-| since it started | shadow    |     1067 |     0.6593 |      2 |    -2   | -100.0%   |
-| all logged lines | live      |     1695 |     0.6581 |     18 |    -6.9 | -38.4%    |
-| all logged lines | shadow    |     1695 |     0.6569 |      9 |    -6   | -66.9%    |
+| since it started | live      |     1079 |     0.6589 |      4 |    -4   | -100.0%   |
+| since it started | shadow    |     1079 |     0.6582 |      2 |    -2   | -100.0%   |
+| all logged lines | live      |     1719 |     0.6571 |     19 |    -6   | -31.8%    |
+| all logged lines | shadow    |     1719 |     0.6562 |     10 |    -5.2 | -51.5%    |
 _Lower log loss = more accurate. Earlier lines are re-scored from what was logged then; 'since it started' is the clean test. Promote only after a few hundred graded lines._
 
 **Your picks:** 75% hit (8 picks) · when you agreed with the model: 6/8
@@ -81,6 +81,7 @@ _Lower log loss = more accurate. Earlier lines are re-scored from what was logge
 ✅ Chig Okonkwo tds 0.5: model under 84% → actual 0
 ✅ Courtland Sutton tds 0.5: model under 84% → actual 0
 ❌ Jonnu Smith receptions 1.5: model under 84% → actual 5
+✅ Eli Raridon tds 0.5: model under 84% → actual 0
 ✅ Laquon Treadwell tds 0.5: model under 83% → actual 0
 ✅ Tyler Higbee tds 0.5: model under 83% → actual 0
 ✅ Jayden Daniels tds 0.5: model under 83% → actual 0
@@ -93,6 +94,7 @@ _Lower log loss = more accurate. Earlier lines are re-scored from what was logge
 ✅ Caleb Williams tds 0.5: model under 81% → actual 0
 ✅ Colby Parkinson tds 0.5: model under 81% → actual 0
 ✅ Xavier Hutchinson tds 0.5: model under 81% → actual 0
+✅ Mack Hollins tds 0.5: model under 81% → actual 0
 ❌ Jalen Coker tds 0.5: model under 81% → actual 1
 ✅ Ty Johnson rush yds 2.5: model under 81% → actual -2
 ✅ Hunter Henry tds 0.5: model under 80% → actual 0
@@ -121,8 +123,8 @@ _Lower log loss = more accurate. Earlier lines are re-scored from what was logge
 ✅ Woody Marks tds 0.5: model under 74% → actual 0
 ✅ Jordan Addison tds 0.5: model under 74% → actual 0
 ✅ Quinshon Judkins tds 0.5: model under 74% → actual 0
-❌ Cody White rec yds 9.5: model under 74% → actual 23
 ✅ Jaden Bradley receptions 1.5: model under 74% → actual 0
+❌ Cody White rec yds 9.5: model under 74% → actual 23
 ✅ Harold Fannin Jr. tds 0.5: model under 74% → actual 0
 ❌ Anthony Gould receptions 2.5: model under 74% → actual 5
 ❌ Rome Odunze tds 0.5: model under 73% → actual 1
@@ -164,18 +166,19 @@ _Lower log loss = more accurate. Earlier lines are re-scored from what was logge
 ✅ Nico Collins receptions 4.5: model under 68% → actual 3
 ✅ Tetairoa McMillan tds 0.5: model under 67% → actual 0
 ❌ Omar Cooper Jr. rec yds 29.5: model under 67% → actual 62
-❌ Denzel Boston rec yds 39.5: model under 67% → actual 79
 ✅ Luther Burden III receptions 4.5: model under 67% → actual 3
+❌ Denzel Boston rec yds 39.5: model under 67% → actual 79
 ❌ Anthony Gould rec yds 33.5: model under 67% → actual 53
 ❌ Khalil Shakir tds 0.5: model under 67% → actual 1
 ✅ Hunter Henry rec yds 33.5: model under 66% → actual 17
 ✅ KC Concepcion receptions 4.5: model under 66% → actual 3
 ✅ Anthony Richardson completions 17.5: model over 66% → actual 18
 ✅ Rome Odunze rec yds 60.5: model under 66% → actual 16
+✅ Eli Raridon receptions 2.5: model under 66% → actual 0
 ✅ Sam Darnold rush yds 4.5: model under 66% → actual 3
 ❌ Matthew Golden tds 0.5: model under 66% → actual 1
-❌ T.J. Hockenson rec yds 48.5: model under 66% → actual 54
 ❌ Dalton Kincaid rec yds 39.5: model under 66% → actual 51
+❌ T.J. Hockenson rec yds 48.5: model under 66% → actual 54
 ✅ Josh Jacobs rec yds 19.5: model under 65% → actual 7
 ✅ Jaylen Warren tds 0.5: model under 65% → actual 0
 ❌ D'Andre Swift rush yds 46.5: model under 65% → actual 63
@@ -195,8 +198,8 @@ _Lower log loss = more accurate. Earlier lines are re-scored from what was logge
 ✅ Josh Allen tds 0.5: model under 64% → actual 0
 ✅ Courtland Sutton receptions 2.5: model under 64% → actual 1
 ❌ James Cook receptions 1.5: model under 64% → actual 4
-✅ Matthew Stafford completions 18.5: model over 64% → actual 24
 ❌ Savion Williams receptions 2.5: model under 64% → actual 6
+✅ Matthew Stafford completions 18.5: model over 64% → actual 24
 ✅ Breece Hall receptions 2.5: model under 64% → actual 2
 ✅ Tyler Warren receptions 4.5: model over 64% → actual 7
 ❌ Konata Mumpfield rec yds 43.5: model under 64% → actual 73
@@ -231,10 +234,11 @@ _Lower log loss = more accurate. Earlier lines are re-scored from what was logge
 ✅ Rico Dowdle rush yds 37.5: model under 62% → actual 20
 ✅ Kyle Monangai tds 0.5: model under 61% → actual 0
 ❌ Bo Nix rush yds 8.5: model over 61% → actual 0
+✅ Mitchell Evans rec yds 15.5: model under 61% → actual 0
 ✅ Colston Loveland receptions 3.5: model under 61% → actual 3
 ✅ Bryce Young pass tds 1.5: model under 61% → actual 1
-✅ Jordan Mason tds 0.5: model under 61% → actual 0
 ❌ Keon Coleman receptions 1.5: model over 61% → actual 1
+✅ Jordan Mason tds 0.5: model under 61% → actual 0
 ✅ Tutu Atwell receptions 1.5: model under 61% → actual 1
 ✅ Germie Bernard rec yds 24.5: model over 61% → actual 53
 ❌ Marvin Harrison Jr. receptions 2.5: model under 61% → actual 6
@@ -250,9 +254,11 @@ _Lower log loss = more accurate. Earlier lines are re-scored from what was logge
 ✅ Christian Watson rec yds 75.5: model under 60% → actual 57
 ✅ Anthony Richardson pass tds 1.5: model under 60% → actual 1
 ✅ Chris Brooks rush yds 6.5: model under 60% → actual 0
+✅ Eli Raridon rec yds 24.5: model under 60% → actual 0
 ❌ Blake Corum tds 0.5: model under 60% → actual 1
 ✅ Myles Price receptions 1.5: model under 60% → actual 1
 ✅ DJ Moore receptions 4.5: model under 60% → actual 3
+✅ Dawson Knox receptions 1.5: model under 60% → actual 0
 ✅ Romeo Doubs rec yds 29.5: model under 60% → actual 7
 ❌ C.J. Stroud pass tds 1.5: model under 60% → actual 2
 ✅ Jalen Coker rec yds 49.5: model under 60% → actual 38
@@ -265,6 +271,7 @@ _Lower log loss = more accurate. Earlier lines are re-scored from what was logge
 ✅ Chuba Hubbard tds 0.5: model over 59% → actual 1
 ❌ Shedeur Sanders pass yds 229.5: model under 59% → actual 232
 ❌ Jonathon Brooks rush yds 19.5: model under 59% → actual 25
+✅ Mack Hollins rec yds 33.5: model under 58% → actual 0
 ✅ Caleb Williams completions 21.5: model under 58% → actual 17
 ❌ Jordan Addison receptions 3.5: model under 58% → actual 5
 ✅ Laquon Treadwell receptions 2.5: model under 58% → actual 2
@@ -277,9 +284,9 @@ _Lower log loss = more accurate. Earlier lines are re-scored from what was logge
 ❌ D'Andre Swift rec yds 14.5: model under 58% → actual 17
 ❌ Jonathan Taylor tds 0.5: model under 58% → actual 1
 ❌ Makai Lemon receptions 3.5: model under 58% → actual 4
+✅ Chig Okonkwo receptions 3.5: model under 58% → actual 2
 ✅ Kyren Williams receptions 2.5: model over 58% → actual 6
 ✅ Caleb Williams rush yds 19.5: model under 58% → actual 6
-✅ Chig Okonkwo receptions 3.5: model under 58% → actual 2
 ✅ Blake Corum rec yds 10.5: model under 57% → actual 9
 ❌ Jayden Daniels pass yds 187.5: model under 57% → actual 218
 ❌ Matthew Hibner rec yds 10.5: model under 57% → actual 18
@@ -296,13 +303,14 @@ _Lower log loss = more accurate. Earlier lines are re-scored from what was logge
 ✅ Dalton Schultz receptions 2.5: model under 57% → actual 0
 ✅ Tanner McKee completions 18.5: model under 57% → actual 14
 ✅ Chuba Hubbard rec yds 19.5: model under 57% → actual 13
+✅ Andrei Iosivas receptions 1.5: model under 57% → actual 0
 ✅ Romeo Doubs receptions 2.5: model under 57% → actual 1
 ✅ Adonai Mitchell receptions 2.5: model under 57% → actual 0
 ✅ Sam Darnold pass tds 1.5: model under 57% → actual 1
 ❌ Matthew Stafford rush yds 0.5: model over 57% → actual 0
 ✅ Xavier Hutchinson rec yds 30.5: model under 57% → actual 5
-✅ Colby Parkinson receptions 4.5: model under 57% → actual 4
 ❌ Jaylen Waddle rec yds 39.5: model under 57% → actual 49
+✅ Colby Parkinson receptions 4.5: model under 57% → actual 4
 ✅ Justin Jefferson rec yds 78.5: model under 56% → actual 59
 ❌ Corey Kiner rush yds 19.5: model under 56% → actual 24
 ❌ Blake Corum rush yds 73.5: model over 56% → actual 56
@@ -320,15 +328,16 @@ _Lower log loss = more accurate. Earlier lines are re-scored from what was logge
 ❌ Dallas Goedert rec yds 25.5: model under 56% → actual 39
 ✅ Rome Odunze receptions 3.5: model under 56% → actual 2
 ✅ Mason Taylor receptions 2.5: model under 56% → actual 2
-❌ Garrett Wilson receptions 4.5: model under 56% → actual 7
 ❌ Jordan Mason rush yds 45.5: model under 56% → actual 52
+❌ Garrett Wilson receptions 4.5: model under 56% → actual 7
 ✅ Rhamondre Stevenson receptions 2.5: model over 56% → actual 4
-❌ RJ Harvey rec yds 31.5: model under 56% → actual 49
 ✅ Dylan Sampson rec yds 19.5: model under 56% → actual 18
+❌ RJ Harvey rec yds 31.5: model under 56% → actual 49
+✅ Mack Hollins receptions 3.5: model under 56% → actual 0
 ✅ Colby Parkinson rec yds 29.5: model over 56% → actual 30
 ✅ Colston Loveland rec yds 30.5: model under 56% → actual 22
-✅ Seth McGowan rush yds 21.5: model under 56% → actual 21
 ✅ Rashid Shaheed rec yds 16.5: model under 56% → actual 11
+✅ Seth McGowan rush yds 21.5: model under 56% → actual 21
 ❌ Tyler Higbee receptions 2.5: model over 56% → actual 2
 ❌ Cooper Kupp rec yds 19.5: model over 55% → actual 12
 ✅ Geno Smith pass tds 1.5: model under 55% → actual 1
@@ -338,9 +347,11 @@ _Lower log loss = more accurate. Earlier lines are re-scored from what was logge
 ✅ Austin Ekeler rush yds 15.5: model under 55% → actual 9
 ✅ Jaylen Warren rec yds 17.5: model under 55% → actual 8
 ❌ C.J. Stroud pass yds 219.5: model over 55% → actual 114
+❌ Andrei Iosivas rec yds 10.5: model over 55% → actual 0
 ❌ Joe Burrow pass tds 2.5: model under 55% → actual 4
 ✅ Chris Brooks rec yds 9.5: model under 55% → actual 0
 ❌ Quinshon Judkins receptions 1.5: model over 55% → actual 1
+✅ Van Jefferson rec yds 8.5: model under 55% → actual 0
 ✅ Sam Darnold pass yds 223.5: model under 55% → actual 173
 ✅ Kirk Cousins pass yds 244.5: model under 55% → actual 231
 ✅ Rico Dowdle rec yds 8.5: model over 55% → actual 11
@@ -352,8 +363,8 @@ _Lower log loss = more accurate. Earlier lines are re-scored from what was logge
 ❌ Denzel Boston receptions 2.5: model under 54% → actual 5
 ❌ Dylan Sampson rush yds 14.5: model under 54% → actual 28
 ❌ Jacoby Brissett completions 19.5: model under 54% → actual 22
-❌ Laquon Treadwell rec yds 29.5: model under 54% → actual 33
 ✅ Rachaad White rush yds 4.5: model under 54% → actual 0
+❌ Laquon Treadwell rec yds 29.5: model under 54% → actual 33
 ❌ Jonathan Taylor receptions 3.5: model over 54% → actual 1
 ✅ Matthew Stafford pass yds 200.5: model under 54% → actual 191
 ✅ RJ Harvey receptions 3.5: model over 54% → actual 5
@@ -370,8 +381,8 @@ _Lower log loss = more accurate. Earlier lines are re-scored from what was logge
 ❌ John Metchie III rec yds 10.5: model over 53% → actual 0
 ✅ Kyren Williams rec yds 14.5: model over 53% → actual 32
 ✅ Bo Nix pass yds 231.5: model over 53% → actual 311
-✅ Justice Hill rec yds 19.5: model under 53% → actual 1
 ❌ Bryce Young pass yds 228.5: model over 53% → actual 172
+✅ Justice Hill rec yds 19.5: model under 53% → actual 1
 ✅ Josh Allen pass tds 1.5: model over 53% → actual 3
 ❌ Christian Watson receptions 4.5: model over 53% → actual 4
 ❌ Derrick Henry receptions 1.5: model over 53% → actual 0
@@ -388,6 +399,7 @@ _Lower log loss = more accurate. Earlier lines are re-scored from what was logge
 ❌ Chuba Hubbard rush yds 79.5: model under 52% → actual 124
 ❌ Ja'Marr Chase tds 0.5: model under 52% → actual 1
 ✅ Cooper Kupp receptions 2.5: model under 52% → actual 1
+✅ Dawson Knox rec yds 9.5: model under 52% → actual 0
 ❌ Josh Allen pass yds 240.5: model under 52% → actual 291
 ✅ Tommy DeVito pass yds 189.5: model under 52% → actual 49
 ✅ Mike Gesicki receptions 1.5: model under 52% → actual 1
