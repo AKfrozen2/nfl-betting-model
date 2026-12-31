@@ -1,7 +1,7 @@
 # NHL Thu Dec 31 projections
 _Expected per player: shots on goal · points · assists · chance to score · ice time. Top 8 skaters per team; everyone is priceable. Goalie saves are *if he starts*; start % is the model's guess (the NHL doesn't name starters early; Underdog's saves line usually shows who)._
 
-**Lineup changes since each team's last game** · Mackenzie Blackwood (COL, goalie) out
+**Lineup changes since each team's last game** · Mackenzie Blackwood (COL, goalie) out · Devin Cooley (CGY, goalie) out
 
 ## PIT @ OTT · 12:00PM MT
 **PIT 3.0 – 3.1 OTT** · total 6.1  
@@ -168,8 +168,7 @@ C **Dawson Mercer** · 1.6 SOG · 0.49 pts · 0.28 ast · goal 19% · 16 min
 C **Viggo Björck** · 1.3 SOG · 0.44 pts · 0.28 ast · goal 14% · 16 min  
 C **Adam Lowry** · 1.1 SOG · 0.41 pts · 0.22 ast · goal 17% · 15 min  
 **CGY**  
-G **Dustin Wolf** · 24 saves if he starts · 68% start chance  
-G **Devin Cooley** · 24 saves if he starts · 32% start chance  
+G **Dustin Wolf** · 24 saves if he starts · 100% start chance  
 R **Matvei Gridin** · 2.1 SOG · 0.65 pts · 0.41 ast · goal 21% · 17 min  
 L **Joel Farabee** · 2.3 SOG · 0.63 pts · 0.34 ast · goal 26% · 18 min  
 R **Matt Coronato** · 2.5 SOG · 0.61 pts · 0.37 ast · goal 22% · 17 min  
