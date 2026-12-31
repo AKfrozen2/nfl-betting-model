@@ -282,6 +282,9 @@ SHADOWS = {
     "nba_dvp": dict(kind="nba_prop", raw=True, started="2026-12-22", fn=lambda r: None,
                     about="NBA defense vs. position: guards' assists and centers' points / PRA scaled by what this "
                           "defense has allowed that position vs. our projections (live: team-wide defense only). Both before Underdog's price is mixed in"),
+    "nba_minutes": dict(kind="nba_prop", raw=True, started="2026-12-31", fn=lambda r: None,
+                        about="NBA props for players projected over 34 minutes, with their minutes pulled back to what such players "
+                              "have really played. Both before Underdog's price is mixed in"),
     "nfl_dvp": dict(kind="nfl_prop", raw=True, started="2026-12-22", fn=lambda r: None,
                     about="NFL defense vs. position: catches (WR/TE/RB), tight end yards and running back rushing yards "
                           "scaled by what this defense has allowed that position vs. our projections. Both before Underdog's price is mixed in"),

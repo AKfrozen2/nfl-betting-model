@@ -748,3 +748,21 @@ def test_nhl_game_probs_even_teams():
     row = dict(kind="ml", team="AAA", home="AAA", away="BBB", line="", pick="", shadow="")
     w, l_ = shadow.nhl_row_probs(row, marg, tot)
     assert abs(w + l_ - 1) < 1e-9 and 0.50 < w < 0.53                              # even teams, 52% OT edge at home
+
+
+def test_nba_minutes_shadow(monkeypatch):
+    import sys, json, line_bot as lb
+    if "nba" not in sys.path: sys.path.insert(0, "nba")
+    import minutes_shadow as M
+    mu = dict(points=20.0, rebounds=6.0, assists=5.0, threes=2.0)
+    assert M.means(34, mu) == {} and M.means(float("nan"), mu) == {}                     # 34 or under: live is left alone
+    a = M.means(38, mu)
+    assert 33 < M.expected(38) < 34 and 18 < a["points"] < 20 and 5 < a["rebounds"] < 5.5
+    assert abs(a["pra"] - a["points"] - a["rebounds"] - a["assists"]) < 1e-9
+    monkeypatch.setattr(lb, "SPORT", "nba"); monkeypatch.setattr(lb, "nba_market_share", lambda s: 0.5)
+    monkeypatch.setattr(lb, "LABEL", {"assists": "AST"})
+    D = dict(season=2027, week="w", date="d", players={"1": dict(name="A Bee", team="PHX", stats=dict(assists=[[3, 6], [50, 50]]),
+             dvp=dict(assists=[[3, 6], [40, 60]]), mins=dict(assists=[[3, 6], [70, 30]]))})
+    p = dict(player_text="A Bee", stat="assists", line=4.5, pick="", profit=None, over_px=("1.8x", 0.8), under_px=("1.8x", 0.8), odds=None)
+    row = lb.check_prop_line("x", p, D, "0")[1]
+    assert json.loads(row["shadow"]) == {"nba_dvp": [0.6, 0.4], "nba_minutes": [0.3, 0.7]} and row["p_over"] == 0.5

@@ -67,3 +67,6 @@
     resamples, -11.2u on 45 bets. NHL xg 0.691 vs 0.673 and NHL defense 0.691 vs 0.677 (19 games, ~85% better), NBA defense 0.662 vs 0.658
     (33 games, ~59%). Game counts said on Dec 31 before this were doubled.
     - [ ] Don't use "nba_defense agrees" as a reason to bet yet: live plays it agreed with went 14-19 (-5.0u), disagreed 10-10 (-0.2u). Recheck at 100 games
+21. [x] Shadow `nba_minutes` from Dec 31 (nba/minutes_shadow.py, frozen): players projected 37+ min really play 5.5 fewer (292 player-games).
+    Points, rebounds, assists, 3pm and their combos, players over 34 projected only. Today's earlier lines were logged before it existed.
+    - [ ] Decide after a few hundred lines. Watch overs: live's own overs on 37+ min players are 37-21, +10.1u, so check bets as well as accuracy

@@ -12,7 +12,7 @@ import numpy as np, pandas as pd
 sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.path.dirname(os.path.dirname(os.path.abspath(__file__)))]
 from injury_text import describe, with_injury
 from pricing import shortest_range
-import team_defense
+import team_defense, minutes_shadow
 from nba_model import NBA, STATS, COMBOS, ATTEMPTS
 
 MT = "America/Denver"
@@ -320,6 +320,7 @@ def simulate(m, pr, games, day):
     """Distributions for the line bot (simulated, like the NFL props). Players first, then games, from one seeded stream."""
     rng = np.random.default_rng(SIM_SEED)
     rng_dvp = np.random.default_rng(SIM_SEED + 1)      # its own stream: the live draws stay exactly the same
+    rng_min = np.random.default_rng(SIM_SEED + 2)      # same for the minutes shadow
     dist = {"sport": "nba", "date": str(day), "season": m.season, "n_sims": N_SIMS, "players": {}}
     for r in pr.itertuples():
         stats = {s: _histogram(m.sample(getattr(r, f"mu_{s}"), s, N_SIMS, rng)) for s in STATS + list(COMBOS)}
@@ -332,6 +333,9 @@ def simulate(m, pr, games, day):
                 alt[s] = _histogram(m.sample(getattr(r, f"mu_{s}") * fac, s, N_SIMS, rng_dvp))
         if alt:
             dist["players"][str(r.pid)]["dvp"] = alt
+        mins = minutes_shadow.means(r.proj_min, {s: getattr(r, f"mu_{s}") for s in minutes_shadow.POWER})
+        if mins:
+            dist["players"][str(r.pid)]["mins"] = {s: _histogram(m.sample(v, s, N_SIMS, rng_min)) for s, v in mins.items()}
     dist["games"] = game_dists(pr, games, rng)
     for gid, x in getattr(m, "def_games", {}).items():
         if gid in dist["games"]:
