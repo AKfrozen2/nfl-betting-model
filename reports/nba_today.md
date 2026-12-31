@@ -2,10 +2,10 @@
 _Median (90% range) · minutes projected from recent games · injuries applied (ESPN) · (ankle sprain · DTD) = day-to-day, with the injury · 😴 B2B = 2nd night of a back-to-back (starters trimmed, bench bumped)_
 
 ## Top plays at a glance
-**Points:** Zion Williamson 26 · Devin Booker 26 · Alperen Sengun 26 · Trae Young 25 · Jalen Brunson 24
-**Rebounds:** Karl-Anthony Towns 12 · Alperen Sengun 9 · AJ Dybantsa 9 · Alex Sarr 9 · Yaxel Lendeborg 8
-**Assists:** Trae Young 11 · Josh Giddey 8 · Alperen Sengun 8 · Keyonte George 7 · Jamal Shead 7
-**PRA:** Alperen Sengun 43 · Trae Young 41 · Jayson Tatum 38 · Yaxel Lendeborg 37 · Zion Williamson 37
+**Points:** Alperen Sengun 28 · Zion Williamson 26 · Devin Booker 26 · Trae Young 25 · Jalen Brunson 24
+**Rebounds:** Karl-Anthony Towns 12 · Alperen Sengun 10 · AJ Dybantsa 9 · Alex Sarr 9 · Yaxel Lendeborg 8
+**Assists:** Trae Young 11 · Alperen Sengun 8 · Josh Giddey 8 · Keyonte George 7 · Jamal Shead 7
+**PRA:** Alperen Sengun 47 · Trae Young 41 · Jayson Tatum 38 · Yaxel Lendeborg 37 · Zion Williamson 37
 
 ## NO @ DET · 5PM MT
 **DET 70%** · NO 107–115 DET · total 222 _(team model: tracking only)_  
@@ -109,7 +109,7 @@ _Median (90% range) · minutes projected from recent games · injuries applied (
   _shots: FGA 5 · 3PA 3 · FTA 1_  
 
 ## PHI @ PHX · 7PM MT · 😴 B2B: PHI
-**PHX 61%** · PHI 110–114 PHX · total 224 _(team model: tracking only)_  
+**PHX 60%** · PHI 110–114 PHX · total 224 _(team model: tracking only)_  
 **Tyrese Maxey** PHI · 36 min · PTS 23 (6–40) · REB 3 (0–6) · AST 5 (1–10) · 3PM 2 (0–5) · PRA 32 (13–52)  
   _shots: FGA 17 · 3PA 6 · FTA 6_  
 **Jaylen Brown** PHI · 33 min · PTS 21 (5–36) · REB 5 (1–10) · AST 4 (0–7) · 3PM 1 (0–3) · PRA 30 (11–49)  
@@ -174,20 +174,18 @@ _Median (90% range) · minutes projected from recent games · injuries applied (
 
 ## HOU @ GS · 8PM MT · 😴 B2B: HOU
 **HOU 54%** · HOU 115–114 GS · total 228 _(team model: tracking only)_  
-**Alperen Sengun** (hand · DTD) HOU · 39 min · PTS 26 (8–45) · REB 9 (2–16) · AST 8 (2–14) · 3PM 1 (0–2) · PRA 43 (17–69)  
-  _shots: FGA 18 · 3PA 3 · FTA 7_  
-**Amen Thompson** HOU · 39 min · PTS 19 (4–32) · REB 7 (1–12) · AST 5 (0–8) · 3PM 0 (0–2) · PRA 31 (12–50)  
-  _shots: FGA 13 · 3PA 2 · FTA 5_  
-**Jabari Smith Jr.** HOU · 35 min · PTS 16 (4–28) · REB 6 (1–11) · AST 2 (0–4) · 3PM 2 (0–5) · PRA 24 (8–39)  
-  _shots: FGA 12 · 3PA 7 · FTA 3_  
-**Tari Eason** (left thigh · DTD) HOU · 30 min · PTS 13 (2–22) · REB 6 (1–11) · AST 2 (0–4) · 3PM 2 (0–4) · PRA 21 (8–35)  
-  _shots: FGA 10 · 3PA 5 · FTA 2_  
-**Reed Sheppard** HOU · 25 min · PTS 12 (3–21) · REB 2 (0–4) · AST 3 (0–6) · 3PM 3 (0–6) · PRA 17 (6–28)  
-  _shots: FGA 10 · 3PA 7 · FTA 1_  
-**Marcus Smart** HOU · 28 min · PTS 9 (1–16) · REB 2 (0–5) · AST 4 (0–7) · 3PM 1 (0–4) · PRA 15 (4–25)  
-  _shots: FGA 8 · 3PA 5 · FTA 2_  
-**Steven Adams** HOU · 18 min · PTS 5 (0–9) · REB 6 (0–10) · AST 1 (0–3) · 3PM 0 (0–0) · PRA 12 (3–20)  
-  _shots: FGA 3 · 3PA 0 · FTA 2_  
+**Alperen Sengun** (hand · DTD) HOU · 40 min · PTS 28 (10–50) · REB 10 (3–17) · AST 8 (2–14) · 3PM 1 (0–3) · PRA 47 (18–74)  
+  _shots: FGA 20 · 3PA 3 · FTA 8_  
+**Amen Thompson** HOU · 40 min · PTS 21 (6–36) · REB 7 (2–13) · AST 5 (1–9) · 3PM 1 (0–2) · PRA 33 (12–53)  
+  _shots: FGA 15 · 3PA 2 · FTA 6_  
+**Jabari Smith Jr.** HOU · 36 min · PTS 17 (5–31) · REB 6 (1–11) · AST 2 (0–4) · 3PM 3 (0–6) · PRA 26 (9–42)  
+  _shots: FGA 14 · 3PA 7 · FTA 3_  
+**Reed Sheppard** HOU · 26 min · PTS 13 (3–23) · REB 2 (0–4) · AST 3 (0–6) · 3PM 3 (0–6) · PRA 18 (6–30)  
+  _shots: FGA 11 · 3PA 8 · FTA 1_  
+**Marcus Smart** HOU · 28 min · PTS 10 (2–18) · REB 3 (0–5) · AST 4 (0–7) · 3PM 2 (0–4) · PRA 17 (5–27)  
+  _shots: FGA 9 · 3PA 6 · FTA 2_  
+**Steven Adams** HOU · 19 min · PTS 5 (1–10) · REB 6 (1–11) · AST 1 (0–3) · 3PM 0 (0–0) · PRA 13 (3–21)  
+  _shots: FGA 4 · 3PA 0 · FTA 2_  
 **Yaxel Lendeborg** GS · 40 min · PTS 23 (5–39) · REB 8 (2–14) · AST 6 (1–11) · 3PM 2 (0–5) · PRA 37 (15–60)  
   _shots: FGA 19 · 3PA 7 · FTA 5_  
 **Brandin Podziemski** GS · 40 min · PTS 22 (6–38) · REB 6 (1–10) · AST 5 (0–9) · 3PM 4 (0–7) · PRA 33 (13–53)  
