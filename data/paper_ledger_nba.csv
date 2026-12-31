@@ -582,6 +582,14 @@ day,date,kind,bucket,label,game,p,mult,won,units,sport
 2026-12-26,2026-12-26,prop,main,Zach Edey rebounds U7.5,MEM,0.5944,1.78,True,0.78,nba
 2026-12-26,2026-12-26,prop,main,Brook Lopez rebounds O3.5,LAC,0.6479,1.68,False,-1.0,nba
 2026-12-26,2026-12-26,prop,main,Kevin Porter Jr. assists O2.5,ORL,0.6099,1.74,False,-1.0,nba
+2026-12-30,2026-12-30,prop,main,Alex Sarr rebounds O7.5,WSH,0.5572,1.94,False,-1.0,nba
+2026-12-30,2026-12-30,prop,main,Collin Murray-Boyles rebounds U7.5,TOR,0.623,1.74,True,0.74,nba
+2026-12-30,2026-12-30,prop,main,AJ Dybantsa rebounds O6.5,WSH,0.6375,1.71,True,0.71,nba
+2026-12-30,2026-12-30,prop,main,Marcus Smart rebounds U2.5,HOU,0.6235,1.87,False,-1.0,nba
+2026-12-30,2026-12-30,prop,main,Adem Bona rebounds U6.5,PHI,0.5907,2.04,True,1.04,nba
+2026-12-30,2026-12-30,prop,main,Marcus Smart assists U3.5,HOU,0.5711,1.88,True,0.8799999999999999,nba
+2026-12-30,2026-12-30,prop,main,Marcus Smart pra U15.5,HOU,0.5936,1.94,True,0.94,nba
+2026-12-30,2026-12-30,prop,main,Adem Bona pra U14.5,PHI,0.5841,1.87,True,0.8700000000000001,nba
 2026-12-01,2026-12-01,game,main,CHI +8.5,CHI,0.6436356364363565,1.84,True,0.8400000000000001,nba
 2026-12-01,2026-12-01,game,main,NY@CHI O220.5,CHI,0.6222,1.79,True,0.79,nba
 2026-12-01,2026-12-01,game,warn,CHI to win,CHI,0.4255,3.52,True,2.52,nba
@@ -843,3 +851,14 @@ day,date,kind,bucket,label,game,p,mult,won,units,sport
 2026-12-26,2026-12-26,game,warn,LAC to win,LAC,0.4154,3.36,False,-1.0,nba
 2026-12-26,2026-12-26,game,main,LAC +9.5,LAC,0.6614,1.83,False,-1.0,nba
 2026-12-26,2026-12-26,game,main,MEM@LAC O220.5,LAC,0.5761,1.83,True,0.8300000000000001,nba
+2026-12-30,2026-12-30,game,main,NO to win,DET,0.3037,3.87,False,-1.0,nba
+2026-12-30,2026-12-30,game,main,NO +9.5,DET,0.5454,1.97,False,-1.0,nba
+2026-12-30,2026-12-30,game,main,NO@DET O218.5,DET,0.5836,1.97,False,-1.0,nba
+2026-12-30,2026-12-30,game,main,WSH to win,TOR,0.3875,3.14,False,-1.0,nba
+2026-12-30,2026-12-30,game,main,WSH +8.5,TOR,0.6103,1.85,False,-1.0,nba
+2026-12-30,2026-12-30,game,main,WSH@TOR O218.5,TOR,0.5818,1.9,False,-1.0,nba
+2026-12-30,2026-12-30,game,main,UTAH to win,UTAH,0.4542,2.45,False,-1.0,nba
+2026-12-30,2026-12-30,game,main,UTAH +5.5,UTAH,0.6047,1.8,True,0.8,nba
+2026-12-30,2026-12-30,game,warn,GS to win,GS,0.4618,3.22,True,2.22,nba
+2026-12-30,2026-12-30,game,main,GS +8.5,GS,0.6833,1.83,True,0.8300000000000001,nba
+2026-12-30,2026-12-30,game,main,HOU@GS O222.5,GS,0.6213621362136214,1.87,False,-1.0,nba
