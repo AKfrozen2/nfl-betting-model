@@ -63,3 +63,7 @@
     [x] Shadow `nba_defense` runs from Dec 23 (nba/team_defense.py, weights frozen Dec 23). Tonight's lines were logged before it existed; its numbers
     were added the same day, before tip.
     - [ ] First look at ~100 games; decide after a few hundred lines. Watch spreads most.
+20. Shadow check, Dec 31 (error = log loss, live vs shadow; bootstrap by game). NHL goalie DROPPED: 39 games, 0.682 vs 0.697, worse in ~97% of
+    resamples, -11.2u on 45 bets. NHL xg 0.691 vs 0.673 and NHL defense 0.691 vs 0.677 (19 games, ~85% better), NBA defense 0.662 vs 0.658
+    (33 games, ~59%). Game counts said on Dec 31 before this were doubled.
+    - [ ] Don't use "nba_defense agrees" as a reason to bet yet: live plays it agreed with went 14-19 (-5.0u), disagreed 10-10 (-0.2u). Recheck at 100 games

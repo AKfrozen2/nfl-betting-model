@@ -26,7 +26,6 @@ _Every edge the model agrees with (best side over +5% EV), props and game lines,
 
 ### 🧪 Shadow tests
 - `game_market50`: ahead of live after 120 lines (error 0.662 vs 0.666 live)
-- `nhl_goalie`: behind live after 156 lines (error 0.697 vs 0.682 live)
 - `nhl_defense`: ahead of live after 76 lines (error 0.677 vs 0.691 live)
 - `nhl_xg`: ahead of live after 76 lines (error 0.673 vs 0.691 live)
 _Promoted only after a few hundred graded lines, and only if it is more accurate._

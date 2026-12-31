@@ -228,36 +228,6 @@ def nhl_row_probs(row, marg, tot):
     return win, lose
 
 
-def nhl_goalie_shadow(game_rows, goalies, listed, lg_sv, mus):
-    """Add 'nhl_goalie' to each NHL game row's shadow JSON.
-    goalies: {team: [(player_id, p_start, sv_rate), ...]} from tonight's projections; listed: player_ids Underdog posted a
-    saves line for today (= the expected starter). mus: {(home, away): (expected goals home, away)}. A team's goalie is the listed one if exactly one is listed, else the
-    model's start-chance mix. Each team's expected goals (sum of its skaters', which assumes a league-average goalie)
-    scale by the opposing goalie's goals allowed per shot vs league: (1 - sv) / (1 - league sv)."""
-    def sv_for(team):
-        gs = goalies.get(team) or []
-        on = [g for g in gs if str(g[0]) in listed]
-        if len(on) == 1:
-            return on[0][2], True
-        tot = sum(g[1] for g in gs)
-        return (sum(g[1] * g[2] for g in gs) / tot if tot else lg_sv), False
-    for r in game_rows:
-        try:
-            sv_h, conf_h = sv_for(r["home"]); sv_a, conf_a = sv_for(r["away"])
-            if not (conf_h or conf_a):            # no confirmed goalie: no opinion
-                continue
-            mh, ma = mus[(r["home"], r["away"])]
-            mu_h = mh * (1 - sv_a) / (1 - lg_sv)
-            mu_a = ma * (1 - sv_h) / (1 - lg_sv)
-            w, l_ = nhl_row_probs(r, *nhl_game_probs(mu_h, mu_a))
-            sh = json.loads(r.get("shadow") or "{}")
-            sh["nhl_goalie"] = [round(w, 4), round(l_, 4)]
-            r["shadow"] = json.dumps(sh, separators=(",", ":"))
-        except Exception:
-            continue
-    return game_rows
-
-
 def nhl_team_shadows(game_rows, games):
     """Add 'nhl_defense' and 'nhl_xg' to each NHL game row's shadow JSON, from tonight's expected goals (nhl/defense.py)."""
     for name, k in (("nhl_defense", "def"), ("nhl_xg", "xg")):
@@ -297,9 +267,6 @@ VERDICTS = []          # one plain line per shadow from the last compare() calls
 SHADOWS = {
     "game_market50": dict(kind="game", started="2026-12-15", fn=game_market50,
                           about="Game lines mixed 50/50 with Underdog's price (live = model alone)"),
-    "nhl_goalie": dict(kind="game", started="2026-12-18", fn=lambda r: None,
-                       about="NHL game lines with goalie quality: the goalie Underdog lists for saves is the starter, "
-                             "and each team's goals scale by the opposing goalie's save rate (live ignores goalies)"),
     "nhl_defense": dict(kind="game", started="2026-12-22", fn=lambda r: None,
                         about="NHL game lines counting team defense: expected goals from our skaters, the team's recent scoring "
                               "and the goals its opponent has been allowing (live barely sees defense)"),
