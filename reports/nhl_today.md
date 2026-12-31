@@ -55,7 +55,7 @@ D **Justin Faulk** · 1.7 SOG · 0.43 pts · 0.27 ast · goal 15% · 23 min
 C **Kirby Dach** · 1.0 SOG · 0.42 pts · 0.28 ast · goal 13% · 13 min  
 
 ## MTL @ TBL · 12:00PM MT
-**MTL 2.9 – 2.4 TBL** · total 5.3  
+**MTL 2.9 – 2.2 TBL** · total 5.1  
 **MTL**  
 G **Jacob Fowler** · 24 saves if he starts · 72% start chance  
 G **Jakub Dobes** · 24 saves if he starts · 28% start chance  
@@ -105,7 +105,7 @@ D **Damon Severson** · 1.3 SOG · 0.51 pts · 0.37 ast · goal 14% · 23 min
 C **Luca Del Bel Belluz** · 1.1 SOG · 0.50 pts · 0.29 ast · goal 19% · 13 min  
 
 ## STL @ VGK · 1:00PM MT
-**STL 3.2 – 3.1 VGK** · total 6.3  
+**STL 3.2 – 3.0 VGK** · total 6.2  
 **STL**  
 G **Joel Hofer** · 24 saves if he starts · 76% start chance  
 G **Jordan Binnington** · 23 saves if he starts · 24% start chance  
