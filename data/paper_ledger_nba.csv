@@ -590,6 +590,9 @@ day,date,kind,bucket,label,game,p,mult,won,units,sport
 2026-12-30,2026-12-30,prop,main,Marcus Smart assists U3.5,HOU,0.5711,1.88,True,0.8799999999999999,nba
 2026-12-30,2026-12-30,prop,main,Marcus Smart pra U15.5,HOU,0.5936,1.94,True,0.94,nba
 2026-12-30,2026-12-30,prop,main,Adem Bona pra U14.5,PHI,0.5841,1.87,True,0.8700000000000001,nba
+2026-12-31,2026-12-31,prop,main,Tyler Bilodeau rebounds U3.5,BKN,0.6005,1.87,True,0.8700000000000001,nba
+2026-12-31,2026-12-31,prop,main,Jaden McDaniels rebounds O5.5,MIN,0.588,1.8,False,-1.0,nba
+2026-12-31,2026-12-31,prop,main,Trey Lyles rebounds O5.5,MIN,0.5467,2.02,False,-1.0,nba
 2026-12-01,2026-12-01,game,main,CHI +8.5,CHI,0.6436356364363565,1.84,True,0.8400000000000001,nba
 2026-12-01,2026-12-01,game,main,NY@CHI O220.5,CHI,0.6222,1.79,True,0.79,nba
 2026-12-01,2026-12-01,game,warn,CHI to win,CHI,0.4255,3.52,True,2.52,nba
@@ -862,3 +865,19 @@ day,date,kind,bucket,label,game,p,mult,won,units,sport
 2026-12-30,2026-12-30,game,warn,GS to win,GS,0.4618,3.22,True,2.22,nba
 2026-12-30,2026-12-30,game,main,GS +8.5,GS,0.6833,1.83,True,0.8300000000000001,nba
 2026-12-30,2026-12-30,game,main,HOU@GS O222.5,GS,0.6213621362136214,1.87,False,-1.0,nba
+2026-12-31,2026-12-31,game,warn,LAC to win,CLE,0.3188,4.63,False,-1.0,nba
+2026-12-31,2026-12-31,game,main,LAC +11.5,CLE,0.6119,1.87,False,-1.0,nba
+2026-12-31,2026-12-31,game,main,MIL to win,ATL,0.2931,4.22,False,-1.0,nba
+2026-12-31,2026-12-31,game,main,MIL@ATL U229.5,ATL,0.6159,1.77,False,-1.0,nba
+2026-12-31,2026-12-31,game,main,ORL@IND O216.5,IND,0.6145385461453855,1.8,True,0.8,nba
+2026-12-31,2026-12-31,game,warn,CHA to win,CHA,0.4676,3.72,False,-1.0,nba
+2026-12-31,2026-12-31,game,warn,CHA +9.5,CHA,0.7116,1.87,False,-1.0,nba
+2026-12-31,2026-12-31,game,warn,SA@CHA O207.5,CHA,0.7642,1.92,True,0.9199999999999999,nba
+2026-12-31,2026-12-31,game,main,NO to win,NO,0.2683,4.63,False,-1.0,nba
+2026-12-31,2026-12-31,game,main,OKC to win,OKC,0.6258,1.74,True,0.74,nba
+2026-12-31,2026-12-31,game,main,OKC -2.5,OKC,0.5613,1.9,True,0.8999999999999999,nba
+2026-12-31,2026-12-31,game,main,MIA@OKC O226.5,OKC,0.6018,1.83,False,-1.0,nba
+2026-12-31,2026-12-31,game,main,SAC to win,SAC,0.4341434143414341,2.42,False,-1.0,nba
+2026-12-31,2026-12-31,game,main,PHX to win,PHX,0.5204,2.11,True,1.1099999999999999,nba
+2026-12-31,2026-12-31,game,main,PHX +2.5,PHX,0.5861,1.85,True,0.8500000000000001,nba
+2026-12-31,2026-12-31,game,main,NY@PHX O212.5,PHX,0.697130286971303,1.8,True,0.8,nba
