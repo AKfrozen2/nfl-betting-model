@@ -119,13 +119,13 @@ _One long shot paid +17.4u; without it parlays are -28.8u._
 
 | | bets | W–L | units | per bet |
 |---|---|---|---|---|
-| 🏆 Play of the day | 10 | 5–5 | +0.6 | +5.9% |
-| Top singles (incl. play of the day) | 68 | 29–39 | -10.9 | -16.0% |
+| 🏆 Play of the day | 11 | 6–5 | +1.7 | +15.5% |
+| Top singles (incl. play of the day) | 72 | 31–41 | -11.3 | -15.8% |
 
 | parlay | played | hit | hit % | corrected % said | units if locked at the 'worth it' price | if paid legs × |
 |---|---|---|---|---|---|---|
-| 2 legs | 12 | 2 | 17% | 26% | -4.4 | -2.5 |
-| 3 legs | 12 | 0 | 0% | 12% | -12.0 | -12.0 |
+| 2 legs | 13 | 2 | 15% | 25% | -5.4 | -3.5 |
+| 3 legs | 13 | 0 | 0% | 12% | -13.0 | -13.0 |
 | 4 legs | 10 | 0 | 0% | 6% | -10.0 | -10.0 |
 | 5 legs | 8 | 0 | 0% | 3% | -8.0 | -8.0 |
 
@@ -135,23 +135,23 @@ _Locking in at exactly the 'worth it' price should break even if the corrected %
 
 _NBA + NHL + NFL, props and game lines; ⚠️ excluded. **model said** = average chance the model gave the combos (legs as independent). **ROI if paid legs ×** = profit if the legs' multipliers were multiplied together (an upper bound: real parlays pay less). **needs ≥** = the share of that product a parlay must pay to break even. Paper only._
 
-**Last slate (2026-12-30 · 18 edges)**
+**Last slate (2026-12-31 · 12 edges)**
 
 | legs | combos | hit | hit % | model said | ROI if paid legs × | needs ≥ |
 |---|---|---|---|---|---|---|
-| 1 | 18 | 8 | 44.4% | 56.4% | -18% | 122% |
-| 2 | 153 | 28 | 18.3% | 31.8% | -37% | 160% |
-| 3 | 816 | 56 | 6.9% | 17.9% | -57% | 230% |
-| 4 | 3,060 | 70 | 2.3% | 10.0% | -73% | 373% |
-| 5 | 8,568 | 56 | 0.7% | 5.6% | -86% | 707% |
+| 1 | 12 | 6 | 50.0% | 58.0% | +1% | 99% |
+| 2 | 66 | 15 | 22.7% | 33.5% | -8% | 109% |
+| 3 | 220 | 20 | 9.1% | 19.2% | -28% | 139% |
+| 4 | 495 | 15 | 3.0% | 11.0% | -54% | 216% |
+| 5 | 792 | 6 | 0.8% | 6.2% | -78% | 451% |
 
-**All graded (28 days · 1300 edges)**
+**All graded (29 days · 1312 edges)**
 
 | legs | combos | hit | hit % | model said | ROI if paid legs × | needs ≥ |
 |---|---|---|---|---|---|---|
-| 1 | 1,300 | 668 | 51.4% | 59.2% | -3% | 103% |
-| 2 | 52,869 | 14,490 | 27.4% | 36.0% | -2% | 102% |
-| 3 | 2,036,374 | 298,418 | 14.7% | 22.0% | -1% | 102% |
-| 4 | 68,632,585 | 5,246,688 | 7.6% | 13.5% | -2% | 102% |
-| 5 | 1,975,868,039 | 76,860,210 | 3.9% | 8.2% | -5% | 105% |
+| 1 | 1,312 | 674 | 51.4% | 59.1% | -3% | 103% |
+| 2 | 52,935 | 14,505 | 27.4% | 36.0% | -2% | 102% |
+| 3 | 2,036,594 | 298,438 | 14.7% | 22.0% | -1% | 102% |
+| 4 | 68,633,080 | 5,246,703 | 7.6% | 13.5% | -2% | 102% |
+| 5 | 1,975,868,831 | 76,860,216 | 3.9% | 8.2% | -5% | 105% |
 
