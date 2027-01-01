@@ -6,7 +6,7 @@
 Injuries come from ESPN's public injury list (reachable from GitHub Actions). If it can't be fetched, the run
 still works but flags that injuries weren't applied.
 """
-import gzip, json, os, sys, urllib.request
+import csv, gzip, json, os, sys, urllib.request
 import numpy as np, pandas as pd
 
 sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.path.dirname(os.path.dirname(os.path.abspath(__file__)))]
@@ -93,6 +93,15 @@ def espn_injuries():
     return out
 
 
+def overrides(day, path="data/overrides_nba.csv"):
+    """{(team, player lower-case): out/in} for news ESPN's list shows only as Day-To-Day (doubtful, late scratches).
+    Same format as data/overrides_nhl.csv: date,team,player,status"""
+    if not os.path.exists(path):
+        return {}
+    return {(r["team"], r["player"].strip().lower()): r["status"].strip().lower()
+            for r in csv.DictReader(open(path)) if r["date"] == str(day)}
+
+
 def replay_injuries(m, day):
     """Stand-in for the injury list when replaying a past date: players who missed THAT game for a non-coaching reason."""
     dd = m.pb_all[(pd.to_datetime(m.pb_all.game_date).dt.date == day) & (m.pb_all.minutes.fillna(0) == 0)]
@@ -173,7 +182,7 @@ def apply_trades(pb, team, recent, season_min, cur, new_share):
     return pd.concat([recent, new]), season_min
 
 
-def player_pool(m, games, inj):
+def player_pool(m, games, inj, ovr=None):
     """Players who've played for each team recently. Those ruled Out stay in (out=True): projecting the team with
     and without them measures what their teammates absorb (see absorb_absences)."""
     pb = m.pb[m.pb.season == m.season].sort_values("game_date")
@@ -185,6 +194,7 @@ def player_pool(m, games, inj):
             recent, season_min = apply_trades(pb, team, recent, season_min, cur, new_share)
             for r in recent.itertuples():
                 status = (inj or {}).get(str(r.pid), "")
+                status = {"out": "Out", "in": ""}.get((ovr or {}).get((team, r.name.lower())), status)
                 hurt = INJURY.get(str(r.pid), "")
                 mpg = season_min.get(r.pid, 0)
                 out = status.lower() in OUT_STATUSES
@@ -431,7 +441,7 @@ def main(day=None, replay=False):
         open("reports/nba_today.md", "w").write(f"# NBA {day:%a %b %-d}: no games\n"); print("no games"); return
     inj = replay_injuries(m, day) if replay else espn_injuries()
     m.add_upcoming(games)
-    pool = player_pool(m, games, inj)
+    pool = player_pool(m, games, inj, {} if replay else overrides(day))
     if not replay and inj is not None:
         news_alert(day)
     pr = project(m, games, pool)
