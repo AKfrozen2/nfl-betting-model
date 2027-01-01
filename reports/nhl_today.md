@@ -92,8 +92,7 @@ C **Trevor Zegras** · 1.7 SOG · 0.55 pts · 0.34 ast · goal 19% · 17 min
 L **Noah Cates** · 1.4 SOG · 0.49 pts · 0.29 ast · goal 18% · 15 min  
 R **Cole Knuble** · 1.3 SOG · 0.47 pts · 0.26 ast · goal 20% · 13 min  
 **SJS**  
-G **Alex Nedeljkovic** · 21 saves if he starts · 90% start chance  
-G **Eric Comrie** · 21 saves if he starts · 10% start chance  
+G **Alex Nedeljkovic** · 21 saves if he starts · 100% start chance  
 C **Macklin Celebrini** · 3.3 SOG · 1.16 pts · 0.76 ast · goal 34% · 21 min  
 C **Will Smith** · 2.2 SOG · 0.76 pts · 0.39 ast · goal 31% · 18 min  
 L **Ivar Stenberg** · 1.9 SOG · 0.76 pts · 0.43 ast · goal 29% · 18 min  
