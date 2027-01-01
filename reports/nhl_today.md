@@ -1,7 +1,7 @@
 # NHL Thu Dec 31 projections
 _Expected per player: shots on goal · points · assists · chance to score · ice time. Top 8 skaters per team; everyone is priceable. Goalie saves are *if he starts*; start % is the model's guess (the NHL doesn't name starters early; Underdog's saves line usually shows who)._
 
-**Lineup changes since each team's last game** · Mackenzie Blackwood (COL, goalie) out · Devin Cooley (CGY, goalie) out
+**Lineup changes since each team's last game** · Mackenzie Blackwood (COL, goalie) out · Devin Cooley (CGY, goalie) out · Arttu Hyry (DAL) out · Dylan Hryckowian (DAL) fills in
 
 ## PIT @ OTT · 12:00PM MT
 **PIT 3.0 – 3.1 OTT** · total 6.1  
@@ -179,7 +179,7 @@ C **Yegor Sharangovich** · 1.9 SOG · 0.48 pts · 0.26 ast · goal 20% · 17 mi
 D **Simon Nemec** · 1.6 SOG · 0.45 pts · 0.32 ast · goal 13% · 21 min  
 
 ## NYR @ DAL · 7:00PM MT
-**NYR 3.2 – 2.6 DAL** · total 5.9  
+**NYR 3.2 – 2.6 DAL** · total 5.8  
 **NYR**  
 G **Joonas Korpisalo** · 21 saves if he starts · 72% start chance  
 G **Dylan Garand** · 21 saves if he starts · 28% start chance  
@@ -200,7 +200,7 @@ D **Miro Heiskanen** · 1.9 SOG · 0.64 pts · 0.50 ast · goal 13% · 26 min
 L **Jamie Benn** · 1.5 SOG · 0.54 pts · 0.30 ast · goal 22% · 15 min  
 D **Thomas Harley** · 1.9 SOG · 0.54 pts · 0.44 ast · goal 9% · 24 min  
 C **Justin Hryckowian** · 1.4 SOG · 0.51 pts · 0.32 ast · goal 17% · 17 min  
-R **Arttu Hyry** · 1.8 SOG · 0.44 pts · 0.23 ast · goal 18% · 16 min  
 C **Sam Steel** · 1.2 SOG · 0.40 pts · 0.25 ast · goal 14% · 16 min  
+L **David Perron** · 1.3 SOG · 0.34 pts · 0.18 ast · goal 14% · 12 min  
 
 _Tracking only until graded results show an edge. Reply with Underdog lines to price and log them._
