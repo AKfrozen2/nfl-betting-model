@@ -593,6 +593,11 @@ day,date,kind,bucket,label,game,p,mult,won,units,sport
 2026-12-31,2026-12-31,prop,main,Tyler Bilodeau rebounds U3.5,BKN,0.6005,1.87,True,0.8700000000000001,nba
 2026-12-31,2026-12-31,prop,main,Jaden McDaniels rebounds O5.5,MIN,0.588,1.8,False,-1.0,nba
 2026-12-31,2026-12-31,prop,main,Trey Lyles rebounds O5.5,MIN,0.5467,2.02,False,-1.0,nba
+2027-01-01,2027-01-01,prop,main,Lauri Markkanen rebounds O6.5,UTAH,0.5863,1.86,False,-1.0,nba
+2027-01-01,2027-01-01,prop,main,Jaren Jackson Jr. rebounds O4.5,UTAH,0.5436,1.97,False,-1.0,nba
+2027-01-01,2027-01-01,prop,main,Keyonte George rebounds O3.5,UTAH,0.57,1.87,False,-1.0,nba
+2027-01-01,2027-01-01,prop,main,Amen Thompson rebounds U6.5,HOU,0.5171,2.05,False,-1.0,nba
+2027-01-01,2027-01-01,prop,main,Jabari Smith Jr. rebounds U5.5,HOU,0.5393,1.97,True,0.97,nba
 2026-12-01,2026-12-01,game,main,CHI +8.5,CHI,0.6436356364363565,1.84,True,0.8400000000000001,nba
 2026-12-01,2026-12-01,game,main,NY@CHI O220.5,CHI,0.6222,1.79,True,0.79,nba
 2026-12-01,2026-12-01,game,warn,CHI to win,CHI,0.4255,3.52,True,2.52,nba
@@ -881,3 +886,19 @@ day,date,kind,bucket,label,game,p,mult,won,units,sport
 2026-12-31,2026-12-31,game,main,PHX to win,PHX,0.5204,2.11,True,1.1099999999999999,nba
 2026-12-31,2026-12-31,game,main,PHX +2.5,PHX,0.5861,1.85,True,0.8500000000000001,nba
 2026-12-31,2026-12-31,game,main,NY@PHX O212.5,PHX,0.697130286971303,1.8,True,0.8,nba
+2027-01-01,2027-01-01,game,warn,MIL to win,MIL,0.2963,5.12,False,-1.0,nba
+2027-01-01,2027-01-01,game,main,MIL +13.5,MIL,0.6443,1.83,True,0.8300000000000001,nba
+2027-01-01,2027-01-01,game,main,PHI@MIL U229.5,MIL,0.6118,1.93,True,0.9299999999999999,nba
+2027-01-01,2027-01-01,game,main,LAC to win,TOR,0.323,3.73,False,-1.0,nba
+2027-01-01,2027-01-01,game,main,LAC +9.5,TOR,0.5707,1.93,False,-1.0,nba
+2027-01-01,2027-01-01,game,main,LAC@TOR O218.5,TOR,0.5938,1.85,True,0.8500000000000001,nba
+2027-01-01,2027-01-01,game,main,ORL to win,DET,0.3651,2.98,False,-1.0,nba
+2027-01-01,2027-01-01,game,main,ORL@DET O211.5,DET,0.6605660566056606,1.9,True,0.8999999999999999,nba
+2027-01-01,2027-01-01,game,warn,WSH to win,WSH,0.36743674367436746,5.31,False,-1.0,nba
+2027-01-01,2027-01-01,game,warn,WSH +12.5,WSH,0.6862,1.9,False,-1.0,nba
+2027-01-01,2027-01-01,game,main,SA@WSH O217.5,WSH,0.5918,1.93,True,0.9299999999999999,nba
+2027-01-01,2027-01-01,game,main,UTAH to win,UTAH,0.3137,3.66,False,-1.0,nba
+2027-01-01,2027-01-01,game,main,BOS@UTAH O226.5,UTAH,0.557,1.93,True,0.9299999999999999,nba
+2027-01-01,2027-01-01,game,warn,DAL to win,HOU,0.4093,5.25,True,4.25,nba
+2027-01-01,2027-01-01,game,warn,DAL +13.5,HOU,0.7514,1.86,True,0.8600000000000001,nba
+2027-01-01,2027-01-01,game,warn,DAL@HOU O219.5,HOU,0.7032,1.9,False,-1.0,nba

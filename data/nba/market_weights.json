@@ -1,57 +1,57 @@
 {
- "updated": "2027-01-01",
+ "updated": "2027-01-02",
  "weights": {
   "_all": {
-   "market_share": 0.803,
-   "lines": 7618
+   "market_share": 0.858,
+   "lines": 7864
   },
   "assists": {
-   "market_share": 0.773,
-   "lines": 1385,
-   "logloss_model": 0.6752,
-   "logloss_market": 0.6663
+   "market_share": 0.779,
+   "lines": 1426,
+   "logloss_model": 0.6766,
+   "logloss_market": 0.6676
   },
   "points": {
-   "market_share": 0.845,
-   "lines": 1150,
-   "logloss_model": 0.7025,
-   "logloss_market": 0.688
+   "market_share": 0.9,
+   "lines": 1189,
+   "logloss_model": 0.7076,
+   "logloss_market": 0.6884
   },
   "pra": {
-   "market_share": 0.834,
-   "lines": 1694,
-   "logloss_model": 0.7053,
-   "logloss_market": 0.687
+   "market_share": 0.887,
+   "lines": 1751,
+   "logloss_model": 0.709,
+   "logloss_market": 0.6864
   },
   "ra": {
-   "market_share": 0.589,
+   "market_share": 0.607,
    "lines": 27,
    "logloss_model": 0.6032,
    "logloss_market": 0.6011
   },
   "rebounds": {
-   "market_share": 0.615,
-   "lines": 1743,
-   "logloss_model": 0.6862,
-   "logloss_market": 0.6829
+   "market_share": 0.638,
+   "lines": 1796,
+   "logloss_model": 0.6872,
+   "logloss_market": 0.683
   },
   "steals": {
-   "market_share": 0.631,
+   "market_share": 0.647,
    "lines": 17,
    "logloss_model": 0.6809,
    "logloss_market": 0.6268
   },
   "stocks": {
-   "market_share": 0.592,
+   "market_share": 0.609,
    "lines": 8,
    "logloss_model": 0.6473,
    "logloss_market": 0.6377
   },
   "threes": {
-   "market_share": 0.819,
-   "lines": 1594,
-   "logloss_model": 0.6813,
-   "logloss_market": 0.6745
+   "market_share": 0.859,
+   "lines": 1650,
+   "logloss_model": 0.6835,
+   "logloss_market": 0.6753
   }
  },
  "history": [
@@ -294,6 +294,18 @@
    "steals": 0.631,
    "stocks": 0.592,
    "threes": 0.819
+  },
+  {
+   "date": "2027-01-02",
+   "_all": 0.858,
+   "assists": 0.779,
+   "points": 0.9,
+   "pra": 0.887,
+   "ra": 0.607,
+   "rebounds": 0.638,
+   "steals": 0.647,
+   "stocks": 0.609,
+   "threes": 0.859
   }
  ]
 }
