@@ -1,13 +1,13 @@
 type,rank,legs,pc,mult,need
-potd,1,nba::UTAH to win,0.20809508202066576,5.56,
-single,2,nba::IND to win,0.5196038209898086,2.21,
-single,3,nba::DAL +6.5,0.5775011850981161,1.97,
-single,4,nba::DAL to win,0.4200840232784458,2.66,
-single,5,nba::CHI +7.5,0.5956389174382706,1.83,
-single,6,nba::IND +3.5,0.5993373804846721,1.79,
-single,7,nba::NO to win,0.3618119670207006,2.92,
-single,8,nba::BKN +7.5,0.5468608356496086,1.9,
-parlay,2,nba::UTAH to win | nba::IND to win,0.10812699974712556,12.2876,9.248383866552109
-parlay,3,nba::UTAH to win | nba::IND to win | nba::DAL +6.5,0.06244347049506871,24.206571999999998,16.014484654227733
-parlay,4,nba::UTAH to win | nba::IND to win | nba::DAL +6.5 | nba::CHI +7.5,0.03719376116677132,44.29802676,26.886229535005832
-parlay,5,nba::UTAH to win | nba::IND to win | nba::DAL +6.5 | nba::CHI +7.5 | nba::NO to win,0.013457147888647679,129.3502381392,74.30995098475438
+potd,1,nba::IND to win,0.5177021688042411,2.21,
+single,2,nba::UTAH to win,0.2048351068454073,5.56,
+single,3,nba::DAL +6.5,0.570586210536212,1.97,
+single,4,nba::DAL to win,0.4160543317423624,2.66,
+single,5,nba::CHI +7.5,0.5974810057320944,1.83,
+single,6,nba::IND +3.5,0.601918194165085,1.79,
+single,7,nba::NO to win,0.36461916786606213,2.92,
+single,8,nba::BKN +7.5,0.5488077652681658,1.9,
+parlay,2,nba::IND to win | nba::UTAH to win,0.10604357906111582,12.2876,9.430085337120437
+parlay,3,nba::IND to win | nba::UTAH to win | nba::DAL +6.5,0.060507003928179266,24.206571999999998,16.52701233045652
+parlay,4,nba::IND to win | nba::UTAH to win | nba::DAL +6.5 | nba::CHI +7.5,0.036151785560844335,44.29802676,27.661151018861176
+parlay,5,nba::IND to win | nba::UTAH to win | nba::DAL +6.5 | nba::CHI +7.5 | nba::NO to win,0.013181633968067381,129.3502381392,75.86312914032573
