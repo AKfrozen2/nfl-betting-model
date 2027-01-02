@@ -119,8 +119,8 @@ _One long shot paid +17.4u; without it parlays are -28.8u._
 
 | | bets | W–L | units | per bet |
 |---|---|---|---|---|
-| 🏆 Play of the day | 12 | 7–5 | +2.6 | +21.7% |
-| Top singles (incl. play of the day) | 82 | 36–46 | -12.0 | -14.6% |
+| 🏆 Play of the day | 11 | 6–5 | +1.7 | +15.5% |
+| Top singles (incl. play of the day) | 77 | 33–44 | -12.3 | -16.0% |
 
 | parlay | played | hit | hit % | corrected % said | units if locked at the 'worth it' price | if paid legs × |
 |---|---|---|---|---|---|---|
@@ -135,23 +135,23 @@ _Locking in at exactly the 'worth it' price should break even if the corrected %
 
 _NBA + NHL + NFL, props and game lines; ⚠️ excluded. **model said** = average chance the model gave the combos (legs as independent). **ROI if paid legs ×** = profit if the legs' multipliers were multiplied together (an upper bound: real parlays pay less). **needs ≥** = the share of that product a parlay must pay to break even. Paper only._
 
-**Last slate (2027-01-01 · 15 edges)**
+**Last slate (2027-01-01 · 5 edges)**
 
 | legs | combos | hit | hit % | model said | ROI if paid legs × | needs ≥ |
 |---|---|---|---|---|---|---|
-| 1 | 15 | 7 | 46.7% | 53.3% | -11% | 112% |
-| 2 | 105 | 21 | 20.0% | 28.3% | -27% | 138% |
-| 3 | 455 | 35 | 7.7% | 15.0% | -47% | 188% |
-| 4 | 1,365 | 35 | 2.6% | 7.9% | -66% | 296% |
-| 5 | 3,003 | 21 | 0.7% | 4.2% | -82% | 569% |
+| 1 | 5 | 4 | 80.0% | 52.3% | +59% | 63% |
+| 2 | 10 | 6 | 60.0% | 27.0% | +133% | 43% |
+| 3 | 10 | 4 | 40.0% | 13.7% | +200% | 33% |
+| 4 | 5 | 1 | 20.0% | 6.9% | +187% | 35% |
+| 5 | 1 | 0 | 0.0% | 3.4% | -100% | never hit |
 
-**All graded (30 days · 1342 edges)**
+**All graded (30 days · 1332 edges)**
 
 | legs | combos | hit | hit % | model said | ROI if paid legs × | needs ≥ |
 |---|---|---|---|---|---|---|
-| 1 | 1,342 | 688 | 51.3% | 59.0% | -3% | 103% |
-| 2 | 53,325 | 14,589 | 27.4% | 35.9% | -2% | 103% |
-| 3 | 2,039,754 | 298,739 | 14.6% | 22.0% | -2% | 102% |
-| 4 | 68,651,500 | 5,247,438 | 7.6% | 13.5% | -2% | 102% |
-| 5 | 1,975,951,772 | 76,861,518 | 3.9% | 8.2% | -5% | 105% |
+| 1 | 1,332 | 685 | 51.4% | 59.1% | -2% | 103% |
+| 2 | 53,230 | 14,574 | 27.4% | 35.9% | -2% | 102% |
+| 3 | 2,039,309 | 298,708 | 14.6% | 22.0% | -2% | 102% |
+| 4 | 68,650,140 | 5,247,404 | 7.6% | 13.5% | -2% | 102% |
+| 5 | 1,975,948,770 | 76,861,497 | 3.9% | 8.2% | -5% | 105% |
 
