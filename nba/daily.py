@@ -95,11 +95,34 @@ def espn_injuries():
 
 def overrides(day, path="data/overrides_nba.csv"):
     """{(team, player lower-case): out/in} for news ESPN's list shows only as Day-To-Day (doubtful, late scratches).
-    Same format as data/overrides_nhl.csv: date,team,player,status"""
+    Same format as data/overrides_nhl.csv: date,team,player,status. status "traded" = see trades()."""
     if not os.path.exists(path):
         return {}
     return {(r["team"], r["player"].strip().lower()): r["status"].strip().lower()
             for r in csv.DictReader(open(path)) if r["date"] == str(day)}
+
+
+def trades(day, path="data/overrides_nba.csv"):
+    """[(date, new team, player lower-case)] from "traded" rows dated up to today: a player whose first game for his new
+    team is still to come, so the box scores don't show the move yet."""
+    if not os.path.exists(path):
+        return []
+    return [(r["date"], r["team"], r["player"].strip().lower()) for r in csv.DictReader(open(path))
+            if r["status"].strip().lower() == "traded" and r["date"] <= str(day)]
+
+
+def move_traded(box, cur, share, moves):
+    """Apply trades() to current_teams' answer, until a box score on or after the trade row's date takes over."""
+    cur, share = cur.copy(), dict(share)
+    for date, team, name in moves:
+        mine = box[box.name.str.lower() == name].sort_values("game_date")
+        if mine.empty:
+            print(f"::warning::trade override: no box score for {name}"); continue
+        if pd.to_datetime(mine.game_date.iloc[-1]) >= pd.Timestamp(date):
+            continue
+        pid = mine.pid.iloc[-1]; last = mine.tail(ROTATION_LOOKBACK)
+        cur[pid] = team; share[pid] = float((last.minutes.fillna(0) > 0).mean())
+    return cur, share
 
 
 def replay_injuries(m, day):
@@ -182,11 +205,12 @@ def apply_trades(pb, team, recent, season_min, cur, new_share):
     return pd.concat([recent, new]), season_min
 
 
-def player_pool(m, games, inj, ovr=None):
+def player_pool(m, games, inj, ovr=None, moves=()):
     """Players who've played for each team recently. Those ruled Out stay in (out=True): projecting the team with
     and without them measures what their teammates absorb (see absorb_absences)."""
     pb = m.pb[m.pb.season == m.season].sort_values("game_date")
     cur, new_share = current_teams(m, pb, games)
+    cur, new_share = move_traded(getattr(m, "pb_all", m.pb).loc[lambda d: d.season == m.season], cur, new_share, moves)
     rows = []
     for g in games.itertuples():
         for team in (g.home, g.away):
@@ -441,7 +465,7 @@ def main(day=None, replay=False):
         open("reports/nba_today.md", "w").write(f"# NBA {day:%a %b %-d}: no games\n"); print("no games"); return
     inj = replay_injuries(m, day) if replay else espn_injuries()
     m.add_upcoming(games)
-    pool = player_pool(m, games, inj, {} if replay else overrides(day))
+    pool = player_pool(m, games, inj, {} if replay else overrides(day), [] if replay else trades(day))
     if not replay and inj is not None:
         news_alert(day)
     pr = project(m, games, pool)
