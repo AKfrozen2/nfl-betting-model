@@ -1,0 +1,7 @@
+type,rank,legs,pc,mult,need
+potd,1,nba::IND to win,0.5225015767011494,2.21,
+single,2,nba::NO to win,0.3736293770310126,2.92,
+single,3,nba::IND +3.5,0.603276517154776,1.79,
+single,4,nba::Myron Gardner rebounds U5.5,0.5837384120852872,1.76,
+parlay,2,nba::IND to win | nba::NO to win,0.1952219386005723,6.4532,5.122375114028647
+parlay,3,nba::IND to win | nba::NO to win | nba::Myron Gardner rebounds U5.5,0.11395854444290951,11.357632,8.775120855470174
