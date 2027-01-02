@@ -70,3 +70,9 @@
 21. [x] Shadow `nba_minutes` from Dec 31 (nba/minutes_shadow.py, frozen): players projected 37+ min really play 5.5 fewer (292 player-games).
     Points, rebounds, assists, 3pm and their combos, players over 34 projected only. Today's earlier lines were logged before it existed.
     - [ ] Decide after a few hundred lines. Watch overs: live's own overs on 37+ min players are 37-21, +10.1u, so check bets as well as accuracy
+22. Month-end book props, Dec 31. GitHub started the morning run at 22:02 UTC (5.5 h late), so it saved as "late" and there's no morning file; the
+    second run found a file and skipped. No early-vs-late test this month. Saved: 4 games, 4,303 prices, 10 sources. Checked Jan 2:
+    129 logged Underdog props at the same line as 2+ books: log loss Underdog 0.680, books 0.678, our blend 0.679, our raw model 0.684. Only 4 beat the
+    books' fair price at all (2-2). Main line the same on 118 of 148. Where the books' main line sat 1+ away ~5.5 h after we logged (25 two-sided), the
+    old Underdog price went 16-9 (+3.0u), but that's hindsight: news in between, not a gap we could have bet at the time.
+    - [ ] Jan 31: start the morning pull some other way (GitHub's schedule is too late to rely on)
