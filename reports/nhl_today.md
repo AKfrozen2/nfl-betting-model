@@ -1,7 +1,7 @@
 # NHL Fri Jan 1 projections
 _Expected per player: shots on goal · points · assists · chance to score · ice time. Top 8 skaters per team; everyone is priceable. Goalie saves are *if he starts*; start % is the model's guess (the NHL doesn't name starters early; Underdog's saves line usually shows who)._
 
-**Lineup changes since each team's last game** · Ville Husso (ANA, goalie) out · Anton Silaev (NJD) out · Luke Hughes (NJD) fills in · Yaroslav Askarov (SJS, goalie) out
+**Lineup changes since each team's last game** · Ville Husso (ANA, goalie) out · Anthony Mantha (NJD) out · Anton Silaev (NJD) out · Amadeus Lombardi (NJD) fills in · Luke Hughes (NJD) fills in · Evgeni Malkin (PIT) out · Atley Calvert (PIT) fills in
 
 ## FLA @ NSH · 12:00PM MT
 **FLA 3.6 – 3.1 NSH** · total 6.7  
@@ -54,7 +54,7 @@ C **Oliver Moore** · 1.4 SOG · 0.44 pts · 0.26 ast · goal 15% · 14 min
 C **Ryan Donato** · 1.6 SOG · 0.43 pts · 0.24 ast · goal 17% · 14 min  
 
 ## NJD @ ANA · 2:00PM MT
-**NJD 3.4 – 3.5 ANA** · total 6.9  
+**NJD 3.2 – 3.5 ANA** · total 6.8  
 **NJD**  
 G **Connor Hellebuyck** · 24 saves if he starts · 79% start chance  
 G **Jake Allen** · 24 saves if he starts · 21% start chance  
@@ -92,7 +92,8 @@ C **Trevor Zegras** · 1.7 SOG · 0.55 pts · 0.34 ast · goal 19% · 17 min
 L **Noah Cates** · 1.4 SOG · 0.49 pts · 0.29 ast · goal 18% · 15 min  
 R **Cole Knuble** · 1.3 SOG · 0.47 pts · 0.26 ast · goal 20% · 13 min  
 **SJS**  
-G **Alex Nedeljkovic** · 21 saves if he starts · 100% start chance  
+G **Alex Nedeljkovic** · 21 saves if he starts · 64% start chance  
+G **Yaroslav Askarov** · 21 saves if he starts · 36% start chance  
 C **Macklin Celebrini** · 3.3 SOG · 1.16 pts · 0.76 ast · goal 34% · 21 min  
 C **Will Smith** · 2.2 SOG · 0.76 pts · 0.39 ast · goal 31% · 18 min  
 L **Ivar Stenberg** · 1.9 SOG · 0.76 pts · 0.43 ast · goal 29% · 18 min  
@@ -103,7 +104,7 @@ L **Kiefer Sherwood** · 2.0 SOG · 0.50 pts · 0.26 ast · goal 21% · 16 min
 D **Dmitry Orlov** · 1.1 SOG · 0.43 pts · 0.36 ast · goal 7% · 17 min  
 
 ## MIN @ PIT · 4:00PM MT · 😴 played last night: PIT
-**MIN 3.7 – 2.8 PIT** · total 6.5  
+**MIN 3.7 – 2.7 PIT** · total 6.4  
 **MIN**  
 G **Jesper Wallstedt** · 24 saves if he starts · 78% start chance  
 G **Filip Gustavsson** · 24 saves if he starts · 22% start chance  
@@ -118,7 +119,6 @@ D **Brock Faber** · 2.3 SOG · 0.55 pts · 0.42 ast · goal 13% · 26 min
 **PIT**  
 G **Sergei Murashov** · 24 saves if he starts · 93% start chance  
 G **Arturs Silovs** · 24 saves if he starts · 7% start chance  
-C **Evgeni Malkin** · 2.2 SOG · 0.80 pts · 0.52 ast · goal 24% · 18 min  
 C **Sidney Crosby** · 2.1 SOG · 0.73 pts · 0.42 ast · goal 28% · 19 min  
 D **Erik Karlsson** · 2.0 SOG · 0.64 pts · 0.49 ast · goal 14% · 23 min  
 R **Bryan Rust** · 2.1 SOG · 0.63 pts · 0.36 ast · goal 24% · 19 min  
@@ -126,5 +126,6 @@ C **Ben Kindel** · 2.1 SOG · 0.54 pts · 0.34 ast · goal 18% · 18 min
 C **Tommy Novak** · 1.9 SOG · 0.53 pts · 0.27 ast · goal 23% · 17 min  
 R **Rutger McGroarty** · 1.4 SOG · 0.42 pts · 0.24 ast · goal 17% · 13 min  
 R **Ville Koivunen** · 1.1 SOG · 0.41 pts · 0.28 ast · goal 11% · 14 min  
+L **Nick Robertson** · 1.5 SOG · 0.39 pts · 0.20 ast · goal 17% · 13 min  
 
 _Tracking only until graded results show an edge. Reply with Underdog lines to price and log them._
