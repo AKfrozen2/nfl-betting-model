@@ -766,3 +766,16 @@ def test_nba_minutes_shadow(monkeypatch):
     p = dict(player_text="A Bee", stat="assists", line=4.5, pick="", profit=None, over_px=("1.8x", 0.8), under_px=("1.8x", 0.8), odds=None)
     row = lb.check_prop_line("x", p, D, "0")[1]
     assert json.loads(row["shadow"]) == {"nba_dvp": [0.6, 0.4], "nba_minutes": [0.3, 0.7]} and row["p_over"] == 0.5
+
+
+def test_nba_props_pull_window_uses_real_time(tmp_path, monkeypatch, capsys):
+    sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "nba"))
+    import props_pull as pp
+    from datetime import datetime
+    at = lambda h, m: datetime(2027, 1, 31, h, m, tzinfo=pp.MT)
+    assert [pp.window(at(*t)) for t in ((7, 59), (8, 0), (12, 59), (13, 0), (15, 29), (15, 30), (19, 59), (20, 0))] == \
+        [None, "early", "early", None, None, "late", "late", None]
+    monkeypatch.setattr(pp, "OUT_DIR", str(tmp_path))
+    monkeypatch.setenv("NOW", "2026-12-31T22:02:42+00:00")       # the run that was mislabeled "late" on Dec 31
+    assert pp.main("auto") == 0 and not list(tmp_path.iterdir())
+    assert "outside" in capsys.readouterr().out

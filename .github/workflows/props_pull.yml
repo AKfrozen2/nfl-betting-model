@@ -2,14 +2,23 @@ name: NBA month-end book props
 
 # Last day of each month (Mountain time): spend leftover Odds API credits on NBA player props from Underdog,
 # PrizePicks, DraftKings, FanDuel, etc. The script exits on any other day and never spends below its credit floor.
+# GitHub starts these 4-6 hours late, so there are several tries for each pull. The script only works 8 AM-1 PM MT (early)
+# and 3:30-8 PM MT (late), and skips a pull it already saved, so extra tries cost no credits.
 on:
   schedule:
-    - cron: "30 16 28-31 * *"     # ~9:30 MT: early prices
-    - cron: "15 23 28-31 * *"     # ~4:15 MT: near tip-off
+    - cron: "17 10 28-31 * *"     # early prices: 5 tries
+    - cron: "47 11 28-31 * *"
+    - cron: "17 13 28-31 * *"
+    - cron: "17 15 28-31 * *"
+    - cron: "17 17 28-31 * *"
+    - cron: "17 18 28-31 * *"     # near tip-off: 4 tries
+    - cron: "17 19 28-31 * *"
+    - cron: "17 21 28-31 * *"
+    - cron: "47 22 28-31 * *"
   workflow_dispatch:
     inputs:
       pull:
-        description: "early or late"
+        description: "early, late or auto"
         required: false
         default: "early"
       force:
@@ -22,7 +31,7 @@ on:
         default: false
 
 concurrency:
-  group: nfl-tracker
+  group: nba-month-end-props
   cancel-in-progress: false
 
 permissions:
@@ -44,7 +53,7 @@ jobs:
         run: |
           PULL="${{ inputs.pull }}"
           if [ -z "$PULL" ]; then
-            [ "$(date -u +%H)" -ge 20 ] && PULL=late || PULL=early
+            PULL=auto
           fi
           python nba/props_pull.py "$PULL"
       - name: Save

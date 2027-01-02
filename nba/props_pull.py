@@ -5,6 +5,7 @@ day of each month (Mountain time) this spends what's left above a floor on NBA p
 DraftKings, FanDuel and the other US books: an "early" pull in the morning and a "late" pull near tip-off, so we can see
 (1) whether Underdog's lines differ from the sportsbooks', and (2) which way prop prices move before games.
 
+    python nba/props_pull.py auto              # picks early or late from the clock; nothing outside those windows
     python nba/props_pull.py early|late        # does nothing unless it's the last day of the month
     FORCE=1 python nba/props_pull.py early     # any day (spends credits)
     FORCE=1 SMOKE=1 python nba/props_pull.py early   # any day, 1 game x points only (~2 credits), saved as a test file
@@ -26,6 +27,7 @@ MARKETS = {                                   # most useful first; dropped from 
 }
 CREDIT_FLOOR = 60                             # always left for the NFL tracker
 EARLY_SHARE = 0.5                             # the morning pull may use half of what's spare; the late pull the rest
+WINDOWS = {"early": (8 * 60, 13 * 60), "late": (15 * 60 + 30, 20 * 60)}   # minutes after midnight, Mountain time
 OUT_DIR = "data/nba_book_props"
 FIELDS = ["pulled_at", "pull", "event_id", "commence_time", "home", "away", "region", "book", "market", "stat",
           "player", "side", "line", "price"]
@@ -34,6 +36,12 @@ FIELDS = ["pulled_at", "pull", "event_id", "commence_time", "home", "away", "reg
 def today_mt():
     v = os.environ.get("NOW")                 # testing
     return (datetime.fromisoformat(v) if v else datetime.now(timezone.utc)).astimezone(MT)
+
+
+def window(d):
+    """GitHub starts scheduled runs 4-6 hours late, so the label comes from the real time, not the planned one."""
+    m = d.hour * 60 + d.minute
+    return next((k for k, (a, b) in WINDOWS.items() if a <= m < b), None)
 
 
 def is_last_day(d):
@@ -100,6 +108,10 @@ def main(pull):
     now = today_mt()
     if not (is_last_day(now) or os.environ.get("FORCE")):
         print(f"{now:%Y-%m-%d} isn't the last day of the month; nothing to do."); return 0
+    if pull == "auto":
+        pull = window(now)
+        if not pull:
+            print(f"{now:%H:%M} Mountain is outside the early and late windows; nothing to do."); return 0
     path = f"{OUT_DIR}/{now:%Y-%m-%d}_{pull}{'_smoke' if os.environ.get('SMOKE') else ''}.csv"
     if os.path.exists(path):
         print(f"{path} already saved; skipping (no credits spent)."); return 0
@@ -134,4 +146,4 @@ def main(pull):
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1] if len(sys.argv) > 1 and sys.argv[1] in ("early", "late") else "early"))
+    sys.exit(main(sys.argv[1] if len(sys.argv) > 1 and sys.argv[1] in ("early", "late", "auto") else "early"))

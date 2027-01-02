@@ -75,4 +75,5 @@
     129 logged Underdog props at the same line as 2+ books: log loss Underdog 0.680, books 0.678, our blend 0.679, our raw model 0.684. Only 4 beat the
     books' fair price at all (2-2). Main line the same on 118 of 148. Where the books' main line sat 1+ away ~5.5 h after we logged (25 two-sided), the
     old Underdog price went 16-9 (+3.0u), but that's hindsight: news in between, not a gap we could have bet at the time.
-    - [ ] Jan 31: start the morning pull some other way (GitHub's schedule is too late to rely on)
+    - [x] Jan 2: 5 morning tries and 4 near-tip tries; the script picks early (8 AM-1 PM MT) or late (3:30-8 PM MT) from the real clock
+    - [ ] Jan 31: check both files saved, then compare early vs late
