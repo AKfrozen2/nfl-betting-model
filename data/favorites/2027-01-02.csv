@@ -3,19 +3,19 @@ potd,1,nba::IND to win,0.522275189536201,2.21,
 single,2,nba::UTAH to win,0.20714425592788205,5.56,
 single,3,nhl::VAN to win,0.3145876044124425,3.66,
 single,4,nba::DAL +6.5,0.5736197985465219,1.97,
-single,5,nba::DAL to win,0.41836348082483715,2.66,
-single,6,nba::SAC to win,0.19840571136086974,5.56,
-single,7,nba::CHI +7.5,0.5948549146186917,1.83,
-single,8,nba::IND +3.5,0.6044084529795185,1.79,
+single,5,nhl::CHI to win,0.3645738904330724,3.08,
+single,6,nba::DAL to win,0.41836348082483715,2.66,
+single,7,nba::SAC to win,0.19840571136086974,5.56,
+single,8,nba::CHI +7.5,0.5948549146186917,1.83,
 parlay,2,nba::IND to win | nba::UTAH to win,0.10818630552606992,12.2876,9.24331406953376
 parlay,3,nba::IND to win | nba::UTAH to win | nba::DAL +6.5,0.062057806781356695,24.206571999999998,16.11400808158142
 parlay,4,nba::IND to win | nba::UTAH to win | nba::DAL +6.5 | nba::SAC to win,0.012312623299950481,134.58854031999996,81.21746078303408
 parlay,5,nba::IND to win | nba::UTAH to win | nba::DAL +6.5 | nba::SAC to win | nba::CHI +7.5,0.007324224481824157,246.29702878559993,136.53322648447033
-parlay,2,nhl::VAN to win | nhl::SEA to win,0.16064066489145684,7.6494,6.225073835916262
-parlay,3,nhl::VAN to win | nhl::SEA to win | nhl::COL -1.5,0.05786714605498967,21.724296,17.28096282905892
-parlay,4,nhl::VAN to win | nhl::SEA to win | nhl::COL -1.5 | nhl::NSH to win,0.01431085417149841,89.72134247999999,69.87703095959195
-parlay,5,nhl::VAN to win | nhl::SEA to win | nhl::COL -1.5 | nhl::NSH to win | nhl::STL to win,0.006346107907154289,205.46187427919998,157.5768982548578
+parlay,2,nhl::VAN to win | nhl::CHI to win,0.11469042682266455,11.2728,8.719123537191205
+parlay,3,nhl::VAN to win | nhl::CHI to win | nhl::SEA to win,0.05856539216123389,23.560152,17.074930485344357
+parlay,4,nhl::VAN to win | nhl::CHI to win | nhl::SEA to win | nhl::COL -1.5,0.0210968505655264,66.91083167999999,47.400440027482766
+parlay,5,nhl::VAN to win | nhl::CHI to win | nhl::SEA to win | nhl::COL -1.5 | nhl::NSH to win,0.005217363780723539,276.34173483839993,191.66767778292066
 parlay,2,nba::IND to win | nhl::VAN to win,0.16430130072024782,8.0886,6.086379082918387
 parlay,3,nba::IND to win | nba::UTAH to win | nhl::VAN to win,0.03403407068567892,44.972616,29.382321299014826
 parlay,4,nba::IND to win | nba::UTAH to win | nhl::VAN to win | nba::DAL +6.5,0.01952261677043723,88.59605352,51.22264150133209
-parlay,5,nba::IND to win | nba::UTAH to win | nhl::VAN to win | nba::DAL +6.5 | nba::SAC to win,0.003873398667964244,492.5940575712,258.17120459887326
+parlay,5,nba::IND to win | nba::UTAH to win | nhl::VAN to win | nba::DAL +6.5 | nhl::CHI to win,0.007117436347432245,272.8758448416,140.50002714260586
